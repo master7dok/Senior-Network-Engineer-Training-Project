@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Senior Network Engineer Hub (2026–2027)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- TOP NAVIGATION CHROME -->
+  <div class="top-chrome">
+    <header id="header" class="site-header">
+      <div class="brand-wrap">
+        <a href="#/home" class="brand-link" id="brand-home-link" aria-label="Senior Network Engineer Hub Home">
+          <span class="brand-hex" aria-hidden="true">⬡</span>
+          <span class="brand-text-group">
+            <span class="brand-title" id="header-title">SENIOR NETWORK ENGINEER HUB</span>
+            <span class="brand-subtitle" id="header-subtitle">Enterprise · Data Center · Security · Optical · Cloud (2026–2027)</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="header-actions" aria-label="Primary navigation">
+        <div class="badge badge-total" id="global-progress-badge" title="Completed topics across all loaded modules">
+          <span class="status-dot available" aria-hidden="true"></span>
+          <span id="progress-badge-text">0 / 0 TOPICS</span>
+        </div>
+
+        <button type="button" class="nav-btn" id="nav-roadmap-btn" data-route="#/roadmap">
+          <span aria-hidden="true">🗺️</span>
+          <span id="nav-roadmap-label">12-Week Roadmap</span>
+        </button>
+
+        <button type="button" class="nav-btn" id="nav-drill-btn" data-route="#/drill">
+          <span aria-hidden="true">🎯</span>
+          <span id="nav-drill-label">Interview Drill</span>
+        </button>
+
+        <div class="lang-switcher" id="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false" title="Українська">UK</button>
+          <button type="button" class="lang-btn" data-lang="pl" aria-pressed="false" title="Polski">PL</button>
+        </div>
+
+        <button type="button" class="theme-toggle-btn" id="theme-btn" aria-label="Cycle color theme">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-text">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- SEARCH & FILTER BAR -->
+    <section id="search-bar" class="search-bar" aria-label="Global search and filters">
+      <div class="search-input-wrap" role="search">
+        <label for="global-search" id="search-sr-label" class="sr-only">Search topics, CLI commands, troubleshooting, and interview questions</label>
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="global-search"
+          class="search-box"
+          placeholder="Search topics, CLI (e.g. vPC, NAT, BGP), symptoms, Q&A... (Press /)"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" id="clear-search-btn" class="clear-search-btn hidden" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="filter-group" id="filter-group" role="group" aria-label="Content filters">
+        <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-chip" data-filter="vendors" aria-pressed="false">Vendors</button>
+        <button type="button" class="filter-chip" data-filter="core" aria-pressed="false">Core &amp; Cross-Vendor</button>
+        <button type="button" class="filter-chip" data-filter="bookmarked" aria-pressed="false">★ Bookmarked</button>
+        <button type="button" class="filter-chip" data-filter="unstudied" aria-pressed="false">○ Unstudied</button>
+      </div>
+
+      <div class="result-count" id="result-count" aria-live="polite">
+        Loading curriculum...
+      </div>
+    </section>
+
+    <!-- PERSISTENT BREADCRUMB BAR -->
+    <nav id="breadcrumb-bar" class="breadcrumb-bar" aria-label="Breadcrumb">
+      <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn hidden" aria-expanded="true" aria-controls="topic-sidebar">
+        <span aria-hidden="true">☰</span>
+        <span id="sidebar-toggle-label">Menu</span>
+      </button>
+      <ol id="breadcrumb-list" class="breadcrumb-list"></ol>
+    </nav>
+  </div>
+
+  <!-- WORKSPACE SHELL -->
+  <div class="app-shell" id="app-shell">
+    <aside id="topic-sidebar" class="topic-sidebar hidden" aria-label="Vendor curriculum navigation"></aside>
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="site-footer">
+    <span id="footer-portal">Senior Network Engineer Hub (2026–2027)</span>
+    <span class="footer-sep" aria-hidden="true">|</span>
+    <span id="footer-offline">100% Offline Static Portal (file:// Ready)</span>
+    <span class="footer-sep" aria-hidden="true">|</span>
+    <span id="footer-stats" class="footer-accent">Initializing modules...</span>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- DATA MODULES (Loaded sequentially before app.js for zero-CORS file:// execution) -->
+  <script defer src="data/roadmap.js"></script>
+  <script defer src="data/core.js"></script>
+  <script defer src="data/cisco.js"></script>
+  <script defer src="data/aruba.js"></script>
+  <script defer src="data/paloalto.js"></script>
+  <script defer src="data/fortinet.js"></script>
+  <script defer src="data/juniper.js"></script>
+  <script defer src="data/arista.js"></script>
+  <script defer src="data/extreme.js"></script>
+
+  <!-- I18N OVERLAY MODULES (EN / UK / PL) -->
+  <script defer src="data/i18n/ui.js"></script>
+  <script defer src="data/i18n/roadmap-uk.js"></script>
+  <script defer src="data/i18n/roadmap-pl.js"></script>
+  <script defer src="data/i18n/core-uk.js"></script>
+  <script defer src="data/i18n/core-pl.js"></script>
+  <script defer src="data/i18n/cisco-uk.js"></script>
+  <script defer src="data/i18n/cisco-pl.js"></script>
+  <script defer src="data/i18n/aruba-uk.js"></script>
+  <script defer src="data/i18n/aruba-pl.js"></script>
+  <script defer src="data/i18n/paloalto-uk.js"></script>
+  <script defer src="data/i18n/paloalto-pl.js"></script>
+  <script defer src="data/i18n/fortinet-uk.js"></script>
+  <script defer src="data/i18n/fortinet-pl.js"></script>
+  <script defer src="data/i18n/juniper-uk.js"></script>
+  <script defer src="data/i18n/juniper-pl.js"></script>
+  <script defer src="data/i18n/arista-uk.js"></script>
+  <script defer src="data/i18n/arista-pl.js"></script>
+  <script defer src="data/i18n/extreme-uk.js"></script>
+  <script defer src="data/i18n/extreme-pl.js"></script>
+
+  <!-- APPLICATION CONTROLLER -->
+  <script defer src="app.js"></script>
+</body>
+</html>

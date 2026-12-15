@@ -1,0 +1,457 @@
+# Senior Network Engineer Hub (2026–2027) — Technical & Operational Documentation
+
+An offline-first, zero-build, multi-vendor interactive learning portal, 12-week study planner, and interview drill application for **Senior & Principal Network Engineers**.
+
+Built to work identically over **`file://` (direct local file execution)** and **standard HTTP static servers**, with full **English (`en`)**, **Ukrainian (`uk`)**, and **Polish (`pl`)** localization that translates prose and UI chrome while strictly preserving CLI commands, configuration syntax, and industry-standard technical terminology in English.
+
+---
+
+## Table of Contents
+
+1. [Curriculum Scale & Verified Inventory](#1-curriculum-scale--verified-inventory)
+2. [Technology Stack & Architectural Decisions](#2-technology-stack--architectural-decisions)
+3. [Project Directory & File Hierarchy](#3-project-directory--file-hierarchy)
+4. [Running, Accessing & Stopping the Project](#4-running-accessing--stopping-the-project)
+5. [Application Architecture & Runtime Pipeline (`app.js`)](#5-application-architecture--runtime-pipeline-appjs)
+6. [Data Contracts & Schemas (For Developers & AI Agents)](#6-data-contracts--schemas-for-developers--ai-agents)
+7. [Multilingual Overlay System (`EN / UK / PL`)](#7-multilingual-overlay-system-en--uk--pl)
+8. [Routing, Persistence & Keyboard Shortcuts](#8-routing-persistence--keyboard-shortcuts)
+9. [Extending the Curriculum & Automated Validation](#9-extending-the-curriculum--automated-validation)
+
+---
+
+## 1. Curriculum Scale & Verified Inventory
+
+| Metric | Verified Count | Notes |
+| --- | ---: | --- |
+| **Vendor / Engineering Domains** | **8** | 1 Core Engineering + 7 Enterprise/DC/Security Vendors |
+| **Categories** | **38** | Top-level technology domains inside each vendor |
+| **Subcategories** | **75** | Focused architectural sub-tracks |
+| **Deep-Dive Topics** | **103** | Each includes Overview, Key Concepts, Architecture, CLI, Troubleshooting, Q&A, Lab & Docs |
+| **Production CLI & Config Blocks** | **123** | Copyable, platform-tagged syntax blocks (untranslated across all languages) |
+| **Senior Interview Q&As** | **163** | Available inline per topic and inside the global Interview Drill deck |
+| **12-Week Study Roadmap Items** | **81** | 4 Phases across 12 Weeks, bidirectionally synced with topic completion |
+| **Supported Languages** | **3** | `en` (English), `uk` (Ukrainian), `pl` (Polish) — 100% parity across all 103 topics |
+
+### Loaded Modules (`VENDOR_ORDER` in `app.js`)
+
+| Order | `vendor.id` | `shortCode` | Module Name | File | Categories | Subcategories | Topics |
+| :---: | --- | --- | --- | --- | ---: | ---: | ---: |
+| 1 | `core-engineering` | `CORE` | Core & Cross-Vendor Engineering (L2, OSPF/BGP/EVPN, Wi-Fi 1–8 & CSMA/CA, Optics, ZTNA, Automation, Cloud) | `data/core.js` | 8 | 20 | 24 |
+| 2 | `cisco` | `CISCO` | Cisco Systems (IOS-XE 17.15, NX-OS 10.4 vPC/EVPN, Catalyst SD-WAN, ISE 3.4, MDT) | `data/cisco.js` | 5 | 11 | 17 |
+| 3 | `aruba` | `ARUBA` | HPE Aruba Networking (AOS-CX VSX/VSF, AOS-8/10 & Wi-Fi 7, Central, AirWave, ClearPass 6.12) | `data/aruba.js` | 4 | 12 | 14 |
+| 4 | `palo-alto` | `PAN-OS` | Palo Alto Networks (7-Day PAN-OS Bootcamp, SP3, App-ID/Decryption, NAT, IPsec, HA, Panorama/SCM) | `data/paloalto.js` | 4 | 8 | 15 |
+| 5 | `fortinet` | `FORTI` | Fortinet (FortiOS 7.4/7.6, SPU/NP7, SD-WAN/ADVPN, IPsec/ZTNA, FGCP HA, FortiManager) | `data/fortinet.js` | 3 | 5 | 7 |
+| 6 | `juniper` | `JUNOS` | Juniper Networks (Junos OS, QFX/EX EVPN-VXLAN, MX BGP/OSPF, SRX HA/VPN, Mist AI/Marvis) | `data/juniper.js` | 5 | 7 | 10 |
+| 7 | `arista` | `ARISTA` | Arista Networks (EOS Sysdb, MLAG/VARP, EVPN-VXLAN/BGP Unnumbered, CloudVision, eAPI/AVD) | `data/arista.js` | 5 | 7 | 10 |
+| 8 | `extreme` | `EXTREME` | Extreme Networks (Universal HW, Switch Engine/EXOS, Fabric Engine/VOSS SPB, ExtremeCloud IQ) | `data/extreme.js` | 4 | 5 | 6 |
+
+---
+
+## 2. Technology Stack & Architectural Decisions
+
+| Layer | Technology | Rationale |
+| --- | --- | --- |
+| **Markup** | Semantic **HTML5** (`<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>`, `<details>`, `<summary>`) | Native accessibility, keyboard navigation, skip link (`#skip-link`), `<meta name="color-scheme" content="dark light">`. |
+| **Styling** | Vanilla **CSS3** (`styles.css`) | CSS Custom Properties for Dark (Cyber-NOC default), Light, and System themes (`prefers-color-scheme`), CSS Grid/Flexbox, responsive sidebar & table overflow wrapping. |
+| **Application Logic** | Vanilla **ES6+ JavaScript** (`app.js`) | Zero external frameworks, zero npm runtime dependencies, zero build/transpile step. |
+| **Module Loading** | Sequential `<script defer>` tags + global registries (`window.LEARNING_HUB`, `window.LEARNING_I18N`) | Eliminates `fetch()` and ES `import` CORS failures when opening `index.html` directly over `file://` in Chrome/Edge on Windows. |
+| **State Persistence** | Browser `localStorage` | Persists theme, active language, completed topics, bookmarked topics, interview drill confidence state, sidebar toggle state, and last visited topic. |
+| **Routing** | Client-side Hash Routing (`window.location.hash`) | Supports deep-linking and browser Back/Forward navigation over both `file://` and `http://` without server rewrite rules. |
+
+---
+
+## 3. Project Directory & File Hierarchy
+
+```text
+f:\Learning_Network_Engineer\
+├── index.html                  # Application shell + ordered <script defer> imports
+├── styles.css                  # Cyber-NOC Dark / Light / System themes, layout & components
+├── app.js                      # Controller: state, i18n merge, search indexer, router, views
+├── README.md                   # This technical & operational reference
+└── data/
+    ├── roadmap.js              # 4-phase, 12-week study plan -> window.LEARNING_HUB.roadmap
+    ├── core.js                 # Core & Cross-Vendor module  -> window.LEARNING_HUB.vendors[]
+    ├── cisco.js                # Cisco Systems module        -> window.LEARNING_HUB.vendors[]
+    ├── aruba.js                # HPE Aruba module            -> window.LEARNING_HUB.vendors[]
+    ├── paloalto.js             # Palo Alto Networks module   -> window.LEARNING_HUB.vendors[]
+    ├── fortinet.js             # Fortinet module             -> window.LEARNING_HUB.vendors[]
+    ├── juniper.js              # Juniper Networks module     -> window.LEARNING_HUB.vendors[]
+    ├── arista.js               # Arista Networks module      -> window.LEARNING_HUB.vendors[]
+    ├── extreme.js              # Extreme Networks module     -> window.LEARNING_HUB.vendors[]
+    └── i18n/
+        ├── ui.js               # UI chrome strings for 'en', 'uk', 'pl' -> window.LEARNING_I18N.ui
+        ├── roadmap-uk.js       # Ukrainian roadmap overlay   -> window.LEARNING_I18N.uk.roadmap
+        ├── roadmap-pl.js       # Polish roadmap overlay      -> window.LEARNING_I18N.pl.roadmap
+        ├── core-uk.js          # Ukrainian overlay for 'core-engineering'
+        ├── core-pl.js          # Polish overlay for 'core-engineering'
+        ├── cisco-uk.js         # Ukrainian overlay for 'cisco'
+        ├── cisco-pl.js         # Polish overlay for 'cisco'
+        ├── aruba-uk.js         # Ukrainian overlay for 'aruba'
+        ├── aruba-pl.js         # Polish overlay for 'aruba'
+        ├── paloalto-uk.js      # Ukrainian overlay for 'palo-alto'
+        ├── paloalto-pl.js      # Polish overlay for 'palo-alto'
+        ├── fortinet-uk.js      # Ukrainian overlay for 'fortinet'
+        ├── fortinet-pl.js      # Polish overlay for 'fortinet'
+        ├── juniper-uk.js       # Ukrainian overlay for 'juniper'
+        ├── juniper-pl.js       # Polish overlay for 'juniper'
+        ├── arista-uk.js        # Ukrainian overlay for 'arista'
+        ├── arista-pl.js        # Polish overlay for 'arista'
+        ├── extreme-uk.js       # Ukrainian overlay for 'extreme'
+        └── extreme-pl.js       # Polish overlay for 'extreme'
+```
+
+### Required `<script defer>` Load Order (`index.html`)
+
+Because HTML `<script defer>` preserves document order and executes before `DOMContentLoaded`:
+1. All 9 base `data/*.js` files load first (`roadmap.js`, `core.js`, `cisco.js`, `aruba.js`, `paloalto.js`, `fortinet.js`, `juniper.js`, `arista.js`, `extreme.js`).
+2. `data/i18n/ui.js` initializes `window.LEARNING_I18N.ui`.
+3. All 18 `data/i18n/*-uk.js` and `data/i18n/*-pl.js` files populate `window.LEARNING_I18N.uk` and `window.LEARNING_I18N.pl`.
+4. `app.js` loads **last**, normalizes all modules, builds the multilingual search index and Q&A drill pool, binds events, and renders the active hash route.
+
+---
+
+## 4. Running, Accessing & Stopping the Project
+
+This project is a **100% static client-side web application**. It has **no backend server, no database daemon, and no hardcoded IP/port**.
+
+### Mode A: Direct Offline Execution (`file://`) — Recommended Default
+
+No server process is started and no network ports are opened.
+
+- **Start / Open:** Double-click `f:\Learning_Network_Engineer\index.html` or open it directly in Chrome/Edge:
+  ```text
+  file:///f:/Learning_Network_Engineer/index.html
+  ```
+- **IP / Port:** None (local filesystem `file://`).
+- **Stop:** Simply close the browser tab/window.
+
+---
+
+### Mode B: Local Static HTTP Server (Optional — For Local Testing or LAN Sharing)
+
+If you want to serve the portal over HTTP (e.g., for Playwright/browser testing, consistent origin `localStorage` across machines, or sharing on your local subnet), use any static HTTP server from `f:\Learning_Network_Engineer`:
+
+#### 1. Python 3 (Loopback Only — Most Secure)
+- **Start:**
+  ```powershell
+  cd f:\Learning_Network_Engineer
+  python -m http.server 8080 --bind 127.0.0.1
+  ```
+- **Access URL / IP / Port:** `http://127.0.0.1:8080/` (IPv4 loopback `127.0.0.1`, port `8080`).
+- **Stop:** Press `Ctrl + C` in the terminal window.
+
+#### 2. Node.js Static Server (Loopback Only)
+- **Start (no extra packages needed):**
+  ```powershell
+  node -e "const h=require('http'),f=require('fs'),p=require('path'),r='f:/Learning_Network_Engineer',m={'.html':'text/html;charset=utf-8','.css':'text/css','.js':'application/javascript;charset=utf-8'};h.createServer((q,s)=>{const u=(q.url||'/').split('?')[0],fp=p.join(r,u==='/'?'index.html':u);if(!fp.startsWith(p.resolve(r))||!f.existsSync(fp)){s.writeHead(404);return s.end('Not found');}s.writeHead(200,{'Content-Type':m[p.extname(fp)]||'application/octet-stream'});f.createReadStream(fp).pipe(s);}).listen(8080,'127.0.0.1',()=>console.log('Serving on http://127.0.0.1:8080/'))"
+  ```
+- **Access URL / IP / Port:** `http://127.0.0.1:8080/`
+- **Stop:** Press `Ctrl + C` in the terminal window.
+
+#### 3. Expose on LAN (Optional — Accessible from Other Devices on Your Network)
+- **Start:**
+  ```powershell
+  cd f:\Learning_Network_Engineer
+  python -m http.server 8080 --bind 0.0.0.0
+  ```
+- **Access URL:** `http://<YOUR-LAN-IP>:8080/` (find `<YOUR-LAN-IP>` via `ipconfig`).
+- **Stop:** Press `Ctrl + C` in the terminal window.
+
+#### Force-Stopping a Background HTTP Server on Windows PowerShell
+If a server was started in the background or a terminal was closed while leaving a port occupied:
+
+```powershell
+# Find which PID is listening on port 8080
+Get-NetTCPConnection -LocalPort 8080 -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess
+
+# Stop the process cleanly by PID
+Stop-Process -Id <PID> -Force
+```
+
+*(Replace `8080` with whichever port you chose.)*
+
+---
+
+## 5. Application Architecture & Runtime Pipeline (`app.js`)
+
+`app.js` is wrapped in an IIFE (`'use strict'`) and structured into clear functional blocks:
+
+1. **State & Storage (`STORAGE_KEYS`, `state`, `dom`)**:
+   - Reads initial preferences (`theme`, `lang`, `completed`, `bookmarks`, `drillStatus`, `lastTopicRoute`, `sidebarOpen`) from `localStorage` with `try/catch` protection.
+2. **XSS-Safe Formatting & Sanitization**:
+   - `escapeHtml(value)` — Neutralizes `&`, `<`, `>`, `"`, `'`.
+   - `formatRichText(value)` — Calls `escapeHtml` first, then converts `` `code` `` → `<code class="inline-code">...</code>` and `**bold**` → `<strong>...</strong>`.
+   - `sanitizeUrl(url)` — Permits only `http:`, `https:`, and `#` links; neutralizes invalid/dangerous schemes.
+3. **Localization Engine**:
+   - `t(key, vars)` — Looks up UI strings in `window.LEARNING_I18N.ui[state.lang]`, falling back to `ui.en`.
+   - `getLocalizedVendor()`, `getLocalizedCategory()`, `getLocalizedSubcategory()`, `getLocalizedTopic()`, `getLocalizedRoadmap()` — Merge `uk` or `pl` overlays onto English base objects while **never modifying `cliConfigs[].code`**.
+   - `setLanguage(newLang)` — Persists `sne_hub_lang`, updates `<html lang>` and `<title>`, rebuilds `state.qaPool`, and re-renders the current view in place.
+4. **Indexing & Search (`buildSearchFields`, `renderSearchResultsView`)**:
+   - When indexing each topic, `buildSearchFields()` aggregates English + Ukrainian + Polish titles, tags, overviews, concepts, architecture, CLI titles/code, troubleshooting symptoms/causes, and Q&As so search works across all 3 languages regardless of which language is currently selected.
+5. **View Renderers**:
+   - `renderHomeView()` — Progress hero card + 8-module grid cards.
+   - `renderVendorHierarchyView()` → `renderVendorOverview()` → `renderCategoryView()` → `renderSubcategoryView()` → `renderTopicDeepDive()`.
+   - `renderRoadmapView()` — 4-Phase, 12-Week interactive checklist synced with `state.completed`.
+   - `renderDrillView()` — Active-recall flashcard deck filtered by vendor, difficulty, and status (`smart`, `all`, `review`).
+
+---
+
+## 6. Data Contracts & Schemas (For Developers & AI Agents)
+
+### 6.1 Vendor Module Schema (`data/*.js`)
+
+Every vendor file initializes and pushes to `window.LEARNING_HUB.vendors`:
+
+```js
+window.LEARNING_HUB = window.LEARNING_HUB || { vendors: [], roadmap: null };
+window.LEARNING_HUB.vendors.push({
+  id: 'vendor-slug',             // Unique kebab-case ID (e.g. 'palo-alto')
+  name: 'Vendor Display Name',   // Kept in English across all UI languages
+  shortCode: 'CODE',             // Short card badge (e.g. 'PAN-OS', 'CORE')
+  icon: '🛡️',
+  accentColor: '#fa582d',        // Hex accent for top card bar & pills
+  tagline: 'Concise summary...',
+  versionFocus: 'OS versions & year focus',
+  estimatedHours: 42,            // Integer study hours
+  officialDocs: [
+    { label: 'Official Docs Title', url: 'https://...' }
+  ],
+  categories: [
+    {
+      id: 'category-slug',
+      name: 'Category Name',
+      icon: '🧱',
+      summary: 'Category description...',
+      subcategories: [
+        {
+          id: 'subcategory-slug',
+          name: 'Subcategory Name',
+          summary: 'Subcategory description...',
+          topics: [
+            {
+              id: 'topic-slug',  // Unique within vendor/category/subcategory
+              title: 'Topic Title',
+              level: 'Senior',   // 'Senior' | 'Principal'
+              studyTime: '90 min',
+              tags: ['Tag1', 'Tag2'],
+              overview: 'Paragraph supporting `inline code` and **bold**.',
+              keyConcepts: [
+                { term: 'Concept Name', detail: 'Technical explanation...' }
+              ],
+              architectureDetails: [
+                'Bullet point string...',
+                // OR { title: 'Sub-heading', detail: 'Explanation...' }
+              ],
+              cliConfigs: [
+                {
+                  title: 'Config or Verification Title',
+                  platform: 'PAN-OS 11.2 CLI',
+                  code: 'show session all\ntest security-policy-match ...'
+                }
+              ],
+              comparisonTable: { // Optional
+                title: 'Comparison Table Title',
+                headers: ['Column A', 'Column B', 'Column C'],
+                rows: [['Row 1 A', 'Row 1 B', 'Row 1 C']]
+              },
+              troubleshooting: [
+                {
+                  symptom: 'Observed failure mode...',
+                  causes: ['Root cause 1', 'Root cause 2'],
+                  resolution: ['Step 1', 'Step 2']
+                }
+              ],
+              interviewQA: [
+                {
+                  q: 'Interview question?',
+                  a: 'Model senior engineer answer...',
+                  difficulty: 'Senior' // 'Senior' | 'Principal'
+                }
+              ],
+              labExercise: {
+                title: 'Lab Title',
+                objectives: ['Objective 1'],
+                steps: ['Step 1', 'Step 2']
+              },
+              references: [
+                { label: 'Official Guide', url: 'https://...' }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+});
+```
+
+### 6.2 Study Roadmap Schema (`data/roadmap.js`)
+
+```js
+window.LEARNING_HUB = window.LEARNING_HUB || { vendors: [], roadmap: null };
+window.LEARNING_HUB.roadmap = {
+  title: '12-Week Senior Network Engineer Mastery Roadmap',
+  subtitle: '...',
+  totalWeeks: 12,
+  weeklyHoursTarget: 16,
+  phases: [
+    {
+      id: 'phase-1',
+      name: 'Phase 1: Core Infrastructure...',
+      weeksRange: 'Weeks 1–3',
+      goal: '...',
+      weeks: [
+        {
+          week: 1,
+          title: 'Week Title',
+          focus: 'Weekly focus summary',
+          hours: 16,
+          outcomes: ['Outcome 1', 'Outcome 2'],
+          items: [
+            {
+              vendorId: 'core-engineering',
+              categoryId: 'switching-l2',
+              subcategoryId: 'stp-loop-protection',
+              topicId: 'stp-rstp-mstp-deep-dive',
+              label: 'Display label in roadmap checklist',
+              estHours: 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+```
+
+---
+
+## 7. Multilingual Overlay System (`EN / UK / PL`)
+
+### Overlay Rules
+- **Base Truth (`en`)**: Stored directly in `data/*.js`.
+- **Localized Overlays (`uk`, `pl`)**: Stored in `data/i18n/<module>-uk.js` and `data/i18n/<module>-pl.js`.
+- **CLI & Terminology Preservation Rule**:
+  - `cliConfigs[].code` is **never** stored or overridden in i18n overlays; only `cliTitles` (an ordered array matching `cliConfigs`) is translated.
+  - Vendor names, CLI commands (`show`, `configure`, `diagnose`, `test`), protocol names, and industry acronyms (`OSPF`, `BGP`, `VLAN`, `MLAG`, `VSX`, `vPC`, `CSMA/CA`, `CSMA/CD`, `MU-MIMO`, `OFDMA`, `MLO`, `CCA`, `NAV`, `EDCA`, `RTS/CTS`, `App-ID`, `U-Turn NAT`, `ClearPass`, `EVPN-VXLAN`, `DWDM`, `CWDM`, `gNMI`, `RESTCONF`) remain in English inside Ukrainian and Polish prose.
+
+### Overlay Structure (`data/i18n/<vendor>-<lang>.js`)
+
+```js
+window.LEARNING_I18N = window.LEARNING_I18N || { ui: {}, uk: { vendors: {}, roadmap: null }, pl: { vendors: {}, roadmap: null } };
+window.LEARNING_I18N.uk.vendors['vendor-id'] = {
+  tagline: '...',
+  versionFocus: '...',
+  categories: {
+    '<categoryId>': { name: '...', summary: '...' }
+  },
+  subcategories: {
+    '<subcategoryId>': { name: '...', summary: '...' }
+  },
+  topics: {
+    '<topicId>': {
+      title: '...',
+      overview: '...',
+      keyConcepts: [{ term: '...', detail: '...' }],
+      architectureDetails: ['...'], // Must match source string or { title, detail } shape
+      cliTitles: ['...'],           // Ordered titles only; cliConfigs[].code is untouched
+      comparisonTable: { title: '...', headers: [...], rows: [[...]] },
+      troubleshooting: [{ symptom: '...', causes: [...], resolution: [...] }],
+      interviewQA: [{ q: '...', a: '...' }],
+      labExercise: { title: '...', objectives: [...], steps: [...] }
+    }
+  }
+};
+```
+
+---
+
+## 8. Routing, Persistence & Keyboard Shortcuts
+
+### Hash Routes
+| Hash | View |
+| --- | --- |
+| `#/home` (or empty) | Home dashboard with progress summary and 8 vendor/domain cards |
+| `#/roadmap` | Interactive 12-week, 4-phase study tracker |
+| `#/drill` | Interview Drill flashcard deck |
+| `#/vendor/<vendorId>` | Vendor overview + Category tiles + Left navigation tree |
+| `#/vendor/<vendorId>/<categoryId>` | Category view + Subcategory tiles |
+| `#/vendor/<vendorId>/<categoryId>/<subcategoryId>` | Subcategory view + Topic tiles |
+| `#/vendor/<vendorId>/<categoryId>/<subcategoryId>/<topicId>` | Full Topic Deep-Dive view |
+
+### `localStorage` Keys
+| Key | Type | Purpose |
+| --- | --- | --- |
+| `sne_hub_theme` | `'dark' \| 'light' \| 'system'` | Active UI theme |
+| `sne_hub_lang` | `'en' \| 'uk' \| 'pl'` | Active UI & content language |
+| `sne_hub_completed` | JSON array of `topicKey` (`vendor/cat/sub/topic`) | Completed topic tracking (synced with Roadmap checkboxes) |
+| `sne_hub_bookmarks` | JSON array of `topicKey` | Starred/bookmarked topics |
+| `sne_hub_drill` | JSON object (`{ [qaKey]: 'gotIt' \| 'reviewAgain' }`) | Interview Drill recall tracking |
+| `sne_hub_last_topic` | Hash route string | Resume button target on Home view |
+| `sne_hub_sidebar_open` | `'true' \| 'false'` | Left navigation sidebar collapse state |
+
+### Keyboard Shortcuts
+- `/` (outside inputs) — Focus global search input
+- `Esc` (inside search input) — Clear active search query
+
+---
+
+## 9. Extending the Curriculum & Automated Validation
+
+### Adding a New Topic
+1. Add the topic object to the target `data/<vendor>.js` file under `categories[].subcategories[].topics[]`.
+2. Add corresponding localized entries under `topics['<topic-id>']` in `data/i18n/<vendor>-uk.js` and `data/i18n/<vendor>-pl.js`.
+3. Optionally reference `{ vendorId, categoryId, subcategoryId, topicId, label, estHours }` in `data/roadmap.js` (plus `itemLabels` in `data/i18n/roadmap-uk.js` and `roadmap-pl.js`).
+4. If adding a brand-new vendor or i18n file, include its `<script defer src="...">` tag in `index.html` before `app.js` and add its ID to `VENDOR_ORDER` in `app.js`.
+
+### Full Integrity Validation Script (Run After Any Edit)
+
+Run this Node.js verification script from `f:\Learning_Network_Engineer` to check JS syntax across all 29 files, verify roadmap link resolution, and confirm 100% `uk`/`pl` i18n coverage:
+
+```powershell
+node -e "
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const root = 'f:/Learning_Network_Engineer';
+const scripts = [
+  'data/roadmap.js', 'data/core.js', 'data/cisco.js', 'data/aruba.js',
+  'data/paloalto.js', 'data/fortinet.js', 'data/juniper.js', 'data/arista.js', 'data/extreme.js',
+  'data/i18n/ui.js', 'data/i18n/roadmap-uk.js', 'data/i18n/roadmap-pl.js',
+  'data/i18n/core-uk.js', 'data/i18n/core-pl.js', 'data/i18n/cisco-uk.js', 'data/i18n/cisco-pl.js',
+  'data/i18n/aruba-uk.js', 'data/i18n/aruba-pl.js', 'data/i18n/paloalto-uk.js', 'data/i18n/paloalto-pl.js',
+  'data/i18n/fortinet-uk.js', 'data/i18n/fortinet-pl.js', 'data/i18n/juniper-uk.js', 'data/i18n/juniper-pl.js',
+  'data/i18n/arista-uk.js', 'data/i18n/arista-pl.js', 'data/i18n/extreme-uk.js', 'data/i18n/extreme-pl.js'
+];
+const ctx = {
+  window: {
+    LEARNING_HUB: { vendors: [], roadmap: null },
+    LEARNING_I18N: { ui: {}, uk: { vendors: {}, roadmap: null }, pl: { vendors: {}, roadmap: null } }
+  },
+  console
+};
+ctx.window.window = ctx.window;
+new vm.Script(fs.readFileSync(path.join(root, 'app.js'), 'utf8'), { filename: 'app.js' });
+for (const f of scripts) {
+  const code = fs.readFileSync(path.join(root, f), 'utf8');
+  new vm.Script(code, { filename: f });
+  vm.runInNewContext(code, ctx, { filename: f });
+}
+const keys = new Set(); let err = 0;
+for (const v of ctx.window.LEARNING_HUB.vendors) {
+  for (const c of v.categories) for (const s of c.subcategories) for (const t of s.topics) {
+    keys.add(v.id + '/' + c.id + '/' + s.id + '/' + t.id);
+    for (const l of ['uk', 'pl']) {
+      if (!ctx.window.LEARNING_I18N[l]?.vendors?.[v.id]?.topics?.[t.id]) {
+        console.error('MISSING I18N:', l, v.id, t.id); err++;
+      }
+    }
+  }
+}
+for (const p of ctx.window.LEARNING_HUB.roadmap.phases) for (const w of p.weeks) for (const i of w.items) {
+  const k = i.vendorId + '/' + i.categoryId + '/' + i.subcategoryId + '/' + i.topicId;
+  if (!keys.has(k)) { console.error('BROKEN ROADMAP:', k); err++; }
+}
+console.log('Validated topics:', keys.size, 'Errors:', err);
+if (err) process.exit(1);
+"
+```

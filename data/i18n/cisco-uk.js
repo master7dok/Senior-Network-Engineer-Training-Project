@@ -1,0 +1,1380 @@
+// Ukrainian (uk) localization overlay for Cisco Systems curriculum (data/cisco.js)
+
+window.LEARNING_I18N = window.LEARNING_I18N || { ui: {}, uk: { vendors: {}, roadmap: null }, pl: { vendors: {}, roadmap: null } };
+
+window.LEARNING_I18N.uk.vendors['cisco'] = {
+  tagline: 'IOS-XE Catalyst 9000, NX-OS Nexus 9000 vPC/EVPN, ISE 3.4, Catalyst SD-WAN та Telemetry',
+  versionFocus: 'IOS-XE 17.15 · NX-OS 10.4 · ISE 3.4 · Catalyst Center (2026–2027)',
+  categories: {
+    'campus-switching': {
+      name: 'Кампусна комутація (IOS-XE Catalyst 9000)',
+      summary: 'Архітектура корпоративного кампусу на Catalyst 9200/9300/9500/9600 з IOS-XE 17.15+: StackWise, StackWise Virtual, оновлення xFSU/ISSU, захист L2/L3 та фабрики SD-Access LISP/VXLAN.'
+    },
+    'datacenter-nxos': {
+      name: 'Комутація в ЦОД (NX-OS Nexus 9000)',
+      summary: 'Архітектури ЦОД на Nexus 9000 під NX-OS 10.4(x): внутрішня механіка Virtual Port Channel (vPC), перевірки узгодженості Type-1/Type-2, фабрики VXLAN BGP EVPN та vPC Anycast VTEP.'
+    },
+    'routing-sdwan': {
+      name: 'Корпоративна маршрутизація та Catalyst SD-WAN',
+      summary: 'Промислове зміцнення BGP та OSPF на IOS-XE (BFD, NSF/Graceful Restart, RPKI, VRF-Lite) разом із Cisco Catalyst SD-WAN (Manager, Controller, Validator, OMP, TLOCs та AAR).'
+    },
+    'identity-ise': {
+      name: 'Ідентифікація та контроль доступу (Cisco ISE 3.3 / 3.4)',
+      summary: 'Zero Trust Network Access із Cisco ISE 3.3/3.4: IBNS 2.0 (C3PL) на IOS-XE, EAP-TLS та TEAP EAP-Chaining, Profiling, dACLs, TrustSec SGTs, CoA, TACACS+ та порівняння з ClearPass.'
+    },
+    'programmability-telemetry': {
+      name: 'Програмованість, Catalyst Center та Telemetry',
+      summary: 'Сучасна автоматизація мереж та глибока спостережуваність на IOS-XE 17.15+: моделі YANG, NETCONF/RESTCONF, потокова телеметрія gRPC/gNMI MDT, Catalyst Center Assurance, EPC та Packet-Trace.'
+    }
+  },
+  subcategories: {
+    'stackwise-svl-upgrades': {
+      name: 'StackWise, StackWise Virtual та безшовні оновлення',
+      summary: 'Топології високої доступності, виявлення розщеплення Dual-Active Detection (DAD), операції в режимі Install та оновлення з нульовим або суб-30-секундним простоєм.'
+    },
+    'campus-l2-l3-design': {
+      name: 'Найкращі практики кампусу L2/L3 та Routed Access',
+      summary: 'Надійний Spanning Tree (RSTP/MST), захист портів, LACP, FHRP із BFD та сучасна кампусна архітектура L3 Routed Access.'
+    },
+    'sd-access-fabric': {
+      name: 'Cisco SD-Access та кампусна фабрика LISP/VXLAN',
+      summary: 'Intent-based кампусна фабрика, що відокремлює ідентичність кінцевого пристрою (IP/MAC + SGT) від фізичного розташування комутатора через андерлей IS-IS, площину керування LISP Pub/Sub та площину даних VXLAN-GPO.'
+    },
+    'nxos-vpc-mastery': {
+      name: 'Поглиблене вивчення Virtual Port Channel (vPC)',
+      summary: 'Підключення серверів і комутаторів до пари незалежних площин керування NX-OS із запобіганням петлям, блокуванню orphan-портів та сценаріям split-brain.'
+    },
+    'nxos-vxlan-evpn': {
+      name: 'VXLAN BGP EVPN на NX-OS 10.4',
+      summary: 'Сучасна фабрика ЦОД Spine-Leaf: маршрутизація андерлею, multicast або ingress реплікація BUM, маршрути MP-BGP EVPN Type-2/3/5, Distributed Anycast Gateway та інтеграція vPC VTEP.'
+    },
+    'iosxe-routing-hardening': {
+      name: 'Промислове зміцнення BGP та OSPF на IOS-XE',
+      summary: 'Відмовостійкість операторського рівня, субсекундне виявлення збоїв BFD, фільтрація префіксів та сегментація VRF-Lite на Catalyst 8000 / 9500.'
+    },
+    'catalyst-sdwan': {
+      name: 'Cisco Catalyst SD-WAN (Manager, Controller, Validator)',
+      summary: 'Сучасна оверлейна архітектура SD-WAN на базі Catalyst SD-WAN Manager/Controller/Validator, OMP, TLOCs, BFD поверх IPsec та Application-Aware Routing (AAR).'
+    },
+    'ise-ibns2-auth': {
+      name: '802.1X, MAB, EAP-TLS/TEAP та IBNS 2.0 (C3PL)',
+      summary: 'Сучасний синтаксис Identity-Based Network Services 2.0 на Catalyst 9000, поетапні режими впровадження та сертифікатна автентифікація EAP-TLS / TEAP.'
+    },
+    'ise-tacacs-comparison': {
+      name: 'Адміністрування пристроїв TACACS+ та порівняння ISE і ClearPass',
+      summary: 'Рольовий контроль доступу (RBAC) для CLI/API інфраструктури через TACACS+ в ISE 3.4, а також детальне архітектурне порівняння Cisco ISE та Aruba ClearPass.'
+    },
+    'yang-mdt-gnmi': {
+      name: 'NETCONF/RESTCONF YANG та Model-Driven Telemetry (MDT)',
+      summary: 'Перехід від CLI screen-scraping і 5-хвилинного опитування SNMP до структурованих API YANG та субсекундної потокової телеметрії gRPC/gNMI.'
+    },
+    'cat-center-epc-packet-trace': {
+      name: 'Catalyst Center Assurance, EPC та діагностика Packet-Trace',
+      summary: 'Експлуатація Cisco Catalyst Center 2.3.7 Assurance і SWIM разом із вбудованим захопленням пакетів IOS-XE Embedded Packet Capture (EPC) та трасуванням FED/QFP Packet-Trace.'
+    }
+  },
+  topics: {
+    'stackwise-svl-dad': {
+      title: 'StackWise-480/1T, StackWise Virtual (SVL) та Dual-Active Detection',
+      overview: 'Сучасні кампусні архітектури Cisco об’єднують площини керування на рівні доступу (StackWise-480/1T на C9300/C9300X) та рівні розподілу/ядра (StackWise Virtual на C9500/C9600/C9400). Розуміння кільцевої механіки StackWise, вимог до лінків SVL і Dual-Active Detection (DAD) запобігає критичним збоям split-brain під час пошкодження оптики чи відмови трансиверів.',
+      keyConcepts: [
+        {
+          term: 'StackWise-480 / StackWise-1T',
+          detail: 'Апаратне стекування через фірмові кабелі StackWise на Catalyst 9300 (480 Gbps) і 9300X (1 Tbps) зі спільним живленням StackPower та Stateful Switchover (SSO) між комутаторами Active і Standby.'
+        },
+        {
+          term: 'StackWise Virtual (SVL)',
+          detail: 'Віртуалізує два фізичні комутатори Catalyst 9400, 9500 або 9600 в єдину логічну площину керування через стандартні Ethernet-аплінки 10G/25G/40G/100G (до 8 лінків SVL в агрегованому каналі EtherChannel).'
+        },
+        {
+          term: 'Dual-Active Detection (DAD)',
+          detail: 'Механізм, що виявляє ситуацію, коли всі лінки SVL впали, але обидва комутатори залишаються увімкненими. Без DAD обидва переходять у роль Active з однаковими IP/MAC, спричиняючи масштабну деградацію ARP і маршрутизації.'
+        },
+        {
+          term: 'Enhanced PAgP проти Fast Hello DAD',
+          detail: 'Enhanced PAgP передає ідентифікатори шасі всередині кадрів PAgP через нижчий Port-Channel (вимагає обладнання Cisco на іншому боці). Fast Hello DAD використовує виділений лінк L2 точка-точка (1G/10G) із субсекундними hello-пакетами і не залежить від вендора.'
+        },
+        {
+          term: 'Поведінка Recovery Mode',
+          detail: 'Після виявлення dual-active попередній Active-комутатор переходить у Recovery Mode (вимикає всі не-SVL/не-DAD інтерфейси для самоізоляції), тоді як Standby стає Active — або навпаки залежно від політики перезавантаження.'
+        }
+      ],
+      architectureDetails: [
+        'У кільці StackWise-480/1T при відмові одного кабелю стеку кільце працює на половинній пропускній здатності (240 Gbps / 500 Gbps) без переривання площини керування; розрив двох кабелів розділяє стек.',
+        'Catalyst 9300 підтримує до 8 комутаторів у стеку (C9200 підтримує StackWise-160/80 до 8 комутаторів, C9200L має фіксований StackWise-80). Завжди вимикайте непередбачуваність автовиборів, явно задаючи switch priority 15 на Switch 1 і priority 14 на Switch 2.',
+        'StackWise Virtual (SVL) вимагає ідентичних моделей шасі, однакових версій IOS-XE у режимі Install та збігу шаблонів SDM. SVL використовує виділений транк Layer 2 (протоколи маршрутизації на самих SVL-інтерфейсах не запускаються — площина керування працює через внутрішній IPC поверх SVL).',
+        'У SVL завжди налаштовуйте щонайменше ДВА фізично рознесені лінки SVL (різні лінійні карти чи оптика) ПЛЮС виділений лінк Fast Hello DAD (і/або ePAgP DAD), щоб відмова одного SFP/кабелю ніколи не призвела до dual-active recovery.',
+        'В IOS-XE 17.x SVL підтримує DAD на базі BFD (або Fast Hello на портах 1G/10G/25G). Порти Fast Hello DAD не можуть переносити трафік користувачів і мають бути прямими L2-лінками (без проміжних L2-комутаторів, якщо не виділено ізольований VLAN).',
+        'Коли несправний лінк SVL відновлюється, комутатор у Recovery Mode залишається ізольованим до ручного перезавантаження (`reload` або автоматичного recovery-reload, якщо увімкнено) для детермінованого повторного вибору ролей та синхронізації конфігурації.'
+      ],
+      cliTitles: [
+        'Catalyst 9500/9600 StackWise Virtual (SVL) та Fast Hello DAD',
+        'Операційна верифікація SVL та StackWise'
+      ],
+      comparisonTable: {
+        title: 'Порівняння архітектур високої доступності кампусу',
+        headers: ['Параметр', 'StackWise-480 / 1T (C9300/X)', 'StackWise Virtual (C9500/C9600)', 'Незалежна маршрутизована пара (L3 ECMP)'],
+        rows: [
+          ['Макс. кількість вузлів', '8 фізичних комутаторів', '2 фізичні комутатори', '2+ незалежні комутатори'],
+          ['Середовище з’єднання', 'Фірмові задні кабелі StackWise (до 3 м)', 'Стандартна оптика/DAC (10G/25G/40G/100G, км)', 'Стандартні маршрутизовані Ethernet-аплінки'],
+          ['Площина керування', 'Єдина спільна площина керування (SSO)', 'Єдина спільна площина керування (SSO)', 'Повністю ізольовані площини керування'],
+          ['Ризик спільної відмови', 'Низький–середній (спільний баг ПЗ / перезапуск)', 'Середній (потрібен DAD проти split-brain)', 'Найнижчий (нульова спільна доля площини керування)'],
+          ['L2 MEC / Multi-Chassis LAG', 'Нативний крос-стековий EtherChannel', 'Нативний крос-шасійний EtherChannel', 'Потрібен L3 до краю або EVPN ESI-LAG'],
+          ['Типова роль у кампусі', 'Шафи доступу (IDF)', 'Згорнуте ядро / Розподіл (MDF)', 'Велике корпоративне ядро / Маршрутизований Spine']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Комутатор SVL переходить у Recovery Mode (%STACKMGR-1-DUAL_ACTIVE_RECOVERY) та вимикає всі клієнтські інтерфейси',
+          causes: [
+            'Усі лінки SVL між Switch 1 та Switch 2 впали одночасно (обрив оптики, нещільний QSFP28 або відмова єдиного SVL-лінку), тоді як лінк DAD залишився активним.',
+            'Лінки SVL швидко флапали через брудну оптику або невідповідність MTU/швидкості, спричинивши таймаут keepalive SVL.'
+          ],
+          resolution: [
+            'Перевірте фізичний рівень портів SVL через `show stackwise-virtual link` та `show interfaces transceiver detail`.',
+            'Переконайтеся, який комутатор залишився Active (`show switch`), і перевірте, що трафік нормально проходить через робоче шасі.',
+            'Спершу відновіть фізичне з’єднання SVL, а потім перезавантажте ЛИШЕ комутатор у Recovery Mode (`redundancy reload peer` або консольний `reload`), щоб він повернувся як Standby.'
+          ]
+        },
+        {
+          symptom: 'Учасник стеку Catalyst 9300 не приєднується після заміни (V-Mismatch або Version Mismatch)',
+          causes: [
+            'Замінний комутатор поставлено зі старішою/новішою версією IOS-XE, ніж на Active, а `software auto-upgrade` вимкнено.',
+            'Невідповідність рівня ліцензії (наприклад, Network Essentials проти Network Advantage) або шаблону SDM.'
+          ],
+          resolution: [
+            'Увімкніть `software auto-upgrade enable` у глобальній конфігурації перед підключенням нового учасника або вручну завантажте його в режимі Install із версією Active.',
+            'Перевірте `show switch detail` та вирівняйте рівень ліцензії (`license boot level network-advantage addon dna-advantage`) із подальшим перезавантаженням.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому в StackWise Virtual ніколи не можна покладатися на єдиний лінк SVL без Dual-Active Detection?',
+          a: 'Якщо єдиний лінк SVL відмовить, комутатор Standby припинить отримувати keepalive і підвищить себе до ролі Active. Обидва комутатори почнуть анонсувати ідентичні SVI, ідентифікатори HSRP/маршрутизації та системні MAC-адреси в мережу, спричиняючи асиметричне втрачання трафіку (blackholing) і шторми ARP. DAD миттєво виявляє цей розкол через позасмуговий лінк Fast Hello або Enhanced PAgP і вимикає не-SVL порти на програвшому шасі.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Коли ви оберете незалежну маршрутизовану пару (L3 ECMP) замість StackWise Virtual на рівні розподілу кампусу?',
+          a: 'Обирайте незалежні маршрутизовані пари, коли пріоритетом є ізоляція радіусу ураження (нульова спільна відмова площини керування під час багів IOS-XE або оновлень), а комутатори доступу підтримують L3 Routed Access або EVPN multi-homing. Обирайте SVL, коли рівень доступу вимагає L2 multi-chassis EtherChannel (MEC) та спрощеного керування одним пристроєм без розгортання EVPN у кампусі.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Побудова та тест відмови 2-вузлової пари StackWise Virtual',
+        objectives: [
+          'Налаштувати домен SVL 10 з двома лінками 40G/100G SVL та виділеним портом Fast Hello DAD.',
+          'Перевірити стан SSO Active/Standby та зімітувати обрив обох лінків SVL для спостереження DAD Recovery Mode.'
+        ],
+        steps: [
+          'Переконайтеся, що обидва комутатори C9500 працюють на однакових образах IOS-XE 17.15 у режимі Install (`show version` показує `INSTALL`).',
+          'Налаштуйте пріоритет 15/14, `stackwise-virtual domain 10`, два інтерфейси `stackwise-virtual link 1` та один порт `stackwise-virtual dual-active-detection` на кожному комутаторі.',
+          'Збережіть та перезавантажте обидва комутатори; перевірте через `show stackwise-virtual link`, що обидва лінки `Up`, а `show redundancy` показує `STANDBY HOT`.',
+          'Вимкніть обидва лінки SVL на Switch 1 або розірвіть віртуальні кабелі в CML; перевірте `show switch` на появу Dual-Active Recovery на ізольованому шасі та виживання нижчого LACP Port-Channel на Active.'
+        ]
+      }
+    },
+    'issu-xfsu-upgrades': {
+      title: 'Режим Install в IOS-XE, ISSU та Extended Fast Software Upgrade (xFSU)',
+      overview: 'Застарілий режим Bundle Mode (завантаження напряму з .bin) не рекомендований на сучасних платформах Catalyst 9000 у продакшні. Старші інженери повинні досконало володіти режимом Install (`packages.conf`), безперервним ISSU на шасі з двома SUP/SVL та Extended Fast Software Upgrade (xFSU) на автономних чи стекових C9300/C9500 для збереження трафіку під час перезапуску менше ніж за 30 секунд.',
+      keyConcepts: [
+        {
+          term: 'Install Mode (packages.conf)',
+          detail: 'Розпаковує підпакети (.pkg) з монолітного файлу .bin у flash, забезпечуючи швидше завантаження, менше споживання пам’яті, гаряче патчування SMU, ISSU/xFSU та атомарний відкат.'
+        },
+        {
+          term: 'ISSU (In-Service Software Upgrade)',
+          detail: 'Оновлення з нульовою втратою пакетів (<200 мс перемикання площини керування) на подвійних Supervisor (C9400/C9600) або StackWise Virtual (C9500/C9600) шляхом оновлення спочатку Standby, перемикання SSO і оновлення старого Active.'
+        },
+        {
+          term: 'xFSU (Extended Fast Software Upgrade)',
+          detail: 'Апаратно-підтримане оновлення з перезавантаженням (NSF) на Catalyst 9300/9300X/9500, де ASIC/площина даних продовжує форвардити наявні L2/L3 потоки, поки площина керування IOS-XE перезавантажується менш ніж за 30 секунд.'
+        },
+        {
+          term: 'SMU (Software Maintenance Upgrade)',
+          detail: 'Точковий хот-патч для виправлення багу або вразливості PSIRT, що встановлюється та активується без повного оновлення версії чи перезавантаження комутатора (для non-reload SMU).'
+        },
+        {
+          term: 'Таймер автоматичного відкату (Auto-Abort)',
+          detail: 'При активації ПЗ без негайного commit IOS-XE запускає таймер відкату; якщо зв’язок з інженером втрачено, комутатор чисто повертається до попереднього зафіксованого образу.'
+        }
+      ],
+      architectureDetails: [
+        'У режимі Install має бути налаштована команда `boot system flash:packages.conf` — у продакшні ніколи не вказуйте `boot system` напряму на файл `.bin`.',
+        'Сучасний 3-кроковий або 1-кроковий CLI Install (`install add file flash:cat9k_iosxe.17.15.02.SPA.bin activate commit`) замінює застарілий синтаксис `request platform software package install` (який вилучено/не рекомендовано в IOS-XE 17.x).',
+        'ISSU використовує поетапний процес: `install add file ... activate issu` оновлює резервний SUP/вузол SVL, виконує перемикання SSO та оновлює другий вузол. Якщо перевірка перед `install commit` виявила проблему, `install abort issu` безпечно відкотить систему.',
+        'xFSU (`install add file ... activate reloadfast commit`) покладається на Non-Stop Forwarding (NSF) / Graceful Restart (GR) із сусідніми маршрутизаторами (OSPF/BGP), щоб сусіди не відкликали маршрути під час 30-секундного перезавантаження площини керування.',
+        'Перед завантаженням нових образів завжди запускайте `install remove inactive`, щоб уникнути переповнення `flash:` (кожен розпакований образ займає ~1.2–1.6 ГБ на кожному учаснику стеку).'
+      ],
+      cliTitles: [
+        'Сценарії чистого Install Mode, xFSU та ISSU в IOS-XE 17.15'
+      ],
+      troubleshooting: [
+        {
+          symptom: '`install add ... activate` завершується помилкою "Not enough space on flash" на учаснику стеку 3',
+          causes: [
+            'Старі неактивні файли `.pkg` або старі дампи crashinfo/EPC `.pcap` були видалені лише на Switch 1 або не очищалися через `install remove inactive`.'
+          ],
+          resolution: [
+            'Виконайте `install remove inactive` (автоматично очищує всі учасники стеку).',
+            'Перевірте flash окремих учасників через `dir flash-3:` на великі файли `.pcap` чи `.bin`, видаліть зайві та повторіть `install add`.'
+          ]
+        },
+        {
+          symptom: 'xFSU скочується у повне холодне перезавантаження (>3 хв простою) замість швидкого перезапуску',
+          causes: [
+            'Оновлення перестрибує непідтримувану межу мажорних релізів або містить обов’язкове оновлення прошивки ROMMON/FPGA у цільовому релізі 17.15.',
+            'Комутатор працює в режимі Bundle або активні несумісні функції (певні комбінації MACsec/PTP/NAT залежно від платформи).'
+          ],
+          resolution: [
+            'Перед вікном робіт перевірте матрицю сумісності xFSU у Release Notes для IOS-XE 17.15.',
+            'Виконайте `show install state` та перевірте, чи автоматичне оновлення FPGA/CPLD викликало обов’язковий цикл живлення.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'У чому різниця між ISSU та xFSU на комутаторах Catalyst 9000 і коли застосовується кожен метод?',
+          a: 'ISSU вимагає резервованих площин керування (подвійні Supervisor у C9400/C9600 або два шасі у StackWise Virtual) і забезпечує майже нульову (<200 мс) втрату пакетів через почергове оновлення та SSO. xFSU (`reloadfast`) працює на платформах з однією площиною керування (стеки C9300 або автономні C9500), заморожуючи таблиці форвардингу ASIC і покладаючись на NSF/Graceful Restart сусідів, поки CPU перезавантажується менш ніж за 30 секунд.',
+          difficulty: 'Senior'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Поетапне оновлення Install Mode та відпрацювання відкату',
+        objectives: [
+          'Перевірити роботу Catalyst 9000 у режимі Install Mode (`packages.conf`).',
+          'Підготувати образ IOS-XE командами `install add` + `activate` без `commit`, перевірити точки відкату та протестувати rollback.'
+        ],
+        steps: [
+          'Виконайте `show install summary`, щоб зафіксувати поточну версію та змінну `boot system`.',
+          'Запустіть `install remove inactive` для звільнення місця у flash.',
+          'Виконайте `install add file flash:<target>.bin activate` (без `commit`) і простежте таймер auto-abort у `show install summary`.',
+          'Запустіть `install rollback to base` (або `install abort`), щоб перевірити автоматичне детерміноване повернення до початкового образу.'
+        ]
+      }
+    },
+    'campus-stp-lacp-fhrp': {
+      title: 'RSTP/MST, захист від петель, LACP та зміцнення HSRP/VRRP',
+      overview: 'Навіть у сучасних кампусах петлі Layer 2 на краю мережі, несанкціоновані комутатори, асиметричне хешування Port-Channel або повільне перемикання FHRP можуть паралізувати цілі будівлі. Зміцнення Rapid PVST+/MST, захист граничних портів, швидкі таймери LACP і HSRP/VRRP з BFD — обов’язкова гігієна для кожного Senior Network Engineer.',
+      keyConcepts: [
+        {
+          term: 'Rapid PVST+ проти MSTP (802.1s)',
+          detail: 'Rapid PVST+ запускає окремий екземпляр STP на кожен VLAN (простота, але високе навантаження на CPU при >128 VLAN); MSTP групує VLAN у декілька екземплярів (масштабований стандарт IEEE, вимагає ідентичного імені регіону, ревізії та таблиці відповідності VLAN-до-інстансу).'
+        },
+        {
+          term: 'BPDU Guard проти Root Guard',
+          detail: 'BPDU Guard (на портах доступу) миттєво переводить порт у `err-disable` при отриманні БУДЬ-ЯКОГО BPDU (блокує несанкціоновані комутатори). Root Guard (на даунлінках рівня розподілу) блокує кращі BPDU (`root-inconsistent`), захищаючи позицію Root Bridge без вимкнення нижчих комутаторів.'
+        },
+        {
+          term: 'Loop Guard проти UDLD Aggressive',
+          detail: 'Loop Guard запобігає переходу портів Alternate/Root у стан Forwarding при припиненні надходження BPDU (односпрямований лінк). UDLD Aggressive активно надсилає проби Layer 2 і блокує односпрямовані мідні чи оптичні лінки на фізичному/port-channel рівні.'
+        },
+        {
+          term: 'Storm Control',
+          detail: 'Апаратний обмежувач швидкості на вхідних інтерфейсах для широкомовного, мультикаст- або невідомого юнікаст-трафіку (`level pps` або `%`) з опцією `action shutdown` чи `action trap` для стримування штормів NIC/ARP.'
+        },
+        {
+          term: 'HSRP v2 / VRRPv3 + BFD',
+          detail: 'Протоколи резервування першого кроку в парі з субсекундним BFD (`bfd` на SVI) та відстеженням інтерфейсів/IP-SLA (`track 10 decrement 20`) зменшують час перемикання з 3–10 секунд до ~150 мс.'
+        }
+      ],
+      architectureDetails: [
+        'Завжди глобально налаштовуйте `spanning-tree portfast edge default` та `spanning-tree portfast edge bpduguard default` на комутаторах доступу, а потім явно вимикайте PortFast на транкових аплінках (режим trunk автоматично вимикає edge PortFast).',
+        'Увімкніть `errdisable recovery cause` для `bpduguard`, `udld`, `psecure-violation` та `storm-control` з розумним `errdisable recovery interval 300`, щоб тимчасові петлі самовідновлювалися після відключення зайвого патч-корда — при цьому сигналізуючи через Syslog/SNMP/MDT.',
+        'Налаштуйте глобально `port-channel load-balance src-dst-mixed-ip-port` на Catalyst 9000, щоб L4-порти + L3 IP рівномірно розподіляли трафік між лінками (стандартний `src-dst-ip` або `src-mac` призводить до поляризації при маршрутизації між двома фаєрволами або NAT-шлюзами).',
+        'Завжди використовуйте LACP (`channel-group X mode active`) з обох боків Port-Channel — ніколи `mode on` (статичний EtherChannel не перевіряє сусіда і мовчки створює петлі або втрати при помилці комутації). На критичних аплінках застосовуйте `lacp rate fast` (1 с hello, 3 с таймаут).',
+        'У HSRP v2 (`standby version 2`) суміщуйте Root Bridge Spanning Tree (`priority 4096` / `8192`) з активним шлюзом HSRP (`priority 110`, `preempt delay minimum 60`), щоб уникнути неоптимальних L2-петльових маршрутів через міжрозподільчі лінки.'
+      ],
+      cliTitles: [
+        'Бойове зміцнення доступу Catalyst 9300 та розподілу 9500'
+      ],
+      troubleshooting: [
+        {
+          symptom: 'Широкомовний шторм насичує VLAN доступу попри налаштований Storm Control',
+          causes: [
+            'Поріг Storm Control задано занадто високо (наприклад, 50% на порту 10G пропускає 5 Gbps широкомовного трафіку, що забиває порти доступу 1G).',
+            'Трафік є Unknown Unicast (переповнення MAC-таблиці або асиметрична маршрутизація), тоді як Storm Control фільтрує лише broadcast.'
+          ],
+          resolution: [
+            'Знизьте пороги Storm Control до `1.00`–`5.00` відсотка (або значень `pps` за базовою лінією) і додайте `storm-control unicast level` на портах серверів/VM.',
+            'Перевірте `show storm-control` та `show spanning-tree detail | include IEEE|changes|from` для пошуку джерела Topology Change Notification (TCN).'
+          ]
+        },
+        {
+          symptom: 'Учасник Port-Channel перебуває у стані `(I)` Stand-alone або `(s)` Suspended',
+          causes: [
+            'Віддалений комутатор налаштовано в `mode on`, тоді як локальний у `mode active` (таймаут LACP без PDU).',
+            'Невідповідність швидкості, дуплексу, native VLAN або списку дозволених VLAN між учасниками бандлу.'
+          ],
+          resolution: [
+            'Виконайте `show etherchannel summary`, `show lacp neighbor` та `show lacp internal` для перевірки обміну LACP PDU.',
+            'Перевірте ідентичність конфігурації на всіх портах бандлу та встановіть `mode active` на обох сторонах.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому в кампусі L2 активний HSRP та Spanning Tree Root Bridge мають перебувати на одному й тому ж комутаторі розподілу?',
+          a: 'Якщо Distribution-A є активним шлюзом HSRP для VLAN 10, але Distribution-B є STP Root Bridge, аплінки від комутаторів доступу до Distribution-A можуть бути заблоковані STP. Трафік клієнта піде за маршрутом Access -> Distribution-B (Root) -> міжрозподільчий лінк -> Distribution-A (HSRP Active), марнуючи смугу peer-лінку та додаючи затримку.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Що відбувається в MSTP, якщо на одному комутаторі таблиця відповідності VLAN-до-інстансу не збігається із сусідами?',
+          a: 'Комутатор з іншим хешем конфігурації MST випадає з регіону MST і поводиться як окремий граничний комутатор CST/IST. Оскільки MST сприймає міжрегіональні лінки як єдину межу Common Spanning Tree (CST), це може несподівано заблокувати цілі транки або змінити трафік.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Захист від петель у кампусі та субсекундне перемикання HSRP',
+        objectives: [
+          'Перевірити спрацьовування BPDU Guard err-disable та автоматичне відновлення при підключенні стороннього комутатора до порту доступу.',
+          'Виміряти збіжність HSRP v2 з відстеженням BFD та без нього.'
+        ],
+        steps: [
+          'Налаштуйте Rapid PVST+, глобальний `portfast edge bpduguard default` та `errdisable recovery cause bpduguard` на комутаторі доступу.',
+          'Підключіть інший комутатор, що надсилає BPDU, до порту доступу; переконайтеся, що `show interfaces status err-disabled` спрацьовує миттєво.',
+          'Налаштуйте HSRP v2 + `standby bfd` між двома SVI розподілу і запустіть неперервний ping з хоста, вимкнувши активний інтерфейс розподілу.'
+        ]
+      }
+    },
+    'routed-access-vs-l2-access': {
+      title: 'Routed Access (L3 до краю) проти традиційного L2 Access',
+      overview: 'Підхід Routed Access опускає маршрутизацію Layer 3 безпосередньо на стек доступу Catalyst 9300, термінуючи VLAN локально на рівні доступу. Це усуває Spanning Tree між доступом і розподілом, відкриває повну смугу Equal-Cost Multi-Path (ECMP) на аплінках та забезпечує субсекундну збіжність BFD.',
+      keyConcepts: [
+        {
+          term: 'Routed Access (L3 Access)',
+          detail: 'Комутатор доступу тримає шлюзи за замовчуванням SVI локально; аплінки до комутаторів розподілу/ядра є маршрутизованими L3-лінками `/30` або `/31` під OSPF, EIGRP чи BGP.'
+        },
+        {
+          term: 'Нульові міжкомутаторні петлі STP',
+          detail: 'Оскільки аплінки є маршрутизованими портами Layer 3 (`no switchport`), BPDU не переходять між шафами доступу та розподілом — що усуває шторми TCN і заблоковані резервні аплінки.'
+        },
+        {
+          term: 'Повне використання ECMP',
+          detail: 'Обидва аплінки від стеку доступу до двох комутаторів розподілу форвардять трафік одночасно через ECMP, замість того щоб 50% пропускної здатності простоювали в стані STP Blocking.'
+        },
+        {
+          term: 'Локалізація VLAN',
+          detail: 'VLAN локалізуються в межах кожної шафи доступу замість розтягування між будівлями, зменшуючи широкомовні домени та ізолюючи збої ARP/DHCP до одного IDF.'
+        }
+      ],
+      architectureDetails: [
+        'У Routed Access використовуйте мережі `/31` (RFC 3021) на аплінках з `ip ospf network point-to-point` (пропускає вибори DR/BDR, прискорюючи збіжність сусідства) у парі з `bfd interval 50 min_rx 50 multiplier 3`.',
+        'Catalyst 9300 потребує ліцензії Network Advantage (або Essentials для базового OSPF з обмеженням маршрутів — завжди перевіряйте ліміт у 1000 маршрутів на Essentials проти повного OSPF/BGP/VRF на Network Advantage!).',
+        'Обмеження чистого Routed Access: неможливо розтягнути один VLAN/підмережу між кількома шафами для застарілих контролерів OT/BMS, мережевих принтерів із фіксованою L2-суміжністю або старих схем NAC із централізованим шлюзом — саме цю проблему вирішує SD-Access (оверлей VXLAN поверх маршрутизованого андерлею).'
+      ],
+      cliTitles: [
+        'Шаблон Routed Access аплінка та локального SVI на Catalyst 9300'
+      ],
+      comparisonTable: {
+        title: 'Компроміси архітектур кампусу',
+        headers: ['Критерій проєктування', 'Традиційний L2 Access (STP + HSRP)', 'Routed Access (L3 ECMP)', 'Cisco SD-Access (LISP/VXLAN)'],
+        rows: [
+          ['Використання аплінків', '50% заблоковано STP (якщо немає SVL/vPC)', '100% активно через L3 ECMP', '100% активно через маршрутизований андерлей ECMP'],
+          ['Радіус ураження STP', 'Увесь блок розподілу / будівля', 'Лише один стек доступу', 'Лише окремий порт/edge доступу'],
+          ['Швидкість збіжності', '1–3 секунди (RSTP + HSRP/BFD)', '< 200 мс (OSPF/BGP + BFD)', '< 200 мс андерлей + LISP Pub/Sub'],
+          ['Мобільність підмереж / L2-розтягування', 'Нативно в межах L2-домену', 'Не підтримується (IP змінюється в кожному IDF)', 'Безшовний Anycast Gateway по всьому сайту'],
+          ['Ліцензування та складність', 'Network Essentials · Проста', 'Network Advantage · Середня', 'DNA Advantage + Catalyst Center · Висока']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Асиметрична маршрутизація або один аплінк не використовується на комутаторі Routed Access',
+          causes: [
+            'Невідповідність вартості інтерфейсів OSPF (наприклад, аплінки 10G проти 25G без уніфікованого `auto-cost reference-bandwidth 100000`, коли стандартні 100 Mbps дають вартість 1 для 1G/10G/25G!).'
+          ],
+          resolution: [
+            'Задайте `auto-cost reference-bandwidth 100000` (100 Gbps) узгоджено на ВСІХ маршрутизаторах і комутаторах.',
+            'Перевірте рівноцінні шляхи через `show ip route 0.0.0.0` та `show ip cef 0.0.0.0`.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому стандартний OSPF reference bandwidth (100 Mbps) ламає інженерію ECMP у сучасних кампусах 10G/25G/100G?',
+          a: 'За стандартного reference bandwidth 100 Mbps інтерфейси 1G, 10G, 25G та 100G обчислюють однакову вартість OSPF, рівну 1 (`100/bandwidth`, мінімум 1). OSPF помилково балансуватиме трафік порівну між резервним лінком 1G і основним 100G. Налаштування `auto-cost reference-bandwidth 100000` (або `1000000` для ядер 400G/800G) гарантує точну диференціацію швидкостей.',
+          difficulty: 'Senior'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Переведення L2-аплінків у Routed Access із /31 та BFD',
+        objectives: [
+          'Мігрувати комутатор доступу з подвійним підключенням від L2 trunk + HSRP до L3 ECMP з OSPF point-to-point і BFD.'
+        ],
+        steps: [
+          'Налаштуйте IP-адреси `/31` на обох аплінках доступу та відповідних портах розподілу.',
+          'Увімкніть OSPF area 0 з `auto-cost reference-bandwidth 100000`, `ip ospf network point-to-point` та `bfd all-interfaces`.',
+          'Перевірте два рівноцінні next-hop у `show ip route` та виміряйте перемикання (<200 мс) при вимкненні одного аплінка.'
+        ]
+      }
+    },
+    'sda-lisp-vxlan-architecture': {
+      title: 'Площина керування SD-Access (LISP Pub/Sub), площина даних VXLAN та Anycast Gateway',
+      overview: 'Cisco SD-Access перетворює кампус на автоматизовану фабрику LISP/VXLAN під керуванням Catalyst Center (раніше DNA Center). На відміну від EVPN-VXLAN у ЦОД, SD-Access використовує LISP (зокрема сучасний LISP Pub/Sub у Catalyst Center 2.3.7 + IOS-XE 17.12/17.15) для динамічного пошуку кінцевих пристроїв та VXLAN-GPO для наскрізної передачі метаданих Virtual Network (VN) і TrustSec Security Group Tag (SGT).',
+      keyConcepts: [
+        {
+          term: 'Fabric Edge Node (xTR)',
+          detail: 'Комутатор доступу (C9200/C9300), що працює як LISP Ingress/Egress Tunnel Router (ITR/ETR) і VXLAN VTEP. Термінує клієнтів, тримає Distributed Anycast Gateway і застосовує політики SGT.'
+        },
+        {
+          term: 'Fabric Control Plane Node (CP / MS-MR)',
+          detail: 'Зазвичай C9500/C9600, що зберігає Host Tracking Database (HTDB) і зіставляє Endpoint ID (EID: IPv4/IPv6/MAC) з Routing Locators (RLOC: Loopback0 вузла Edge).'
+        },
+        {
+          term: 'LISP Pub/Sub (Publish/Subscribe)',
+          detail: 'Сучасний режим LISP в SD-Access, що замінює стару модель pull-only/LISP-BGP на межі. Вузли Edge і Border підписуються на префікси/VN у Control Plane вузлів, забезпечуючи субсекундні оновлення при роумінгу та обробку тихих хостів.'
+        },
+        {
+          term: 'Fabric Border Node (Internal / External / Anywhere)',
+          detail: 'Шлюз, що з’єднує фабрику SD-Access із зовнішніми нефабричними мережами (WAN, ЦОД, Інтернет) через BGP/VRF-Lite або SD-Access Transit, транслюючи LISP/VXLAN у стандартну IP-маршрутизацію.'
+        },
+        {
+          term: 'VXLAN-GPO (Group Policy Option)',
+          detail: 'Варіант інкапсуляції VXLAN, який переносить 24-бітний VNID (для макросегментації / ізоляції VRF) ТА 16-бітний SGT (для мікросегментації) всередині зовнішнього заголовка UDP 4789.'
+        }
+      ],
+      architectureDetails: [
+        'Андерлей: Catalyst Center LAN Automation використовує PnP + IS-IS (Level-2) із маршрутизованими лінками `/30` або `/31` та RLOC на Loopback0 (`ip mtu 9100` jumbo MTU обов’язковий для 50-байтового заголовка VXLAN-GPO без фрагментації).',
+        'Шлях пакета Data Plane: Хост A (VN=Corp, SGT=10) на Edge-1 надсилає трафік Хосту B (VN=Corp, SGT=20) на Edge-2. Edge-1 перевіряє локальний LISP map-cache; якщо запису немає, надсилає LISP Map-Request до CP Node, отримує RLOC Edge-2, інкапсулює кадр у VXLAN-GPO (VNID=4099, SGT=10) і передає через андерлей IS-IS.',
+        'Anycast Gateway: Кожен Fabric Edge Node налаштовує абсолютно однакову IP-адресу SVI та віртуальний MAC у межах усього Fabric Site для кожної підмережі/VN. Пристрої безшовно переміщуються між шафами (по дроту чи через Fabric-enabled C9800 WLC) без зміни IP або шлюзу.',
+        'Макро- проти Мікросегментації: Virtual Networks (VN) відображаються 1:1 у VRF (L3-ізоляція — зв’язок можливий лише через зовнішній фаєрвол або Extranet VN). SGT застосовують рольові SGACL всередині VN через матрицю TrustSec.',
+        'Fabric Wireless: Контролер Cisco Catalyst 9800 WLC реєструє бездротових клієнтів у Control Plane Node (CP), тоді як точки доступу будують тунелі керування CAPWAP до WLC і тунелі даних VXLAN напряму до локального комутатора Fabric Edge (розподілена площина даних).'
+      ],
+      cliTitles: [
+        'Команди верифікації SD-Access Edge та LISP в IOS-XE 17.15'
+      ],
+      troubleshooting: [
+        {
+          symptom: 'Трафік між дротовими хостами в різних шафах пропадає при розмірі пакета > 1450 байтів',
+          causes: [
+            'Комутатор андерлею або проміжний лінк не має jumbo MTU (>= 1550 / 9100 байтів), через що пакети VXLAN із прапорцем DF відкидаються.'
+          ],
+          resolution: [
+            'Перевірте `system mtu 9100` (або `mtu 9100` на маршрутизованих лінках) наскрізно на всіх комутаторах Edge, Intermediate, Control Plane та Border.',
+            'Перевірте шлях андерлею командою `ping <remote-rloc> source loopback0 size 1600 df-bit`.'
+          ]
+        },
+        {
+          symptom: 'Тихий хост (наприклад, принтер або пристрій IoT зі статичним IP) недоступний ззовні свого комутатора Edge',
+          causes: [
+            'Хост давно не надсилав ARP/DHCP/трафіку, тому Edge не зареєстрував його EID у LISP Control Plane, або `lisp mobility` dynamic-eid пропустив його.'
+          ],
+          resolution: [
+            'Перевірте `show lisp instance-id <id> ipv4 database` на Edge та `show lisp site` на вузлі Control Plane.',
+            'Переконайтеся, що `ip device tracking` / `device-tracking` та ARP gleaning активні на Edge SVI.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому Cisco SD-Access використовує LISP + VXLAN-GPO у кампусі замість BGP EVPN?',
+          a: 'Кампусні мережі мають високу динаміку роумінгу клієнтів (ноутбуки/телефони між AP і портами) і потребують нативної мікросегментації SGT. LISP застосовує модель довідника pull/pub-sub (лише Edge-комутатори, що активно спілкуються з EID, кешують його прив’язку, економлячи TCAM на бюджетних комутаторах доступу), а VXLAN-GPO нативно несе 16-бітний TrustSec SGT у заголовку. BGP EVPN розповсюджує всі MAC/IP-маршрути на всі VTEP, що краще підходить для ЦОД Spine-Leaf.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Трасування роздільної здатності LISP EID-to-RLOC та VXLAN-GPO',
+        objectives: [
+          'Перевірити сесії LISP Pub/Sub, заповнення map-cache та тегування SGT у VXLAN-GPO між двома вузлами Fabric Edge.'
+        ],
+        steps: [
+          'Перевірте `show lisp session` на Edge-1 і Border-1, щоб упевнитися, що TCP/TLS сесії до Control Plane Node мають стан `Up`.',
+          'Запустіть ping з Host-1 (Edge-1) до Host-2 (Edge-2) в одній VN.',
+          'Перевірте `show lisp eid-table vrf <VN> ipv4 map-cache` на Edge-1 для перегляду запису EID->RLOC та `show cts role-based counters` для підтвердження лічильників політик SGT.'
+        ]
+      }
+    },
+    'vpc-architecture-failure-modes': {
+      title: 'Nexus 9000 vPC: Peer-Link, Keepalive, Orphan Ports, Peer-Gateway та Auto-Recovery',
+      overview: 'На відміну від StackWise Virtual, Cisco vPC зберігає дві повністю незалежні площини керування NX-OS (два окремі екземпляри STP, дві таблиці маршрутизації, незалежні оновлення), але представляє нижчим пристроям єдиний логічний Port-Channel. Розуміння кожного параметра vPC — особливо Peer-Gateway, Orphan Ports та правила vPC Loop Avoidance — критично важливе для співбесід на Nexus 9000 та експлуатації ЦОД.',
+      keyConcepts: [
+        {
+          term: 'vPC Peer-Link',
+          detail: 'Виділений транк L2 Port-Channel (щонайменше 2 порти 10G/25G/40G/100G), що переносить трафік Cisco Fabric Services over Ethernet (CFSoE) для синхронізації MAC/ARP/IGMP, STP BPDU та трафік для односторонніх orphan-портів або при відмові лінків.'
+        },
+        {
+          term: 'vPC Peer-Keepalive Link',
+          detail: 'Позасмуговий L3 heartbeat-лінк (UDP-порт 3200 через `mgmt0` або виділений L3 VRF — НІКОЛИ не маршрутизується через Peer-Link!), який слугує виключно для розрізнення падіння сусіда та обриву Peer-Link.'
+        },
+        {
+          term: 'vPC Loop Avoidance Rule',
+          detail: 'Апаратне правило: кадр, що надійшов на комутатор через vPC Peer-Link, НЕ МОЖЕ бути відправлений у локальний член-порт vPC (якщо тільки цей член-порт не перебуває в стані down на віддаленому сусіді). Запобігає дублікатам пакетів і петлям.'
+        },
+        {
+          term: 'Orphan Ports',
+          detail: 'Пристрої/порти без vPC, підключені лише до ОДНОГО вузла vPC. При падінні Peer-Link вторинний вузол блокує свої vPC-порти, залишаючи orphan-порти вразливими без команди `vpc orphan-port suspend`.'
+        },
+        {
+          term: 'Peer-Gateway',
+          detail: 'Дозволяє кожному вузлу vPC виступати активним L3-маршрутизатором для пакетів, адресованих на MAC-адресу маршрутизатора ІНШОГО вузла vPC — усуваючи зайвий перетин Peer-Link і відкидання за правилом loop-avoidance при роботі з NAS/балансувальниками (NetApp/F5).'
+        }
+      ],
+      architectureDetails: [
+        'Вибір ролей: менший `role priority` (за замовчуванням 32667) виграє Primary; при рівності перемагає менший системний MAC. Роль НЕ є преемптивною: якщо Primary перезавантажився і повернувся, Operational Secondary залишається Operational Primary до власного збою.',
+        'Сценарій відмови Peer-Link: якщо Peer-Link падає при живому Peer-Keepalive, Operational Secondary миттєво вимикає всі свої порти vPC (та SVI/L3 інтерфейси, якщо не задано `dual-active exclude interface-vlan`) для запобігання петлям dual-active.',
+        'Сценарій Split-Brain: якщо СПОЧАТКУ падає Peer-Keepalive, а ПОТІМ падає Peer-Link, жоден комутатор не знає, чи живий сусід. Обидва залишаються активними як Primary — виникає класичний L2/L3 split-brain.',
+        'Peer-Switch (`peer-switch`): синхронізує STP Bridge ID між обома вузлами vPC, щоб нижчі комутатори бачили єдиний Root Bridge без перезбіжності STP під час перезапуску вузла.',
+        'Auto-Recovery (`auto-recovery`, за замовчуванням 240 с): якщо обидва комутатори втратили живлення і завантажився ЛИШЕ один (і Peer-Link, і Peer-Keepalive впали), вцілілий комутатор підніме порти vPC через 240 секунд замість повної зупинки ЦОД.',
+        'Delay Restore (`delay restore 150` / `delay restore interface-vlan 15`): утримує порти vPC у стані down після перезавантаження вузла, доки не зійдеться маршрутизація (OSPF/BGP) і не стабілізуються SVI, запобігаючи втраті зворотного трафіку.'
+      ],
+      cliTitles: [
+        'Промислова конфігурація домену vPC на Nexus 9000',
+        'Команди перевірки стану та здоров’я vPC'
+      ],
+      troubleshooting: [
+        {
+          symptom: 'Трафік від Load Balancer / NAS дропається при потраплянні на Secondary вузол vPC',
+          causes: [
+            'У домені vPC відсутній `peer-gateway`; NAS надсилає зворотні L3-пакети напряму на фізичний MAC Peer-1, але через LACP-хешування потрапляє на Peer-2, що змушує Peer-2 пересилати пакет через Peer-Link під дію дропу vPC Loop Avoidance.'
+          ],
+          resolution: [
+            'Увімкніть `peer-gateway` усередині `vpc domain <id>` на ОБОХ вузлах vPC (та додайте `layer3 peer-router`, якщо протоколи маршрутизації працюють поверх vPC SVI).'
+          ]
+        },
+        {
+          symptom: 'Активно-активна маршрутизація дропає пакети через vPC при пірингу OSPF/BGP поверх vPC VLAN',
+          causes: [
+            'Маршрутизація поверх vPC до зовнішнього L3-маршрутизатора без `layer3 peer-router` спричиняє помилки TTL/MAC або транзиту через Peer-Link на NX-OS.'
+          ],
+          resolution: [
+            'Найкраща практика: запускайте L3-маршрутизацію на виділених не-vPC лінках P2P (`no switchport`). Якщо маршрутизація через vPC SVI неминуча, налаштуйте `layer3 peer-router` у `vpc domain` на обох вузлах.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Поясніть правило vPC Loop Avoidance Rule і чому сервер із подвійним підключенням все ж отримує трафік від orphan-порту, якщо його локальний лінк до Peer-1 впав.',
+          a: 'Правило vPC Loop Avoidance забороняє пакету, отриманому через vPC Peer-Link, виходити через локальний член-порт vPC. Зазвичай orphan-порт на Peer-1 шле трафік на Peer-1, який напряму доставляє його серверу. Якщо локальний лінк Peer-1 до сервера впав, Peer-1 пересилає кадр через Peer-Link на Peer-2; оскільки відповідний порт vPC сервера на Peer-1 перебуває в стані down, NX-OS динамічно знімає заборону loop avoidance для цього vPC на Peer-2.',
+          difficulty: 'Principal'
+        },
+        {
+          q: 'Чому лінк vPC Peer-Keepalive НІКОЛИ не повинен проходити через vPC Peer-Link?',
+          a: 'Якщо Peer-Keepalive передається через Peer-Link, одиничний збій Peer-Link одночасно вбиває і Peer-Link, і Peer-Keepalive — спричиняючи dual-active split-brain, коли жоден вузол не здатен визначити, чи інший вимкнений, чи просто ізольований.',
+          difficulty: 'Senior'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Перемикання vPC, блокування Orphan-портів та перевірка Peer-Gateway',
+        objectives: [
+          'Розгорнути пару Nexus 9000 vPC із `peer-switch`, `peer-gateway`, `auto-recovery` та `vpc orphan-port suspend`.'
+        ],
+        steps: [
+          'Перевірте через `show vpc brief`, що сусідство Peer сформовано, а Peer-Keepalive живий у `vrf management`.',
+          'Переконайтеся за `show vpc role`, хто є Operational Primary, а хто Secondary.',
+          'Вимкніть Port-Channel Peer-Link на Secondary комутаторі; спостерігайте миттєве призупинення vPC-портів і портів `vpc orphan-port suspend` на Secondary, поки Primary продовжує форвардинг.'
+        ]
+      }
+    },
+    'vpc-consistency-checks': {
+      title: 'Перевірки узгодженості vPC Type-1 проти Type-2 та відновлення після Split-Brain',
+      overview: 'Одна з найважливіших тем траблшутингу на Nexus 9000 — перевірки узгодженості vPC Consistency Checks. Невідповідність Type-1 миттєво призупиняє vPC або VLAN, тоді як невідповідність Type-2 лише тихо пише попередження в syslog, активно втрачаючи трафік.',
+      keyConcepts: [
+        {
+          term: 'Type-1 Consistency Check',
+          detail: 'Критичні параметри, що ПОВИННІ збігатися між вузлами vPC. Глобальна невідповідність Type-1 призупиняє ВСІ vPC на Secondary; інтерфейсна невідповідність Type-1 призупиняє конкретний vPC (з `graceful consistency-check` — лише на Secondary).'
+        },
+        {
+          term: 'Type-2 Consistency Check',
+          detail: 'Параметри, які при розбіжності генерують лише попередження syslog (`%VPC-2-VPC_CONSISTENCY_CHECK_FAILED`), але НЕ призупиняють vPC — найчастіше розбіжність списку `switchport trunk allowed vlan`.'
+        },
+        {
+          term: 'Graceful Consistency-Check',
+          detail: 'Увімкнено за замовчуванням у сучасному NX-OS; гарантує, що при невідповідності Type-1 vPC призупиняється лише на Secondary, тоді як Primary продовжує форвардинг без тотального простою.'
+        }
+      ],
+      architectureDetails: [
+        'Типові тригери Global Type-1: режим STP (`rapid-pvst` проти `mst`), STP Bridge Assurance (`spanning-tree port type network` на не-peer-link портах), політики QoS черг та невідповідність LACP system-priority.',
+        'Типові тригери Interface Type-1: швидкість/дуплекс інтерфейсу, режим порту (`access` проти `trunk`), Native VLAN ID, розмір MTU та тип порту STP (`edge` проти `normal`).',
+        'Чому Type-2 (`allowed vlan`) небезпечний: припустимо, VLAN 50 створено і дозволено на Peer-1 vPC 20, але забуто на Peer-2 vPC 20. Сам vPC залишається UP (`Type-2`), тому сервер хешує 50% пакетів VLAN 50 на Peer-2 — який мовчки їх дропає!',
+        'Виняток узгодженості VLAN: якщо на інтерфейсі VLAN відсутній у транку Peer-Link або має розбіжність STP, vPC призупиняє ЛИШЕ цей VLAN на vPC (`show vpc` показує `VLANs suspended`), а не весь Port-Channel.'
+      ],
+      cliTitles: [
+        'Інспекція параметрів узгодженості vPC Type-1 та Type-2'
+      ],
+      comparisonTable: {
+        title: 'Перевірки узгодженості vPC Type-1 та Type-2',
+        headers: ['Категорія', 'Приклади параметрів', 'Дія при розбіжності', 'Операційний ризик'],
+        rows: [
+          ['Type-1 (Global)', 'Режим STP, Bridge Assurance, System QoS, конфігурація VXLAN NVE', 'Призупиняє ВСІ vPC на Secondary (за graceful check)', 'Миттєвий перехід трафіку на Primary; втрата 50% смуги'],
+          ['Type-1 (Interface)', 'MTU, Native VLAN, режим Access/Trunk, Speed/Duplex, STP Port Type', 'Призупиняє проблемний vPC на Secondary', 'Падіння лінку на Secondary; робота через єдиний Primary'],
+          ['Type-1 (Per-VLAN)', 'Відсутній VLAN на Peer-Link або невідповідність стану STP', 'Призупиняє лише проблемні VLAN на vPC', 'Частковий простій окремого VLAN на учаснику vPC'],
+          ['Type-2', 'Список Allowed VLAN на транку, SVI IP/HSRP, IGMP snooping', 'ЛИШЕ syslog-попередження; vPC залишається UP', 'Тиха 50% втрата пакетів (blackhole) через хешування!']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Періодична 50% втрата пакетів до VM/сервера з подвійним підключенням у щойно доданому VLAN',
+          causes: [
+            'Новий VLAN додали до `switchport trunk allowed vlan` на vPC Primary та Peer-Link, але пропустили на vPC Secondary (невідповідність Type-2).'
+          ],
+          resolution: [
+            'Виконайте `show vpc consistency-parameters interface port-channel <id>` та порівняйте `Local Value` і `Peer Value` для `Allowed VLANs`.',
+            'Додайте відсутній VLAN на порт-канал Secondary та переконайтеся в `Consistency Status: success`.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Який збій узгодженості vPC складніше виявити в продакшні — Type-1 чи Type-2 — і чому?',
+          a: 'Збій Type-2 (наприклад, розбіжність списків `allowed vlan`) набагато важче виявити, і він спричиняє приховані інциденти. Type-1 вимикає port-channel і породжує чіткі алерти падіння LACP/лінку, тоді як Type-2 залишає vPC у стані UP — викликаючи 50% втрату пакетів щоразу, коли LACP хешує потік на вузол без потрібного VLAN.',
+          difficulty: 'Senior'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Моделювання та діагностика Type-1 MTU і Type-2 VLAN',
+        objectives: [
+          'Простежити точну поведінку NX-OS при збоях узгодженості Type-1 проти Type-2.'
+        ],
+        steps: [
+          'Змініть MTU на 9216 лише на Port-Channel 21 вузла Peer-2; перевірте `show vpc` і `show vpc consistency-parameters interface port-channel 21`.',
+          'Поверніть MTU, потім додайте VLAN 99 у список дозволених лише на Peer-1; переконайтеся, що vPC лишається UP, а `Allowed VLANs` показує розбіжність `Type 2`.'
+        ]
+      }
+    },
+    'vxlan-evpn-underlay-control-plane': {
+      title: 'Андерлей VXLAN EVPN, реплікація BUM, маршрути Type-2/Type-5 та Anycast Gateway',
+      overview: 'VXLAN BGP EVPN — галузевий стандарт фабрики ЦОД на Nexus 9000. Він поєднує маршрутизований IP андерлей Spine-Leaf Clos із площиною керування MP-BGP EVPN і площиною даних VXLAN Symmetric Integrated Routing and Bridging (IRB) — забезпечуючи мобільність L2, оптимальну маршрутизацію схід-захід через Distributed Anycast Gateway та мультитенантну ізоляцію VRF.',
+      keyConcepts: [
+        {
+          term: 'Андерлей (OSPF проти eBGP)',
+          detail: 'Забезпечує зв’язність між Loopback VTEP листків (`loopback0`) і RP спайнів. OSPF (Area 0, `point-to-point`, MTU 9216) простий у парі з iBGP EVPN; eBGP-андерлей використовує унікальні ASN на кожному Leaf і спільний ASN на Spine з `next-hop-unchanged`.'
+        },
+        {
+          term: 'Anycast RP (PIM ASM) проти Ingress Replication',
+          detail: 'Для BUM-трафіку (Broadcast, Unknown Unicast, Multicast): Anycast RP з PIM ASM зіставляє кожен L2VNI з multicast-групою (добре масштабується, потребує PIM в андерлеї); Ingress Replication (`ingress-replication protocol bgp`) використовує маршрути BGP EVPN Type-3 IMET для юнікаст-реплікації без мультикасту в андерлеї.'
+        },
+        {
+          term: 'EVPN Type-2 (MAC/IP) та ARP Suppression',
+          detail: 'Анонсує вивчені MAC та пари MAC+IP через MP-BGP EVPN. Дозволяє локальним VTEP відповідати на ARP-запити з локального кешу ARP Suppression замість розсилання ARP по всій фабриці.'
+        },
+        {
+          term: 'EVPN Type-3 (IMET) та Type-5 (IP Prefix)',
+          detail: 'Type-3 (Inclusive Multicast Ethernet Tag) будує дерево Ingress Replication для BUM на кожен L2VNI. Type-5 анонсує IP-підмережі/префікси (наприклад, `/24` або зовнішні маршрути Border) безпосередньо в L3VNI.'
+        },
+        {
+          term: 'Symmetric IRB та L3VNI',
+          detail: 'Кожен клієнтський VRF має один виділений L3VNI (`associate-vrf`), прив’язаний до транзитного VLAN/SVI. І вхідний, і вихідний Leaf виконують L3-пошук: вхідний Leaf маршрутизує L2VNI -> L3VNI, інкапсулює з Router MAC вихідного Leaf (`rmac`), а вихідний Leaf маршрутизує L3VNI -> цільовий L2VNI.'
+        },
+        {
+          term: 'Distributed Anycast Gateway',
+          detail: 'Кожен Leaf із локальним VLAN має ту саму IP-адресу SVI та глобальний `fabric forwarding anycast-gateway-mac` (наприклад, `2020.0000.00aa`). VM завжди звертаються до локального Leaf як першого хопу.'
+        }
+      ],
+      architectureDetails: [
+        'Шлях пакета Symmetric IRB (VM-A у VLAN 10 на Leaf-1 -> VM-B у VLAN 20 на Leaf-2 у межах одного Tenant VRF-A): VM-A робить ARP на Anycast Gateway і шле кадр на Leaf-1. Leaf-1 маршрутизує через VRF-A, знаходить EVPN-маршрут хоста (`/32` Type-2 від Leaf-2), що вказує на VTEP IP Leaf-2 з L3VNI 50001 та Router MAC Leaf-2. Leaf-1 замінює внутрішній DMAC на RMAC Leaf-2, пакує у VXLAN (VNI 50001) і шле через Spine. Leaf-2 розпаковує, бачить свій RMAC + L3VNI 50001, виконує L3-пошук у VRF-A, перезаписує MAC та доставляє до VM-B у VLAN 20.',
+        'На комутаторах Leaf під NX-OS 10.4 завжди вмикайте `nv overlay evpn`, `feature vn-segment-vlan-based`, `feature bgp` та `feature interface-vlan`. На Spine-комутаторах у ролі BGP Route-Reflector (з андерлеєм OSPF) обов’язково налаштовуйте `retain route-target all`, оскільки Spine не мають локальних VRF/VNI орендарів.',
+        'Anycast RP (`ip pim anycast-rp <RP-VIP> <Spine-1-Lo>`) синхронізує активні джерела мультикасту між спайнами через нативні регістри PIM без потреби в MSDP.',
+        'Увімкніть `suppress-arp` на учасниках L2VNI під `interface nve1` (вимагає `host-reachability protocol bgp` та перевірки виділення TCAM `arp-ether` на раніших платформах).'
+      ],
+      cliTitles: [
+        'Конфігурація VXLAN BGP EVPN на Nexus 9000 Leaf (NX-OS 10.4)',
+        'Верифікація VXLAN EVPN на NX-OS 10.4'
+      ],
+      troubleshooting: [
+        {
+          symptom: 'Маршрути BGP EVPN присутні на Spine RR (`show bgp l2vpn evpn`), але відсутні на віддалених Leaf',
+          causes: [
+            'На Spine Route-Reflector відсутня команда `retain route-target all` в `address-family l2vpn evpn`, через що він відкидає EVPN-маршрути, не маючи локальних VRF/VNI під ці Route Target.'
+          ],
+          resolution: [
+            'Додайте `retain route-target all` у `router bgp <ASN>` -> `address-family l2vpn evpn` на кожному Spine RR.',
+            'Також перевірте наявність `send-community extended` на сусідах BGP як на Spine, так і на Leaf — без розширених ком’юніті Route Target обрізаються.'
+          ]
+        },
+        {
+          symptom: 'ARP-запити від VM-A не можуть знайти VM-B через VTEP при активному `suppress-arp`',
+          causes: [
+            'VM-B є тихою (не надсилала трафік/ARP, тому віддалений Leaf не вивчив Type-2 MAC-IP) або відсутня SVI-прив’язка на віддаленому Leaf.'
+          ],
+          resolution: [
+            'Перевірте `show ip arp suppression-cache detail` та `show l2route evpn mac-ip all`.',
+            'Переконайтеся, що `interface Vlan10` існує з `fabric forwarding mode anycast-gateway` на віддаленому Leaf для активації ARP gleaning.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому Symmetric IRB потребує L3VNI, а Asymmetric IRB — ні, і чому Symmetric IRB перемагає при масштабуванні?',
+          a: 'В Asymmetric IRB вхідний Leaf повинен локально містити І вихідний, І цільовий L2VNI, щоб виконати L3-маршрутизацію до бриджингу через VXLAN — це змушує кожен Leaf тримати кожен VLAN орендаря (погане масштабування MAC/VLAN). У Symmetric IRB і вхідний, і вихідний Leaf маршрутизують через спільний L3VNI на VRF, тому Leaf потрібні лише VLAN, підключені до його власних портів.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Розгортання фабрики 2-Spine 2-Leaf VXLAN BGP EVPN з Symmetric IRB',
+        objectives: [
+          'Налаштувати андерлей OSPF+PIM Anycast RP, MP-BGP EVPN з `retain route-target all` та Symmetric IRB між двома клієнтськими VLAN.'
+        ],
+        steps: [
+          'Підніміть OSPF + PIM між Leaf та Spine і перевірте `show ip pim rp` на наявність Anycast RP IP.',
+          'Налаштуйте піринг BGP EVPN, L2VNI 10010 / 10020 та L3VNI 50001 на обох Leaf.',
+          'Перевірте `show nve peers` (`UP`), запустіть ping між Host-1 (VLAN 10 на Leaf-1) і Host-2 (VLAN 20 на Leaf-2) та огляньте `show bgp l2vpn evpn route-type 2`.'
+        ]
+      }
+    },
+    'vpc-anycast-vtep-border': {
+      title: 'vPC + VXLAN Anycast VTEP, Fabric Peering та інтеграція Border Leaf',
+      overview: 'Подвійне підключення серверів у фабрику VXLAN EVPN на Nexus 9000 реалізується через vPC Anycast VTEP (на відміну від EVPN ESI-LAG у Juniper/Arista). Обидва вузли vPC поділяють вторинний IP на Loopback0 як віртуальний VTEP — що вимагає точного розуміння `advertise-pip`, зв’язності orphan-портів, vPC Fabric Peering та зовнішньої маршрутизації Border Leaf.',
+      keyConcepts: [
+        {
+          term: 'vPC Anycast VTEP',
+          detail: 'Обидва vPC Leaf налаштовують ідентичну вторинну `/32` IP-адресу на `loopback0` (джерело для `nve1`). Віддалені VTEP бачать один логічний VTEP IP, доступний через Spine ECMP.'
+        },
+        {
+          term: 'advertise-pip та Virtual RMAC',
+          detail: 'Налаштовує vPC VTEP анонсувати маршрути EVPN Type-5 IP Prefix та не-vPC (orphan) маршрути Type-2 із використанням власного Primary IP (PIP) та унікального системного MAC, тоді як vPC-хости використовують Anycast VIP і віртуальний RMAC (`advertise virtual-rmac`).'
+        },
+        {
+          term: 'vPC Fabric Peering (NX-OS 10.4)',
+          detail: 'Усуває фізичні кабелі Peer-Link між вузлами vPC Leaf; замість цього керуючий трафік CFS та транзит Peer-Link ідуть через виділений VXLAN `virtual peer-link` поверх спайнів.'
+        },
+        {
+          term: 'Border Leaf (зовнішня зв’язність)',
+          detail: 'Виділена пара VTEP, що працює з VRF-Lite (eBGP на кожен VRF орендаря) або SR-MPLS/IP стиком із зовнішнім WAN/фаєрволами, редистрибуючи зовнішні префікси в маршрути EVPN Type-5 (`advertise l2vpn evpn`).'
+        }
+      ],
+      architectureDetails: [
+        'Чому `advertise-pip` критично важливий: без `advertise-pip` orphan-сервер, підключений ЛИШЕ до vPC-Leaf-1, анонсується за спільним Anycast VIP. Віддалений Leaf може захешувати трафік на vPC-Leaf-2, змушуючи пакети йти через Peer-Link. Ще гірше — зовнішні Type-5 маршрути з vPC Border Leaf мають використовувати PIP, щоб зворотний трафік потрапив на той самий Border, який тримає зовнішнього сусіда BGP.',
+        'Коли `advertise-pip` увімкнено під `router bgp` (`address-family l2vpn evpn`), необхідно також увімкнути `advertise virtual-rmac` під `interface nve1`, щоб пакети Symmetric IRB, адресовані на віртуальний RMAC vPC, приймалися обома вузлами.',
+        'vPC Fabric Peering (`virtual peer-link` через пріоритезований тунель андерлею DSCP/QoS) економить лицьові порти 100G на комутаторах ToR та прибирає обмеження прокладання фізичних peer-лінк кабелів між стійками, все одно вимагаючи vPC Peer-Keepalive (через mgmt0 або Spine L3).'
+      ],
+      cliTitles: [
+        'vPC Anycast VTEP з advertise-pip на NX-OS 10.4'
+      ],
+      comparisonTable: {
+        title: 'Варіанти міжз’єднання vPC VXLAN (NX-OS 10.4)',
+        headers: ['Характеристика', 'Традиційний vPC Peer-Link + VXLAN', 'vPC Fabric Peering (Virtual Peer-Link)'],
+        rows: [
+          ['Фізичні кабелі між Leaf', 'Потрібні (2x виділені порти 40G/100G)', 'Не потрібні (використовує аплінки Spine)'],
+          ['Економія портів панелі', 'Витрачає 2+ порти на кожну пару ToR', 'Звільняє всі порти для серверів/аплінків'],
+          ['Шлях трафіку CFS і Peer-Link', 'Прямий лінк Leaf-to-Leaf', 'Інкапсуляція через фабрику Spine (QoS DSCP 56)'],
+          ['Підтримувані ролі', 'Access Leafs та Border Leafs', 'Access Leafs (перевіряйте обмеження Border у Release Notes 10.4)']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Трафік до зовнішнього Border Leaf через EVPN Type-5 періодично пропадає на одному з vPC Border вузлів',
+          causes: [
+            'На парі vPC Border Leaf відсутні `advertise-pip` або `advertise virtual-rmac`, що викликає асиметричне визначення next-hop через Anycast VIP.'
+          ],
+          resolution: [
+            'Налаштуйте `advertise-pip` під `router bgp -> address-family l2vpn evpn` та `advertise virtual-rmac` під `interface nve1` на обох Border Leaf.',
+            'Перевірте `show bgp l2vpn evpn route-type 5` — BGP Next-Hop має вказувати на унікальний PIP (`10.255.0.11` / `.12`), а не спільний VIP.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому у фабриці vPC VXLAN EVPN параметр `advertise-pip` обов’язковий на Border Leaf і корисний для Orphan-портів?',
+          a: 'Без `advertise-pip` пара vPC анонсує всі маршрути — включно із зовнішніми префіксами Type-5 та односторонніми orphan MAC — зі спільним Anycast VIP як next-hop. Якщо лише Border-1 має зв’язок із зовнішньою мережею (або лише Leaf-1 підключений до orphan-хоста), віддалені Leaf, хешуючи на Peer-2, женуть трафік через Peer-Link або дропають його. `advertise-pip` прив’язує Type-5 та orphan Type-2 до унікального Primary IP кожного комутатора.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Перевірка Next-Hop PIP проти Anycast VIP на vPC Border Leaf',
+        objectives: [
+          'Налаштувати вторинний Anycast VIP на `loopback0`, увімкнути `advertise-pip` і порівняти next-hop для EVPN Type-2 та Type-5.'
+        ],
+        steps: [
+          'Налаштуйте пару vPC Leaf із вторинним IP `10.255.0.100/32` на `loopback0` та підключіть один двосторонній vPC-хост і один односторонній orphan-хост.',
+          'Увімкніть `advertise-pip` і `advertise virtual-rmac`.',
+          'На віддаленому Leaf виконайте `show bgp l2vpn evpn` і переконайтеся, що vPC-хост вказує на `10.255.0.100`, а orphan-хост і зовнішній Type-5 префікс вказують на PIP відповідного комутатора.'
+        ]
+      }
+    },
+    'iosxe-bgp-ospf-bfd-nsf': {
+      title: 'Промислове зміцнення BGP та OSPF на IOS-XE: BFD, NSF/Graceful Restart, Route-Maps та VRF-Lite',
+      overview: 'Стандартні конфігурації BGP та OSPF є крихкими в продакшні: за замовчуванням BGP чекає 180 секунд для виявлення мертвого сусіда поверх L2-транспорту, приймає необмежені префікси та може випадково анонсувати зайві маршрути. Зміцнення маршрутизації IOS-XE за допомогою BFD, NSF/Graceful Restart, суворих Prefix-Lists/Route-Maps, `maximum-prefix` та VRF-Lite є обов’язковим для граничних та WAN-маршрутизаторів.',
+      keyConcepts: [
+        {
+          term: 'BFD (Bidirectional Forwarding Detection)',
+          detail: 'Незалежне від протоколу субсекундне виявлення живучості (наприклад, 50 мс x 3 = 150 мс), винесене в апаратний форвардинг/NPU на Catalyst 8000/9000, що миттєво запускає збіжність OSPF/BGP без очікування таймерів утримання.'
+        },
+        {
+          term: 'NSF / Graceful Restart (RFC 4724)',
+          detail: 'Дозволяє маршрутизатору під час перемикання площини керування (SSO/xFSU) продовжувати пересилати пакети, інструктуючи сусідів BGP/OSPF тимчасово зберігати застарілі маршрути замість обриву трафіку.'
+        },
+        {
+          term: 'Підводний камінь BFD + Graceful Restart',
+          detail: 'Якщо BFD працює програмно або перестає відповідати під час перезапуску площини керування без прапорця Echo/C-bit, BFD падає миттєво і скасовує Graceful Restart — змушуючи сусідів розірвати сесію! Потрібен апаратний BFD із C-bit або координація `nsf`.'
+        },
+        {
+          term: 'Механізми безпеки BGP',
+          detail: 'Вхідні/вихідні `ip prefix-list` + `route-map`, `neighbor maximum-prefix` (із порогом `restart`), GTSM (`ttl-security hops 1` для eBGP), автентифікація TCP-AO / MD5 та валідація RPKI (`bgp rpki server`).'
+        },
+        {
+          term: 'VRF-Lite',
+          detail: 'Мульти-VRF маршрутизація без MPLS (`vrf definition`) з окремими сабінтерфейсами (`.100`, `.200`) на кожен сегмент — ізолюючи таблиці маршрутизації Guest, Corp, PCI та IoT на стиках кампус/WAN.'
+        }
+      ],
+      architectureDetails: [
+        'На BGP-маршрутизаторах IOS-XE завжди застосовуйте `bgp log-neighbor-changes`, `bgp deterministic-med` та `no bgp default ipv4-unicast`, щоб сусіди IPv4 unicast активувалися явно всередині `address-family ipv4` (запобігає випадковому анонсу при додаванні IPv6 або VPNv4).',
+        'На eBGP до ISP фільтруйте ЯК вхід (відкидайте bogons, RFC 1918, власні/дефолтні префікси), ТАК і вихід (суворо дозволяйте ЛИШЕ ваші власні агрегатні блоки PI/PA через `prefix-list` + `as-path access-list ^$`, щоб ніколи не стати транзитним AS!).',
+        'Для зміцнення OSPF: задавайте `passive-interface default` і вмикайте `no passive-interface` лише на маршрутизованих P2P-лінках, ставте `ip ospf network point-to-point` на `/30`/`/31` Ethernet-лінках (прибирає зайві вибори DR/BDR) та активуйте HMAC SHA-256 (`ip ospf authentication key-chain`).',
+        'Перетік маршрутів між VRF у VRF-Lite без зовнішнього фаєрвола чисто виконується через BGP `import map` / `export map` з Route Target (`rd` + `route-target`), уникаючи петель статичних маршрутів `ip route vrf A ... global`.'
+      ],
+      cliTitles: [
+        'Шаблон зміцненого IOS-XE eBGP + OSPF + BFD + VRF-Lite'
+      ],
+      troubleshooting: [
+        {
+          symptom: 'Піринг BGP піднімається (`Established`), але миттєво падає з `%BGP-5-ADJCHANGE: ... Maximum Prefix exceeded`',
+          causes: [
+            'Провайдер ISP анонсував повну таблицю DFZ (~950 тис. маршрутів) замість маршруту за замовчуванням/клієнтських, спрацював захист `maximum-prefix 50000`.'
+          ],
+          resolution: [
+            'Перевірте прийняті маршрути до фільтрації, скоригуйте `ip prefix-list` або зверніться до ISP для передачі лише default + часткових маршрутів.',
+            'Відновіть сесію після виправлення командою `clear bgp ipv4 unicast 198.51.100.1`.'
+          ]
+        },
+        {
+          symptom: 'Сусід OSPF застряг у стані `EXSTART` або `EXCHANGE` після модернізації каналу WAN',
+          causes: [
+            'Невідповідність MTU на каналі WAN або тунельному інтерфейсі.'
+          ],
+          resolution: [
+            'Перевірте path MTU командою `ping <peer> size 1500 df-bit`, вирівняйте `ip mtu` з обох боків та уникайте `ip ospf mtu-ignore` (окрім тимчасового обходу під час робіт).'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому увімкнення BFD може фактично зламати BGP Graceful Restart / xFSU під час перезапуску площини керування?',
+          a: 'BFD обмінюється пакетами на мілісекундних інтервалах. Якщо BFD не винесено в апаратне прискорення або не встановлено біт Control-Plane Independent (C-bit), сусід перестає отримувати BFD hello під час перемикання і миттєво оголошує лінк мертвим — розриваючи сесію BGP/OSPF і стираючи застарілі маршрути Graceful Restart. Потрібен апаратний BFD або коректна інтеграція `nsf`.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Зміцнення eBGP за допомогою GTSM, Prefix-Lists, Max-Prefix та BFD',
+        objectives: [
+          'Налаштувати eBGP-піра у VRF із суворою антитранзитною фільтрацією, BFD та протестувати спрацьовування `maximum-prefix`.'
+        ],
+        steps: [
+          'Налаштуйте eBGP у VRF `CORP` з `ttl-security hops 1`, `fall-over bfd` та вхідними/вихідними `prefix-list` + `route-map`.',
+          'Подайте 15 тестових префіксів із сусіднього маршрутизатора при встановленому локально `maximum-prefix 10`; спостерігайте захисне розірвання сесії та повідомлення syslog.',
+          'Переконайтеся, що вихідний анонс суворо пропускає лише `203.0.113.0/24` через `show bgp vrf CORP neighbors 198.51.100.1 advertised-routes`.'
+        ]
+      }
+    },
+    'sdwan-control-plane-omp': {
+      title: 'Архітектура Catalyst SD-WAN: Manager, Validator, Controller, OMP та TLOCs',
+      overview: 'Cisco Catalyst SD-WAN (оновлені назви від Viptela vManage/vSmart/vBond починаючи з 20.12+/IOS-XE 17.12+) чітко розділяє площини керування, оркестрації, контролю та даних. Розуміння сертифікатної автентифікації тунелів DTLS/TLS, розподілу маршрутів OMP/TLOC та обміну ключами без традиційного IKE є базою для старших архітекторів WAN.',
+      keyConcepts: [
+        {
+          term: 'Catalyst SD-WAN Manager (раніше vManage)',
+          detail: 'Єдина панель керування (Configuration Groups, Feature Profiles, Policy Builder, Telemetry/Analytics, життєвий цикл ПЗ). НЕ бере участі в пересиланні пакетів площини даних або контрольних маршрутів.'
+        },
+        {
+          term: 'Catalyst SD-WAN Validator (раніше vBond)',
+          detail: 'Площина оркестрації з публічним IP (або 1:1 NAT). Автентифікує кожен Controller, Manager і Edge за сертифікатами Root CA / Enterprise PKI, виконує NAT traversal (STUN-подібне визначення публічного IP/порту) і спрямовує Edge до потрібних Controller.'
+        },
+        {
+          term: 'Catalyst SD-WAN Controller (раніше vSmart)',
+          detail: 'Централізована площина керування, що запускає Overlay Management Protocol (OMP) поверх тунелів DTLS/TLS до маршрутизаторів WAN Edge. Обчислює та розповсюджує маршрути, політики безпеки і Application-Aware Routing (AAR), діючи як просунутий BGP Route Reflector.'
+        },
+        {
+          term: 'OMP (Overlay Management Protocol)',
+          detail: 'Протокол маршрутизації поверх TCP (всередині DTLS/TLS), що обмінюється трьома типами маршрутів: OMP Routes (vRoutes — префікси LAN), TLOC Routes (Transport Locators — WAN-інтерфейси наступного кроку) та Service Routes (підключені фаєрволи/балансувальники).'
+        },
+        {
+          term: 'TLOC (Transport Locator)',
+          detail: 'Унікально ідентифікує точку термінації тунелю WAN Edge через трійку параметрів: `(System-IP, Color, Encapsulation)` — наприклад, `(10.255.1.10, biz-internet, ipsec)`.'
+        }
+      ],
+      architectureDetails: [
+        'Підняття Control Plane: Edge завантажується -> резолвить FQDN Validator -> формує тимчасовий DTLS-тунель до Validator -> обмінюється org-name і підписаними сертифікатами -> Validator повертає IP Controller + Manager і публічний NAT IP/порт самого Edge -> Edge будує постійні тунелі DTLS/TLS до Controller і Manager, після чого розриває тунель до Validator.',
+        'Data Plane IPsec без IKE: маршрутизатори Catalyst SD-WAN НЕ запускають переговори IKEv1/IKEv2 між філіями! Кожен Edge локально генерує симетричні ключі AES-256-GCM, передає їх в атрибутах TLOC через зашифрований канал OMP до Controller, а Controller роздає ключі авторизованим Edge — забезпечуючи масштабування O(N).',
+        'Кольори TLOC (Colors): позначають тип транспорту (`mpls`, `metro-ethernet`, `biz-internet`, `lte`, `gold`). Приватні кольори (`mpls`, `metro-ethernet`, `private1-6`) намагаються будувати прямі тунелі на приватні андерлей-IP; публічні кольори використовують пост-NAT публічні IP, виявлені Validator.',
+        'TLOC Extension: дозволяє маршрутизатору з одним WAN-каналом у парі маршрутизаторів філії (Edge-1 на MPLS, Edge-2 на INET) позичати транспорт сусіда через виділений локальний L3-інтерфейс, даючи обом активну дводіапазонну відмовостійкість.',
+        'Сервісні VRF (VPN 1–511, 513–65527) проти VPN 0 (транспортний/андерлей VRF) проти VPN 512 (позасмугове керування): жорстка ізоляція VRF виключає потрапляння інтернет-маршрутів андерлею в корпоративні сервісні таблиці.'
+      ],
+      cliTitles: [
+        'Перевірка Control Plane та OMP на Catalyst 8000V/8300 SD-WAN Edge (cEdge)'
+      ],
+      troubleshooting: [
+        {
+          symptom: 'WAN Edge застряг у стані `challenge` або `DTLSSetupFail` / `ORGNMMISMATCH` під час підключення',
+          causes: [
+            'Розсинхронізація системного часу (NTP не налаштовано, через що сертифікати TLS не проходять перевірку).',
+            'Невідповідність Organization Name між Edge, Validator і Manager або відсутній ланцюжок Root CA.',
+            'Міжмережевий екран блокує UDP 12346–12426 (DTLS) або TCP 23456 (TLS) до Validator/Controllers.'
+          ],
+          resolution: [
+            'Виконайте `show sdwan control connections-history` на cEdge, щоб побачити точні коди помилок `Local Error` і `Remote Error` (наприклад, `CRTREJ`, `ERR_CERT`, `DTLSTMOUT`).',
+            'Перевірте `show clock` щодо UTC NTP, точність `system organization-name` (регістрозалежно) та доступність портів до Validator.'
+          ]
+        },
+        {
+          symptom: 'Маршрути OMP отримано в `show sdwan omp routes` зі статусом `C,R` (Chosen, Resolved), але їх немає в `show ip route vrf 10`',
+          causes: [
+            'Next-Hop TLOC (`Color`) недосяжний, сесія BFD до віддаленого TLOC у стані `down` або прапорець `restrict` блокує міжколірний піринг.'
+          ],
+          resolution: [
+            'Перевірте `show sdwan omp routes detail` для аналізу `Status` (`Inv` = Invalid TLOC).',
+            'Перевірте `show sdwan bfd sessions` між локальним і віддаленим кольорами TLOC; переконайтеся, що `restrict` не блокує зв’язок MPLS-Інтернет ненавмисно.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Як Catalyst SD-WAN масштабує IPsec-шифрування на 1000+ філій без вичерпання CPU від повномішного IKEv2?',
+          a: 'Catalyst SD-WAN повністю відмовляється від точкових переговорів IKE. Кожен WAN Edge генерує власні ключі AES-256-GCM для площини даних і передає їх усередині атрибутів TLOC через єдине з’єднання TLS/DTLS OMP до Catalyst SD-WAN Controller. Сусідні Edge просто забирають ключ віддаленого TLOC з OMP і миттєво піднімають IPsec SA — знижуючи складність обміну ключами з O(N^2) до O(N).',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Яка експлуатаційна різниця між приватним кольором TLOC (як `mpls`) і публічним кольором TLOC (як `biz-internet`)?',
+          a: 'Для публічних кольорів Edge використовує пост-NAT IP та UDP-порт, визначені Validator, для побудови тунелів IPsec. Для приватних кольорів Edge використовує свій сирий локальний pre-NAT IP — припускаючи приватну зв’язність без NAT. Використання приватного кольору за операторським CGNAT/PAT зламає тунелі IPsec без налаштування `nat` або зміни кольору на публічний.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Інспекція розв’язання OMP Route/TLOC та розподілу ключів IPsec',
+        objectives: [
+          'Простежити, як сервісна підмережа стає маршрутом OMP, прив’язаним до двох TLOC, та інсталюється в RIB cEdge.'
+        ],
+        steps: [
+          'Виконайте `show sdwan control connections` на cEdge та переконайтеся, що статус `up` до Controller (vSmart) і Manager (vManage).',
+          'Виконайте `show sdwan omp routes vpn 10` та `show sdwan omp tlocs`, щоб співвіднести префікси з `(System-IP, Color, Encap)`.',
+          'Перевірте `show sdwan ipsec outbound-connections`, щоб побачити активні SPI та шифрування AES-GCM без жодної налаштованої сесії IKEv2.'
+        ]
+      }
+    },
+    'sdwan-bfd-aar-policies': {
+      title: 'BFD поверх тунелів IPsec, Application-Aware Routing (AAR) та централізовані політики',
+      overview: 'Application-Aware Routing (AAR) — ключова можливість Catalyst SD-WAN: безперервне вимірювання втрат пакетів, затримки та джиттеру в зашифрованих тунелях IPsec за допомогою зондів BFD і перемикання критичних програм (голос, ERP, SaaS) із деградованих каналів (brownout) ще до того, як користувачі помітять збій.',
+      keyConcepts: [
+        {
+          term: 'BFD поверх тунелів IPsec',
+          detail: 'Працює всередині кожного тунелю IPsec між парами TLOC. Виконує дві ролі: (1) швидке виявлення обриву (`hello-interval` x `multiplier`) при blackout-аваріях, і (2) перенесення зондів із мітками часу для вимірювання втрат, затримки та джиттеру для AAR.'
+        },
+        {
+          term: 'AAR Poll Interval та Multiplier',
+          detail: 'Визначає ковзне вікно оцінки відповідності SLA. Стандартні значення 600 000 мс (10 хв) x 6 = 60 хвилин (надто повільно для голосу!). У продакшні це налаштовують швидше (наприклад, 60 000 мс x 3 = 3 хвилини) для швидкої реакції без флапування.'
+        },
+        {
+          term: 'SLA Class та Preferred Color',
+          detail: 'Задає допустимі пороги (наприклад, Голос: Loss <= 1%, Latency <= 150ms, Jitter <= 30ms) і пріоритетний колір транспорту (`mpls` основний, `biz-internet` резервний).'
+        },
+        {
+          term: 'Fallback-to-Best-Path проти Strict Drop',
+          detail: 'Коли ЖОДЕН тунель не відповідає SLA Class, стандартний AAR обирає будь-який доступний шлях (або `backup-sla-preferred-color`); параметр `strict` відкидає трафік замість деградації чутливих потоків на резервному каналі.'
+        },
+        {
+          term: 'Centralized Control Policy проти Data Policy',
+          detail: 'Control Policies працюють на SD-WAN Controller для зміни таблиць OMP (Hub-and-Spoke, Regional Mesh, Service Chaining). Data Policies розсилаються через OMP на Edge для інспекції пакетів (L3/L4/App-ID NBAR2): DIA NAT, QoS чи керування трафіком.'
+        }
+      ],
+      architectureDetails: [
+        'Математика BFD Blackout проти AAR Brownout: виявлення повного обриву займає `hello-interval * multiplier` (наприклад, 1000 мс * 7 = 7 с на Інтернет, 300 мс * 3 = 900 мс на MPLS). Реакція на деградацію (AAR) триває `poll-interval * multiplier` — залишивши стандартні 10 хв * 6, голос висітиме на каналі з 5% втрат цілу годину!',
+        'НЕ ставте `app-route poll-interval` занадто агресивно (наприклад, 5 секунд) на нестабільних широкосмугових/LTE каналах, інакше AAR постійно перекидатиме TCP-сесії між MPLS та Інтернет.',
+        'Порядок обробки політик на cEdge: Ingress Data Policy -> Пошук маршруту (OMP/AAR) -> Egress Data Policy / QoS -> Інкапсуляція IPsec. Якщо Centralized Data Policy жорстко задає `set local-tloc`, вона перекриває AAR, якщо їх явно не поєднано.',
+        'Direct Internet Access (DIA) з NBAR2 DPI: Centralized Data Policies розпізнають SaaS (Microsoft 365, Zoom, Salesforce) і направляють через `nat vpn 0` локально в `biz-internet` TLOC без дорогого зворотного транзиту через MPLS Hub.'
+      ],
+      cliTitles: [
+        'Інспекція SLA-метрик BFD та вибору шляху AAR на cEdge'
+      ],
+      troubleshooting: [
+        {
+          symptom: 'Голосові дзвінки перериваються (3% втрати пакетів на MPLS), але AAR не перемикає трафік на Інтернет',
+          causes: [
+            'Стандартні `app-route poll-interval` (10 хв) і `multiplier` (6) вимагають 60 хвилин порушення SLA перед спрацьовуванням.',
+            'Політика AAR матчить неправильний DSCP/VPN або вказано невірну назву `preferred-color`.'
+          ],
+          resolution: [
+            'Змініть BFD `app-route poll-interval` на `60000` (1 хв) та `multiplier` на `3`–`5` у профілі BFD.',
+            'Перевірте `show sdwan app-route stats` для зіставлення поточних інтервалів втрат/затримок із `show sdwan app-route sla-class`.'
+          ]
+        },
+        {
+          symptom: 'SD-WAN Data Policy для DIA не виводить локально трафік Microsoft 365',
+          causes: [
+            'DPI (`NBAR2`) не встиг класифікувати перші TCP SYN-пакети до кешування маршруту, або не увімкнено `nat` на транспортному інтерфейсі `VPN 0`.'
+          ],
+          resolution: [
+            'Увімкніть `app-visibility` / Cloud OnRamp SaaS або додайте IP/FQDN `data-prefix-list` на додаток до DPI.',
+            'Переконайтеся, що на публічному інтерфейсі `VPN 0` увімкнено `NAT` у шаблоні Manager.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому стандартні таймери AAR BFD можуть спричинити тривалу деградацію голосу при brownout на MPLS і як їх безпечно налаштувати?',
+          a: 'Стандартний AAR використовує `poll-interval` 10 хвилин і `multiplier` 6 — отже, MPLS має порушувати SLA 60 хвилин поспіль, перш ніж AAR перемкне трафік. Налаштування `poll-interval` на 60 000 мс (1 хв) і `multiplier` на 3 дає реакцію за 3 хвилини, згладжуючи короткі мікросплески без осциляції потоків.',
+          difficulty: 'Principal'
+        },
+        {
+          q: 'У чому різниця між Centralized Control Policy та Centralized Data Policy в Catalyst SD-WAN?',
+          a: 'Centralized Control Policy виконується на SD-WAN Controller для модифікації анонсів OMP (керування топологією Hub-and-Spoke, преференціями TLOC чи Service Insertion). Centralized Data Policy передається через OMP на Edge-маршрутизатори для інспекції пакетів у площині даних (AAR, DIA NAT, QoS-маркування або фільтрація ACL).',
+          difficulty: 'Senior'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Симуляція деградації (Brownout) та перевірка AAR',
+        objectives: [
+          'Налаштувати політику AAR для Голосу (Loss < 1%, Latency < 100ms) із перевагою `mpls` над `biz-internet`, додати 3% втрат і перевірити автоматичне перемикання.'
+        ],
+        steps: [
+          'У SD-WAN Manager створіть SLA Class (`Loss 1%`, `Latency 100ms`, `Jitter 20ms`) і прив’яжіть його до політики AAR для DSCP 46 (EF).',
+          'Налаштуйте BFD `app-route poll-interval` на 60000 мс та `multiplier` на 2.',
+          'Додайте 3% втрат пакетів на андерлей-лінку MPLS; відстежуйте `show sdwan app-route stats`, доки середнє не перевищить 1%, і підтвердіть перехід трафіку на `biz-internet`.'
+        ]
+      }
+    },
+    'ibns2-c3pl-eap-teap': {
+      title: 'IBNS 2.0 (C3PL) на IOS-XE та сучасні потоки EAP (EAP-TLS, TEAP)',
+      overview: 'Застарілий IBNS 1.0 (`authentication order dot1x mab`) не може одночасно запускати 802.1X та MAB або гнучко реагувати на події відмови. Catalyst 9000 під IOS-XE 17.15 використовує IBNS 2.0 на базі Cisco Common Classification Policy Language (C3PL) разом із Cisco ISE 3.4, що підтримує EAP-TLS і TEAP (RFC 7170) для Zero-Trust ланцюгової автентифікації машини та користувача.',
+      keyConcepts: [
+        {
+          term: 'IBNS 2.0 (C3PL)',
+          detail: 'Подієво-орієнтований рушій політик (`class-map type control subscriber` + `policy-map type control subscriber`), що підтримує паралельний запуск 802.1X/MAB, шаблонне розгортання та гнучку обробку збою/AAA-down.'
+        },
+        {
+          term: 'Monitor Mode проти Low-Impact Mode проти Closed Mode',
+          detail: 'Поетапне впровадження NAC: Monitor Mode (`authentication open` + дозвільна політика) збирає телеметрію без блокування; Low-Impact Mode додає pre-auth ACL (лише DHCP/DNS/AD) до повної авторизації; Closed Mode блокує весь трафік крім EAPOL до успішної автентифікації.'
+        },
+        {
+          term: 'EAP-TLS',
+          detail: 'Взаємна сертифікатна автентифікація всередині TLS 1.2/1.3. І ISE, і пристрій перевіряють сертифікати X.509 — повний захист від фішингу облікових даних і перебору MSCHAPv2.'
+        },
+        {
+          term: 'TEAP (Tunnel EAP — RFC 7170)',
+          detail: 'Сучасний рекомендований Cisco тунельований EAP на заміну застарілого EAP-FAST та PEAP-MSCHAPv2 (який ламається під Windows Credential Guard). Підтримує EAP Chaining: перевірку І сертифіката машини, І облікових даних/сертифіката користувача в єдиному тунелі TLS.'
+        },
+        {
+          term: 'Critical Auth (AAA-Down)',
+          detail: 'Аварійна подія IBNS 2.0 (`aaa-available` / `authentication-failure` при недоступності серверів ISE), яка переводить пристрої в Critical Data/Voice VLAN, щоб збій WAN/ISE не паралізував філію.'
+        }
+      ],
+      architectureDetails: [
+        'Паралельний проти послідовного IBNS 2.0: запис `10 authenticate using dot1x priority 10` та `20 authenticate using mab priority 20` в одному блоці `event session-started` запускає ОБИДВА методи одночасно — усуваючи 90-секундне очікування таймауту EAPOL перед переходом принтерів/камер на MAB!',
+        'У середовищах Windows 11 з увімкненим Credential Guard застарілий PEAP-MSCHAPv2 не працює, оскільки Windows блокує передачу NTLM-хешів через MSCHAPv2. Перехід на EAP-TLS або TEAP (зовнішній TLS + внутрішній EAP-TLS для машини та користувача) є обов’язковим стандартом 2026–2027 років.',
+        'ISE 3.4 додає підтримку TLS 1.3 для TEAP, розширені шифри FIPS, автоматизацію REST API та Zero-Touch патчування.',
+        'Завжди налаштовуйте `ip radius source-interface Loopback0`, `radius-server dead-criteria time 5 tries 3` та `automate-tester` для детермінованого виявлення відмови PSN і перемикання.'
+      ],
+      cliTitles: [
+        'Політика паралельного 802.1X + MAB на Catalyst 9300 в IBNS 2.0 (C3PL)',
+        'Верифікація сесій IBNS 2.0 на IOS-XE'
+      ],
+      troubleshooting: [
+        {
+          symptom: 'Пристрої MAB (принтери/IP-телефони) чекають 60–90 секунд на доступ при підключенні до порту',
+          causes: [
+            'Політика IBNS 2.0 запускає спочатку 802.1X послідовно (`dot1x` лише в `session-started`) і чекає 3x `tx-period` (по 30 с) перед переходом до MAB.'
+          ],
+          resolution: [
+            'Запускайте `dot1x` (`priority 10`) та `mab` (`priority 20`) паралельно в `event session-started`, щоб MAB спрацьовував за <1 секунду, поки 802.1X очікує EAPOL-Start.'
+          ]
+        },
+        {
+          symptom: 'Ноутбуки Windows 11 масово не проходять 802.1X після оновлення політик безпеки ОС',
+          causes: [
+            'Увімкнено Windows Credential Guard, що блокує застарілу автентифікацію PEAP-MSCHAPv2.'
+          ],
+          resolution: [
+            'Переведіть клієнтів Windows та ISE Allowed Protocols на EAP-TLS або TEAP із внутрішнім методом EAP-TLS (через сертифікати ADCS / Intune SCEP/PKCS).'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому TEAP з EAP Chaining витісняє PEAP-MSCHAPv2 у корпоративних впровадженнях Cisco ISE 3.4?',
+          a: 'PEAP-MSCHAPv2 спирається на вразливі NTLM-хеші й повністю ламається при активному Windows Credential Guard. TEAP (RFC 7170) будує захищений тунель TLS (аж до TLS 1.3 в ISE 3.4) та виконує EAP Chaining — перевіряючи І корпоративний сертифікат пристрою, І ідентичність користувача в одній сесії, даючи точні політики ISE на кшталт "Domain Computer + Domain User" проти "BYOD".',
+          difficulty: 'Principal'
+        },
+        {
+          q: 'Як розгорнути Cisco ISE у корпоративному кампусі без блокування легітимних пристроїв у перший день?',
+          a: 'Використовуйте триетапне розгортання: (1) Monitor Mode (`no access-session closed`, дозвільне правило в ISE) для інвентаризації всіх пристроїв і виправлення сертифікатів; (2) Low-Impact Mode (відкритий доступ із обмежувальним pre-auth ACL лише для DHCP/DNS/AD/ISE та видачею dACL після авторизації); (3) Closed Mode (`access-session closed`) лише після >99% прозорості та перевіреного Critical Auth VLAN.',
+          difficulty: 'Senior'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Переведення порту зі старого IBNS 1.0 на IBNS 2.0 C3PL із Critical Auth',
+        objectives: [
+          'Налаштувати паралельні 802.1X + MAB в IBNS 2.0, протестувати Monitor проти Closed Mode та зімітувати відмову ISE PSN для активації Critical VLAN.'
+        ],
+        steps: [
+          'Налаштуйте сервер `RADIUS` з `automate-tester` та `aaa server radius dynamic-author` (CoA).',
+          'Створіть `policy-map type control subscriber` із паралельними `dot1x`/`mab` та класом `AAA_DOWN`, що активує `CRITICAL_DATA_VLAN`.',
+          'Заблокуйте UDP 1812 до ISE та підключіть клієнта; перевірте в `show access-session details`, що порт потрапив у VLAN 900.'
+        ]
+      }
+    },
+    'ise-profiling-dacls-sgt-coa': {
+      title: 'Профілювання пристроїв, політики авторизації, dACLs, TrustSec SGTs та CoA',
+      overview: 'Автентифікація лише доводить, хто або що підключилося; Авторизація визначає, куди їм дозволено звертатися. Cisco ISE 3.4 поєднує мультизондове профілювання пристроїв (Endpoint Profiling), динамічні Downloadable ACLs (dACLs), мітки TrustSec Security Group Tags (SGTs) та Change of Authorization (CoA) для динамічної адаптації доступу протягом сесії.',
+      keyConcepts: [
+        {
+          term: 'Зонди профілювання (Profiling Probes)',
+          detail: 'ISE класифікує пристрої без супліканта (камери, СКУД, медичне IoT) за допомогою RADIUS accounting, DHCP Option 55/60 (`ip helper-address` на PSN), CDP/LLDP через SNMP/RADIUS, HTTP User-Agent, DNS та pxGrid.'
+        },
+        {
+          term: 'Downloadable ACL (dACL)',
+          detail: 'Персональний IPv4/IPv6 ACL для кожного користувача чи пристрою, що завантажується динамічно з ISE під час RADIUS Access-Accept (`Cisco-AVPair = ip:inacl#1=...`) і застосовується в апаратному TCAM комутатора доступу.'
+        },
+        {
+          term: 'TrustSec SGT та SGACL',
+          detail: 'Замінює громіздкі IP-ACL на 16-бітний Security Group Tag (наприклад, SGT 10 = Employees, SGT 20 = Cameras, SGT 30 = DC-Apps), що переноситься вбудовано через CMD (Cisco MetaData) або VXLAN-GPO чи через SXP. Політика застосовується на виході через матрицю SGACL.'
+        },
+        {
+          term: 'CoA (Change of Authorization — RFC 5176)',
+          detail: 'Динамічне повідомлення на UDP-порт 1700 від ISE PSN до комутатора для зміни політики активної сесії: `CoA-Reauthenticate` (зміна VLAN/dACL), `CoA-Port-Bounce` (примусове оновлення DHCP при зміні VLAN!) або `CoA-Terminate` (карантин).'
+        },
+        {
+          term: 'IP Device Tracking (SISF)',
+          detail: 'Сучасна `device-tracking policy` (Switch Integrated Security Features) відстежує ARP/ND/DHCP, щоб комутатор знав IP-адресу клієнта для застосування dACL та RADIUS accounting.'
+        }
+      ],
+      architectureDetails: [
+        'dACL проти Named ACL проти SGT: dACL зручно керувати централізовано в ISE, але кожен унікальний dACL витрачає записи TCAM на комутаторі. Named ACL зберігаються локально (економія TCAM, швидша автентифікація). TrustSec SGT масштабуються найкраще, оскільки політика не залежить від IP-адрес.',
+        'Чому важливий CoA Port-Bounce: коли пристрій спершу потрапляє як `Unknown` MAB (карантинний VLAN 99), а через 5 секунд профільується через DHCP Option 55 як `Axis-Camera` (VLAN 200), звичайний `CoA-Reauth` переводить порт у VLAN 200 — але камера не оновить IP до закінчення оренди DHCP! `CoA-Port-Bounce` короткочасно рве лінк на ~1 с, змушуючи пристрій негайно отримати новий IP.',
+        'Застереження щодо застарілого `ip device tracking`: на Catalyst 9000 IOS-XE завжди застосовуйте сучасну `device-tracking policy` на портах/VLAN із `tracking enable` і `security-level glean` (уникаючи старих глобальних проб IPDT, що спричиняли помилкові конфлікти IP у Windows!).'
+      ],
+      cliTitles: [
+        'SISF Device-Tracking, TrustSec та верифікація CoA на Catalyst 9000'
+      ],
+      troubleshooting: [
+        {
+          symptom: 'Пристрій збігся з правилом Profiling в ISE і отримав новий VLAN через CoA, але лишився зі старим IP без доступу',
+          causes: [
+            'Профіль авторизації ISE надіслав `CoA-Reauthenticate` замість `CoA-Port-Bounce`, тому ОС пристрою не зафіксувала падіння лінку і не запросила новий DHCP.'
+          ],
+          resolution: [
+            'Налаштуйте тип CoA профілювання в ISE (`Administration > System > Settings > Profiling > CoA Type`) на `Port Bounce` при дротовій зміні VLAN, або залишайте клієнта в одному VLAN, обмежуючи доступ через dACL/SGT.'
+          ]
+        },
+        {
+          symptom: 'ISE надсилає `CoA-Reauth`, але комутатор Catalyst відхиляє його (`NAK`) або ігнорує',
+          causes: [
+            'Відсутній `aaa server radius dynamic-author` із вірним IP/ключем PSN, або асиметрична маршрутизація на інший інтерфейс замість `ip radius source-interface`.'
+          ],
+          resolution: [
+            'Перевірте лічильники NAK чи дропів через `show aaa dynamic-author statistics`.',
+            'Звірте IP PSN і спільний ключ у `aaa server radius dynamic-author` із записом NAD в ISE та переконайтеся, що UDP 1700 дозволений на міжмережевих екранах.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому TrustSec SGT масштабуються значно краще за Downloadable ACL (dACL) у великих корпоративних мережах?',
+          a: 'dACL прив’язані до IP-адрес і застосовуються на вході кожного порту; підтримка тисяч IP-правил на комутаторах і фаєрволах вичерпує TCAM і ламається при зміні підмереж. TrustSec призначає рольовий 16-бітний SGT на вході та застосовує компактні `source-SGT -> destination-SGT` SGACL апаратно (або через SXP/VXLAN-GPO) незалежно від IP-адресації.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Динамічне завантаження dACL та перевірка CoA Port-Bounce',
+        objectives: [
+          'Перевірити завантаження dACL у TCAM комутатора Catalyst та лічильники UDP 1700 CoA.'
+        ],
+        steps: [
+          'Прив’яжіть `DT_ACCESS_POLICY` на порт доступу та автентифікуйте хост із профілем ISE, що містить dACL (`PERMIT-WEB-ONLY`).',
+          'Перевірте `show access-session interface ... details` та `show ip access-lists dynamic`, щоб побачити прив’язаний `xACSACLx-IP-...` dACL.',
+          'Ініціюйте CoA з ISE Live Logs і перевірте `show aaa dynamic-author statistics`.'
+        ]
+      }
+    },
+    'ise-tacacs-rbac-clearpass': {
+      title: 'Адміністрування пристроїв TACACS+, RBAC та порівняння Cisco ISE і Aruba ClearPass',
+      overview: 'Захист CLI/API доступу до мережевої інфраструктури вимагає централізованого TACACS+ із гранульованою авторизацією команд та аудитом — а не спільних локальних паролів `enable`. Крім того, старші мережеві інженери часто проєктують або мігрують між Cisco ISE та HPE Aruba ClearPass, що вимагає точного знання їхніх технічних відмінностей.',
+      keyConcepts: [
+        {
+          term: 'TACACS+ (TCP 49) проти RADIUS (UDP 1812/1813)',
+          detail: 'TACACS+ шифрує УВЕСЬ корисний вміст пакета і розділяє автентифікацію, авторизацію (кожної команди!) та облік — стандарт для Device Administration. RADIUS шифрує лише атрибут пароля та об’єднує AuthN+AuthZ — стандарт для Network Access.'
+        },
+        {
+          term: 'Shell Profile та Command Sets',
+          detail: 'У робочому центрі Device Admin в ISE Shell Profile задає рівень привілеїв (`priv-lvl=15` або для NX-OS `shell:roles="network-admin"`), а Command Sets дозволяють/забороняють конкретні CLI-команди за regex (наприклад, дозволити `show`, заборонити `configure terminal`).'
+        },
+        {
+          term: 'Безпечний резерв AAA (`if-authenticated` / `local`)',
+          detail: 'Завжди додавайте `local` останнім методом резерву в списках AAA (і аварійний доступ на `line console 0`), щоб збій ISE/TACACS не заблокував доступ інженерам під час інциденту.'
+        }
+      ],
+      architectureDetails: [
+        'Персони ISE 3.4: PAN (Policy Administration Node — Active/Standby БД конфігурацій), MnT (Monitoring & Troubleshooting — логи/інтерфейс CoA), PSN (Policy Service Node — обробка RADIUS/TACACS+/Profiling) та pxGrid (обмін контекстом із фаєрволами/SIEM).',
+        'Зважайте на `aaa authorization config-commands`: без цієї команди на IOS-XE `aaa authorization commands 15` перевіряє лише команди режиму Exec (наприклад, `configure terminal`) і пропускає підкоманди всередині `interface` чи `router bgp`!',
+        'Завжди прив’язуйте `ip tacacs source-interface Loopback0` та налаштовуйте `single-connection` у сучасному IOS-XE 17.x + ISE 3.4, щоб повторно використовувати постійний сокет TCP 49 для всієї сесії замість відкриття нового TCP на кожну команду.'
+      ],
+      cliTitles: [
+        'IOS-XE 17.15 TACACS+ Device Admin із покроковою авторизацією команд і локальним резервом'
+      ],
+      comparisonTable: {
+        title: 'Cisco ISE 3.4 проти HPE Aruba ClearPass 6.12 (порівняння корпоративних NAC)',
+        headers: ['Критерій', 'Cisco ISE 3.4', 'HPE Aruba ClearPass (CPPM 6.12)'],
+        rows: [
+          ['Архітектура кластера', 'Окремі персони: PAN (2), MnT (2), PSN (до 50), pxGrid', 'Publisher + Subscribers (однорідні вузли політик + Insight)'],
+          ['Модель ліцензування', 'Строкові Essentials / Advantage / Premier (за кількістю точок) + аддон Device Admin', 'Access (безстрокова/підписна за точками) + OnGuard/Onboard/TACACS+ включені в Access'],
+          ['Мультивендорна підтримка', 'Сильна стандартна підтримка RADIUS; найглибші функції (dACL/TrustSec/IBNS 2.0) під Cisco', 'Вендор-незалежний за задумом; багаті нативні словники/CoA/DUR для Cisco, Aruba, Juniper, Arista'],
+          ['EAP Chaining / TEAP', 'Нативний TEAP (RFC 7170) з TLS 1.3 (3.4) та AnyConnect/Cisco Secure Client', 'Нативний TEAP (6.11+) + агент ClearPass OnGuard (постійний або разовий)'],
+          ['Мікросегментація', 'Глибокі TrustSec SGT, матриці SGACL, нативна інтеграція SD-Access / Catalyst Center', 'Downloadable User Roles (DUR) для AOS-CX/AOS-10, динамічні VLAN/ACL, контекст фаєрволам'],
+          ['Device Admin (TACACS+)', 'Вбудований Work Center (вимагає ліцензію Device Admin); гранульовані Shell/Command sets', 'Вбудований сервіс TACACS+ (входить без окремої ліцензії Device Admin у сучасних рівнях)'],
+          ['Автоматизація та обмін даними', 'pxGrid 2.0, OpenAPI REST API, Ansible `cisco.ise`, хмарне розгортання AWS/Azure/OCI', 'REST API, Extension Store (Slack/ServiceNow/CrowdStrike), ClearPass Policy Manager API'],
+          ['Найкращий сценарій', 'Середовища Cisco Catalyst/Nexus/SD-Access/Firepower, де потрібен наскрізний SGT', 'Гетерогенні мультивендорні кампуси (Aruba + Cisco + Juniper) із фокусом на швидкий старт']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Адміністратори не можуть увійти через VTY SSH з помилкою "Authorization failed", хоча пароль прийнято',
+          causes: [
+            'Автентифікація TACACS+ в ISE пройшла успішно, але етап `Authorization` впав через відсутність відповідного Shell Profile (`priv-lvl=15`), або пропущено `if-authenticated` під час недоступності TACACS.'
+          ],
+          resolution: [
+            'Перегляньте ISE Device Admin Live Logs щодо правила авторизації та переконайтеся, що в Shell Profile активовано `Default Privilege = 15`.',
+            'Підключіться через Console (`CONSOLE_AUTH` використовує `local` першим), якщо всі сервери TACACS недоступні.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому мережеві інженери використовують TACACS+ замість RADIUS для керування CLI маршрутизаторів і комутаторів?',
+          a: 'RADIUS шифрує лише атрибут пароля і поєднує автентифікацію з авторизацією — він не може авторизувати окремі CLI-команди (`show` проти `conf t` проти `reload`). TACACS+ працює поверх надійного TCP 49, шифрує весь пакет і розділяє AuthN, AuthZ та Acct, дозволяючи ISE/ClearPass контролювати та логувати кожну окрему команду.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Коли ви порекомендуєте Aruba ClearPass замість Cisco ISE (або навпаки) у новому проєкті?',
+          a: 'Рекомендуйте Cisco ISE, коли інфраструктура переважно побудована на Cisco (Catalyst 9000, SD-Access, Firepower/Secure Firewall) і потрібна мікросегментація TrustSec SGT, інтеграція pxGrid та оркестрація Catalyst Center. Рекомендуйте Aruba ClearPass у мультивендорних мережах, де простота універсальних шаблонів CoA/DUR та включений у базову ліцензію TACACS+ знижують вартість експлуатації.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Впровадження багаторівневого RBAC (NetOps Read-Only проти Admin) через TACACS+',
+        objectives: [
+          'Налаштувати покрокову авторизацію команд TACACS+ на IOS-XE та перевірити обмеження лише `show` проти повного `conf t`.'
+        ],
+        steps: [
+          'Налаштуйте `TACACS_GRP` із `single-connection`, `aaa authorization config-commands` та захистом `CONSOLE_AUTH local`.',
+          'У Device Admin в ISE створіть два Command Sets (`READ_ONLY_CMDS` лише для `show`; `FULL_ADMIN_CMDS` з дозволом усього, окрім непідтвердженого `reload`).',
+          'Підключіться по SSH під кожним користувачем і переконайтеся, що `READ_ONLY` отримує `% Command authorization failed.` на `configure terminal`, а ISE Live Logs фіксують кожну команду.'
+        ]
+      }
+    },
+    'netconf-restconf-gnmi-mdt': {
+      title: 'YANG-моделі NETCONF/RESTCONF та потокова телеметрія gRPC/gNMI (MDT)',
+      overview: 'Застаріле опитування SNMPv3 перевантажує CPU комутаторів і пропускає мілісекундні сплески втрат між 5-хвилинними інтервалами. IOS-XE 17.15 нативно надає структуровані YANG-моделі OpenConfig, IETF і Cisco-IOS-XE через NETCONF/RESTCONF для транзакційної автоматизації конфігурацій та транслює стан у реальному часі через gRPC/gNMI Model-Driven Telemetry (MDT).',
+      keyConcepts: [
+        {
+          term: 'Моделі даних YANG (Native проти OpenConfig проти IETF)',
+          detail: 'Мова схем (RFC 7950), що описує конфігураційні (`rw`) та операційні (`ro`) дерева. `Cisco-IOS-XE-native` відображає функції IOS-XE 1:1; `openconfig-*` забезпечує вендор-незалежні моделі між Cisco/Arista/Juniper.'
+        },
+        {
+          term: 'NETCONF (RFC 6241 — TCP 830)',
+          detail: 'Протокол RPC поверх XML/SSH зі сховищами running/candidate, явним блокуванням (`lock`), перевіркою (`validate`), атомарним `commit` та автоматичним відкатом `confirmed-commit` — ідеальний для безвідмовних пайплайнів конфігурації.'
+        },
+        {
+          term: 'RESTCONF (RFC 8040 — HTTPS 443)',
+          detail: 'RESTful інтерфейс без збереження стану (HTTP/JSON), що відображає шляхи YANG у URL (`/restconf/data/...`). Зручний для Python `requests` або curl-скриптів, хоча не має мультивузлових транзакцій candidate-commit.'
+        },
+        {
+          term: 'Model-Driven Telemetry (MDT) — Dial-Out проти Dial-In',
+          detail: 'Dial-Out (`telemetry ietf subscription`): комутатор сам пушить дані YANG по gRPC/TCP (`kvGPB`/`GPB`) до колекторів Telegraf/TIG. Dial-In (gNMI TCP 9339/57400): колектор підключається до комутатора і викликає `Get`, `Set` або `Subscribe` (`sample` або подієвий `on-change`).'
+        }
+      ],
+      architectureDetails: [
+        'Завжди поєднуйте `telemetry ietf subscription` із потоками `on-change` для критичних змін стану (падіння BGP-сусіда, зміна oper-status інтерфейсу, відключення учасника стеку) та `periodic` (наприклад, 10–30 с `cadence`) для лічильників трафіку й CPU/пам’яті.',
+        'На Catalyst 9000 під IOS-XE 17.15 увімкнення `gnxi` + `gnxi secure-init` запускає сервер gNMI/gNOI на захищеному TLS-порту 9339 (у продакшні потрібен Trustpoint/PKI сертифікат).',
+        'Уникайте опитування величезних піддерев на кшталт `Cisco-IOS-XE-interfaces-oper` щосекунди на 48+ портах без фільтрації — використовуйте вузькі XPath-фільтри (наприклад, `/interfaces-ios-xe-oper:interfaces/interface/statistics`), щоб тримати навантаження `pubd`/`confd` нижче 2% CPU.'
+      ],
+      cliTitles: [
+        'Налаштування NETCONF, RESTCONF, gNMI та MDT Dial-Out в IOS-XE 17.15'
+      ],
+      comparisonTable: {
+        title: 'Порівняння протоколів керування мережею та телеметрії',
+        headers: ['Протокол', 'Транспорт і кодування', 'Сховище / Відкат', 'Основний сценарій застосування'],
+        rows: [
+          ['SNMPv3', 'UDP 161/162 · ASN.1 BER MIB', 'Немає (stateless set/get)', 'Застарілий поллінг; повільний у масштабі, слабка конфігурація'],
+          ['NETCONF', 'SSH TCP 830 · XML (YANG)', 'Candidate / Running / Confirmed-Commit', 'Промислова автоматизація IaC (Ansible, Nornir, Terraform)'],
+          ['RESTCONF', 'HTTPS TCP 443 · JSON/XML (YANG)', 'Лише Running (stateless HTTP)', 'Легкі API-скрипти, CI/CD перевірки стану, Webhooks'],
+          ['gNMI / MDT', 'HTTP/2 gRPC · Protobuf (GPB) / JSON', 'gNMI Set/Get/Subscribe', 'Субсекундна потокова спостережуваність (`on-change` + periodic)']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Підписка MDT залишається у стані `Invalid` або `Disconnected` у `show telemetry ietf subscription all`',
+          causes: [
+            'Невірний синтаксис XPath (має точно відповідати префіксу/простору імен модуля YANG для даного релізу IOS-XE 17.15).',
+            'Режим `on-change` замовлено для лічильника, що підтримує лише періодичну вибірку (`periodic`).'
+          ],
+          resolution: [
+            'Перевірте точний XPath за схемою YANG пристрою (`netconf-yang` або `yang-suite`) і перегляньте поле `Notes` у `show telemetry ietf subscription <id> detail`.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому gNMI / Model-Driven Telemetry усуває сліпі зони мікросплесків порівняно з опитуванням SNMPv3?',
+          a: 'SNMP опитує плоскі таблиці OID кожні 300 секунд, навантажуючи CPU та усереднюючи 50-мілісекундні скидання черг або миттєві флапи BGP. MDT транслює структуровані метрики YANG з інтервалом 1–10 секунд і використовує подієві сповіщення `on-change` поверх HTTP/2 gRPC, даючи миттєву точність алертів при мінімальному навантаженні на площину керування.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Потокова передача інтерфейсів та стану BGP через gRPC/gNMI',
+        objectives: [
+          'Увімкнути `netconf-yang`, `restconf`, `gnxi` і налаштувати підписку `yang-push` на локальний колектор Telegraf/gnmic.'
+        ],
+        steps: [
+          'Увімкніть `netconf-yang` і `restconf`; виконайте RESTCONF GET на `/restconf/data/Cisco-IOS-XE-native:native/hostname` через curl.',
+          'Налаштуйте підписку MDT 101 (`periodic 1000` для статистики інтерфейсів) і 102 (`on-change` для стану BGP-сусідів).',
+          'Вимкніть BGP-сусіда й зафіксуйте миттєвий `on-change` gRPC-пакет у `show telemetry internal connection` та логах колектора.'
+        ]
+      }
+    },
+    'catalyst-center-epc-packet-trace': {
+      title: 'Catalyst Center Assurance, Embedded Packet Capture (EPC) та IOS-XE Packet-Trace',
+      overview: 'Старший інженер не може чекати, доки хтось поїде у віддалену філію з ноутбуком Wireshark і SPAN-відгалужувачем. Поєднання Catalyst Center Assurance/SWIM із вбудованим на пристрої IOS-XE Embedded Packet Capture (EPC) та діагностикою площини даних Packet-Trace/FED дозволяє локалізувати втрату пакетів безпосередньо всередині ASIC комутатора чи маршрутизатора.',
+      keyConcepts: [
+        {
+          term: 'Catalyst Center Assurance та AI Analytics',
+          detail: 'Збирає Streaming Telemetry, NetFlow, Syslog і дані ISE pxGrid для розрахунку Client/Network Health Scores, Intelligent Capture (iCAP) для бездротових кадрів та автоматизованого Root Cause Analysis збоїв DHCP/DNS/RADIUS.'
+        },
+        {
+          term: 'SWIM (Software Image Management)',
+          detail: 'Механізм життєвого циклу ПЗ у Catalyst Center для позначення Golden Image, попередніх перевірок, розповсюдження та активації ISSU/xFSU на сотнях комутаторів і WLC.'
+        },
+        {
+          term: 'Embedded Packet Capture (EPC)',
+          detail: 'Вбудоване захоплення пакетів у форматі Wireshark (`monitor capture`) в IOS-XE на Catalyst 9000 та Catalyst 8000 — захоплює як транзитну площину даних, так і площину керування CPU безпосередньо в RAM-буфер або `.pcap` на `flash:`.'
+        },
+        {
+          term: 'Packet-Trace (QFP) проти діагностики FED Punt',
+          detail: 'На Catalyst 8000/ASR1000 (шлях даних QFP) `debug platform packet-trace` показує точну функцію (NAT, ACL, IPsec, ZBFW), що відкинула пакет. На Catalyst 9000 (UADP ASIC / FED) `show platform software fed switch active punt cause` показує, чому пакети піднімаються на CPU або дропаються.'
+        }
+      ],
+      architectureDetails: [
+        'Найкраща практика EPC на Catalyst 9000: ЗАВЖДИ прив’язуйте вузький `access-list` (або `match ipv4 ...`) і обмежуйте `buffer size` (наприклад, 10–50 МБ) + `limit duration 60`, щоб захоплення на навантажених лінках 10G/25G не вичерпало DRAM комутатора і не перевантажило шлях punt до CPU!',
+        'Control-Plane EPC: заміна інтерфейсу на `control-plane` захоплює пакети, що надходять на CPU комутатора (STP BPDU, LACP, OSPF, ARP, RADIUS) — безцінно, коли фізичні порти виглядають чистими, але падають протоколи керування.',
+        'Апаратні лічильники дропів UADP на Catalyst 9000: коли EPC бачить вхід пакета, але він не виходить назовні, перевірте `show platform hardware fed switch active qos queue stats` (переповнення черг) та `show platform software fed switch active drop` / `punt cause summary`.'
+      ],
+      cliTitles: [
+        'IOS-XE 17.15 Embedded Packet Capture (EPC) та C8000 Packet-Trace'
+      ],
+      troubleshooting: [
+        {
+          symptom: 'Навантаження CPU комутатора підскакує до 95% (`FED Punject` / `IOSd`) під час звичайного трафіку',
+          causes: [
+            'Петлі маршрутизації з вичерпанням TTL=1, шторми невідомого мультикасту/ARP gleaning або неправильно налаштований EPC без ACL-фільтра, що підіймає гігабіти транзитного трафіку на CPU.'
+          ],
+          resolution: [
+            'Негайно перевірте `show platform software fed switch active punt cause summary` і відсортуйте за приростом лічильника, щоб знайти причину punt (наприклад, `RP<->Q` ARP, L2 control, TTL expired).',
+            'Застосуйте Control Plane Policing (`CoPP` / `system cpp`) або усуньте першопричину петлі/glean-шторму.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Чому при діагностиці тихої втрати пакетів на маршрутизаторі Catalyst 8300 SD-WAN команда `debug platform packet-trace` перевершує стандартний `debug ip packet`?',
+          a: '`debug ip packet` бачить лише пакети, підняті на CPU IOSd, і може покласти продакшн-маршрутизатор під навантаженням; основний транзитний трафік іде через площину даних QFP. `debug platform packet-trace` разом із `debug platform condition` безпечно працює безпосередньо в QFP лише для заданого 5-tuple, показуючи кожну пройдену функцію FIA (NAT, SD-WAN IPsec, ACL, ZBFW) і точний код причини дропу.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Лабораторна робота: Захоплення та експорт живого .pcap через IOS-XE EPC і трасування QFP',
+        objectives: [
+          'Захопити відфільтрований двосторонній трафік на Catalyst 9000 без зовнішнього ноутбука та перевірити лічильники дропів QFP/FED.'
+        ],
+        steps: [
+          'Створіть `CAP_FILTER` для конкретної пари тестових хостів і налаштуйте `monitor capture MY_CAP` із буфером 10 МБ та лімітом 30 с.',
+          'Запустіть захоплення, згенеруйте HTTP/ICMP-трафік, зупиніть захоплення та експортуйте `flash:issue_cap.pcap` через SCP/TFTP у Wireshark.',
+          'Виконайте `no monitor capture MY_CAP` для чистого видалення точки захоплення.'
+        ]
+      }
+    }
+  }
+};

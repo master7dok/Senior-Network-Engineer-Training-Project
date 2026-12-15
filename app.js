@@ -1,0 +1,2464 @@
+/* ==========================================================================
+   SENIOR NETWORK ENGINEER HUB (2026–2027) — APPLICATION CONTROLLER
+   100% Offline Static SPA (file:// compatible, zero fetch() calls)
+   Multilingual Overlay Engine (EN / UK / PL)
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  // --------------------------------------------------------------------------
+  // 1. CONSTANTS & STORAGE KEYS
+  // --------------------------------------------------------------------------
+  const STORAGE_KEYS = {
+    theme: 'sne_hub_theme',
+    lang: 'sne_hub_lang',
+    completed: 'sne_hub_completed',
+    bookmarks: 'sne_hub_bookmarks',
+    drill: 'sne_hub_drill',
+    lastTopic: 'sne_hub_last_topic',
+    sidebarOpen: 'sne_hub_sidebar_open'
+  };
+
+  const SUPPORTED_LANGS = ['en', 'uk', 'pl'];
+
+  const VENDOR_ORDER = [
+    'core-engineering',
+    'cisco',
+    'aruba',
+    'palo-alto',
+    'fortinet',
+    'juniper',
+    'arista',
+    'extreme'
+  ];
+
+  // --------------------------------------------------------------------------
+  // 2. APPLICATION STATE
+  // --------------------------------------------------------------------------
+  const initialLang = loadString(STORAGE_KEYS.lang, 'en');
+
+  const state = {
+    vendors: [],
+    vendorMap: new Map(),
+    topicEntries: [], // Flat list of { key, vendor, category, subcategory, topic, route, searchFields, indexInVendor }
+    topicByKey: new Map(),
+    topicByIdFallback: new Map(),
+    qaPool: [],
+    roadmap: null,
+
+    theme: loadString(STORAGE_KEYS.theme, 'dark'), // 'dark' | 'light' | 'system'
+    lang: SUPPORTED_LANGS.includes(initialLang) ? initialLang : 'en',
+    completed: new Set(loadJson(STORAGE_KEYS.completed, [])),
+    bookmarks: new Set(loadJson(STORAGE_KEYS.bookmarks, [])),
+    drillStatus: loadJson(STORAGE_KEYS.drill, {}),
+    lastTopicRoute: loadString(STORAGE_KEYS.lastTopic, ''),
+    sidebarOpen: loadString(STORAGE_KEYS.sidebarOpen, 'true') !== 'false',
+
+    searchQuery: '',
+    activeFilter: 'all', // 'all' | 'vendors' | 'core' | 'bookmarked' | 'unstudied'
+    route: parseHash(window.location.hash),
+
+    drill: {
+      vendorId: 'all',
+      difficulty: 'all',
+      mode: 'smart', // 'smart' | 'all' | 'review'
+      queue: [],
+      index: 0,
+      revealed: false
+    }
+  };
+
+  // Cached DOM references
+  const dom = {
+    main: document.getElementById('main-content'),
+    sidebar: document.getElementById('topic-sidebar'),
+    sidebarToggle: document.getElementById('sidebar-toggle-btn'),
+    sidebarToggleLabel: document.getElementById('sidebar-toggle-label'),
+    breadcrumbList: document.getElementById('breadcrumb-list'),
+    searchInput: document.getElementById('global-search'),
+    searchSrLabel: document.getElementById('search-sr-label'),
+    clearSearchBtn: document.getElementById('clear-search-btn'),
+    filterGroup: document.getElementById('filter-group'),
+    resultCount: document.getElementById('result-count'),
+    progressBadgeText: document.getElementById('progress-badge-text'),
+    themeBtn: document.getElementById('theme-btn'),
+    themeIcon: document.getElementById('theme-icon'),
+    themeText: document.getElementById('theme-text'),
+    langSwitcher: document.getElementById('lang-switcher'),
+    navRoadmapBtn: document.getElementById('nav-roadmap-btn'),
+    navRoadmapLabel: document.getElementById('nav-roadmap-label'),
+    navDrillBtn: document.getElementById('nav-drill-btn'),
+    navDrillLabel: document.getElementById('nav-drill-label'),
+    headerTitle: document.getElementById('header-title'),
+    headerSubtitle: document.getElementById('header-subtitle'),
+    skipLink: document.getElementById('skip-link'),
+    footerPortal: document.getElementById('footer-portal'),
+    footerOffline: document.getElementById('footer-offline'),
+    footerStats: document.getElementById('footer-stats'),
+    toast: document.getElementById('toast')
+  };
+
+  let toastTimer = null;
+
+  // --------------------------------------------------------------------------
+  // 3. STORAGE & SECURITY HELPERS
+  // --------------------------------------------------------------------------
+  function loadString(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveString(key, val) {
+    try {
+      localStorage.setItem(key, String(val));
+    } catch (_) {
+      // Ignore storage quota / privacy mode errors
+    }
+  }
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed ?? fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveJson(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (_) {
+      // Ignore storage errors
+    }
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function escapeRegExp(str) {
+    return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function sanitizeUrl(url) {
+    if (!url || typeof url !== 'string') return '#';
+    const trimmed = url.trim();
+    if (trimmed.startsWith('#')) return trimmed;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.href;
+      }
+    } catch (_) {
+      // Invalid URL
+    }
+    return '#';
+  }
+
+  function sanitizeColor(color, fallback) {
+    if (typeof color === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(color.trim())) {
+      return color.trim();
+    }
+    return fallback || '#00aaff';
+  }
+
+  function makeTopicKey(vendorId, topicId) {
+    return `${vendorId}::${topicId}`;
+  }
+
+  function topicRoute(vendorId, categoryId, subcategoryId, topicId) {
+    const parts = [vendorId, categoryId, subcategoryId, topicId]
+      .filter(Boolean)
+      .map(p => encodeURIComponent(p));
+    return `#/vendor/${parts.join('/')}`;
+  }
+
+  function showToast(message) {
+    if (!dom.toast) return;
+    dom.toast.textContent = message;
+    dom.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      dom.toast.classList.remove('show');
+    }, 2200);
+  }
+
+  // --------------------------------------------------------------------------
+  // 4. I18N LOCALIZATION HELPERS (EN / UK / PL)
+  // --------------------------------------------------------------------------
+  function getI18nRoot() {
+    return window.LEARNING_I18N || { ui: {}, uk: { vendors: {}, roadmap: null }, pl: { vendors: {}, roadmap: null } };
+  }
+
+  function t(key, vars) {
+    const ui = getI18nRoot().ui || {};
+    const langPack = ui[state.lang] || {};
+    const enPack = ui.en || {};
+
+    let template = langPack[key];
+    if (template === undefined) template = enPack[key];
+    if (template === undefined) return key;
+
+    if (typeof template !== 'string') return template;
+    if (!vars) return template;
+
+    return template.replace(/\{(\w+)\}/g, (_, name) => (vars[name] !== undefined ? String(vars[name]) : ''));
+  }
+
+  function getOverlayForLang(langCode) {
+    if (!langCode || langCode === 'en') return null;
+    return getI18nRoot()[langCode] || null;
+  }
+
+  function getLocalizedVendor(vendor, langCode = state.lang) {
+    const ov = getOverlayForLang(langCode)?.vendors?.[vendor.id];
+    if (!ov) return vendor;
+    return {
+      ...vendor,
+      name: ov.name || vendor.name,
+      tagline: ov.tagline || vendor.tagline,
+      versionFocus: ov.versionFocus || vendor.versionFocus
+    };
+  }
+
+  function getLocalizedCategory(vendorId, cat, langCode = state.lang) {
+    const ov = getOverlayForLang(langCode)?.vendors?.[vendorId]?.categories?.[cat.id];
+    if (!ov) return cat;
+    return {
+      ...cat,
+      name: ov.name || cat.name,
+      summary: ov.summary || cat.summary
+    };
+  }
+
+  function getLocalizedSubcategory(vendorId, sub, langCode = state.lang) {
+    const ov = getOverlayForLang(langCode)?.vendors?.[vendorId]?.subcategories?.[sub.id];
+    if (!ov) return sub;
+    return {
+      ...sub,
+      name: ov.name || sub.name,
+      summary: ov.summary || sub.summary
+    };
+  }
+
+  function getLocalizedTopic(vendorId, topic, langCode = state.lang) {
+    const ov = getOverlayForLang(langCode)?.vendors?.[vendorId]?.topics?.[topic.id];
+    if (!ov) return topic;
+
+    const localizedConcepts = topic.keyConcepts.map((kc, idx) => {
+      const o = ov.keyConcepts?.[idx];
+      if (!o) return kc;
+      return { term: o.term || kc.term, detail: o.detail || kc.detail };
+    });
+
+    const localizedArch = topic.architectureDetails.map((item, idx) => {
+      const o = ov.architectureDetails?.[idx];
+      if (!o) return item;
+      if (typeof item === 'string') {
+        return typeof o === 'string' ? o : (o.detail || item);
+      }
+      if (typeof o === 'string') return { ...item, detail: o };
+      return { title: o.title || item.title, detail: o.detail || item.detail };
+    });
+
+    // CRITICAL: NEVER alter cliConfigs[].code — only localize title if cliTitles[idx] exists
+    const localizedCli = topic.cliConfigs.map((cfg, idx) => ({
+      ...cfg,
+      title: (Array.isArray(ov.cliTitles) && ov.cliTitles[idx]) ? ov.cliTitles[idx] : cfg.title
+    }));
+
+    let localizedTable = topic.comparisonTable;
+    if (topic.comparisonTable && ov.comparisonTable) {
+      localizedTable = {
+        title: ov.comparisonTable.title || topic.comparisonTable.title,
+        headers: Array.isArray(ov.comparisonTable.headers) && ov.comparisonTable.headers.length
+          ? ov.comparisonTable.headers
+          : topic.comparisonTable.headers,
+        rows: Array.isArray(ov.comparisonTable.rows) && ov.comparisonTable.rows.length
+          ? ov.comparisonTable.rows
+          : topic.comparisonTable.rows
+      };
+    }
+
+    const localizedTshoot = topic.troubleshooting.map((tr, idx) => {
+      const o = ov.troubleshooting?.[idx];
+      if (!o) return tr;
+      return {
+        symptom: o.symptom || tr.symptom,
+        causes: Array.isArray(o.causes) && o.causes.length ? o.causes : tr.causes,
+        resolution: Array.isArray(o.resolution) && o.resolution.length ? o.resolution : tr.resolution
+      };
+    });
+
+    const localizedQA = topic.interviewQA.map((qa, idx) => {
+      const o = ov.interviewQA?.[idx];
+      if (!o) return qa;
+      return {
+        ...qa,
+        q: o.q || qa.q,
+        a: o.a || qa.a
+      };
+    });
+
+    let localizedLab = topic.labExercise;
+    if (topic.labExercise && ov.labExercise) {
+      localizedLab = {
+        title: ov.labExercise.title || topic.labExercise.title,
+        objectives: Array.isArray(ov.labExercise.objectives) && ov.labExercise.objectives.length
+          ? ov.labExercise.objectives
+          : topic.labExercise.objectives,
+        steps: Array.isArray(ov.labExercise.steps) && ov.labExercise.steps.length
+          ? ov.labExercise.steps
+          : topic.labExercise.steps
+      };
+    }
+
+    return {
+      ...topic,
+      title: ov.title || topic.title,
+      overview: ov.overview || topic.overview,
+      keyConcepts: localizedConcepts,
+      architectureDetails: localizedArch,
+      cliConfigs: localizedCli,
+      comparisonTable: localizedTable,
+      troubleshooting: localizedTshoot,
+      interviewQA: localizedQA,
+      labExercise: localizedLab
+    };
+  }
+
+  function getLocalizedRoadmap() {
+    const base = state.roadmap;
+    if (!base) return null;
+    const ov = getOverlayForLang(state.lang)?.roadmap;
+    if (!ov) return base;
+
+    return {
+      ...base,
+      title: ov.title || base.title,
+      subtitle: ov.subtitle || base.subtitle,
+      phases: base.phases.map(phase => {
+        const pOv = ov.phases?.[phase.id] || {};
+        return {
+          ...phase,
+          name: pOv.name || phase.name,
+          goal: pOv.goal || phase.goal,
+          weeks: phase.weeks.map(wk => {
+            const wOv = ov.weeks?.[wk.week] || ov.weeks?.[String(wk.week)] || {};
+            const items = Array.isArray(wk.items) ? wk.items : [];
+            return {
+              ...wk,
+              title: wOv.title || wk.title,
+              focus: wOv.focus || wk.focus,
+              outcomes: Array.isArray(wOv.outcomes) && wOv.outcomes.length ? wOv.outcomes : wk.outcomes,
+              items: items.map((item, idx) => ({
+                ...item,
+                label: (Array.isArray(wOv.itemLabels) && wOv.itemLabels[idx]) ? wOv.itemLabels[idx] : item.label
+              }))
+            };
+          })
+        };
+      })
+    };
+  }
+
+  function applyLanguageChrome() {
+    document.documentElement.lang = state.lang;
+    document.title = t('pageTitle');
+
+    if (dom.skipLink) dom.skipLink.textContent = t('skipToMain');
+    if (dom.headerTitle) dom.headerTitle.textContent = t('headerTitle');
+    if (dom.headerSubtitle) dom.headerSubtitle.textContent = t('headerSubtitle');
+    if (dom.navRoadmapLabel) dom.navRoadmapLabel.textContent = t('navRoadmap');
+    if (dom.navDrillLabel) dom.navDrillLabel.textContent = t('navDrill');
+    if (dom.sidebarToggleLabel) dom.sidebarToggleLabel.textContent = t('sidebarMenu');
+
+    if (dom.searchInput) dom.searchInput.placeholder = t('searchPlaceholder');
+    if (dom.searchSrLabel) dom.searchSrLabel.textContent = t('searchPlaceholder');
+    if (dom.clearSearchBtn) dom.clearSearchBtn.setAttribute('aria-label', t('clearSearchLabel'));
+
+    const filterLabelMap = {
+      all: 'filterAll',
+      vendors: 'filterVendors',
+      core: 'filterCore',
+      bookmarked: 'filterBookmarked',
+      unstudied: 'filterUnstudied'
+    };
+    if (dom.filterGroup) {
+      dom.filterGroup.querySelectorAll('.filter-chip').forEach(chip => {
+        const fKey = filterLabelMap[chip.getAttribute('data-filter')];
+        if (fKey) chip.textContent = t(fKey);
+      });
+    }
+
+    if (dom.langSwitcher) {
+      dom.langSwitcher.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lang') === state.lang;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    if (dom.footerPortal) dom.footerPortal.textContent = t('footerPortal');
+    if (dom.footerOffline) dom.footerOffline.textContent = t('footerOffline');
+
+    updateThemeLabel();
+  }
+
+  function setLanguage(newLang) {
+    if (!SUPPORTED_LANGS.includes(newLang) || newLang === state.lang) return;
+    state.lang = newLang;
+    saveString(STORAGE_KEYS.lang, newLang);
+
+    // Rebuild localized QA pool while keeping current drill filters & position cleanly
+    const currentQaKey = state.drill.queue[state.drill.index]?.qaKey || null;
+    buildQAPool();
+    if (state.route.view === 'drill') {
+      buildDrillQueue(false);
+      if (currentQaKey) {
+        const idx = state.drill.queue.findIndex(q => q.qaKey === currentQaKey);
+        if (idx !== -1) state.drill.index = idx;
+      }
+    } else {
+      state.drill.queue = [];
+    }
+
+    applyLanguageChrome();
+    renderApp();
+    showToast(t('langToast'));
+  }
+
+  // --------------------------------------------------------------------------
+  // 5. DATA NORMALIZATION & INDEXING
+  // --------------------------------------------------------------------------
+  function normalizeCurriculumData() {
+    const hub = window.LEARNING_HUB || { vendors: [], roadmap: null };
+    const rawVendors = Array.isArray(hub.vendors) ? hub.vendors : [];
+
+    // Deduplicate vendors by id
+    const dedupMap = new Map();
+    for (const v of rawVendors) {
+      if (!v || !v.id) continue;
+      dedupMap.set(v.id, normalizeVendor(v));
+    }
+
+    const sorted = Array.from(dedupMap.values()).sort((a, b) => {
+      const ia = VENDOR_ORDER.indexOf(a.id);
+      const ib = VENDOR_ORDER.indexOf(b.id);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.name.localeCompare(b.name);
+    });
+
+    state.vendors = sorted;
+    state.vendorMap = new Map(sorted.map(v => [v.id, v]));
+    state.topicEntries = [];
+    state.topicByKey = new Map();
+    state.topicByIdFallback = new Map();
+
+    for (const vendor of sorted) {
+      let vendorTopicCount = 0;
+      for (const category of vendor.categories) {
+        let catTopicCount = 0;
+        for (const subcategory of category.subcategories) {
+          for (const topic of subcategory.topics) {
+            const key = makeTopicKey(vendor.id, topic.id);
+            const route = topicRoute(vendor.id, category.id, subcategory.id, topic.id);
+
+            // Precompute multilingual searchable fields (EN + UK + PL)
+            const searchFields = buildSearchFields(vendor, category, subcategory, topic);
+            const entry = {
+              key,
+              vendor,
+              category,
+              subcategory,
+              topic,
+              route,
+              searchFields,
+              indexInVendor: vendorTopicCount
+            };
+
+            state.topicEntries.push(entry);
+            state.topicByKey.set(key, entry);
+            if (!state.topicByIdFallback.has(topic.id)) {
+              state.topicByIdFallback.set(topic.id, entry);
+            }
+
+            vendorTopicCount++;
+            catTopicCount++;
+          }
+        }
+        category._topicCount = catTopicCount;
+      }
+      vendor._topicCount = vendorTopicCount;
+    }
+
+    state.roadmap = normalizeRoadmap(hub.roadmap);
+    buildQAPool();
+  }
+
+  function buildQAPool() {
+    state.qaPool = [];
+    for (const entry of state.topicEntries) {
+      const lVendor = getLocalizedVendor(entry.vendor);
+      const lCat = getLocalizedCategory(entry.vendor.id, entry.category);
+      const lSub = getLocalizedSubcategory(entry.vendor.id, entry.subcategory);
+      const lTopic = getLocalizedTopic(entry.vendor.id, entry.topic);
+
+      lTopic.interviewQA.forEach((qa, idx) => {
+        if (!qa || !qa.q) return;
+        state.qaPool.push({
+          qaKey: `${entry.key}::qa::${idx}`,
+          q: qa.q,
+          a: qa.a || '',
+          difficulty: qa.difficulty || lTopic.level || 'Senior',
+          vendor: lVendor,
+          category: lCat,
+          subcategory: lSub,
+          topic: lTopic,
+          route: entry.route
+        });
+      });
+    }
+  }
+
+  function normalizeVendor(v) {
+    const categories = Array.isArray(v.categories) ? v.categories : [];
+    return {
+      id: String(v.id),
+      name: String(v.name || v.id),
+      shortCode: String(v.shortCode || v.id.toUpperCase()),
+      icon: String(v.icon || '📘'),
+      accentColor: sanitizeColor(v.accentColor, '#00aaff'),
+      tagline: String(v.tagline || ''),
+      versionFocus: String(v.versionFocus || ''),
+      estimatedHours: Number(v.estimatedHours) || 0,
+      officialDocs: Array.isArray(v.officialDocs) ? v.officialDocs : [],
+      categories: categories.map(c => normalizeCategory(c))
+    };
+  }
+
+  function normalizeCategory(c) {
+    const subs = Array.isArray(c.subcategories) ? c.subcategories : [];
+    return {
+      id: String(c.id || slugify(c.name || 'category')),
+      name: String(c.name || 'Category'),
+      icon: String(c.icon || '📂'),
+      summary: String(c.summary || ''),
+      subcategories: subs.map(s => normalizeSubcategory(s)),
+      _topicCount: 0
+    };
+  }
+
+  function normalizeSubcategory(s) {
+    const topics = Array.isArray(s.topics) ? s.topics : [];
+    return {
+      id: String(s.id || slugify(s.name || 'subcategory')),
+      name: String(s.name || 'Subcategory'),
+      summary: String(s.summary || ''),
+      topics: topics.map(t => normalizeTopic(t))
+    };
+  }
+
+  function normalizeTopic(t) {
+    return {
+      id: String(t.id || slugify(t.title || 'topic')),
+      title: String(t.title || 'Untitled Topic'),
+      level: String(t.level || 'Senior'),
+      studyTime: String(t.studyTime || '1h'),
+      tags: Array.isArray(t.tags) ? t.tags.map(String) : [],
+      overview: String(t.overview || ''),
+      keyConcepts: Array.isArray(t.keyConcepts) ? t.keyConcepts : [],
+      architectureDetails: Array.isArray(t.architectureDetails) ? t.architectureDetails : [],
+      cliConfigs: Array.isArray(t.cliConfigs) ? t.cliConfigs : [],
+      comparisonTable: t.comparisonTable && Array.isArray(t.comparisonTable.rows) ? t.comparisonTable : null,
+      troubleshooting: Array.isArray(t.troubleshooting) ? t.troubleshooting : [],
+      interviewQA: Array.isArray(t.interviewQA) ? t.interviewQA : [],
+      labExercise: t.labExercise && typeof t.labExercise === 'object' ? t.labExercise : null,
+      references: Array.isArray(t.references) ? t.references : []
+    };
+  }
+
+  function normalizeRoadmap(raw) {
+    if (!raw || !Array.isArray(raw.phases)) return null;
+    return {
+      title: String(raw.title || '12-Week Senior Network Engineer Study Roadmap'),
+      subtitle: String(raw.subtitle || ''),
+      totalWeeks: Number(raw.totalWeeks) || 12,
+      weeklyHoursTarget: Number(raw.weeklyHoursTarget) || 12,
+      phases: raw.phases.map(p => ({
+        id: String(p.id || ''),
+        name: String(p.name || 'Phase'),
+        weeksRange: String(p.weeksRange || ''),
+        goal: String(p.goal || ''),
+        weeks: Array.isArray(p.weeks) ? p.weeks : []
+      }))
+    };
+  }
+
+  function slugify(str) {
+    return String(str).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
+  }
+
+  function buildSearchFields(vendor, category, subcategory, topic) {
+    // Collect fields across EN + UK + PL overlays so global search works in any language
+    const fields = [];
+    const langsToIndex = ['en', 'uk', 'pl'];
+
+    for (const langCode of langsToIndex) {
+      if (langCode !== 'en' && !getOverlayForLang(langCode)) continue;
+      const lv = getLocalizedVendor(vendor, langCode);
+      const lc = getLocalizedCategory(vendor.id, category, langCode);
+      const ls = getLocalizedSubcategory(vendor.id, subcategory, langCode);
+      const lt = getLocalizedTopic(vendor.id, topic, langCode);
+
+      fields.push({ fieldKey: 'title', lang: langCode, text: lt.title });
+      fields.push({ fieldKey: 'vendor', lang: langCode, text: `${lv.name} ${lv.shortCode} ${lc.name} ${ls.name}` });
+      if (langCode === 'en') {
+        fields.push({ fieldKey: 'tags', lang: langCode, text: lt.tags.join(', ') });
+      }
+      fields.push({ fieldKey: 'overview', lang: langCode, text: lt.overview });
+
+      if (lt.keyConcepts.length) {
+        fields.push({
+          fieldKey: 'concepts',
+          lang: langCode,
+          text: lt.keyConcepts.map(k => `${k.term || ''}: ${k.detail || ''}`).join(' | ')
+        });
+      }
+      if (lt.architectureDetails.length) {
+        fields.push({
+          fieldKey: 'arch',
+          lang: langCode,
+          text: lt.architectureDetails
+            .map(a => (typeof a === 'string' ? a : `${a.title || ''} ${a.detail || ''}`))
+            .join(' ')
+        });
+      }
+      if (lt.cliConfigs.length) {
+        fields.push({
+          fieldKey: 'cli',
+          lang: langCode,
+          text: lt.cliConfigs
+            .map(c => `${c.title || ''} ${langCode === 'en' ? `${c.platform || ''} ${c.code || ''}` : ''}`)
+            .join('\n')
+        });
+      }
+      if (lt.troubleshooting.length) {
+        fields.push({
+          fieldKey: 'tshoot',
+          lang: langCode,
+          text: lt.troubleshooting
+            .map(tr => `${tr.symptom || ''} ${(tr.causes || []).join(' ')} ${(tr.resolution || []).join(' ')}`)
+            .join(' ')
+        });
+      }
+      if (lt.interviewQA.length) {
+        fields.push({
+          fieldKey: 'qa',
+          lang: langCode,
+          text: lt.interviewQA.map(qa => `${qa.q || ''} ${qa.a || ''}`).join(' ')
+        });
+      }
+    }
+
+    return fields;
+  }
+
+  // --------------------------------------------------------------------------
+  // 6. THEME LOGIC (DARK / LIGHT / SYSTEM)
+  // --------------------------------------------------------------------------
+  const systemMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+  function getThemeMeta(mode) {
+    const map = {
+      dark: { icon: '🌙', text: t('themeDark') },
+      light: { icon: '☀️', text: t('themeLight') },
+      system: { icon: '💻', text: t('themeSystem') }
+    };
+    return map[mode] || map.dark;
+  }
+
+  function updateThemeLabel() {
+    const meta = getThemeMeta(state.theme);
+    dom.themeIcon.textContent = meta.icon;
+    dom.themeText.textContent = meta.text;
+    dom.themeBtn.title = t('themeTooltip', { mode: meta.text });
+  }
+
+  function applyTheme() {
+    const mode = state.theme;
+    const isLight = mode === 'light' || (mode === 'system' && systemMedia && systemMedia.matches);
+    document.body.classList.toggle('light-theme', isLight);
+    document.documentElement.style.colorScheme = isLight ? 'light' : 'dark';
+    updateThemeLabel();
+  }
+
+  function cycleTheme() {
+    const order = ['dark', 'light', 'system'];
+    const next = order[(order.indexOf(state.theme) + 1) % order.length];
+    state.theme = next;
+    saveString(STORAGE_KEYS.theme, next);
+    applyTheme();
+    showToast(t('themeToast', { mode: getThemeMeta(next).text }));
+  }
+
+  if (systemMedia && systemMedia.addEventListener) {
+    systemMedia.addEventListener('change', () => {
+      if (state.theme === 'system') applyTheme();
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 7. ROUTING
+  // --------------------------------------------------------------------------
+  function parseHash(hash) {
+    const clean = (hash || '').replace(/^#\/?/, '');
+    if (!clean || clean === 'home') {
+      return { view: 'home' };
+    }
+    const parts = clean.split('/').filter(Boolean).map(p => {
+      try {
+        return decodeURIComponent(p);
+      } catch (_) {
+        return p;
+      }
+    });
+
+    if (parts[0] === 'roadmap') return { view: 'roadmap' };
+    if (parts[0] === 'drill') return { view: 'drill' };
+    if (parts[0] === 'vendor' && parts[1]) {
+      return {
+        view: 'vendor',
+        vendorId: parts[1],
+        categoryId: parts[2] || null,
+        subcategoryId: parts[3] || null,
+        topicId: parts[4] || null
+      };
+    }
+    return { view: 'home' };
+  }
+
+  function navigate(hash) {
+    if (window.location.hash !== hash) {
+      window.location.hash = hash;
+    } else {
+      handleRouteChange();
+    }
+  }
+
+  function handleRouteChange() {
+    state.route = parseHash(window.location.hash);
+    renderApp();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  // --------------------------------------------------------------------------
+  // 8. PROGRESS & BOOKMARK MUTATIONS
+  // --------------------------------------------------------------------------
+  function toggleTopicCompleted(topicKey) {
+    if (state.completed.has(topicKey)) {
+      state.completed.delete(topicKey);
+      showToast(t('markedUnstudiedToast'));
+    } else {
+      state.completed.add(topicKey);
+      showToast(t('markedCompleteToast'));
+    }
+    saveJson(STORAGE_KEYS.completed, Array.from(state.completed));
+    updateGlobalStatsUI();
+  }
+
+  function toggleTopicBookmark(topicKey) {
+    if (state.bookmarks.has(topicKey)) {
+      state.bookmarks.delete(topicKey);
+      showToast(t('removedBookmarkToast'));
+    } else {
+      state.bookmarks.add(topicKey);
+      showToast(t('bookmarkedToast'));
+    }
+    saveJson(STORAGE_KEYS.bookmarks, Array.from(state.bookmarks));
+    updateGlobalStatsUI();
+  }
+
+  function getVendorProgress(vendor) {
+    let total = 0;
+    let done = 0;
+    for (const cat of vendor.categories) {
+      for (const sub of cat.subcategories) {
+        for (const tItem of sub.topics) {
+          total++;
+          if (state.completed.has(makeTopicKey(vendor.id, tItem.id))) done++;
+        }
+      }
+    }
+    return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+  }
+
+  function getCategoryProgress(vendorId, cat) {
+    let total = 0;
+    let done = 0;
+    for (const sub of cat.subcategories) {
+      for (const tItem of sub.topics) {
+        total++;
+        if (state.completed.has(makeTopicKey(vendorId, tItem.id))) done++;
+      }
+    }
+    return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+  }
+
+  function updateGlobalStatsUI() {
+    const total = state.topicEntries.length;
+    const done = state.topicEntries.filter(e => state.completed.has(e.key)).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    dom.progressBadgeText.textContent = t('progressBadge', { done, total, pct });
+    dom.footerStats.textContent = t('footerStats', {
+      vendors: state.vendors.length,
+      topics: total,
+      qas: state.qaPool.length
+    });
+
+    const isSearchOverlay = isSearchOverlayActive();
+    dom.navRoadmapBtn.classList.toggle('active', !isSearchOverlay && state.route.view === 'roadmap');
+    dom.navDrillBtn.classList.toggle('active', !isSearchOverlay && state.route.view === 'drill');
+  }
+
+  // --------------------------------------------------------------------------
+  // 9. SEARCH & FILTERING
+  // --------------------------------------------------------------------------
+  function isSearchOverlayActive() {
+    return (
+      state.searchQuery.trim().length > 0 ||
+      state.activeFilter === 'bookmarked' ||
+      state.activeFilter === 'unstudied'
+    );
+  }
+
+  function filterVendorMatch(vendor) {
+    if (state.activeFilter === 'vendors') return vendor.id !== 'core-engineering';
+    if (state.activeFilter === 'core') return vendor.id === 'core-engineering';
+    return true;
+  }
+
+  function cleanSnippetText(raw) {
+    return String(raw || '')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/__([^_]+)__/g, '$1')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function runGlobalSearch() {
+    const q = state.searchQuery.trim().toLowerCase();
+    const results = [];
+    const fieldLabels = t('searchFields') || {};
+
+    for (const entry of state.topicEntries) {
+      if (!filterVendorMatch(entry.vendor)) continue;
+      if (state.activeFilter === 'bookmarked' && !state.bookmarks.has(entry.key)) continue;
+      if (state.activeFilter === 'unstudied' && state.completed.has(entry.key)) continue;
+
+      const lTopic = getLocalizedTopic(entry.vendor.id, entry.topic);
+      const lSub = getLocalizedSubcategory(entry.vendor.id, entry.subcategory);
+
+      if (!q) {
+        results.push({
+          entry,
+          matchLabel: fieldLabels.overview || 'Overview',
+          snippetRaw: cleanSnippetText(lTopic.overview || lSub.summary || '')
+        });
+        continue;
+      }
+
+      // Prefer fields matching current language first, then other languages
+      const orderedFields = entry.searchFields.slice().sort((a, b) => {
+        if (a.lang === state.lang && b.lang !== state.lang) return -1;
+        if (b.lang === state.lang && a.lang !== state.lang) return 1;
+        return 0;
+      });
+
+      let matchedField = null;
+      for (const f of orderedFields) {
+        if (f.text && f.text.toLowerCase().includes(q)) {
+          matchedField = f;
+          break;
+        }
+      }
+
+      if (matchedField) {
+        results.push({
+          entry,
+          matchLabel: fieldLabels[matchedField.fieldKey] || matchedField.fieldKey,
+          snippetRaw: extractSnippet(matchedField.text, q)
+        });
+      }
+    }
+
+    return results;
+  }
+
+  function extractSnippet(text, queryLower) {
+    const clean = cleanSnippetText(text);
+    const idx = clean.toLowerCase().indexOf(queryLower);
+    if (idx === -1) return clean.slice(0, 180);
+    const start = Math.max(0, idx - 60);
+    const end = Math.min(clean.length, idx + queryLower.length + 110);
+    const prefix = start > 0 ? '…' : '';
+    const suffix = end < clean.length ? '…' : '';
+    return prefix + clean.slice(start, end) + suffix;
+  }
+
+  function highlightMatches(text, query) {
+    const safe = escapeHtml(text);
+    const q = query.trim();
+    if (!q) return safe;
+    const re = new RegExp(`(${escapeRegExp(escapeHtml(q))})`, 'gi');
+    return safe.replace(re, '<mark class="hl">$1</mark>');
+  }
+
+  // --------------------------------------------------------------------------
+  // 10. RENDERING ORCHESTRATION
+  // --------------------------------------------------------------------------
+  function renderApp() {
+    updateGlobalStatsUI();
+
+    const searchActive = isSearchOverlayActive();
+    dom.clearSearchBtn.classList.toggle('hidden', state.searchQuery.trim().length === 0);
+
+    if (searchActive) {
+      renderSidebar(null);
+      const matches = runGlobalSearch();
+      dom.resultCount.innerHTML = t('resultMatchingTopics', { count: matches.length });
+      renderBreadcrumbs([{ label: t('breadcrumbHome'), href: '#/home' }, { label: t('breadcrumbSearch') }]);
+      renderSearchResultsView(matches);
+      return;
+    }
+
+    if (state.route.view === 'roadmap') {
+      renderSidebar(null);
+      const roadmap = getLocalizedRoadmap();
+      const weekCount = roadmap
+        ? roadmap.phases.reduce((acc, p) => acc + p.weeks.length, 0)
+        : 0;
+      dom.resultCount.innerHTML = t('resultRoadmapWeeks', { count: weekCount });
+      renderBreadcrumbs([{ label: t('breadcrumbHome'), href: '#/home' }, { label: t('breadcrumbRoadmap') }]);
+      renderRoadmapView();
+      return;
+    }
+
+    if (state.route.view === 'drill') {
+      renderSidebar(null);
+      dom.resultCount.innerHTML = t('resultInterviewQAs', { count: state.qaPool.length });
+      renderBreadcrumbs([{ label: t('breadcrumbHome'), href: '#/home' }, { label: t('breadcrumbDrill') }]);
+      renderDrillView();
+      return;
+    }
+
+    if (state.route.view === 'vendor') {
+      renderVendorHierarchyView();
+      return;
+    }
+
+    // Default: Home
+    renderSidebar(null);
+    const visibleVendors = state.vendors.filter(filterVendorMatch);
+    dom.resultCount.innerHTML = t('resultShowingDomains', {
+      visible: visibleVendors.length,
+      topics: state.topicEntries.length
+    });
+    renderBreadcrumbs([{ label: t('breadcrumbHome') }]);
+    renderHomeView(visibleVendors);
+  }
+
+  function renderBreadcrumbs(items) {
+    dom.breadcrumbList.innerHTML = items
+      .map((item, idx) => {
+        const isLast = idx === items.length - 1;
+        if (item.href && !isLast) {
+          return `<li class="breadcrumb-item"><a class="breadcrumb-link" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a></li>`;
+        }
+        return `<li class="breadcrumb-item" aria-current="page"><span class="breadcrumb-current">${escapeHtml(item.label)}</span></li>`;
+      })
+      .join('');
+  }
+
+  // --------------------------------------------------------------------------
+  // 11. SIDEBAR (4-LEVEL TREE NAVIGATION)
+  // --------------------------------------------------------------------------
+  function renderSidebar(ctx) {
+    if (!ctx || !ctx.vendor) {
+      dom.sidebar.classList.add('hidden');
+      dom.sidebarToggle.classList.add('hidden');
+      return;
+    }
+
+    dom.sidebarToggle.classList.remove('hidden');
+    dom.sidebarToggle.setAttribute('aria-expanded', String(state.sidebarOpen));
+    dom.sidebar.classList.remove('hidden');
+    dom.sidebar.classList.toggle('collapsed', !state.sidebarOpen);
+
+    const { vendor, category, subcategory, topic } = ctx;
+    const lVendor = getLocalizedVendor(vendor);
+    const prog = getVendorProgress(vendor);
+
+    const categoriesHtml = vendor.categories
+      .map((cat, idx) => {
+        const lCat = getLocalizedCategory(vendor.id, cat);
+        const isCurrentCat = category && category.id === cat.id;
+        const shouldOpen = isCurrentCat || (!category && idx === 0);
+        const catProg = getCategoryProgress(vendor.id, cat);
+
+        const subsHtml = cat.subcategories
+          .map(sub => {
+            const lSub = getLocalizedSubcategory(vendor.id, sub);
+            const isCurrentSub = isCurrentCat && subcategory && subcategory.id === sub.id;
+            const topicsHtml = sub.topics
+              .map(tItem => {
+                const lTopic = getLocalizedTopic(vendor.id, tItem);
+                const key = makeTopicKey(vendor.id, tItem.id);
+                const isDone = state.completed.has(key);
+                const isBookmarked = state.bookmarks.has(key);
+                const isActive = isCurrentSub && topic && topic.id === tItem.id;
+                const href = topicRoute(vendor.id, cat.id, sub.id, tItem.id);
+
+                return `
+                  <a href="${href}" class="sidebar-topic-link${isActive ? ' active' : ''}" data-topic-key="${escapeHtml(key)}">
+                    <span>${escapeHtml(lTopic.title)}</span>
+                    <span class="sidebar-topic-badges">
+                      ${isBookmarked ? `<span title="${escapeHtml(t('bookmarkedBtn'))}">★</span>` : ''}
+                      ${isDone ? `<span style="color:var(--success)" title="${escapeHtml(t('completedBtn'))}">✓</span>` : ''}
+                    </span>
+                  </a>`;
+              })
+              .join('');
+
+            return `
+              <div>
+                <a href="${topicRoute(vendor.id, cat.id, sub.id)}" class="sidebar-sub-title${isCurrentSub ? ' active' : ''}">
+                  ${escapeHtml(lSub.name)}
+                </a>
+                ${topicsHtml}
+              </div>`;
+          })
+          .join('');
+
+        return `
+          <details class="sidebar-cat"${shouldOpen ? ' open' : ''}>
+            <summary class="sidebar-cat-summary${isCurrentCat ? ' active' : ''}">
+              <span>${escapeHtml(lCat.icon)} ${escapeHtml(lCat.name)}</span>
+              <span style="font-family:var(--font-mono);font-size:10px;opacity:0.8">${catProg.done}/${catProg.total}</span>
+            </summary>
+            <div class="sidebar-sub-list">${subsHtml}</div>
+          </details>`;
+      })
+      .join('');
+
+    dom.sidebar.innerHTML = `
+      <div class="sidebar-vendor-head">
+        <a href="${topicRoute(vendor.id)}" class="sidebar-vendor-title">
+          <span>${escapeHtml(lVendor.icon)}</span>
+          <span>${escapeHtml(lVendor.name)}</span>
+        </a>
+        <div class="sidebar-vendor-meta">${escapeHtml(t('sidebarCompletedMeta', { done: prog.done, total: prog.total, pct: prog.pct }))}</div>
+      </div>
+      ${categoriesHtml}
+    `;
+  }
+
+  // --------------------------------------------------------------------------
+  // 12. HOME VIEW
+  // --------------------------------------------------------------------------
+  function renderHomeView(visibleVendors) {
+    const totalTopics = state.topicEntries.length;
+    const completedTopics = state.topicEntries.filter(e => state.completed.has(e.key)).length;
+    const pct = totalTopics ? Math.round((completedTopics / totalTopics) * 100) : 0;
+    const totalHours = state.vendors.reduce((sum, v) => sum + (v.estimatedHours || 0), 0);
+    const gotItCount = Object.values(state.drillStatus).filter(v => v === 'gotIt').length;
+
+    const continueBtnHtml = state.lastTopicRoute
+      ? `<a href="${escapeHtml(state.lastTopicRoute)}" class="btn">${escapeHtml(t('heroContinueLast'))}</a>`
+      : '';
+
+    const cardsHtml = visibleVendors.length
+      ? visibleVendors.map(v => buildVendorCard(v)).join('')
+      : `<div class="empty-state">
+           <div class="empty-state-icon">📡</div>
+           <p>${escapeHtml(t('noDomainsLoaded'))}</p>
+         </div>`;
+
+    dom.main.innerHTML = `
+      <section class="hero-panel" aria-label="Study progress overview">
+        <div class="hero-accent"></div>
+        <div class="hero-inner">
+          <div>
+            <div class="hero-kicker">${escapeHtml(t('heroKicker'))}</div>
+            <h1 class="hero-heading">${escapeHtml(t('heroHeading'))}</h1>
+            <p class="hero-desc">${escapeHtml(t('heroDesc'))}</p>
+            <div class="hero-actions">
+              <a href="#/roadmap" class="btn btn-primary">${escapeHtml(t('heroOpenRoadmap'))}</a>
+              <a href="#/drill" class="btn">${escapeHtml(t('heroLaunchDrill', { count: state.qaPool.length }))}</a>
+              ${continueBtnHtml}
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-value">${completedTopics}/${totalTopics}</div>
+              <div class="stat-label">${escapeHtml(t('statTopicsCompleted', { pct }))}</div>
+              <div class="progress-track" style="margin-top:8px">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">${totalHours || '180+'}h</div>
+              <div class="stat-label">${escapeHtml(t('statEstStudy'))}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">${state.bookmarks.size}</div>
+              <div class="stat-label">${escapeHtml(t('statBookmarked'))}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">${gotItCount}/${state.qaPool.length}</div>
+              <div class="stat-label">${escapeHtml(t('statQaMastered'))}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h2 class="section-title">${escapeHtml(t('homeSectionTitle'))}</h2>
+        <div class="section-line"></div>
+        <span class="section-count">${escapeHtml(t('homeDomainsLoaded', { visible: visibleVendors.length, total: state.vendors.length }))}</span>
+      </div>
+
+      <section class="cards-grid" aria-label="Vendor and domain cards">
+        ${cardsHtml}
+      </section>
+    `;
+  }
+
+  function buildVendorCard(v) {
+    const lv = getLocalizedVendor(v);
+    const prog = getVendorProgress(v);
+    const catCount = v.categories.length;
+    const previewCats = v.categories.slice(0, 3);
+
+    const previewHtml = previewCats.length
+      ? `
+        <div class="topo-preview">
+          <span class="topo-node" style="background:${v.accentColor};box-shadow:0 0 6px ${v.accentColor}"></span>
+          <span class="topo-line"></span>
+          ${previewCats
+            .map(c => {
+              const lc = getLocalizedCategory(v.id, c);
+              return `<span class="topo-pill">${escapeHtml(lc.name.split('&')[0].split('(')[0].trim())}</span>`;
+            })
+            .join('<span class="topo-line"></span>')}
+        </div>`
+      : '';
+
+    return `
+      <a href="${topicRoute(v.id)}" class="vendor-card" style="--card-accent:${v.accentColor}">
+        <div class="card-accent" style="background:linear-gradient(90deg, ${v.accentColor}, #0044aa)"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <div>
+              <div class="vendor-code" style="color:${v.accentColor}">
+                <span aria-hidden="true">${escapeHtml(lv.icon)}</span>
+                <span>${escapeHtml(lv.shortCode)}</span>
+              </div>
+              <div class="vendor-name">${escapeHtml(lv.name)}</div>
+            </div>
+            <span class="status-dot available" title="${escapeHtml(t('topicsCount', { count: prog.total }))}"></span>
+          </div>
+
+          <p class="vendor-tagline">${escapeHtml(lv.tagline)}</p>
+
+          ${previewHtml}
+
+          <div class="card-meta-row">
+            <span>${escapeHtml(t('categoriesCount', { count: catCount }))} · ${escapeHtml(t('topicsCount', { count: prog.total }))}</span>
+            <span>~${v.estimatedHours || 0}h · ${escapeHtml(t('doneCount', { done: prog.done, total: prog.total }))}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${prog.pct}%"></div>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <div class="card-footer">
+            <span class="card-label">${escapeHtml(lv.versionFocus || '2026–2027 Curriculum')}</span>
+            <span class="open-btn">${escapeHtml(t('openBtn'))} <span class="open-icon" aria-hidden="true">↗</span></span>
+          </div>
+        </div>
+      </a>
+    `;
+  }
+
+  // --------------------------------------------------------------------------
+  // 13. VENDOR / CATEGORY / SUBCATEGORY / TOPIC HIERARCHY VIEWS
+  // --------------------------------------------------------------------------
+  function renderVendorHierarchyView() {
+    const { vendorId, categoryId, subcategoryId, topicId } = state.route;
+    const vendor = state.vendorMap.get(vendorId);
+
+    if (!vendor) {
+      renderSidebar(null);
+      renderBreadcrumbs([{ label: t('breadcrumbHome'), href: '#/home' }, { label: t('breadcrumbNotFound') }]);
+      dom.resultCount.innerHTML = escapeHtml(t('resultModuleUnavailable'));
+      dom.main.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">⚠️</div>
+          <p>${escapeHtml(t('moduleNotLoaded', { id: vendorId }))}</p>
+          <p style="margin-top:14px"><a href="#/home" class="btn btn-primary">${escapeHtml(t('returnHomeBtn'))}</a></p>
+        </div>`;
+      return;
+    }
+
+    const category = categoryId ? vendor.categories.find(c => c.id === categoryId) : null;
+    const subcategory = category && subcategoryId ? category.subcategories.find(s => s.id === subcategoryId) : null;
+    const topic = subcategory && topicId ? subcategory.topics.find(tItem => tItem.id === topicId) : null;
+
+    renderSidebar({ vendor, category, subcategory, topic });
+
+    const lVendor = getLocalizedVendor(vendor);
+    const lCategory = category ? getLocalizedCategory(vendor.id, category) : null;
+    const lSubcategory = subcategory ? getLocalizedSubcategory(vendor.id, subcategory) : null;
+    const lTopic = topic ? getLocalizedTopic(vendor.id, topic) : null;
+
+    // Build Breadcrumbs
+    const crumbs = [
+      { label: t('breadcrumbHome'), href: '#/home' },
+      { label: lVendor.name, href: topicRoute(vendor.id) }
+    ];
+    if (lCategory) crumbs.push({ label: lCategory.name, href: topicRoute(vendor.id, category.id) });
+    if (lSubcategory) crumbs.push({ label: lSubcategory.name, href: topicRoute(vendor.id, category.id, subcategory.id) });
+    if (lTopic) crumbs.push({ label: lTopic.title });
+    renderBreadcrumbs(crumbs);
+
+    dom.resultCount.innerHTML = t('resultTopicsInVendor', {
+      count: vendor._topicCount,
+      code: escapeHtml(vendor.shortCode)
+    });
+
+    // Level 4: Topic Deep-Dive
+    if (topic && subcategory && category) {
+      const entry = state.topicByKey.get(makeTopicKey(vendor.id, topic.id));
+      state.lastTopicRoute = entry.route;
+      saveString(STORAGE_KEYS.lastTopic, entry.route);
+      renderTopicDeepDive(entry);
+      return;
+    }
+
+    // Level 3: Subcategory View
+    if (subcategory && category) {
+      renderSubcategoryView(vendor, category, subcategory);
+      return;
+    }
+
+    // Level 2: Category View
+    if (category) {
+      renderCategoryView(vendor, category);
+      return;
+    }
+
+    // Level 1: Vendor Overview
+    renderVendorOverview(vendor);
+  }
+
+  function renderVendorOverview(vendor) {
+    const lv = getLocalizedVendor(vendor);
+    const prog = getVendorProgress(vendor);
+    const docsHtml = vendor.officialDocs.length
+      ? `<div class="docs-links">
+           ${vendor.officialDocs
+             .map(d => `<a class="doc-link-chip" href="${escapeHtml(sanitizeUrl(d.url))}" target="_blank" rel="noopener noreferrer">📄 ${escapeHtml(d.label)} ↗</a>`)
+             .join('')}
+         </div>`
+      : '';
+
+    const catCards = vendor.categories
+      .map(cat => {
+        const lc = getLocalizedCategory(vendor.id, cat);
+        const catProg = getCategoryProgress(vendor.id, cat);
+        const subPills = cat.subcategories
+          .slice(0, 3)
+          .map(s => `<span class="topo-pill">${escapeHtml(getLocalizedSubcategory(vendor.id, s).name)}</span>`)
+          .join('');
+
+        return `
+          <a href="${topicRoute(vendor.id, cat.id)}" class="tile-card">
+            <div class="card-accent" style="background:linear-gradient(90deg, ${vendor.accentColor}, #0044aa)"></div>
+            <div class="card-body">
+              <div class="card-header">
+                <div class="vendor-name" style="font-size:17px">${escapeHtml(lc.icon)} ${escapeHtml(lc.name)}</div>
+                <span class="badge badge-total" style="font-size:11px;padding:3px 9px">${catProg.done}/${catProg.total}</span>
+              </div>
+              <p class="vendor-tagline">${escapeHtml(lc.summary || t('categorySummaryFallback'))}</p>
+              ${subPills ? `<div class="topo-preview">${subPills}</div>` : ''}
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${catProg.pct}%"></div>
+              </div>
+              <div class="card-divider"></div>
+              <div class="card-footer">
+                <span class="card-label">${escapeHtml(t('subcategoriesCount', { count: cat.subcategories.length }))} · ${escapeHtml(t('topicsCount', { count: catProg.total }))}</span>
+                <span class="open-btn">${escapeHtml(t('exploreBtn'))} <span class="open-icon" aria-hidden="true">↗</span></span>
+              </div>
+            </div>
+          </a>`;
+      })
+      .join('');
+
+    dom.main.innerHTML = `
+      <section class="view-banner">
+        <div class="card-accent" style="background:linear-gradient(90deg, ${vendor.accentColor}, #0044aa)"></div>
+        <div class="view-banner-body">
+          <div class="view-banner-top">
+            <div>
+              <h1 class="view-title">
+                <span aria-hidden="true">${escapeHtml(lv.icon)}</span>
+                <span>${escapeHtml(lv.name)}</span>
+              </h1>
+              <p class="view-subtitle">${escapeHtml(lv.tagline)}</p>
+            </div>
+            <a href="#/home" class="btn">${escapeHtml(t('allDomainsBtn'))}</a>
+          </div>
+          <div class="meta-pills">
+            <span class="meta-pill">${escapeHtml(t('codeLabel', { code: lv.shortCode }))}</span>
+            <span class="meta-pill">${escapeHtml(t('focusLabel', { focus: lv.versionFocus || '2026–2027' }))}</span>
+            <span class="meta-pill">${escapeHtml(t('estStudyLabel', { hours: vendor.estimatedHours || 0 }))}</span>
+            <span class="meta-pill">${escapeHtml(t('progressLabel', { done: prog.done, total: prog.total, pct: prog.pct }))}</span>
+          </div>
+          ${docsHtml}
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h2 class="section-title">${escapeHtml(t('categoriesIn', { code: vendor.shortCode }))}</h2>
+        <div class="section-line"></div>
+        <span class="section-count">${escapeHtml(t('categoriesUnit', { count: vendor.categories.length }))}</span>
+      </div>
+
+      <section class="cards-grid">${catCards}</section>
+    `;
+  }
+
+  function renderCategoryView(vendor, category) {
+    const lc = getLocalizedCategory(vendor.id, category);
+    const catProg = getCategoryProgress(vendor.id, category);
+
+    const subCards = category.subcategories
+      .map(sub => {
+        const ls = getLocalizedSubcategory(vendor.id, sub);
+        const done = sub.topics.filter(tItem => state.completed.has(makeTopicKey(vendor.id, tItem.id))).length;
+        const total = sub.topics.length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        const topicPills = sub.topics
+          .slice(0, 4)
+          .map(tItem => {
+            const tick = state.completed.has(makeTopicKey(vendor.id, tItem.id)) ? '✓ ' : '';
+            const lt = getLocalizedTopic(vendor.id, tItem);
+            return `<span class="topo-pill">${tick}${escapeHtml(lt.title)}</span>`;
+          })
+          .join('');
+
+        return `
+          <a href="${topicRoute(vendor.id, category.id, sub.id)}" class="tile-card">
+            <div class="card-accent" style="background:linear-gradient(90deg, ${vendor.accentColor}, #0044aa)"></div>
+            <div class="card-body">
+              <div class="card-header">
+                <div class="vendor-name" style="font-size:17px">${escapeHtml(ls.name)}</div>
+                <span class="badge badge-total" style="font-size:11px;padding:3px 9px">${done}/${total}</span>
+              </div>
+              <p class="vendor-tagline">${escapeHtml(ls.summary || t('subcategorySummaryFallback'))}</p>
+              ${topicPills ? `<div class="topo-preview">${topicPills}</div>` : ''}
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+              <div class="card-divider"></div>
+              <div class="card-footer">
+                <span class="card-label">${escapeHtml(t('topicsCount', { count: total }))}</span>
+                <span class="open-btn">${escapeHtml(t('openSubcategoryBtn'))} <span class="open-icon" aria-hidden="true">↗</span></span>
+              </div>
+            </div>
+          </a>`;
+      })
+      .join('');
+
+    dom.main.innerHTML = `
+      <section class="view-banner">
+        <div class="card-accent" style="background:linear-gradient(90deg, ${vendor.accentColor}, #0044aa)"></div>
+        <div class="view-banner-body">
+          <div class="view-banner-top">
+            <div>
+              <h1 class="view-title">
+                <span aria-hidden="true">${escapeHtml(lc.icon)}</span>
+                <span>${escapeHtml(lc.name)}</span>
+              </h1>
+              <p class="view-subtitle">${escapeHtml(lc.summary)}</p>
+            </div>
+            <a href="${topicRoute(vendor.id)}" class="btn">${escapeHtml(t('overviewBtn', { code: vendor.shortCode }))}</a>
+          </div>
+          <div class="meta-pills">
+            <span class="meta-pill">${escapeHtml(t('subcategoriesCount', { count: category.subcategories.length }))}</span>
+            <span class="meta-pill">${escapeHtml(t('completedLabel', { done: catProg.done, total: catProg.total, pct: catProg.pct }))}</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h2 class="section-title">${escapeHtml(t('subcategoriesHeading'))}</h2>
+        <div class="section-line"></div>
+        <span class="section-count">${escapeHtml(t('modulesUnit', { count: category.subcategories.length }))}</span>
+      </div>
+
+      <section class="cards-grid">${subCards}</section>
+    `;
+  }
+
+  function renderSubcategoryView(vendor, category, subcategory) {
+    const lv = getLocalizedVendor(vendor);
+    const lc = getLocalizedCategory(vendor.id, category);
+    const ls = getLocalizedSubcategory(vendor.id, subcategory);
+
+    const topicCards = subcategory.topics
+      .map((tItem, idx) => {
+        const lt = getLocalizedTopic(vendor.id, tItem);
+        const key = makeTopicKey(vendor.id, tItem.id);
+        const isDone = state.completed.has(key);
+        const isBookmarked = state.bookmarks.has(key);
+        const href = topicRoute(vendor.id, category.id, subcategory.id, tItem.id);
+
+        return `
+          <a href="${href}" class="tile-card">
+            <div class="card-accent" style="background:linear-gradient(90deg, ${isDone ? '#00cc66' : vendor.accentColor}, #0044aa)"></div>
+            <div class="card-body">
+              <div class="card-header">
+                <div class="vendor-name" style="font-size:17px">${idx + 1}. ${escapeHtml(lt.title)}</div>
+                <span class="badge badge-total" style="font-size:11px;padding:3px 9px">${escapeHtml(lt.level)}</span>
+              </div>
+              <p class="vendor-tagline">${escapeHtml(lt.overview.slice(0, 170))}${lt.overview.length > 170 ? '…' : ''}</p>
+              <div class="topo-preview">
+                <span class="topo-pill">⏱ ${escapeHtml(lt.studyTime)}</span>
+                <span class="topo-pill">⌨ ${lt.cliConfigs.length} CLI</span>
+                <span class="topo-pill">🎯 ${lt.interviewQA.length} Q&amp;As</span>
+                ${isBookmarked ? `<span class="topo-pill">${escapeHtml(t('bookmarkedBtn'))}</span>` : ''}
+                ${isDone ? `<span class="topo-pill" style="color:var(--success);border-color:var(--success)">${escapeHtml(t('completedBtn'))}</span>` : ''}
+              </div>
+              <div class="card-divider"></div>
+              <div class="card-footer">
+                <span class="card-label">${escapeHtml(lt.tags.slice(0, 3).join(' · ') || t('deepDiveFallback'))}</span>
+                <span class="open-btn">${escapeHtml(t('studyTopicBtn'))} <span class="open-icon" aria-hidden="true">↗</span></span>
+              </div>
+            </div>
+          </a>`;
+      })
+      .join('');
+
+    dom.main.innerHTML = `
+      <section class="view-banner">
+        <div class="card-accent" style="background:linear-gradient(90deg, ${vendor.accentColor}, #0044aa)"></div>
+        <div class="view-banner-body">
+          <div class="view-banner-top">
+            <div>
+              <h1 class="view-title">${escapeHtml(ls.name)}</h1>
+              <p class="view-subtitle">${escapeHtml(ls.summary)}</p>
+            </div>
+            <a href="${topicRoute(vendor.id, category.id)}" class="btn">← ${escapeHtml(lc.name)}</a>
+          </div>
+          <div class="meta-pills">
+            <span class="meta-pill">${escapeHtml(lv.name)}</span>
+            <span class="meta-pill">${escapeHtml(t('deepDiveTopicsLabel', { count: subcategory.topics.length }))}</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h2 class="section-title">${escapeHtml(t('topicsIn', { name: ls.name }))}</h2>
+        <div class="section-line"></div>
+        <span class="section-count">${escapeHtml(t('topicsUnit', { count: subcategory.topics.length }))}</span>
+      </div>
+
+      <section class="cards-grid">${topicCards}</section>
+    `;
+  }
+
+  function renderTopicDeepDive(entry) {
+    const { vendor, category, subcategory, key } = entry;
+    const lv = getLocalizedVendor(vendor);
+    const lc = getLocalizedCategory(vendor.id, category);
+    const topic = getLocalizedTopic(vendor.id, entry.topic);
+
+    const isDone = state.completed.has(key);
+    const isBookmarked = state.bookmarks.has(key);
+
+    // Find previous and next topics inside the same vendor
+    const vendorTopics = state.topicEntries.filter(e => e.vendor.id === vendor.id);
+    const prevEntry = entry.indexInVendor > 0 ? vendorTopics[entry.indexInVendor - 1] : null;
+    const nextEntry = entry.indexInVendor < vendorTopics.length - 1 ? vendorTopics[entry.indexInVendor + 1] : null;
+
+    const tagsHtml = topic.tags.map(tag => `<span class="tag-pill">#${escapeHtml(tag)}</span>`).join('');
+
+    const tocLinks = [];
+    const sectionsHtml = [];
+
+    if (topic.overview) {
+      tocLinks.push({ id: 'sec-overview', label: t('tocOverview') });
+      sectionsHtml.push(`
+        <section id="sec-overview">
+          <h2 class="topic-section-title"><span>${escapeHtml(t('secOverview'))}</span></h2>
+          <p class="overview-text">${escapeHtml(topic.overview)}</p>
+        </section>
+      `);
+    }
+
+    if (topic.keyConcepts.length) {
+      tocLinks.push({ id: 'sec-concepts', label: t('tocConcepts', { count: topic.keyConcepts.length }) });
+      sectionsHtml.push(`
+        <section id="sec-concepts">
+          <h2 class="topic-section-title"><span>${escapeHtml(t('secConcepts'))}</span></h2>
+          <div class="concepts-grid">
+            ${topic.keyConcepts
+              .map(
+                kc => `
+              <div class="concept-card">
+                <div class="concept-term">${escapeHtml(kc.term || '')}</div>
+                <div class="concept-detail">${escapeHtml(kc.detail || '')}</div>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </section>
+      `);
+    }
+
+    if (topic.architectureDetails.length) {
+      tocLinks.push({ id: 'sec-arch', label: t('tocArch') });
+      sectionsHtml.push(`
+        <section id="sec-arch">
+          <h2 class="topic-section-title"><span>${escapeHtml(t('secArch'))}</span></h2>
+          <ul class="arch-list">
+            ${topic.architectureDetails
+              .map(item => {
+                if (typeof item === 'string') return `<li>${escapeHtml(item)}</li>`;
+                return `<li><strong>${escapeHtml(item.title || '')}:</strong> ${escapeHtml(item.detail || '')}</li>`;
+              })
+              .join('')}
+          </ul>
+        </section>
+      `);
+    }
+
+    if (topic.cliConfigs.length) {
+      tocLinks.push({ id: 'sec-cli', label: t('tocCli', { count: topic.cliConfigs.length }) });
+      sectionsHtml.push(`
+        <section id="sec-cli">
+          <h2 class="topic-section-title"><span>${escapeHtml(t('secCli'))}</span></h2>
+          <div class="cli-stack">
+            ${topic.cliConfigs
+              .map(
+                (cfg, idx) => `
+              <div class="cli-block">
+                <div class="cli-block-header">
+                  <div>
+                    <strong>${escapeHtml(cfg.title || t('configTitleFallback', { n: idx + 1 }))}</strong>
+                    ${cfg.platform ? `<span class="cli-platform">${escapeHtml(cfg.platform)}</span>` : ''}
+                  </div>
+                  <button type="button" class="copy-btn" data-copy-index="${idx}">${escapeHtml(t('copy'))}</button>
+                </div>
+                <pre class="cli-pre"><code>${escapeHtml(cfg.code || '')}</code></pre>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </section>
+      `);
+    }
+
+    if (topic.comparisonTable) {
+      const tbl = topic.comparisonTable;
+      tocLinks.push({ id: 'sec-compare', label: t('tocCompare') });
+      sectionsHtml.push(`
+        <section id="sec-compare">
+          <h2 class="topic-section-title"><span>⚖️ ${escapeHtml(tbl.title || t('secCompareDefault'))}</span></h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              ${
+                Array.isArray(tbl.headers) && tbl.headers.length
+                  ? `<thead><tr>${tbl.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>`
+                  : ''
+              }
+              <tbody>
+                ${tbl.rows
+                  .map(row => `<tr>${(Array.isArray(row) ? row : []).map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`)
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `);
+    }
+
+    if (topic.troubleshooting.length) {
+      tocLinks.push({ id: 'sec-tshoot', label: t('tocTshoot', { count: topic.troubleshooting.length }) });
+      sectionsHtml.push(`
+        <section id="sec-tshoot">
+          <h2 class="topic-section-title"><span>${escapeHtml(t('secTshoot'))}</span></h2>
+          <div class="accordion-list">
+            ${topic.troubleshooting
+              .map(
+                (tr, idx) => `
+              <details class="accordion-item"${idx === 0 ? ' open' : ''}>
+                <summary class="accordion-summary">
+                  <span>🚨 ${escapeHtml(tr.symptom || t('scenarioFallback', { n: idx + 1 }))}</span>
+                  <span class="difficulty-badge">${escapeHtml(t('playbookBadge'))}</span>
+                </summary>
+                <div class="accordion-body">
+                  ${
+                    Array.isArray(tr.causes) && tr.causes.length
+                      ? `<h4>${escapeHtml(t('likelyCauses'))}</h4><ul>${tr.causes.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>`
+                      : ''
+                  }
+                  ${
+                    Array.isArray(tr.resolution) && tr.resolution.length
+                      ? `<h4>${escapeHtml(t('resolutionVerification'))}</h4><ol>${tr.resolution.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ol>`
+                      : ''
+                  }
+                </div>
+              </details>`
+              )
+              .join('')}
+          </div>
+        </section>
+      `);
+    }
+
+    if (topic.interviewQA.length) {
+      tocLinks.push({ id: 'sec-qa', label: t('tocQa', { count: topic.interviewQA.length }) });
+      sectionsHtml.push(`
+        <section id="sec-qa">
+          <h2 class="topic-section-title">
+            <span>${escapeHtml(t('secQa'))}</span>
+            <button type="button" class="btn" id="toggle-all-qa-btn" style="padding:4px 10px;font-size:11px">${escapeHtml(t('expandAll'))}</button>
+          </h2>
+          <div class="accordion-list" id="topic-qa-list">
+            ${topic.interviewQA
+              .map(
+                (qa, idx) => `
+              <details class="accordion-item">
+                <summary class="accordion-summary">
+                  <span>Q${idx + 1}: ${escapeHtml(qa.q || '')}</span>
+                  <span class="difficulty-badge">${escapeHtml(qa.difficulty || topic.level)}</span>
+                </summary>
+                <div class="accordion-body" style="white-space:pre-line">${escapeHtml(qa.a || '')}</div>
+              </details>`
+              )
+              .join('')}
+          </div>
+        </section>
+      `);
+    }
+
+    if (topic.labExercise) {
+      const lab = topic.labExercise;
+      tocLinks.push({ id: 'sec-lab', label: t('tocLab') });
+      sectionsHtml.push(`
+        <section id="sec-lab">
+          <h2 class="topic-section-title"><span>${escapeHtml(t('secLab'))}</span></h2>
+          <div class="lab-card">
+            <div class="lab-title">${escapeHtml(lab.title || t('labDefaultTitle'))}</div>
+            <div class="lab-cols">
+              <div>
+                <h4>${escapeHtml(t('labObjectives'))}</h4>
+                <ul>${(lab.objectives || []).map(o => `<li>${escapeHtml(o)}</li>`).join('')}</ul>
+              </div>
+              <div>
+                <h4>${escapeHtml(t('labSteps'))}</h4>
+                <ol>${(lab.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ol>
+              </div>
+            </div>
+          </div>
+        </section>
+      `);
+    }
+
+    if (topic.references.length) {
+      tocLinks.push({ id: 'sec-refs', label: t('tocRefs') });
+      sectionsHtml.push(`
+        <section id="sec-refs">
+          <h2 class="topic-section-title"><span>${escapeHtml(t('secRefs'))}</span></h2>
+          <div class="docs-links">
+            ${topic.references
+              .map(r => `<a class="doc-link-chip" href="${escapeHtml(sanitizeUrl(r.url))}" target="_blank" rel="noopener noreferrer">📄 ${escapeHtml(r.label)} ↗</a>`)
+              .join('')}
+          </div>
+        </section>
+      `);
+    }
+
+    const prevTitle = prevEntry ? getLocalizedTopic(prevEntry.vendor.id, prevEntry.topic).title : '';
+    const nextTitle = nextEntry ? getLocalizedTopic(nextEntry.vendor.id, nextEntry.topic).title : '';
+
+    const pagerHtml = `
+      <nav class="topic-pager" aria-label="Topic pagination">
+        ${
+          prevEntry
+            ? `<a class="pager-btn" href="${prevEntry.route}">
+                 <span class="pager-dir">${escapeHtml(t('prevTopic'))}</span>
+                 <span class="pager-title">${escapeHtml(prevTitle)}</span>
+               </a>`
+            : '<div></div>'
+        }
+        ${
+          nextEntry
+            ? `<a class="pager-btn next" href="${nextEntry.route}">
+                 <span class="pager-dir">${escapeHtml(t('nextTopic'))}</span>
+                 <span class="pager-title">${escapeHtml(nextTitle)}</span>
+               </a>`
+            : ''
+        }
+      </nav>
+    `;
+
+    dom.main.innerHTML = `
+      <article class="topic-article">
+        <div class="card-accent" style="background:linear-gradient(90deg, ${vendor.accentColor}, #0044aa)"></div>
+        <header class="topic-header">
+          <div class="topic-header-top">
+            <div>
+              <div class="meta-pills" style="margin-top:0;margin-bottom:8px">
+                <span class="meta-pill">${escapeHtml(lv.icon)} ${escapeHtml(lv.shortCode)}</span>
+                <span class="meta-pill">${escapeHtml(lc.name)}</span>
+                <span class="meta-pill">${escapeHtml(t('levelLabel', { level: topic.level }))}</span>
+                <span class="meta-pill">⏱ ${escapeHtml(topic.studyTime)}</span>
+              </div>
+              <h1 class="topic-title">${escapeHtml(topic.title)}</h1>
+            </div>
+            <div class="topic-actions">
+              <button type="button" id="topic-complete-btn" class="btn btn-success${isDone ? ' active' : ''}" data-topic-key="${escapeHtml(key)}">
+                ${escapeHtml(isDone ? t('completedBtn') : t('markComplete'))}
+              </button>
+              <button type="button" id="topic-bookmark-btn" class="btn btn-warning${isBookmarked ? ' active' : ''}" data-topic-key="${escapeHtml(key)}">
+                ${escapeHtml(isBookmarked ? t('bookmarkedBtn') : t('bookmarkBtn'))}
+              </button>
+            </div>
+          </div>
+          ${tagsHtml ? `<div class="topic-tags">${tagsHtml}</div>` : ''}
+        </header>
+
+        ${
+          tocLinks.length
+            ? `<nav class="topic-toc" aria-label="Topic sections">
+                 ${tocLinks.map(l => `<button type="button" class="toc-pill" data-scroll-to="${l.id}">${escapeHtml(l.label)}</button>`).join('')}
+               </nav>`
+            : ''
+        }
+
+        <div class="topic-body">
+          ${sectionsHtml.join('')}
+        </div>
+      </article>
+      ${pagerHtml}
+    `;
+
+    // Wire copy buttons using exact raw code strings from topic.cliConfigs
+    dom.main.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-copy-index'));
+        const cfg = topic.cliConfigs[idx];
+        if (!cfg) return;
+        copyTextToClipboard(cfg.code || '', btn);
+      });
+    });
+
+    const completeBtn = document.getElementById('topic-complete-btn');
+    if (completeBtn) {
+      completeBtn.addEventListener('click', () => {
+        toggleTopicCompleted(key);
+        renderTopicDeepDive(entry);
+        renderSidebar({ vendor, category, subcategory, topic: entry.topic });
+      });
+    }
+
+    const bookmarkBtn = document.getElementById('topic-bookmark-btn');
+    if (bookmarkBtn) {
+      bookmarkBtn.addEventListener('click', () => {
+        toggleTopicBookmark(key);
+        renderTopicDeepDive(entry);
+        renderSidebar({ vendor, category, subcategory, topic: entry.topic });
+      });
+    }
+
+    dom.main.querySelectorAll('[data-scroll-to]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-scroll-to'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const toggleAllBtn = document.getElementById('toggle-all-qa-btn');
+    const qaList = document.getElementById('topic-qa-list');
+    if (toggleAllBtn && qaList) {
+      toggleAllBtn.addEventListener('click', () => {
+        const items = Array.from(qaList.querySelectorAll('details'));
+        const allOpen = items.every(d => d.open);
+        items.forEach(d => {
+          d.open = !allOpen;
+        });
+        toggleAllBtn.textContent = allOpen ? t('expandAll') : t('collapseAll');
+      });
+    }
+  }
+
+  function copyTextToClipboard(text, btn) {
+    const markCopied = () => {
+      btn.textContent = t('copied');
+      btn.classList.add('copied');
+      showToast(t('copyToast'));
+      setTimeout(() => {
+        btn.textContent = t('copy');
+        btn.classList.remove('copied');
+      }, 1800);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+    } else {
+      fallbackCopy(text, markCopied);
+    }
+  }
+
+  function fallbackCopy(text, onSuccess) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      onSuccess();
+    } catch (_) {
+      showToast(t('copyFailToast'));
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 14. SEARCH RESULTS VIEW
+  // --------------------------------------------------------------------------
+  function renderSearchResultsView(matches) {
+    const q = state.searchQuery.trim();
+    const filterTitleMap = {
+      all: t('searchFilterAll'),
+      vendors: t('searchFilterVendors'),
+      core: t('searchFilterCore'),
+      bookmarked: t('searchFilterBookmarked'),
+      unstudied: t('searchFilterUnstudied')
+    };
+
+    const heading = q
+      ? t('searchForHeading', { query: q })
+      : filterTitleMap[state.activeFilter] || t('searchFilterAll');
+
+    if (!matches.length) {
+      dom.main.innerHTML = `
+        <div class="section-header">
+          <h1 class="section-title">${escapeHtml(heading)}</h1>
+          <div class="section-line"></div>
+          <span class="section-count">0</span>
+        </div>
+        <div class="empty-state">
+          <div class="empty-state-icon">🔍</div>
+          <p>${escapeHtml(t('searchNoMatches'))}</p>
+          <p style="margin-top:14px">
+            <button type="button" class="btn btn-primary" id="reset-search-filters-btn">${escapeHtml(t('searchClearFilters'))}</button>
+          </p>
+        </div>
+      `;
+      const resetBtn = document.getElementById('reset-search-filters-btn');
+      if (resetBtn) resetBtn.addEventListener('click', resetSearchAndFilters);
+      return;
+    }
+
+    const cardsHtml = matches
+      .slice(0, 80)
+      .map(({ entry, matchLabel, snippetRaw }) => {
+        const isDone = state.completed.has(entry.key);
+        const isBookmarked = state.bookmarks.has(entry.key);
+        const lv = getLocalizedVendor(entry.vendor);
+        const lc = getLocalizedCategory(entry.vendor.id, entry.category);
+        const ls = getLocalizedSubcategory(entry.vendor.id, entry.subcategory);
+        const lt = getLocalizedTopic(entry.vendor.id, entry.topic);
+
+        return `
+          <a href="${entry.route}" class="search-result-card">
+            <div class="search-result-path">
+              ${escapeHtml(lv.icon)} ${escapeHtml(lv.shortCode)} › ${escapeHtml(lc.name)} › ${escapeHtml(ls.name)}
+              · <strong style="color:var(--accent)">${escapeHtml(t('searchMatchPrefix', { field: matchLabel }))}</strong>
+            </div>
+            <div class="search-result-title">
+              <span>${highlightMatches(lt.title, q)}</span>
+              <span style="font-size:12px;font-family:var(--font-mono)">
+                ${isBookmarked ? '★ ' : ''}${isDone ? `<span style="color:var(--success)">${escapeHtml(t('searchDoneBadge'))}</span>` : escapeHtml(lt.studyTime)}
+              </span>
+            </div>
+            <div class="search-snippet">${highlightMatches(snippetRaw, q)}</div>
+          </a>`;
+      })
+      .join('');
+
+    const countText = `${t('searchFound', { count: matches.length })}${matches.length > 80 ? t('searchShowingTop') : ''}`;
+
+    dom.main.innerHTML = `
+      <div class="section-header">
+        <h1 class="section-title">${escapeHtml(heading)}</h1>
+        <div class="section-line"></div>
+        <span class="section-count">${escapeHtml(countText)}</span>
+      </div>
+      <div class="search-results-list">${cardsHtml}</div>
+    `;
+  }
+
+  function resetSearchAndFilters() {
+    state.searchQuery = '';
+    state.activeFilter = 'all';
+    dom.searchInput.value = '';
+    dom.filterGroup.querySelectorAll('.filter-chip').forEach(c => {
+      const isAll = c.getAttribute('data-filter') === 'all';
+      c.classList.toggle('active', isAll);
+      c.setAttribute('aria-pressed', String(isAll));
+    });
+    renderApp();
+  }
+
+  // --------------------------------------------------------------------------
+  // 15. 12-WEEK STUDY ROADMAP VIEW
+  // --------------------------------------------------------------------------
+  function resolveRoadmapItem(item, weekNum, idx) {
+    if (item && item.vendorId && item.topicId) {
+      const exact = state.topicByKey.get(makeTopicKey(item.vendorId, item.topicId));
+      if (exact) return { key: exact.key, entry: exact };
+    }
+    if (item && item.topicId && state.topicByIdFallback.has(item.topicId)) {
+      const fallback = state.topicByIdFallback.get(item.topicId);
+      return { key: fallback.key, entry: fallback };
+    }
+    if (item && item.vendorId && item.categoryId && item.subcategoryId && item.topicId) {
+      return {
+        key: makeTopicKey(item.vendorId, item.topicId),
+        entry: null,
+        route: topicRoute(item.vendorId, item.categoryId, item.subcategoryId, item.topicId)
+      };
+    }
+    return {
+      key: `roadmap::w${weekNum}::${idx}`,
+      entry: null,
+      route: null
+    };
+  }
+
+  function renderRoadmapView() {
+    const roadmap = getLocalizedRoadmap();
+    if (!roadmap) {
+      dom.main.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">🗺️</div>
+          <p>${escapeHtml(t('roadmapNotLoaded'))}</p>
+          <p style="margin-top:14px"><a href="#/home" class="btn btn-primary">${escapeHtml(t('returnHomeBtn'))}</a></p>
+        </div>`;
+      return;
+    }
+
+    let totalItems = 0;
+    let doneItems = 0;
+
+    const phasesHtml = roadmap.phases
+      .map(phase => {
+        const weeksHtml = phase.weeks
+          .map(wk => {
+            const items = Array.isArray(wk.items) ? wk.items : [];
+            const itemsHtml = items
+              .map((item, idx) => {
+                const resolved = resolveRoadmapItem(item, wk.week, idx);
+                const isDone = state.completed.has(resolved.key);
+                totalItems++;
+                if (isDone) doneItems++;
+
+                const jumpRoute = resolved.entry ? resolved.entry.route : resolved.route;
+                const fallbackTitle = resolved.entry
+                  ? getLocalizedTopic(resolved.entry.vendor.id, resolved.entry.topic).title
+                  : item.topicId || t('studyModuleFallback');
+                const labelText = item.label || fallbackTitle;
+
+                return `
+                  <li class="roadmap-item${isDone ? ' done' : ''}">
+                    <label class="roadmap-check-label">
+                      <input type="checkbox" class="roadmap-checkbox" data-topic-key="${escapeHtml(resolved.key)}"${isDone ? ' checked' : ''}>
+                      <span class="roadmap-item-text">${escapeHtml(labelText)}${item.estHours ? ` <span style="color:var(--text-muted);font-family:var(--font-mono)">(${escapeHtml(item.estHours)}h)</span>` : ''}</span>
+                    </label>
+                    ${jumpRoute ? `<a href="${escapeHtml(jumpRoute)}" class="roadmap-jump">${escapeHtml(t('openBtn'))} ↗</a>` : ''}
+                  </li>`;
+              })
+              .join('');
+
+            const outcomesHtml =
+              Array.isArray(wk.outcomes) && wk.outcomes.length
+                ? `<div style="font-size:12px;color:var(--text-muted)">
+                     <strong>${escapeHtml(t('roadmapOutcomes'))}</strong> ${escapeHtml(wk.outcomes.join(' · '))}
+                   </div>`
+                : '';
+
+            return `
+              <article class="week-card">
+                <div class="week-card-head">
+                  <div>
+                    <span class="week-badge">${escapeHtml(t('roadmapWeekBadge', { n: wk.week }))}</span>
+                    <h3 class="week-title">${escapeHtml(wk.title || '')}</h3>
+                  </div>
+                  <span class="meta-pill">${escapeHtml(wk.hours || roadmap.weeklyHoursTarget)}h</span>
+                </div>
+                <p class="week-focus">${escapeHtml(wk.focus || '')}</p>
+                <ul class="roadmap-items">${itemsHtml}</ul>
+                ${outcomesHtml}
+              </article>`;
+          })
+          .join('');
+
+        return `
+          <section class="roadmap-phase">
+            <div class="phase-header">
+              <div class="phase-title">${escapeHtml(phase.name)} ${phase.weeksRange ? `<span style="color:var(--accent);font-family:var(--font-mono);font-size:13px">(${escapeHtml(phase.weeksRange)})</span>` : ''}</div>
+              ${phase.goal ? `<p class="phase-goal">${escapeHtml(phase.goal)}</p>` : ''}
+            </div>
+            <div class="weeks-grid">${weeksHtml}</div>
+          </section>`;
+      })
+      .join('');
+
+    const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+
+    dom.main.innerHTML = `
+      <section class="view-banner">
+        <div class="card-accent" style="background:linear-gradient(90deg, #00ccff, #00cc66)"></div>
+        <div class="view-banner-body">
+          <div class="view-banner-top">
+            <div>
+              <h1 class="view-title">🗺️ ${escapeHtml(roadmap.title)}</h1>
+              <p class="view-subtitle">${escapeHtml(roadmap.subtitle)}</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn" id="reset-roadmap-btn">${escapeHtml(t('roadmapResetBtn'))}</button>
+              <a href="#/home" class="btn btn-primary">${escapeHtml(t('roadmapHomeBtn'))}</a>
+            </div>
+          </div>
+          <div class="meta-pills">
+            <span class="meta-pill">${escapeHtml(t('roadmapWeeksLabel', { count: roadmap.totalWeeks }))}</span>
+            <span class="meta-pill">${escapeHtml(t('roadmapTargetLabel', { hours: roadmap.weeklyHoursTarget }))}</span>
+            <span class="meta-pill">${escapeHtml(t('roadmapSyncedLabel', { done: doneItems, total: totalItems, pct }))}</span>
+          </div>
+          <div class="progress-track" style="margin-top:12px">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+        </div>
+      </section>
+      ${phasesHtml}
+    `;
+
+    dom.main.querySelectorAll('.roadmap-checkbox').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const key = cb.getAttribute('data-topic-key');
+        if (!key) return;
+        if (cb.checked) state.completed.add(key);
+        else state.completed.delete(key);
+        saveJson(STORAGE_KEYS.completed, Array.from(state.completed));
+        updateGlobalStatsUI();
+        renderRoadmapView();
+      });
+    });
+
+    const resetBtn = document.getElementById('reset-roadmap-btn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (window.confirm(t('roadmapConfirmReset'))) {
+          state.completed.clear();
+          saveJson(STORAGE_KEYS.completed, []);
+          updateGlobalStatsUI();
+          renderRoadmapView();
+          showToast(t('roadmapResetToast'));
+        }
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 16. INTERVIEW DRILL MODE
+  // --------------------------------------------------------------------------
+  function buildDrillQueue(shuffle = false) {
+    const { vendorId, difficulty, mode } = state.drill;
+    let pool = state.qaPool.filter(item => {
+      if (vendorId !== 'all' && item.vendor.id !== vendorId) return false;
+      if (difficulty !== 'all' && String(item.difficulty).toLowerCase() !== difficulty.toLowerCase()) return false;
+      if (mode === 'review') return state.drillStatus[item.qaKey] === 'reviewAgain';
+      return true;
+    });
+
+    if (mode === 'smart') {
+      const rank = status => (status === 'reviewAgain' ? 1 : status === 'gotIt' ? 2 : 0);
+      pool = pool.slice().sort((a, b) => rank(state.drillStatus[a.qaKey]) - rank(state.drillStatus[b.qaKey]));
+    }
+
+    if (shuffle) {
+      pool = pool.slice();
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+    }
+
+    state.drill.queue = pool;
+    state.drill.index = 0;
+    state.drill.revealed = false;
+  }
+
+  function renderDrillView() {
+    if (!state.qaPool.length) {
+      dom.main.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">🎯</div>
+          <p>${escapeHtml(t('drillNoQuestions'))}</p>
+          <p style="margin-top:14px"><a href="#/home" class="btn btn-primary">${escapeHtml(t('returnHomeBtn'))}</a></p>
+        </div>`;
+      return;
+    }
+
+    if (!state.drill.queue.length) {
+      buildDrillQueue(false);
+    }
+
+    const difficulties = Array.from(new Set(state.qaPool.map(q => q.difficulty))).sort();
+    const gotItTotal = Object.values(state.drillStatus).filter(v => v === 'gotIt').length;
+    const reviewAgainTotal = Object.values(state.drillStatus).filter(v => v === 'reviewAgain').length;
+
+    const current = state.drill.queue[state.drill.index] || null;
+
+    const controlsHtml = `
+      <section class="drill-controls" aria-label="Interview drill filters and counters">
+        <div class="drill-filters">
+          <label for="drill-vendor" class="sr-only">Filter by vendor</label>
+          <select id="drill-vendor" class="drill-select">
+            <option value="all"${state.drill.vendorId === 'all' ? ' selected' : ''}>${escapeHtml(t('drillAllDomains', { count: state.qaPool.length }))}</option>
+            ${state.vendors
+              .map(v => {
+                const lv = getLocalizedVendor(v);
+                return `<option value="${escapeHtml(v.id)}"${state.drill.vendorId === v.id ? ' selected' : ''}>${escapeHtml(lv.shortCode)} — ${escapeHtml(lv.name)}</option>`;
+              })
+              .join('')}
+          </select>
+
+          <label for="drill-difficulty" class="sr-only">Filter by difficulty</label>
+          <select id="drill-difficulty" class="drill-select">
+            <option value="all"${state.drill.difficulty === 'all' ? ' selected' : ''}>${escapeHtml(t('drillAllLevels'))}</option>
+            ${difficulties.map(d => `<option value="${escapeHtml(d)}"${state.drill.difficulty === d ? ' selected' : ''}>${escapeHtml(d)}</option>`).join('')}
+          </select>
+
+          <label for="drill-mode" class="sr-only">Drill order</label>
+          <select id="drill-mode" class="drill-select">
+            <option value="smart"${state.drill.mode === 'smart' ? ' selected' : ''}>${escapeHtml(t('drillSmart'))}</option>
+            <option value="all"${state.drill.mode === 'all' ? ' selected' : ''}>${escapeHtml(t('drillAllMatching'))}</option>
+            <option value="review"${state.drill.mode === 'review' ? ' selected' : ''}>${escapeHtml(t('drillReviewOnly'))}</option>
+          </select>
+
+          <button type="button" class="btn" id="drill-shuffle-btn">${escapeHtml(t('drillShuffle'))}</button>
+        </div>
+
+        <div class="drill-counters">
+          <span class="counter-pill" style="color:var(--success)">${escapeHtml(t('drillGotItCounter', { count: gotItTotal }))}</span>
+          <span class="counter-pill" style="color:var(--warning)">${escapeHtml(t('drillReviewCounter', { count: reviewAgainTotal }))}</span>
+          <span class="counter-pill">${escapeHtml(t('drillDeckCounter', { current: state.drill.queue.length ? state.drill.index + 1 : 0, total: state.drill.queue.length }))}</span>
+          <button type="button" class="btn" id="drill-reset-btn" style="padding:4px 10px;font-size:11px">${escapeHtml(t('drillResetStats'))}</button>
+        </div>
+      </section>
+    `;
+
+    let cardHtml = '';
+    if (!current) {
+      cardHtml = `
+        <div class="empty-state">
+          <div class="empty-state-icon">✅</div>
+          <p>${escapeHtml(t('drillEmpty'))}</p>
+          <p style="margin-top:14px">
+            <button type="button" class="btn btn-primary" id="drill-show-all-btn">${escapeHtml(t('drillShowAll'))}</button>
+          </p>
+        </div>`;
+    } else {
+      const currentStatus = state.drillStatus[current.qaKey] || 'unseen';
+      const statusText =
+        currentStatus === 'gotIt'
+          ? t('drillStatusGotIt')
+          : currentStatus === 'reviewAgain'
+            ? t('drillStatusReview')
+            : t('drillStatusUnseen');
+
+      cardHtml = `
+        <article class="drill-card">
+          <div class="card-accent" style="background:linear-gradient(90deg, ${current.vendor.accentColor}, #0044aa)"></div>
+          <div class="drill-card-body">
+            <div class="card-header" style="margin-bottom:4px">
+              <div class="meta-pills" style="margin-top:0">
+                <span class="meta-pill">${escapeHtml(current.vendor.icon)} ${escapeHtml(current.vendor.shortCode)}</span>
+                <span class="meta-pill">${escapeHtml(current.topic.title)}</span>
+                <span class="meta-pill">${escapeHtml(t('levelLabel', { level: current.difficulty }))}</span>
+                <span class="meta-pill">${escapeHtml(t('drillStatusLabel', { status: statusText }))}</span>
+              </div>
+              <a href="${current.route}" class="btn" style="padding:5px 10px;font-size:12px">${escapeHtml(t('studyTopicBtn'))} ↗</a>
+            </div>
+
+            <h2 class="drill-question">${escapeHtml(current.q)}</h2>
+
+            ${
+              state.drill.revealed
+                ? `<div class="drill-answer-box">${escapeHtml(current.a)}</div>`
+                : ''
+            }
+
+            <div class="drill-actions">
+              ${
+                !state.drill.revealed
+                  ? `<button type="button" class="btn btn-primary" id="drill-reveal-btn">${escapeHtml(t('drillRevealAnswer'))}</button>`
+                  : `<button type="button" class="btn btn-success${currentStatus === 'gotIt' ? ' active' : ''}" id="drill-gotit-btn">${escapeHtml(t('drillGotItBtn'))}</button>
+                     <button type="button" class="btn btn-warning${currentStatus === 'reviewAgain' ? ' active' : ''}" id="drill-review-btn">${escapeHtml(t('drillReviewBtn'))}</button>`
+              }
+              <button type="button" class="btn" id="drill-prev-btn">${escapeHtml(t('drillPrevBtn'))}</button>
+              <button type="button" class="btn" id="drill-next-btn">${escapeHtml(t('drillNextBtn'))}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    dom.main.innerHTML = controlsHtml + cardHtml;
+
+    const vendorSel = document.getElementById('drill-vendor');
+    const diffSel = document.getElementById('drill-difficulty');
+    const modeSel = document.getElementById('drill-mode');
+
+    if (vendorSel) {
+      vendorSel.addEventListener('change', () => {
+        state.drill.vendorId = vendorSel.value;
+        buildDrillQueue(false);
+        renderDrillView();
+      });
+    }
+    if (diffSel) {
+      diffSel.addEventListener('change', () => {
+        state.drill.difficulty = diffSel.value;
+        buildDrillQueue(false);
+        renderDrillView();
+      });
+    }
+    if (modeSel) {
+      modeSel.addEventListener('change', () => {
+        state.drill.mode = modeSel.value;
+        buildDrillQueue(false);
+        renderDrillView();
+      });
+    }
+
+    const shuffleBtn = document.getElementById('drill-shuffle-btn');
+    if (shuffleBtn) {
+      shuffleBtn.addEventListener('click', () => {
+        buildDrillQueue(true);
+        renderDrillView();
+        showToast(t('drillShuffledToast'));
+      });
+    }
+
+    const resetBtn = document.getElementById('drill-reset-btn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        state.drillStatus = {};
+        saveJson(STORAGE_KEYS.drill, {});
+        buildDrillQueue(false);
+        renderDrillView();
+        showToast(t('drillResetToast'));
+      });
+    }
+
+    const showAllBtn = document.getElementById('drill-show-all-btn');
+    if (showAllBtn) {
+      showAllBtn.addEventListener('click', () => {
+        state.drill.vendorId = 'all';
+        state.drill.difficulty = 'all';
+        state.drill.mode = 'all';
+        buildDrillQueue(false);
+        renderDrillView();
+      });
+    }
+
+    const revealBtn = document.getElementById('drill-reveal-btn');
+    if (revealBtn) {
+      revealBtn.addEventListener('click', () => {
+        state.drill.revealed = true;
+        renderDrillView();
+      });
+    }
+
+    const gotItBtn = document.getElementById('drill-gotit-btn');
+    if (gotItBtn && current) {
+      gotItBtn.addEventListener('click', () => {
+        state.drillStatus[current.qaKey] = 'gotIt';
+        saveJson(STORAGE_KEYS.drill, state.drillStatus);
+        advanceDrill(1);
+      });
+    }
+
+    const reviewBtn = document.getElementById('drill-review-btn');
+    if (reviewBtn && current) {
+      reviewBtn.addEventListener('click', () => {
+        state.drillStatus[current.qaKey] = 'reviewAgain';
+        saveJson(STORAGE_KEYS.drill, state.drillStatus);
+        advanceDrill(1);
+      });
+    }
+
+    const prevBtn = document.getElementById('drill-prev-btn');
+    if (prevBtn) prevBtn.addEventListener('click', () => advanceDrill(-1));
+
+    const nextBtn = document.getElementById('drill-next-btn');
+    if (nextBtn) nextBtn.addEventListener('click', () => advanceDrill(1));
+  }
+
+  function advanceDrill(delta) {
+    if (!state.drill.queue.length) return;
+    state.drill.index = (state.drill.index + delta + state.drill.queue.length) % state.drill.queue.length;
+    state.drill.revealed = false;
+    renderDrillView();
+  }
+
+  // --------------------------------------------------------------------------
+  // 17. GLOBAL EVENT LISTENERS & INIT
+  // --------------------------------------------------------------------------
+  function bindGlobalEvents() {
+    window.addEventListener('hashchange', handleRouteChange);
+
+    dom.themeBtn.addEventListener('click', cycleTheme);
+
+    if (dom.langSwitcher) {
+      dom.langSwitcher.addEventListener('click', evt => {
+        const btn = evt.target.closest('.lang-btn');
+        if (!btn) return;
+        const lang = btn.getAttribute('data-lang');
+        if (lang) setLanguage(lang);
+      });
+    }
+
+    dom.navRoadmapBtn.addEventListener('click', () => navigate('#/roadmap'));
+    dom.navDrillBtn.addEventListener('click', () => navigate('#/drill'));
+
+    dom.sidebarToggle.addEventListener('click', () => {
+      state.sidebarOpen = !state.sidebarOpen;
+      saveString(STORAGE_KEYS.sidebarOpen, String(state.sidebarOpen));
+      dom.sidebar.classList.toggle('collapsed', !state.sidebarOpen);
+      dom.sidebarToggle.setAttribute('aria-expanded', String(state.sidebarOpen));
+    });
+
+    const brandLink = document.getElementById('brand-home-link');
+    if (brandLink) {
+      brandLink.addEventListener('click', () => {
+        if (isSearchOverlayActive()) resetSearchAndFilters();
+      });
+    }
+
+    dom.searchInput.addEventListener('input', () => {
+      state.searchQuery = dom.searchInput.value;
+      renderApp();
+    });
+
+    dom.clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      dom.searchInput.value = '';
+      dom.searchInput.focus();
+      renderApp();
+    });
+
+    dom.filterGroup.addEventListener('click', evt => {
+      const chip = evt.target.closest('.filter-chip');
+      if (!chip) return;
+      const filterVal = chip.getAttribute('data-filter');
+      if (!filterVal) return;
+
+      state.activeFilter = filterVal;
+      dom.filterGroup.querySelectorAll('.filter-chip').forEach(c => {
+        const active = c === chip;
+        c.classList.toggle('active', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
+      renderApp();
+    });
+
+    document.addEventListener('keydown', evt => {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+      if (evt.key === '/' && !isTyping) {
+        evt.preventDefault();
+        dom.searchInput.focus();
+      } else if (evt.key === 'Escape' && document.activeElement === dom.searchInput) {
+        if (state.searchQuery) {
+          state.searchQuery = '';
+          dom.searchInput.value = '';
+          renderApp();
+        } else {
+          dom.searchInput.blur();
+        }
+      }
+    });
+
+    dom.main.addEventListener('click', evt => {
+      const resultLink = evt.target.closest('.search-result-card');
+      if (resultLink) {
+        state.searchQuery = '';
+        state.activeFilter = 'all';
+        dom.searchInput.value = '';
+        dom.filterGroup.querySelectorAll('.filter-chip').forEach(c => {
+          const isAll = c.getAttribute('data-filter') === 'all';
+          c.classList.toggle('active', isAll);
+          c.setAttribute('aria-pressed', String(isAll));
+        });
+      }
+    });
+  }
+
+  function init() {
+    applyTheme();
+    normalizeCurriculumData();
+    applyLanguageChrome();
+    bindGlobalEvents();
+
+    if (!window.location.hash) {
+      window.history.replaceState(null, '', '#/home');
+      state.route = { view: 'home' };
+    }
+    renderApp();
+  }
+
+  init();
+})();
