@@ -2811,6 +2811,592 @@ diagnose wireless-controller wlac -d sta`
           ]
         }
       ]
+    },
+    {
+      id: 'multi-vendor-cli-reference',
+      name: 'Multi-Vendor CLI Command Reference (15 Platforms)',
+      icon: '⌨️',
+      summary: 'Side-by-side operational CLI cheat sheets (300 production commands) across 10 Switching/NOS platforms and 5 NGFW/ADC/DDI/SASE platforms.',
+      subcategories: [
+        {
+          id: 'cli-ref-switching-nos',
+          name: 'Enterprise & Data Center Switching / NOS (10 Vendors)',
+          summary: 'Essential 20-command operational playbooks for Campus and Data Center switches across Cisco, Fortinet, HPE Aruba, Extreme, Ubiquiti, Juniper, Arista, NVIDIA Cumulus, Nokia SR Linux, and Huawei VRP.',
+          topics: [
+            {
+              id: 'cli-campus-switches-5',
+              title: 'Campus Switching CLI: Cisco IOS-XE, FortiSwitchOS, Aruba AOS-CX, Extreme EXOS & UniFi',
+              level: 'Senior',
+              studyTime: '60 min',
+              tags: ['CLI', 'IOS-XE', 'FortiSwitchOS', 'AOS-CX', 'EXOS', 'UniFi', 'Cheatsheet'],
+              overview: 'Senior engineers frequently troubleshoot multi-vendor campus access and distribution layers during mergers, migrations, and incident bridges. This reference groups the 20 essential operational, L2/L3 verification, PoE, optics DOM, stacking/HA, and configuration-commit commands across **Cisco IOS-XE**, **Fortinet FortiSwitchOS**, **HPE Aruba AOS-CX**, **Extreme Switch Engine (EXOS)**, and **Ubiquiti UniFi / EdgeSwitch**.',
+              keyConcepts: [
+                { term: 'Operational State vs Config Model', detail: 'IOS-XE, AOS-CX, and UniFi use `show running-config` + `write memory` / `copy running-config startup-config`; FortiSwitchOS uses `show full-configuration` + automatic commit on `end`; EXOS uses `show configuration` + `save configuration`.' },
+                { term: 'DOM / Optics Inspection', detail: 'Every campus platform exposes SFP/SFP+ TX/RX optical power via a dedicated transceiver command (`show inventory`, `diagnose switch modules detail`, `show interface <int> transceiver`, `show ports transceiver information`, `show fiber-ports optics all`).' },
+                { term: 'LACP & Stacking Verification', detail: 'Port-Channel / LAG health and stack/MLAG status differ syntactically (`etherchannel`, `trunk`, `lacp aggregates`, `sharing`, `port-channel`) but verify the exact same LACP actor/partner state.' }
+              ],
+              architectureDetails: [
+                '**Cisco IOS-XE & HPE Aruba AOS-CX** share familiar Cisco-style `show` verbs, but AOS-CX stores state in OVSDB and adds `show vsx status` / `show vsf` and native `show interface <int> transceiver` DOM visibility.',
+                '**Fortinet FortiSwitchOS** separates `get` (read configuration/tables), `diagnose` (hardware/ASIC/SFP/STP runtime state), `config` (edit), and `execute` (ping, traceroute, backup).',
+                '**Extreme Switch Engine (EXOS)** uses object-oriented naming (`fdb` instead of MAC table, `sharing` for LAG, `stpd` for STP domains, `inline-power` for PoE).',
+                '**Ubiquiti UniFi Switch** requires SSH into the switch followed by `cli` or `mca-cli` to access the operational shell.'
+              ],
+              cliConfigs: [
+                {
+                  title: '1. Cisco (IOS-XE / Catalyst) — 20 Essential Commands',
+                  platform: 'Cisco IOS-XE',
+                  code: `show interfaces status                 ! Port status (up/down, VLAN, speed, duplex)
+show ip interface brief                ! L3 IP addresses and interface state
+show vlan brief                        ! VLAN list and assigned access ports
+show mac address-table                 ! MAC forwarding table
+show ip arp                            ! ARP table
+show cdp neighbors detail              ! Cisco Discovery Protocol neighbors
+show lldp neighbors detail             ! LLDP neighbors
+show etherchannel summary              ! Port-Channel / LACP bundle state
+show spanning-tree summary             ! STP/RSTP/MSTP status
+show ip route                          ! IPv4 routing table
+show running-config                    ! Active running configuration
+show running-config interface <int>    ! Specific interface configuration
+show logging                           ! System log buffer
+show version                           ! IOS-XE version, uptime, model, S/N
+show inventory                         ! Hardware modules and SFP transceivers
+show power inline                      ! PoE consumption and per-port status
+show interfaces <int> counters errors  ! CRC, input/output error counters
+show switch                            ! StackWise stack status
+configure terminal                     ! Enter global configuration mode
+copy running-config startup-config     ! Save configuration (or: write memory)`
+                },
+                {
+                  title: '2. Fortinet (FortiSwitchOS) — 20 Essential Commands',
+                  platform: 'FortiSwitchOS',
+                  code: `get system status                               ! OS version, serial number, system status
+get switch interface                            ! Switch port configuration
+diagnose switch physical-ports summary          ! Physical port link, speed, duplex
+get switch vlan                                 ! Configured VLANs
+diagnose switch mac-address list                ! MAC address table
+get system arp                                  ! ARP table
+diagnose switch lldp neighbors-detail           ! LLDP neighbor details
+diagnose switch trunk list                      ! LACP / trunk aggregation status
+diagnose switch stp instance list               ! Spanning Tree instance state
+get router info routing-table all               ! Routing table
+show full-configuration                         ! Full switch configuration
+diagnose switch poe summary                     ! PoE status and power budget
+diagnose switch modules detail                  ! SFP/SFP+ transceiver diagnostics
+diagnose switch physical-ports stats-list       ! Port traffic and error statistics
+get system performance status                   ! CPU and memory utilization
+execute ping <ip>                               ! ICMP reachability test
+execute traceroute <ip>                         ! Path trace
+config switch interface                         ! Enter interface configuration mode
+config switch vlan                              ! Enter VLAN configuration mode
+execute backup config tftp <file> <server>      ! Backup config to TFTP server`
+                },
+                {
+                  title: '3. HPE Aruba (AOS-CX) — 20 Essential Commands',
+                  platform: 'HPE Aruba AOS-CX',
+                  code: `show interface brief                   ! Physical interface status summary
+show ip interface brief                ! L3 / SVI IP addresses and state
+show vlan                              ! VLAN list and port membership
+show mac-address-table                 ! MAC address table
+show arp                               ! ARP table
+show lldp neighbors-info               ! LLDP neighbor details
+show lacp aggregates                   ! LAG / LACP aggregation state
+show spanning-tree                     ! STP/MSTP status
+show ip route                          ! Routing table
+show running-config                    ! Active configuration
+show running-config interface <int>    ! Single port configuration
+show logging                           ! System event logs
+show version                           ! AOS-CX version and build
+show system                            ! Serial number, temperature, uptime
+show power-over-ethernet               ! Per-port PoE status
+show interface <int> transceiver       ! SFP optical parameters (DOM/DDM)
+show vsx status                        ! VSX cluster status (or: show vsf for VSF)
+configure terminal                     ! Enter configuration mode
+write memory                           ! Save configuration
+ping <ip>                              ! ICMP connectivity check`
+                },
+                {
+                  title: '4. Extreme Networks (Switch Engine / EXOS) — 20 Essential Commands',
+                  platform: 'Extreme EXOS',
+                  code: `show ports information                 ! Port status, speed, duplex
+show ipconfig                          ! VLAN interface IP addresses
+show vlan                              ! VLAN list
+show fdb                               ! MAC forwarding database (FDB)
+show iparp                             ! ARP table
+show lldp neighbors                    ! LLDP neighbors
+show sharing                           ! Port aggregation (LAG/LACP) status
+show stpd                              ! Spanning Tree Domains (STPD) state
+show iproute                           ! Routing table
+show configuration                     ! Active configuration
+show log                               ! Switch event log
+show version                           ! EXOS version and serial numbers
+show switch                            ! General system overview
+show inline-power                      ! PoE status
+show ports transceiver information     ! SFP/QSFP transceiver diagnostics
+show ports utilization                 ! Real-time port utilization
+show stacking                          ! Stack status
+configure vlan <name> tag <id>         ! Configure VLAN tag ID
+save configuration                     ! Save configuration
+ping <ip>                              ! Connectivity check`
+                },
+                {
+                  title: '5. Ubiquiti (UniFi Switch / EdgeSwitch CLI) — 20 Essential Commands',
+                  platform: 'UniFi / EdgeSwitch',
+                  code: `# SSH to UniFi switch, then enter "cli" or "mca-cli"
+show interfaces status                 ! Port link status
+show ip interface brief                ! IP interfaces
+show vlan                              ! VLAN list
+show mac-addr-table                    ! MAC address table
+show arp                               ! ARP table
+show lldp remote-device all            ! LLDP neighbors
+show port-channel all                  ! LAG / LACP status
+show spanning-tree                     ! STP status
+show ip route                          ! Routing table
+show running-config                    ! Active configuration
+show logging buffered                  ! Event log buffer
+show version                           ! Firmware version and model
+show hardware                          ! Hardware info and serial number
+show poe status all                    ! PoE status and power draw
+show fiber-ports optics all            ! SFP transceiver DOM diagnostics
+show interfaces counters               ! Packet and error counters
+configure                              ! Enter configuration mode
+write memory                           ! Save configuration
+mca-cli                                ! Launch UniFi management CLI shell
+ping <ip>                              ! Host reachability test`
+                }
+              ],
+              comparisonTable: {
+                title: 'Campus Switching Cross-Vendor Command Translation Matrix',
+                headers: ['Task', 'Cisco IOS-XE', 'FortiSwitchOS', 'Aruba AOS-CX', 'Extreme EXOS', 'UniFi CLI'],
+                rows: [
+                  ['Port Status', '`show interfaces status`', '`diagnose switch physical-ports summary`', '`show interface brief`', '`show ports information`', '`show interfaces status`'],
+                  ['MAC Table', '`show mac address-table`', '`diagnose switch mac-address list`', '`show mac-address-table`', '`show fdb`', '`show mac-addr-table`'],
+                  ['LACP / LAG', '`show etherchannel summary`', '`diagnose switch trunk list`', '`show lacp aggregates`', '`show sharing`', '`show port-channel all`'],
+                  ['Optics DOM', '`show inventory` / `show int transceiver`', '`diagnose switch modules detail`', '`show interface <int> transceiver`', '`show ports transceiver information`', '`show fiber-ports optics all`'],
+                  ['Save Config', '`copy run start` / `write mem`', 'Auto-saved on `end` / `execute backup`', '`write memory`', '`save configuration`', '`write memory`']
+                ]
+              },
+              troubleshooting: [
+                {
+                  symptom: 'A trunk uplink between a Cisco Catalyst and an Extreme EXOS or Aruba AOS-CX switch drops tagged VLANs or fails LACP',
+                  causes: [
+                    'LACP mode mismatch (both sides passive) or missing VLAN tag on one side.',
+                    'Mismatched native/untagged VLAN or STP BPDU Guard triggering on peer.'
+                  ],
+                  resolution: [
+                    'Run `show etherchannel summary` (Cisco), `show lacp aggregates` (AOS-CX), or `show sharing` (EXOS) to verify active partner state.',
+                    'Verify tagged VLAN membership (`show vlan brief`, `show vlan`) and confirm no error counters (`show interfaces <int> counters errors`).'
+                  ]
+                }
+              ],
+              interviewQA: [
+                {
+                  q: 'You land on an unfamiliar campus switch (FortiSwitchOS or Extreme EXOS) during an outage. Which 5 commands immediately establish L1/L2/L3 state?',
+                  a: 'Check 1) physical links & errors (`diagnose switch physical-ports summary` / `show ports information`), 2) LLDP neighbors (`diagnose switch lldp neighbors-detail` / `show lldp neighbors`), 3) LACP bundles (`diagnose switch trunk list` / `show sharing`), 4) MAC learning (`diagnose switch mac-address list` / `show fdb`), and 5) logs (`show full-configuration` or `show log`).',
+                  difficulty: 'Senior'
+                }
+              ],
+              labExercise: {
+                title: 'Multi-Vendor Campus Triage Drill',
+                objectives: [
+                  'Map every Cisco IOS-XE L1/L2/L3 verification command to its exact equivalent on FortiSwitchOS, Aruba AOS-CX, and Extreme EXOS.'
+                ],
+                steps: [
+                  'Pick an access port failure scenario (PoE down, SFP low RX, or LACP down).',
+                  'Write down the 4 verification commands for each of the 5 campus platforms without looking at the cheat sheet.',
+                  'Verify your answers against the Cross-Vendor Command Translation Matrix.'
+                ]
+              },
+              references: [
+                { label: 'Cisco IOS-XE Command Reference', url: 'https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html' },
+                { label: 'HPE Aruba AOS-CX CLI Reference', url: 'https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/' }
+              ]
+            },
+            {
+              id: 'cli-dc-nos-5',
+              title: 'Data Center & SP NOS CLI: Junos OS, Arista EOS, NVIDIA Cumulus NVUE, Nokia SR Linux & Huawei VRP',
+              level: 'Principal',
+              studyTime: '75 min',
+              tags: ['CLI', 'Junos', 'Arista EOS', 'Cumulus NVUE', 'SR Linux', 'Huawei VRP', 'EVPN', 'MLAG'],
+              overview: 'Modern leaf-spine fabrics and service-provider cores run Linux-native or transactional NOS platforms. This reference covers the 20 essential operational, EVPN/BGP, MLAG/ESI, optics DOM, and candidate-commit commands across **Juniper Junos OS (EX/QFX)**, **Arista EOS**, **NVIDIA Cumulus Linux (NVUE)**, **Nokia SR Linux**, and **Huawei VRP (CloudEngine / S-Series)**.',
+              keyConcepts: [
+                { term: 'Transactional Candidate Config', detail: 'Junos (`configure` → `commit check` → `commit` / `rollback 0`), Cumulus NVUE (`nv set` → `nv config diff` → `nv config apply` → `nv config save`), and Nokia SR Linux (`enter candidate` → `diff` → `commit validate` → `commit now` → `save startup`) prevent partial broken states.' },
+                { term: 'EVPN & BGP Underlay Checks', detail: 'Data center fabrics rely on BGP/EVPN visibility: `show bgp summary` (EOS), `nv show evpn` & `nv show router bgp neighbor` (NVUE), `show network-instance default protocols bgp neighbor` (SR Linux).' },
+                { term: 'Linux-Native Networking', detail: 'Cumulus Linux (`ip neigh show`, `lldpctl`), Arista EOS, and Nokia SR Linux expose Linux kernel tables and gNMI/JSON models directly alongside CLI.' }
+              ],
+              architectureDetails: [
+                '**Juniper Junos OS** separates candidate and active configurations (`show configuration | display set`, `commit`, `rollback 0`) and uses `show interfaces diagnostics optics` for DOM levels.',
+                '**Arista EOS** uses Cisco-like CLI backed by Sysdb state tables, with `show mlag` and `show bgp summary` as primary fabric health checks.',
+                '**NVIDIA Cumulus Linux (NVUE)** replaces legacy flat-file editing with `nv show`, `nv set`, `nv config diff`, `nv config apply`, and `nv config save`.',
+                '**Nokia SR Linux** uses YANG-native hierarchical contexts (`enter candidate`, `info`, `info flat`, `commit validate`, `commit now`, `discard now`, `save startup`).',
+                '**Huawei VRP** uses `display` instead of `show` (`display interface brief`, `display eth-trunk`, `display current-configuration`, `system-view`, `save`).'
+              ],
+              cliConfigs: [
+                {
+                  title: '6. Juniper Networks (Junos OS — EX / QFX) — 20 Essential Commands',
+                  platform: 'Juniper Junos OS',
+                  code: `show interfaces terse                   ! Concise interface status and IPs
+show interfaces extensive <int>         ! Detailed port statistics and errors
+show vlans                              ! VLAN list and bound interfaces
+show ethernet-switching table           ! MAC switching table
+show arp no-resolve                     ! ARP table without DNS lookups
+show lldp neighbors                     ! LLDP neighbors
+show lacp interfaces                    ! LACP aggregated interfaces (ae0, ae1...)
+show spanning-tree bridge               ! STP/RSTP bridge status
+show route                              ! Routing table
+show configuration                      ! Active hierarchical configuration
+show configuration | display set        ! Configuration as flat set commands
+show log messages                       ! System log messages
+show version                            ! Junos OS version and hardware model
+show chassis hardware                   ! Serial numbers, PSUs, SFP inventory
+show poe interface                      ! PoE status
+show interfaces diagnostics optics      ! Optical Tx/Rx signal levels (DOM)
+show virtual-chassis                    ! Virtual Chassis stack status
+configure                               ! Enter candidate configuration mode
+commit                                  ! Apply changes (often preceded by: commit check)
+rollback 0                              ! Discard uncommitted candidate changes`
+                },
+                {
+                  title: '7. Arista Networks (EOS) — 20 Essential Commands',
+                  platform: 'Arista EOS',
+                  code: `show interfaces status                  ! All port states
+show ip interface brief                 ! L3 interface IPs and state
+show vlan                               ! VLAN list
+show mac address-table                  ! MAC address table
+show ip arp                             ! ARP table
+show lldp neighbors                     ! LLDP neighbors
+show port-channel summary               ! Port-Channel / LACP status
+show spanning-tree                      ! STP state
+show ip route                           ! Routing table
+show running-config                     ! Active configuration
+show logging                            ! System logs
+show version                            ! EOS version, serial number, uptime
+show inventory                          ! Hardware modules and transceivers
+show interfaces transceiver             ! Optical transceiver DOM parameters
+show mlag                               ! MLAG peer status
+show interfaces counters errors         ! Port error counters
+show bgp summary                        ! BGP session state (EVPN/VXLAN fabrics)
+configure terminal                      ! Enter configuration mode
+write memory                            ! Save running-config to startup-config
+ping <ip>                               ! Reachability test`
+                },
+                {
+                  title: '8. NVIDIA Networking (Cumulus Linux — NVUE) — 20 Essential Commands',
+                  platform: 'NVIDIA Cumulus NVUE',
+                  code: `nv show interface                         ! Status of all interfaces
+nv show bridge domain br_default vlan     ! Configured VLANs
+nv show bridge domain br_default mac-table ! MAC address table
+ip neigh show                             ! Linux ARP / Neighbor table
+nv show interface link lldp               ! LLDP neighbors (or: lldpctl)
+nv show interface bond                    ! LACP / Bond interface status
+nv show bridge domain br_default stp      ! Spanning Tree status
+nv show vrf default router rib            ! Routing table (RIB)
+nv config show                            ! Current NVUE configuration
+nv show system                            ! OS version, uptime, platform
+nv show platform hardware                 ! Fans, PSUs, thermals, serial number
+nv show interface <int> transceiver       ! Optical module diagnostics
+nv show mlag                              ! MLAG status
+nv show router bgp neighbor               ! BGP neighbor status
+nv show evpn                              ! EVPN / VXLAN status
+nv set interface <int> ...                ! Modify interface parameters
+nv config diff                            ! Review uncommitted changes
+nv config apply                           ! Apply pending configuration
+nv config save                            ! Save configuration to startup
+ping <ip>                                 ! Network reachability check`
+                },
+                {
+                  title: '9. Nokia (SR Linux) — 20 Essential Commands',
+                  platform: 'Nokia SR Linux',
+                  code: `show interface brief                                      ! Concise status of all ports
+show network-instance default route-table                 ! Routing table
+show network-instance <name> bridge-table mac-table       ! MAC address table
+show arpnd arp-entries                                    ! ARP table
+show system lldp neighbor                                 ! LLDP neighbors
+show interface lag                                        ! Aggregated interface (LAG) status
+info                                                      ! View configuration in current context
+info flat                                                 ! View configuration in flat format
+show version                                              ! SR Linux version
+show platform                                             ! Chassis, linecards, PSU status
+show interface <int> transceiver                          ! Optical transceiver status
+show network-instance default protocols bgp neighbor      ! BGP neighbor status
+show system logging                                       ! System logs
+enter candidate                                           ! Enter candidate configuration mode
+commit now                                                ! Apply configuration
+commit validate                                           ! Validate configuration without applying
+diff                                                      ! Compare candidate changes vs active
+discard now                                               ! Discard uncommitted changes
+save startup                                              ! Save configuration to startup
+ping <ip>                                                 ! ICMP connectivity check`
+                },
+                {
+                  title: '10. Huawei (VRP — CloudEngine / S-Series) — 20 Essential Commands',
+                  platform: 'Huawei VRP',
+                  code: `display interface brief                 ! Physical interface status summary
+display ip interface brief              ! L3 / VLANIF interfaces and IP status
+display vlan                            ! VLAN list and port membership
+display mac-address                     ! MAC address table
+display arp                             ! ARP table
+display lldp neighbor brief             ! LLDP neighbors
+display eth-trunk                       ! Eth-Trunk (LACP) status
+display stp brief                       ! Spanning Tree summary
+display ip routing-table                ! IPv4 routing table
+display current-configuration           ! Active configuration
+display logbuffer                       ! System log buffer
+display version                         ! VRP version and uptime
+display device                          ! Chassis, modules, and PSU status
+display poe power-state                 ! PoE status on ports
+display transceiver interface <int> verbose ! Optical module parameters (DOM)
+display stack                           ! Stack status
+system-view                             ! Enter configuration mode
+commit                                  ! Commit changes (CloudEngine)
+save                                    ! Save configuration
+ping <ip>                               ! Connectivity check`
+                }
+              ],
+              comparisonTable: {
+                title: 'Data Center & SP NOS Cross-Vendor Command Matrix',
+                headers: ['Operation', 'Junos OS', 'Arista EOS', 'Cumulus NVUE', 'Nokia SR Linux', 'Huawei VRP'],
+                rows: [
+                  ['Enter Config', '`configure`', '`configure terminal`', '`nv set ...`', '`enter candidate`', '`system-view`'],
+                  ['Diff / Validate', '`show | compare` / `commit check`', 'Config session `show session-config diffs`', '`nv config diff`', '`diff` / `commit validate`', '`display configuration candidate`'],
+                  ['Commit / Save', '`commit` / `rollback 0`', '`write memory`', '`nv config apply` + `nv config save`', '`commit now` + `save startup`', '`commit` + `save`'],
+                  ['BGP / EVPN', '`show bgp summary`', '`show bgp summary`', '`nv show evpn` / `nv show router bgp neighbor`', '`show network-instance default protocols bgp neighbor`', '`display bgp peer`'],
+                  ['Optics DOM', '`show interfaces diagnostics optics`', '`show interfaces transceiver`', '`nv show interface <int> transceiver`', '`show interface <int> transceiver`', '`display transceiver interface <int> verbose`']
+                ]
+              },
+              troubleshooting: [
+                {
+                  symptom: 'An EVPN-VXLAN leaf switch loses BGP underlay peering or drops MLAG sync after a maintenance window',
+                  causes: [
+                    'Candidate changes were applied (`nv config apply` or `commit`) without saving to startup (`nv config save`), causing a reboot rollback.',
+                    'Underlay transceiver optical RX dropped below threshold on a leaf-spine uplink.'
+                  ],
+                  resolution: [
+                    'Verify BGP & MLAG state (`show bgp summary` / `show mlag` on EOS; `nv show router bgp neighbor` / `nv show mlag` on Cumulus).',
+                    'Check transceiver DOM (`show interfaces diagnostics optics`, `show interfaces transceiver`, `nv show interface <int> transceiver`) and save verified config.'
+                  ]
+                }
+              ],
+              interviewQA: [
+                {
+                  q: 'Contrast the configuration commit lifecycle on Junos OS, NVIDIA Cumulus NVUE, Nokia SR Linux, and Arista EOS.',
+                  a: 'Junos (`configure` -> `commit check` -> `commit` / `rollback 0`), Cumulus NVUE (`nv set` -> `nv config diff` -> `nv config apply` -> `nv config save`), and Nokia SR Linux (`enter candidate` -> `diff` -> `commit validate` -> `commit now` -> `save startup`) are transactional by default. Classic Arista EOS applies commands immediately in `configure terminal` unless you explicitly use `configure session <name>` with `commit timer`.',
+                  difficulty: 'Principal'
+                }
+              ],
+              labExercise: {
+                title: 'Multi-NOS Leaf-Spine Operational Audit',
+                objectives: [
+                  'Execute an identical 5-step health check (Interfaces, LLDP, MLAG/LAG, BGP/EVPN, Optics DOM) across Junos, EOS, NVUE, SR Linux, and VRP.'
+                ],
+                steps: [
+                  'List the exact 5 commands for each of the 5 Data Center NOS platforms.',
+                  'Highlight which platforms require separate `apply`/`commit` and `save` steps to survive a reload.'
+                ]
+              },
+              references: [
+                { label: 'NVIDIA Cumulus Linux NVUE Documentation', url: 'https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/' },
+                { label: 'Nokia SR Linux Documentation', url: 'https://documentation.nokia.com/srlinux/' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cli-ref-security-adc-sase',
+          name: 'NGFW, ADC, DDI & Cloud SASE CLI (5 Vendors)',
+          summary: '20 essential diagnostic and operational CLI commands each for Palo Alto PAN-OS, Check Point Gaia, F5 BIG-IP TMOS, Infoblox NIOS, and Zscaler ZPA / Cloud Connector.',
+          topics: [
+            {
+              id: 'cli-ngfw-adc-ddi-sase-5',
+              title: 'Security, ADC, DDI & SASE CLI: Palo Alto PAN-OS, Check Point Gaia, F5 BIG-IP TMOS, Infoblox NIOS & Zscaler ZPA',
+              level: 'Senior',
+              studyTime: '60 min',
+              tags: ['CLI', 'PAN-OS', 'Check Point', 'F5 TMOS', 'Infoblox NIOS', 'Zscaler ZPA', 'NGFW', 'ADC'],
+              overview: 'Senior Network Engineers regularly troubleshoot traffic paths that traverse **Next-Gen Firewalls (Palo Alto PAN-OS, Check Point Gaia)**, **Application Delivery Controllers (F5 BIG-IP TMOS)**, **Enterprise DDI appliances (Infoblox NIOS)**, and **Cloud SSE/SASE Connectors (Zscaler ZPA)**. This reference provides the 20 core diagnostic, session-table, HA, packet-capture, and service commands for all 5 platforms.',
+              keyConcepts: [
+                { term: 'Firewall Session & Packet Tracing', detail: 'PAN-OS uses `show session all` / `show counter global` / `test security-policy-match`; Check Point Gaia uses `fw tab -t connections -s`, `fw monitor`, `fw ctl pstat`, and `cpview`.' },
+                { term: 'ADC Virtual Server & Connection State', detail: 'F5 BIG-IP uses `tmsh` (`Traffic Management Shell`) to inspect `ltm virtual`, `ltm pool`, `sys connection`, `cm failover-status`, and `tcpdump -nni 0.0:nnn` for multi-interface captures.' },
+                { term: 'DDI & Cloud SASE Connectors', detail: 'Infoblox NIOS exposes `show grid_status`, `show dns`, `show dhcp`, and `restart_services`. Zscaler is a cloud SSE/SASE service with no switch CLI—diagnostics run on Linux **ZPA App Connector / Branch Connector** VMs via `systemctl`, `journalctl`, `ss`, `dig`, `curl`, and `openssl s_client`.' }
+              ],
+              architectureDetails: [
+                '**Palo Alto PAN-OS** separates operational mode (`show ...`, `test ...`) from candidate config mode (`configure`, `show`, `commit`).',
+                '**Check Point Gaia** combines Clish (`show interfaces`, `show route`, `save config`) with Expert/kernel diagnostics (`cphaprob state`, `fw tab`, `fw monitor`, `cpstat fw`, `cpview`).',
+                '**F5 BIG-IP TMOS** wraps L2/L3/LTM/HA telemetry inside `tmsh show ...` and `tmsh list net`, with `qkview` generating full support bundles.',
+                '**Infoblox NIOS** uses a dedicated appliance CLI for Grid replication (`show grid_status`), DNS/DHCP health, and interface management.',
+                '**Zscaler ZPA App Connector** runs on hardened Linux; verifying cloud control-plane reachability requires `curl -I https://gateway.zscaler.net`, `openssl s_client`, `chronyc tracking`, and `journalctl -u zpa-connector -f`.'
+              ],
+              cliConfigs: [
+                {
+                  title: '11. Palo Alto Networks (PAN-OS — NGFW) — 20 Essential Commands',
+                  platform: 'Palo Alto PAN-OS',
+                  code: `show interface all                     ! All interfaces status and IPs
+show interface hardware                ! Physical link speed, duplex, MAC
+show arp all                           ! ARP table across interfaces
+show mac all                           ! Layer 2 MAC table
+show routing route                     ! Virtual Router routing table
+show lldp neighbors all                ! LLDP neighbors
+show lacp aggregate-ethernet all       ! AE / LACP bundle status
+show session all                       ! Active dataplane sessions
+show session info                      ! Session table utilization & timers
+show high-availability state           ! HA Active/Passive state & sync
+show system info                       ! PAN-OS version, serial, management IP
+show system resources                  ! Management CPU & memory usage
+show running security-policy           ! Active security policy rulebase
+show log system                        ! System event logs
+show counter global                    ! Dataplane drop & anomaly counters
+test security-policy-match ...         ! Simulate security policy lookup
+configure                              ! Enter candidate config mode
+show                                   ! View config (inside configure mode)
+commit                                 ! Commit candidate configuration
+ping host <ip>                         ! Test reachability from management/dataplane`
+                },
+                {
+                  title: '12. Check Point (Gaia OS — NGFW) — 20 Essential Commands',
+                  platform: 'Check Point Gaia',
+                  code: `show interfaces                        ! All interfaces summary
+show interface <name>                  ! Specific interface details
+show route                             ! Routing table
+show arp dynamic all                   ! Dynamic ARP table
+show bond                              ! Link aggregation / bonding status
+show configuration                     ! Gaia Clish configuration
+show version all                       ! Gaia OS & Jumbo Hotfix version
+show asset all                         ! Hardware serials, fans, PSUs
+cphaprob state                         ! ClusterXL / HA cluster status
+fw tab -t connections -s               ! Active kernel connections table summary
+fw monitor                             ! Multi-chain packet inspection capture
+fw ctl pstat                           ! Firewall memory & connection stats
+cpstat fw                              ! Firewall blade statistics
+cpview                                 ! Interactive real-time performance monitor
+tcpdump -i <int>                       ! Packet capture on interface
+set interface <name> state on          ! Enable interface in Clish
+save config                            ! Save Gaia Clish configuration
+show logs                              ! View Gaia logs
+traceroute <ip>                        ! Path trace
+ping <ip>                              ! ICMP reachability test`
+                },
+                {
+                  title: '13. F5 Networks (BIG-IP TMOS — ADC) — 20 Essential Commands',
+                  platform: 'F5 BIG-IP TMOS',
+                  code: `tmsh show net interface                ! Physical interface status
+tmsh show net trunk                    ! LACP / trunk status
+tmsh show net vlan                     ! VLAN definitions and tagging
+tmsh show net self                     ! Self IPs
+tmsh show net arp                      ! ARP table
+tmsh show net fdb                      ! Layer 2 FDB / MAC table
+tmsh show net route                    ! Routing table
+tmsh show ltm virtual                  ! Virtual Server status & stats
+tmsh show ltm pool                     ! Pool member health & traffic
+tmsh show ltm node                     ! Node status
+tmsh show sys connection               ! Active LTM connection table
+tmsh show cm failover-status           ! HA Active/Standby failover status
+tmsh show sys hardware                 ! Hardware platform & serials
+tmsh show sys version                  ! TMOS version and hotfix
+tmsh show sys performance all-stats    ! CPU, throughput, and SSL TPS stats
+tmsh list net                          ! List network configuration
+tmsh save sys config                   ! Save running TMOS config to disk
+tcpdump -nni 0.0:nnn                   ! Capture across all VLANs with F5 trailer
+qkview                                 ! Generate iHealth diagnostic bundle
+ping <ip>                              ! ICMP reachability check`
+                },
+                {
+                  title: '14. Infoblox (NIOS — DDI: DNS / DHCP / IPAM) — 20 Essential Commands',
+                  platform: 'Infoblox NIOS',
+                  code: `show interface                         ! Interface link and IP status
+show network                           ! Network / gateway settings
+show routes                            ! Routing table
+show arp                               ! ARP table
+show status                            ! Appliance & service status
+show version                           ! NIOS version and model
+show hardware_type                     ! Hardware platform / VM type
+show cpu                               ! CPU utilization
+show memory                            ! Memory utilization
+show disk                              ! Disk space utilization
+show ntp                               ! NTP synchronization status
+show dns                               ! DNS service status
+show dhcp                              ! DHCP service status
+show grid_status                       ! Infoblox Grid replication status
+show log                               ! System logs
+set network                            ! Configure network/IP settings
+set interface                          ! Configure interface speed/duplex
+restart_services                       ! Restart NIOS DNS/DHCP services
+traceroute <ip>                        ! Path trace
+ping <ip>                              ! ICMP reachability check`
+                },
+                {
+                  title: '15. Zscaler (Cloud SSE / SASE — ZPA App Connector / Branch Connector Linux CLI) — 20 Essential Commands',
+                  platform: 'Zscaler ZPA Connector (Linux)',
+                  code: `# Zscaler is a cloud SSE/SASE service (no switch CLI); diagnostics run on ZPA App Connector / Branch Connector VMs:
+systemctl status zpa-connector         ! ZPA App Connector service status
+journalctl -u zpa-connector -f         ! Real-time ZPA connector logs
+rpm -qa | grep zpa                     ! Installed ZPA connector package version
+ip addr show                           ! Network interfaces and IP addresses
+ip route show                          ! Linux routing table
+ip neigh show                          ! ARP / neighbor table
+ss -tulnp                              ! Listening ports and active sockets
+ethtool <int>                          ! NIC link speed and duplex
+nmcli device status                    ! NetworkManager interface status
+resolvectl status                      ! Systemd-resolved DNS configuration
+dig <domain>                           ! Internal DNS resolution test
+curl -I https://gateway.zscaler.net    ! Zscaler cloud gateway reachability
+openssl s_client -connect <host>:443   ! TLS handshake and certificate check
+tcpdump -i any                         ! Packet capture across interfaces
+top / htop                             ! Real-time CPU and RAM usage
+df -h                                  ! Disk space utilization
+uptime                                 ! System uptime and load average
+chronyc tracking                       ! NTP clock synchronization status
+traceroute <ip>                        ! Path trace
+ping <ip>                              ! Host reachability test`
+                }
+              ],
+              comparisonTable: {
+                title: 'NGFW, ADC, DDI & SASE Operational Diagnostic Matrix',
+                headers: ['Diagnostic Need', 'Palo Alto PAN-OS', 'Check Point Gaia', 'F5 BIG-IP TMOS', 'Infoblox NIOS', 'Zscaler ZPA VM'],
+                rows: [
+                  ['HA / Cluster Status', '`show high-availability state`', '`cphaprob state`', '`tmsh show cm failover-status`', '`show grid_status`', 'Redundant App Connectors in Portal + `systemctl status zpa-connector`'],
+                  ['Active Sessions', '`show session all`', '`fw tab -t connections -s`', '`tmsh show sys connection`', '`show dns` / `show dhcp`', '`ss -tulnp`'],
+                  ['Packet Capture', '`debug dataplane packet-diag`', '`fw monitor` / `tcpdump -i <int>`', '`tcpdump -nni 0.0:nnn`', 'GUI Packet Capture / `traffic_capture`', '`tcpdump -i any`'],
+                  ['Routing & ARP', '`show routing route` / `show arp all`', '`show route` / `show arp dynamic all`', '`tmsh show net route` / `tmsh show net arp`', '`show routes` / `show arp`', '`ip route show` / `ip neigh show`'],
+                  ['Save Config', '`commit`', '`save config`', '`tmsh save sys config`', 'Auto-persisted on `set`', 'Cloud-pushed / `systemctl restart`']
+                ]
+              },
+              troubleshooting: [
+                {
+                  symptom: 'An application behind F5 BIG-IP and Palo Alto / Check Point NGFW times out for Zscaler ZPA remote users',
+                  causes: [
+                    'ZPA App Connector cannot reach internal DNS (`dig <domain>`) or fails TLS/outbound gateway connectivity (`curl -I https://gateway.zscaler.net`).',
+                    'F5 Pool member is down (`tmsh show ltm pool`) or NGFW drops asymmetric/unmatched return traffic (`show counter global` / `fw ctl pstat`).'
+                  ],
+                  resolution: [
+                    'On ZPA Connector, run `systemctl status zpa-connector`, `journalctl -u zpa-connector -f`, `dig <domain>`, and `chronyc tracking` (clock drift breaks TLS).',
+                    'On F5, verify `tmsh show ltm virtual` and `tmsh show ltm pool`; on NGFW, verify `show session all` / `fw tab -t connections -s`.'
+                  ]
+                }
+              ],
+              interviewQA: [
+                {
+                  q: 'How do you troubleshoot a Zscaler ZPA App Connector outage if Zscaler has no switch CLI?',
+                  a: 'Zscaler is a cloud SSE/SASE platform, so CLI diagnostics happen on the Linux ZPA App Connector VM: verify service health (`systemctl status zpa-connector`, `journalctl -u zpa-connector -f`), check internal DNS (`resolvectl status`, `dig <domain>`), test outbound TLS to Zscaler (`curl -I https://gateway.zscaler.net`, `openssl s_client`), verify NTP (`chronyc tracking`), and inspect sockets/routing (`ss -tulnp`, `ip route show`).',
+                  difficulty: 'Senior'
+                }
+              ],
+              labExercise: {
+                title: 'End-to-End Edge-to-ADC Path Verification',
+                objectives: [
+                  'Trace a client flow from Zscaler ZPA Connector through PAN-OS / Check Point Gaia to an F5 BIG-IP Virtual Server using Infoblox DNS.'
+                ],
+                steps: [
+                  'Verify DNS resolution and clock sync on ZPA Connector (`dig`, `chronyc tracking`).',
+                  'Confirm NGFW HA and session creation (`show high-availability state` / `cphaprob state`).',
+                  'Verify F5 Virtual Server, Pool, and active connection (`tmsh show ltm virtual`, `tmsh show ltm pool`, `tmsh show sys connection`).'
+                ]
+              },
+              references: [
+                { label: 'F5 BIG-IP TMSH Reference', url: 'https://clouddocs.f5.com/cli/tmsh-reference/latest/' },
+                { label: 'Zscaler ZPA App Connector Troubleshooting', url: 'https://help.zscaler.com/zpa/troubleshooting-app-connectors' }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 });

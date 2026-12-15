@@ -36,6 +36,10 @@ window.LEARNING_I18N.uk.vendors['core-engineering'] = {
     'wireless-rf': {
       name: 'Бездротові мережі та архітектура Wi-Fi 7/8',
       summary: 'Повна еволюція 802.11 від класичного 802.11 до Wi-Fi 7 (802.11be) та Wi-Fi 8 (802.11bn UHR), внутрішня механіка MU-MIMO/OFDMA/MLO/BSS Coloring, фізика CSMA/CA (CCA/NAV/EDCA) та міжвендорне CLI-налаштування.'
+    },
+    'multi-vendor-cli-reference': {
+      name: 'Довідник CLI-команд 15 вендорів (Switching, NOS, NGFW, ADC, DDI, SASE)',
+      summary: 'Порівняльні операційні шпаргалки CLI (300 робочих команд) для 10 платформ комутації/NOS та 5 платформ NGFW, ADC, DDI і Cloud SASE.'
     }
   },
   subcategories: {
@@ -118,6 +122,14 @@ window.LEARNING_I18N.uk.vendors['core-engineering'] = {
     'wifi-csmaca-vendor-tuning': {
       name: 'Фізика ефіру CSMA/CA та міжвендорне CLI-налаштування',
       summary: 'Чому Wi-Fi використовує CSMA/CA замість CSMA/CD, механіка CCA-SD/CCA-ED/NAV/RTS-CTS, черги WMM EDCA, Hidden/Exposed Nodes та CLI Cisco/Aruba/FortiAP/Mist/XIQ.'
+    },
+    'cli-ref-switching-nos': {
+      name: 'Корпоративні та ЦОД-комутатори / NOS (10 вендорів)',
+      summary: 'Базові 20-командні операційні набори для кампусних і дата-центрових комутаторів: Cisco, Fortinet, HPE Aruba, Extreme, Ubiquiti, Juniper, Arista, NVIDIA Cumulus, Nokia SR Linux та Huawei VRP.'
+    },
+    'cli-ref-security-adc-sase': {
+      name: 'NGFW, ADC, DDI та Cloud SASE CLI (5 вендорів)',
+      summary: 'По 20 базових діагностичних та операційних CLI-команд для Palo Alto PAN-OS, Check Point Gaia, F5 BIG-IP TMOS, Infoblox NIOS та Zscaler ZPA / Cloud Connector.'
     }
   },
   topics: {
@@ -1556,6 +1568,196 @@ window.LEARNING_I18N.uk.vendors['core-engineering'] = {
           'Підготуйте профіль Cisco 9800 `rf-profile` + `dot11be` і перевірте `show wireless profile dot11be summary`.',
           'Підготуйте еквівалентні профілі Aruba `he-ssid-profile` + `rf dot11a-radio-profile` та FortiOS `wtp-profile`.',
           'Перевірте таблиці асоціації клієнтів на підтвердження активних режимів HE/EHT + PMF + WMM EDCA.'
+        ]
+      }
+    },
+    'cli-campus-switches-5': {
+      title: 'CLI кампусних комутаторів: Cisco IOS-XE, FortiSwitchOS, Aruba AOS-CX, Extreme EXOS та UniFi',
+      overview: 'Сеньйор-інженерам регулярно доводиться діагностувати мульти-вендорні рівні доступу та агрегації під час міграцій, M&A-інтеграцій та інцидентів. Цей довідник об’єднує по 20 ключових команд для перевірки L1/L2/L3, PoE, оптики DOM, стеків/MLAG та збереження конфігурації на **Cisco IOS-XE**, **Fortinet FortiSwitchOS**, **HPE Aruba AOS-CX**, **Extreme Switch Engine (EXOS)** і **Ubiquiti UniFi / EdgeSwitch**.',
+      keyConcepts: [
+        { term: 'Операційний стан vs модель конфігурації', detail: 'IOS-XE, AOS-CX та UniFi використовують `show running-config` і `write memory` / `copy running-config startup-config`; FortiSwitchOS — `show full-configuration` та автокоміт після `end`; EXOS — `show configuration` і `save configuration`.' },
+        { term: 'Діагностика оптики DOM / трансиверів', detail: 'Кожна кампусна платформа показує рівні TX/RX на SFP/SFP+ власною командою (`show inventory`, `diagnose switch modules detail`, `show interface <int> transceiver`, `show ports transceiver information`, `show fiber-ports optics all`).' },
+        { term: 'Перевірка LACP та стеку', detail: 'Назви команд агрегації та стеків відрізняються (`etherchannel`, `trunk`, `lacp aggregates`, `sharing`, `port-channel`), але перевіряють один і той самий стан actor/partner LACP.' }
+      ],
+      architectureDetails: [
+        '**Cisco IOS-XE та HPE Aruba AOS-CX** використовують подібний синтаксис `show`, проте AOS-CX працює на базі OVSDB і додає `show vsx status` / `show vsf` та нативний `show interface <int> transceiver`.',
+        '**Fortinet FortiSwitchOS** розділяє команди на `get` (конфігурація/таблиці), `diagnose` (апаратний/ASIC/SFP/STP стан), `config` (редагування) та `execute` (ping, traceroute, backup).',
+        '**Extreme Switch Engine (EXOS)** використовує об’єктну термінологію (`fdb` замість MAC-таблиці, `sharing` для LAG, `stpd` для STP-доменів, `inline-power` для PoE).',
+        '**Ubiquiti UniFi Switch** потребує підключення по SSH із подальшим входом у консоль `cli` або `mca-cli`.'
+      ],
+      cliTitles: [
+        '1. Cisco (IOS-XE / Catalyst) — 20 базових команд',
+        '2. Fortinet (FortiSwitchOS) — 20 базових команд',
+        '3. HPE Aruba (AOS-CX) — 20 базових команд',
+        '4. Extreme Networks (Switch Engine / EXOS) — 20 базових команд',
+        '5. Ubiquiti (UniFi Switch / EdgeSwitch CLI) — 20 базових команд'
+      ],
+      comparisonTable: {
+        title: 'Матриця відповідності CLI для кампусних комутаторів',
+        headers: ['Задача', 'Cisco IOS-XE', 'FortiSwitchOS', 'Aruba AOS-CX', 'Extreme EXOS', 'UniFi CLI'],
+        rows: [
+          ['Статус портів', '`show interfaces status`', '`diagnose switch physical-ports summary`', '`show interface brief`', '`show ports information`', '`show interfaces status`'],
+          ['Таблиця MAC', '`show mac address-table`', '`diagnose switch mac-address list`', '`show mac-address-table`', '`show fdb`', '`show mac-addr-table`'],
+          ['LACP / LAG', '`show etherchannel summary`', '`diagnose switch trunk list`', '`show lacp aggregates`', '`show sharing`', '`show port-channel all`'],
+          ['Оптика DOM', '`show inventory` / `show int transceiver`', '`diagnose switch modules detail`', '`show interface <int> transceiver`', '`show ports transceiver information`', '`show fiber-ports optics all`'],
+          ['Збереження конфігу', '`copy run start` / `write mem`', 'Автозбереження на `end` / `execute backup`', '`write memory`', '`save configuration`', '`write memory`']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Транк між Cisco Catalyst та Extreme EXOS або Aruba AOS-CX не пропускає теговані VLAN або не піднімає LACP',
+          causes: [
+            'Невідповідність режиму LACP (обидві сторони passive) або відсутній VLAN на одній зі сторін.',
+            'Невідповідність native/untagged VLAN або спрацювання BPDU Guard на сусіді.'
+          ],
+          resolution: [
+            'Перевірте стан партнера LACP через `show etherchannel summary` (Cisco), `show lacp aggregates` (AOS-CX) або `show sharing` (EXOS).',
+            'Звірте список тегованих VLAN (`show vlan brief`, `show vlan`) та перевірте лічильники помилок (`show interfaces <int> counters errors`).'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Ви зайшли на незнайомий кампусний комутатор (FortiSwitchOS або Extreme EXOS) під час інциденту. Які 5 команд одразу дадуть картину L1/L2/L3?',
+          a: 'Перевірте 1) фізичні лінки та помилки (`diagnose switch physical-ports summary` / `show ports information`), 2) сусідів LLDP (`diagnose switch lldp neighbors-detail` / `show lldp neighbors`), 3) LACP-агрегації (`diagnose switch trunk list` / `show sharing`), 4) таблицю MAC (`diagnose switch mac-address list` / `show fdb`) та 5) конфіг/логи (`show full-configuration` або `show log`).'
+        }
+      ],
+      labExercise: {
+        title: 'Тренування крос-вендорного тріажу кампусу',
+        objectives: [
+          'Зіставити кожну команду діагностики L1/L2/L3 із Cisco IOS-XE з точним аналогом на FortiSwitchOS, Aruba AOS-CX та Extreme EXOS.'
+        ],
+        steps: [
+          'Оберіть сценарій збою порту доступу (відсутній PoE, низький RX на SFP або падіння LACP).',
+          'Випишіть по 4 команди перевірки для кожної з 5 кампусних платформ без підглядання у шпаргалку.',
+          'Звірте свої відповіді з матрицею відповідності CLI.'
+        ]
+      }
+    },
+    'cli-dc-nos-5': {
+      title: 'CLI ЦОД та операторських NOS: Junos OS, Arista EOS, NVIDIA Cumulus NVUE, Nokia SR Linux та Huawei VRP',
+      overview: 'Сучасні фабрики Leaf-Spine та операторські ядра працюють на транзакційних або Linux-нативних NOS. Цей довідник містить по 20 базових команд перевірки інтерфейсів, EVPN/BGP, MLAG/ESI, оптики DOM та транзакційного коміту для **Juniper Junos OS (EX/QFX)**, **Arista EOS**, **NVIDIA Cumulus Linux (NVUE)**, **Nokia SR Linux** та **Huawei VRP (CloudEngine / S-Series)**.',
+      keyConcepts: [
+        { term: 'Транзакційна кандидат-конфігурація', detail: 'Junos (`configure` → `commit check` → `commit` / `rollback 0`), Cumulus NVUE (`nv set` → `nv config diff` → `nv config apply` → `nv config save`) та Nokia SR Linux (`enter candidate` → `diff` → `commit validate` → `commit now` → `save startup`) запобігають частковому застосуванню змін.' },
+        { term: 'Перевірка BGP та EVPN у фабриці', detail: 'Контроль стану фабрики: `show bgp summary` (EOS), `nv show evpn` і `nv show router bgp neighbor` (NVUE), `show network-instance default protocols bgp neighbor` (SR Linux).' },
+        { term: 'Linux-нативні мережі', detail: 'Cumulus Linux (`ip neigh show`, `lldpctl`), Arista EOS та Nokia SR Linux надають прямий доступ до таблиць ядра Linux та моделей gNMI/JSON.' }
+      ],
+      architectureDetails: [
+        '**Juniper Junos OS** розділяє candidate і active конфігурації (`show configuration | display set`, `commit`, `rollback 0`) та використовує `show interfaces diagnostics optics` для DOM.',
+        '**Arista EOS** поєднує звичний CLI з базою станів Sysdb; ключові команди фабрики — `show mlag` та `show bgp summary`.',
+        '**NVIDIA Cumulus Linux (NVUE)** замінює ручне редагування файлів на єдиний інтерфейс `nv show`, `nv set`, `nv config diff`, `nv config apply` та `nv config save`.',
+        '**Nokia SR Linux** побудована на YANG-ієрархії (`enter candidate`, `info`, `info flat`, `commit validate`, `commit now`, `discard now`, `save startup`).',
+        '**Huawei VRP** використовує `display` замість `show` (`display interface brief`, `display eth-trunk`, `display current-configuration`, `system-view`, `save`).'
+      ],
+      cliTitles: [
+        '6. Juniper Networks (Junos OS — EX / QFX) — 20 базових команд',
+        '7. Arista Networks (EOS) — 20 базових команд',
+        '8. NVIDIA Networking (Cumulus Linux — NVUE) — 20 базових команд',
+        '9. Nokia (SR Linux) — 20 базових команд',
+        '10. Huawei (VRP — CloudEngine / S-Series) — 20 базових команд'
+      ],
+      comparisonTable: {
+        title: 'Матриця CLI для Data Center та SP NOS',
+        headers: ['Операція', 'Junos OS', 'Arista EOS', 'Cumulus NVUE', 'Nokia SR Linux', 'Huawei VRP'],
+        rows: [
+          ['Режим конфігурації', '`configure`', '`configure terminal`', '`nv set ...`', '`enter candidate`', '`system-view`'],
+          ['Перегляд змін / Валідація', '`show | compare` / `commit check`', 'Config session `show session-config diffs`', '`nv config diff`', '`diff` / `commit validate`', '`display configuration candidate`'],
+          ['Застосування / Збереження', '`commit` / `rollback 0`', '`write memory`', '`nv config apply` + `nv config save`', '`commit now` + `save startup`', '`commit` + `save`'],
+          ['BGP / EVPN', '`show bgp summary`', '`show bgp summary`', '`nv show evpn` / `nv show router bgp neighbor`', '`show network-instance default protocols bgp neighbor`', '`display bgp peer`'],
+          ['Оптика DOM', '`show interfaces diagnostics optics`', '`show interfaces transceiver`', '`nv show interface <int> transceiver`', '`show interface <int> transceiver`', '`display transceiver interface <int> verbose`']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Leaf-комутатор EVPN-VXLAN втрачає BGP-сесію underlay або розсинхронізує MLAG після вікна обслуговування',
+          causes: [
+            'Зміни застосовані (`nv config apply` або `commit`), але не збережені у startup (`nv config save`), що призвело до відкату після перезавантаження.',
+            'Зниження оптичного рівня RX на аплінку leaf-spine.'
+          ],
+          resolution: [
+            'Перевірте стан BGP і MLAG (`show bgp summary` / `show mlag` на EOS; `nv show router bgp neighbor` / `nv show mlag` на Cumulus).',
+            'Перевірте DOM-рівні трансиверів (`show interfaces diagnostics optics`, `show interfaces transceiver`, `nv show interface <int> transceiver`) та збережіть конфігурацію.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Порівняйте життєвий цикл коміту конфігурації в Junos OS, NVIDIA Cumulus NVUE, Nokia SR Linux та Arista EOS.',
+          a: 'Junos (`configure` -> `commit check` -> `commit` / `rollback 0`), Cumulus NVUE (`nv set` -> `nv config diff` -> `nv config apply` -> `nv config save`) та Nokia SR Linux (`enter candidate` -> `diff` -> `commit validate` -> `commit now` -> `save startup`) є транзакційними за замовчуванням. Класичний Arista EOS застосовує команди миттєво в `configure terminal`, якщо явно не відкрити `configure session <name>` із `commit timer`.'
+        }
+      ],
+      labExercise: {
+        title: 'Мульти-NOS аудит фабрики Leaf-Spine',
+        objectives: [
+          'Виконати ідентичну 5-крокову перевірку здоров’я (Інтерфейси, LLDP, MLAG/LAG, BGP/EVPN, Оптика DOM) на Junos, EOS, NVUE, SR Linux та VRP.'
+        ],
+        steps: [
+          'Випишіть точні 5 команд для кожної з 5 Data Center NOS платформ.',
+          'Позначте платформи, де застосування змін і збереження у startup — це дві окремі команди.'
+        ]
+      }
+    },
+    'cli-ngfw-adc-ddi-sase-5': {
+      title: 'CLI для NGFW, ADC, DDI та SASE: Palo Alto PAN-OS, Check Point Gaia, F5 BIG-IP TMOS, Infoblox NIOS та Zscaler ZPA',
+      overview: 'Сеньйор-інженери регулярно проводять траблшутинг шляхів трафіку крізь **міжмережеві екрани NGFW (Palo Alto PAN-OS, Check Point Gaia)**, **балансувальники ADC (F5 BIG-IP TMOS)**, **системи DDI (Infoblox NIOS)** та **хмарні конектори SSE/SASE (Zscaler ZPA)**. Нижче зібрано по 20 базових команд діагностики, таблиць сесій, HA, захоплення пакетів та сервісів для всіх 5 вендорів.',
+      keyConcepts: [
+        { term: 'Сесії та трасування пакетів на NGFW', detail: 'PAN-OS використовує `show session all` / `show counter global` / `test security-policy-match`; Check Point Gaia — `fw tab -t connections -s`, `fw monitor`, `fw ctl pstat` та `cpview`.' },
+        { term: 'Стан Virtual Server та пулів на ADC', detail: 'F5 BIG-IP використовує оболонку `tmsh` для перевірки `ltm virtual`, `ltm pool`, `sys connection`, `cm failover-status` і захоплення пакетів `tcpdump -nni 0.0:nnn`.' },
+        { term: 'DDI та хмарні конектори SASE', detail: 'Infoblox NIOS надає `show grid_status`, `show dns`, `show dhcp`, `restart_services`. Zscaler — це хмарний сервіс без власної комутаторної CLI; діагностика виконується на Linux-віртуалках **ZPA App Connector / Branch Connector** через `systemctl`, `journalctl`, `ss`, `dig`, `curl` та `openssl s_client`.' }
+      ],
+      architectureDetails: [
+        '**Palo Alto PAN-OS** розділяє операційний режим (`show ...`, `test ...`) та режим конфігурації (`configure`, `show`, `commit`).',
+        '**Check Point Gaia** поєднує Clish (`show interfaces`, `show route`, `save config`) та Expert/kernel-утиліти (`cphaprob state`, `fw tab`, `fw monitor`, `cpstat fw`, `cpview`).',
+        '**F5 BIG-IP TMOS** об’єднує мережеву й LTM-телеметрію в `tmsh show ...` та `tmsh list net`, а `qkview` формує повний пакет діагностики.',
+        '**Infoblox NIOS** використовує спеціалізований CLI для контролю реплікації Grid (`show grid_status`), служб DNS/DHCP і мережевих інтерфейсів.',
+        '**Zscaler ZPA App Connector** працює на базі Linux; для перевірки зв’язку з хмарою використовуються `curl -I https://gateway.zscaler.net`, `openssl s_client`, `chronyc tracking` та `journalctl -u zpa-connector -f`.'
+      ],
+      cliTitles: [
+        '11. Palo Alto Networks (PAN-OS — NGFW) — 20 базових команд',
+        '12. Check Point (Gaia OS — NGFW) — 20 базових команд',
+        '13. F5 Networks (BIG-IP TMOS — ADC) — 20 базових команд',
+        '14. Infoblox (NIOS — DDI: DNS / DHCP / IPAM) — 20 базових команд',
+        '15. Zscaler (Cloud SSE / SASE — Linux CLI на ZPA App Connector) — 20 базових команд'
+      ],
+      comparisonTable: {
+        title: 'Матриця діагностики NGFW, ADC, DDI та SASE',
+        headers: ['Задача діагностики', 'Palo Alto PAN-OS', 'Check Point Gaia', 'F5 BIG-IP TMOS', 'Infoblox NIOS', 'Zscaler ZPA VM'],
+        rows: [
+          ['Статус HA / Кластера', '`show high-availability state`', '`cphaprob state`', '`tmsh show cm failover-status`', '`show grid_status`', 'Резервні App Connectors у порталі + `systemctl status zpa-connector`'],
+          ['Активні сесії', '`show session all`', '`fw tab -t connections -s`', '`tmsh show sys connection`', '`show dns` / `show dhcp`', '`ss -tulnp`'],
+          ['Захоплення пакетів', '`debug dataplane packet-diag`', '`fw monitor` / `tcpdump -i <int>`', '`tcpdump -nni 0.0:nnn`', 'GUI Packet Capture / `traffic_capture`', '`tcpdump -i any`'],
+          ['Маршрути та ARP', '`show routing route` / `show arp all`', '`show route` / `show arp dynamic all`', '`tmsh show net route` / `tmsh show net arp`', '`show routes` / `show arp`', '`ip route show` / `ip neigh show`'],
+          ['Збереження конфігу', '`commit`', '`save config`', '`tmsh save sys config`', 'Автозбереження на `set`', 'Push з хмари / `systemctl restart`']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Додаток за F5 BIG-IP та Palo Alto / Check Point NGFW не відкривається у віддалених користувачів Zscaler ZPA',
+          causes: [
+            'ZPA App Connector не може відрезолвити внутрішній DNS (`dig <domain>`) або втрачає TLS-зв’язок із хмарою (`curl -I https://gateway.zscaler.net`).',
+            'Упали учасники пулу на F5 (`tmsh show ltm pool`) або NGFW дропає асиметричний зворотний трафік (`show counter global` / `fw ctl pstat`).'
+          ],
+          resolution: [
+            'На ZPA Connector перевірте `systemctl status zpa-connector`, `journalctl -u zpa-connector -f`, `dig <domain>` та `chronyc tracking` (розсинхрон часу ламає TLS).',
+            'На F5 перевірте `tmsh show ltm virtual` і `tmsh show ltm pool`; на NGFW перевірте `show session all` / `fw tab -t connections -s`.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Як провести CLI-діагностику збою Zscaler ZPA App Connector, якщо у Zscaler немає власної світч-CLI?',
+          a: 'Zscaler — це хмарний SSE/SASE-сервіс, тому CLI-діагностика виконується на Linux-віртуалці ZPA App Connector: перевіряємо сервіс (`systemctl status zpa-connector`, `journalctl -u zpa-connector -f`), внутрішній DNS (`resolvectl status`, `dig <domain>`), вихідний TLS до шлюзу Zscaler (`curl -I https://gateway.zscaler.net`, `openssl s_client`), синхронізацію NTP (`chronyc tracking`) та сокети/маршрути (`ss -tulnp`, `ip route show`).'
+        }
+      ],
+      labExercise: {
+        title: 'Наскрізна перевірка шляху Edge → NGFW → ADC',
+        objectives: [
+          'Простежити потік клієнта від Zscaler ZPA Connector крізь PAN-OS / Check Point Gaia до Virtual Server на F5 BIG-IP із резолвінгом через Infoblox DNS.'
+        ],
+        steps: [
+          'Перевірте DNS-резолвінг та синхронізацію часу на ZPA Connector (`dig`, `chronyc tracking`).',
+          'Переконайтеся у справності HA та створенні сесії на NGFW (`show high-availability state` / `cphaprob state`).',
+          'Перевірте Virtual Server, Pool та активне з’єднання на F5 (`tmsh show ltm virtual`, `tmsh show ltm pool`, `tmsh show sys connection`).'
         ]
       }
     }

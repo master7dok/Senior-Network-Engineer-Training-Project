@@ -36,6 +36,10 @@ window.LEARNING_I18N.pl.vendors['core-engineering'] = {
     'wireless-rf': {
       name: 'Sieci bezprzewodowe i architektura Wi-Fi 7/8',
       summary: 'Pełna ewolucja 802.11 od klasycznego 802.11 do Wi-Fi 7 (802.11be) i Wi-Fi 8 (802.11bn UHR), mechanika MU-MIMO/OFDMA/MLO/BSS Coloring, fizyka CSMA/CA (CCA/NAV/EDCA) i konfiguracja CLI.'
+    },
+    'multi-vendor-cli-reference': {
+      name: 'Kompendium CLI 15 producentów (Switching, NOS, NGFW, ADC, DDI, SASE)',
+      summary: 'Zestawienie operacyjnych ściągawek CLI (300 poleceń produkcyjnych) dla 10 platform przełączających/NOS oraz 5 platform NGFW, ADC, DDI i Cloud SASE.'
     }
   },
   subcategories: {
@@ -118,6 +122,14 @@ window.LEARNING_I18N.pl.vendors['core-engineering'] = {
     'wifi-csmaca-vendor-tuning': {
       name: 'Fizyka pasma CSMA/CA i strojenie CLI u producentów',
       summary: 'Dlaczego Wi-Fi używa CSMA/CA zamiast CSMA/CD, mechanika CCA-SD/CCA-ED/NAV/RTS-CTS, kolejki WMM EDCA, Hidden/Exposed Nodes oraz CLI Cisco/Aruba/FortiAP/Mist/XIQ.'
+    },
+    'cli-ref-switching-nos': {
+      name: 'Przełączniki kampusowe i Data Center NOS (10 producentów)',
+      summary: '20 kluczowych poleceń operacyjnych dla przełączników kampusowych i DC: Cisco, Fortinet, HPE Aruba, Extreme, Ubiquiti, Juniper, Arista, NVIDIA Cumulus, Nokia SR Linux i Huawei VRP.'
+    },
+    'cli-ref-security-adc-sase': {
+      name: 'CLI dla NGFW, ADC, DDI i Cloud SASE (5 producentów)',
+      summary: 'Po 20 podstawowych poleceń diagnostycznych i operacyjnych dla Palo Alto PAN-OS, Check Point Gaia, F5 BIG-IP TMOS, Infoblox NIOS oraz Zscaler ZPA / Cloud Connector.'
     }
   },
   topics: {
@@ -1556,6 +1568,196 @@ window.LEARNING_I18N.pl.vendors['core-engineering'] = {
           'Przygotuj konfigurację Cisco 9800 `rf-profile` + `dot11be` i zweryfikuj `show wireless profile dot11be summary`.',
           'Przygotuj odpowiedniki Aruba `he-ssid-profile` + `rf dot11a-radio-profile` oraz FortiOS `wtp-profile`.',
           'Sprawdź szczegóły asocjacji klientów, potwierdzając aktywne tryby HE/EHT + PMF + WMM EDCA.'
+        ]
+      }
+    },
+    'cli-campus-switches-5': {
+      title: 'CLI przełączników kampusowych: Cisco IOS-XE, FortiSwitchOS, Aruba AOS-CX, Extreme EXOS i UniFi',
+      overview: 'Inżynierowie seniorzy często diagnozują wielowendorowe warstwy dostępu i dystrybucji podczas migracji, fuzji oraz awarii. To zestawienie grupuje po 20 najważniejszych poleceń weryfikacji L1/L2/L3, PoE, optyki DOM, stosów/MLAG oraz zapisu konfiguracji dla **Cisco IOS-XE**, **Fortinet FortiSwitchOS**, **HPE Aruba AOS-CX**, **Extreme Switch Engine (EXOS)** i **Ubiquiti UniFi / EdgeSwitch**.',
+      keyConcepts: [
+        { term: 'Stan operacyjny vs model konfiguracji', detail: 'IOS-XE, AOS-CX i UniFi używają `show running-config` oraz `write memory` / `copy running-config startup-config`; FortiSwitchOS — `show full-configuration` i auto-zapis po `end`; EXOS — `show configuration` i `save configuration`.' },
+        { term: 'Diagnostyka optyki DOM / transceiverów', detail: 'Każda platforma kampusowa udostępnia poziomy TX/RX modułów SFP/SFP+ dedykowanym poleceniem (`show inventory`, `diagnose switch modules detail`, `show interface <int> transceiver`, `show ports transceiver information`, `show fiber-ports optics all`).' },
+        { term: 'Weryfikacja LACP i stosów', detail: 'Nazwy poleceń agregacji różnią się składniowo (`etherchannel`, `trunk`, `lacp aggregates`, `sharing`, `port-channel`), ale sprawdzają ten sam stan actor/partner LACP.' }
+      ],
+      architectureDetails: [
+        '**Cisco IOS-XE i HPE Aruba AOS-CX** dzielą podobną składnię `show`, lecz AOS-CX przechowuje stan w OVSDB i dodaje `show vsx status` / `show vsf` oraz natywne `show interface <int> transceiver`.',
+        '**Fortinet FortiSwitchOS** rozdziela polecenia na `get` (konfiguracja/tabele), `diagnose` (stan sprzętowy/ASIC/SFP/STP), `config` (edycja) oraz `execute` (ping, traceroute, backup).',
+        '**Extreme Switch Engine (EXOS)** stosuje obiektowe nazewnictwo (`fdb` zamiast tabeli MAC, `sharing` dla LAG, `stpd` dla domen STP, `inline-power` dla PoE).',
+        '**Ubiquiti UniFi Switch** wymaga połączenia SSH, a następnie wejścia do powłoki `cli` lub `mca-cli`.'
+      ],
+      cliTitles: [
+        '1. Cisco (IOS-XE / Catalyst) — 20 kluczowych poleceń',
+        '2. Fortinet (FortiSwitchOS) — 20 kluczowych poleceń',
+        '3. HPE Aruba (AOS-CX) — 20 kluczowych poleceń',
+        '4. Extreme Networks (Switch Engine / EXOS) — 20 kluczowych poleceń',
+        '5. Ubiquiti (UniFi Switch / EdgeSwitch CLI) — 20 kluczowych poleceń'
+      ],
+      comparisonTable: {
+        title: 'Macierz tłumaczenia poleceń CLI dla przełączników kampusowych',
+        headers: ['Zadanie', 'Cisco IOS-XE', 'FortiSwitchOS', 'Aruba AOS-CX', 'Extreme EXOS', 'UniFi CLI'],
+        rows: [
+          ['Status portów', '`show interfaces status`', '`diagnose switch physical-ports summary`', '`show interface brief`', '`show ports information`', '`show interfaces status`'],
+          ['Tabela MAC', '`show mac address-table`', '`diagnose switch mac-address list`', '`show mac-address-table`', '`show fdb`', '`show mac-addr-table`'],
+          ['LACP / LAG', '`show etherchannel summary`', '`diagnose switch trunk list`', '`show lacp aggregates`', '`show sharing`', '`show port-channel all`'],
+          ['Optyka DOM', '`show inventory` / `show int transceiver`', '`diagnose switch modules detail`', '`show interface <int> transceiver`', '`show ports transceiver information`', '`show fiber-ports optics all`'],
+          ['Zapis konfiguracji', '`copy run start` / `write mem`', 'Auto-zapis po `end` / `execute backup`', '`write memory`', '`save configuration`', '`write memory`']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Łącze trunk między Cisco Catalyst a Extreme EXOS lub Aruba AOS-CX gubi tagowane VLAN-y albo nie podnosi LACP',
+          causes: [
+            'Niezgodność trybu LACP (obie strony passive) lub brakujący VLAN po jednej ze stron.',
+            'Niezgodny native/untagged VLAN albo zadziałanie BPDU Guard po stronie sąsiada.'
+          ],
+          resolution: [
+            'Sprawdź stan partnera LACP przez `show etherchannel summary` (Cisco), `show lacp aggregates` (AOS-CX) lub `show sharing` (EXOS).',
+            'Zweryfikuj przypisanie VLAN-ów (`show vlan brief`, `show vlan`) oraz liczniki błędów (`show interfaces <int> counters errors`).'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Logujesz się na nieznany przełącznik kampusowy (FortiSwitchOS lub Extreme EXOS) podczas awarii. Jakie 5 poleceń natychmiast pokaże stan L1/L2/L3?',
+          a: 'Sprawdź 1) łącza fizyczne i błędy (`diagnose switch physical-ports summary` / `show ports information`), 2) sąsiadów LLDP (`diagnose switch lldp neighbors-detail` / `show lldp neighbors`), 3) agregacje LACP (`diagnose switch trunk list` / `show sharing`), 4) tablicę MAC (`diagnose switch mac-address list` / `show fdb`) oraz 5) konfigurację/logi (`show full-configuration` lub `show log`).'
+        }
+      ],
+      labExercise: {
+        title: 'Ćwiczenie wielowendorowego triażu kampusowego',
+        objectives: [
+          'Odwzorować każde polecenie diagnostyki L1/L2/L3 z Cisco IOS-XE na dokładny odpowiednik w FortiSwitchOS, Aruba AOS-CX oraz Extreme EXOS.'
+        ],
+        steps: [
+          'Wybierz scenariusz awarii portu dostępowego (brak PoE, niski RX na SFP lub awaria LACP).',
+          'Zapisz po 4 polecenia weryfikacyjne dla każdej z 5 platform kampusowych z pamięci.',
+          'Porównaj odpowiedzi z macierzą tłumaczenia poleceń CLI.'
+        ]
+      }
+    },
+    'cli-dc-nos-5': {
+      title: 'CLI Data Center i SP NOS: Junos OS, Arista EOS, NVIDIA Cumulus NVUE, Nokia SR Linux i Huawei VRP',
+      overview: 'Nowoczesne fabryki Leaf-Spine i rdzenie operatorskie pracują na transakcyjnych lub natywnie linuksowych systemach NOS. To zestawienie obejmuje po 20 kluczowych poleceń operacyjnych, EVPN/BGP, MLAG/ESI, optyki DOM i zatwierdzania zmian dla **Juniper Junos OS (EX/QFX)**, **Arista EOS**, **NVIDIA Cumulus Linux (NVUE)**, **Nokia SR Linux** oraz **Huawei VRP (CloudEngine / S-Series)**.',
+      keyConcepts: [
+        { term: 'Transakcyjna konfiguracja kandydująca', detail: 'Junos (`configure` → `commit check` → `commit` / `rollback 0`), Cumulus NVUE (`nv set` → `nv config diff` → `nv config apply` → `nv config save`) oraz Nokia SR Linux (`enter candidate` → `diff` → `commit validate` → `commit now` → `save startup`) eliminują częściowe wdrożenia.' },
+        { term: 'Kontrola BGP i EVPN w fabryce', detail: 'Weryfikacja fabryki opiera się na: `show bgp summary` (EOS), `nv show evpn` i `nv show router bgp neighbor` (NVUE), `show network-instance default protocols bgp neighbor` (SR Linux).' },
+        { term: 'Sieci natywnie linuksowe', detail: 'Cumulus Linux (`ip neigh show`, `lldpctl`), Arista EOS i Nokia SR Linux udostępniają bezpośrednio tabele jądra Linux oraz modele gNMI/JSON.' }
+      ],
+      architectureDetails: [
+        '**Juniper Junos OS** rozdziela konfigurację candidate i active (`show configuration | display set`, `commit`, `rollback 0`) oraz używa `show interfaces diagnostics optics` do odczytu DOM.',
+        '**Arista EOS** łączy składnię zbliżoną do Cisco z bazą stanów Sysdb; główne polecenia fabryki to `show mlag` oraz `show bgp summary`.',
+        '**NVIDIA Cumulus Linux (NVUE)** zastępuje ręczną edycję plików ujednoliconym interfejsem `nv show`, `nv set`, `nv config diff`, `nv config apply` i `nv config save`.',
+        '**Nokia SR Linux** opiera się na hierarchii YANG (`enter candidate`, `info`, `info flat`, `commit validate`, `commit now`, `discard now`, `save startup`).',
+        '**Huawei VRP** używa słowa `display` zamiast `show` (`display interface brief`, `display eth-trunk`, `display current-configuration`, `system-view`, `save`).'
+      ],
+      cliTitles: [
+        '6. Juniper Networks (Junos OS — EX / QFX) — 20 kluczowych poleceń',
+        '7. Arista Networks (EOS) — 20 kluczowych poleceń',
+        '8. NVIDIA Networking (Cumulus Linux — NVUE) — 20 kluczowych poleceń',
+        '9. Nokia (SR Linux) — 20 kluczowych poleceń',
+        '10. Huawei (VRP — CloudEngine / S-Series) — 20 kluczowych poleceń'
+      ],
+      comparisonTable: {
+        title: 'Macierz CLI dla Data Center i SP NOS',
+        headers: ['Operacja', 'Junos OS', 'Arista EOS', 'Cumulus NVUE', 'Nokia SR Linux', 'Huawei VRP'],
+        rows: [
+          ['Tryb konfiguracji', '`configure`', '`configure terminal`', '`nv set ...`', '`enter candidate`', '`system-view`'],
+          ['Podgląd zmian / Walidacja', '`show | compare` / `commit check`', 'Config session `show session-config diffs`', '`nv config diff`', '`diff` / `commit validate`', '`display configuration candidate`'],
+          ['Zatwierdzenie / Zapis', '`commit` / `rollback 0`', '`write memory`', '`nv config apply` + `nv config save`', '`commit now` + `save startup`', '`commit` + `save`'],
+          ['BGP / EVPN', '`show bgp summary`', '`show bgp summary`', '`nv show evpn` / `nv show router bgp neighbor`', '`show network-instance default protocols bgp neighbor`', '`display bgp peer`'],
+          ['Optyka DOM', '`show interfaces diagnostics optics`', '`show interfaces transceiver`', '`nv show interface <int> transceiver`', '`show interface <int> transceiver`', '`display transceiver interface <int> verbose`']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Przełącznik leaf EVPN-VXLAN traci sesję BGP underlay lub synchronizację MLAG po oknie serwisowym',
+          causes: [
+            'Zmiany zostały zastosowane (`nv config apply` lub `commit`), ale nie zapisane w startup (`nv config save`), co spowodowało powrót starej konfiguracji po restarcie.',
+            'Spadek poziomu optycznego RX poniżej progu na łączu leaf-spine.'
+          ],
+          resolution: [
+            'Zweryfikuj stan BGP i MLAG (`show bgp summary` / `show mlag` na EOS; `nv show router bgp neighbor` / `nv show mlag` na Cumulus).',
+            'Sprawdź DOM transceiverów (`show interfaces diagnostics optics`, `show interfaces transceiver`, `nv show interface <int> transceiver`) i zapisz konfigurację.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Porównaj cykl zatwierdzania konfiguracji w Junos OS, NVIDIA Cumulus NVUE, Nokia SR Linux i Arista EOS.',
+          a: 'Junos (`configure` -> `commit check` -> `commit` / `rollback 0`), Cumulus NVUE (`nv set` -> `nv config diff` -> `nv config apply` -> `nv config save`) oraz Nokia SR Linux (`enter candidate` -> `diff` -> `commit validate` -> `commit now` -> `save startup`) są domyślnie transakcyjne. Klasyczny Arista EOS wdraża polecenia natychmiast w `configure terminal`, chyba że jawnie użyjesz `configure session <name>` z `commit timer`.'
+        }
+      ],
+      labExercise: {
+        title: 'Wielosystemowy audyt fabryki Leaf-Spine',
+        objectives: [
+          'Przeprowadzić identyczną 5-etapową kontrolę (Interfejsy, LLDP, MLAG/LAG, BGP/EVPN, Optyka DOM) w Junos, EOS, NVUE, SR Linux i VRP.'
+        ],
+        steps: [
+          'Wypisz dokładne 5 poleceń dla każdej z 5 platform Data Center NOS.',
+          'Wskaż platformy, na których zastosowanie zmian i zapis do startup to dwa oddzielne polecenia.'
+        ]
+      }
+    },
+    'cli-ngfw-adc-ddi-sase-5': {
+      title: 'CLI dla NGFW, ADC, DDI i SASE: Palo Alto PAN-OS, Check Point Gaia, F5 BIG-IP TMOS, Infoblox NIOS i Zscaler ZPA',
+      overview: 'Inżynierowie seniorzy regularnie diagnozują ruch przechodzący przez **zapory NGFW (Palo Alto PAN-OS, Check Point Gaia)**, **kontrolery ADC (F5 BIG-IP TMOS)**, **systemy DDI (Infoblox NIOS)** oraz **chmurowe konektory SSE/SASE (Zscaler ZPA)**. Poniżej zebrano po 20 kluczowych poleceń diagnostycznych, tablic sesji, HA, przechwytywania pakietów i usług dla wszystkich 5 producentów.',
+      keyConcepts: [
+        { term: 'Sesje i śledzenie pakietów na NGFW', detail: 'PAN-OS wykorzystuje `show session all` / `show counter global` / `test security-policy-match`; Check Point Gaia — `fw tab -t connections -s`, `fw monitor`, `fw ctl pstat` oraz `cpview`.' },
+        { term: 'Stan Virtual Server i pul na ADC', detail: 'F5 BIG-IP używa powłoki `tmsh` do inspekcji `ltm virtual`, `ltm pool`, `sys connection`, `cm failover-status` oraz przechwytywania pakietów `tcpdump -nni 0.0:nnn`.' },
+        { term: 'DDI i chmurowe konektory SASE', detail: 'Infoblox NIOS udostępnia `show grid_status`, `show dns`, `show dhcp`, `restart_services`. Zscaler to usługa chmurowa bez własnego CLI przełączników — diagnostyka odbywa się na maszynach wirtualnych Linux **ZPA App Connector / Branch Connector** przez `systemctl`, `journalctl`, `ss`, `dig`, `curl` i `openssl s_client`.' }
+      ],
+      architectureDetails: [
+        '**Palo Alto PAN-OS** rozdziela tryb operacyjny (`show ...`, `test ...`) od trybu konfiguracji kandydującej (`configure`, `show`, `commit`).',
+        '**Check Point Gaia** łączy Clish (`show interfaces`, `show route`, `save config`) z narzędziami Expert/jądra (`cphaprob state`, `fw tab`, `fw monitor`, `cpstat fw`, `cpview`).',
+        '**F5 BIG-IP TMOS** grupuje telemetrię sieciową i LTM w `tmsh show ...` oraz `tmsh list net`, a `qkview` generuje paczkę diagnostyczną.',
+        '**Infoblox NIOS** oferuje dedykowane CLI do kontroli replikacji Grid (`show grid_status`), usług DNS/DHCP oraz interfejsów.',
+        '**Zscaler ZPA App Connector** działa na Linuksie; weryfikacja łączności z chmurą wymaga `curl -I https://gateway.zscaler.net`, `openssl s_client`, `chronyc tracking` i `journalctl -u zpa-connector -f`.'
+      ],
+      cliTitles: [
+        '11. Palo Alto Networks (PAN-OS — NGFW) — 20 kluczowych poleceń',
+        '12. Check Point (Gaia OS — NGFW) — 20 kluczowych poleceń',
+        '13. F5 Networks (BIG-IP TMOS — ADC) — 20 kluczowych poleceń',
+        '14. Infoblox (NIOS — DDI: DNS / DHCP / IPAM) — 20 kluczowych poleceń',
+        '15. Zscaler (Cloud SSE / SASE — Linux CLI na ZPA App Connector) — 20 kluczowych poleceń'
+      ],
+      comparisonTable: {
+        title: 'Macierz diagnostyczna NGFW, ADC, DDI i SASE',
+        headers: ['Obszar diagnostyki', 'Palo Alto PAN-OS', 'Check Point Gaia', 'F5 BIG-IP TMOS', 'Infoblox NIOS', 'Zscaler ZPA VM'],
+        rows: [
+          ['Status HA / Klastra', '`show high-availability state`', '`cphaprob state`', '`tmsh show cm failover-status`', '`show grid_status`', 'Redundantne App Connectors w portalu + `systemctl status zpa-connector`'],
+          ['Aktywne sesje', '`show session all`', '`fw tab -t connections -s`', '`tmsh show sys connection`', '`show dns` / `show dhcp`', '`ss -tulnp`'],
+          ['Przechwytywanie pakietów', '`debug dataplane packet-diag`', '`fw monitor` / `tcpdump -i <int>`', '`tcpdump -nni 0.0:nnn`', 'GUI Packet Capture / `traffic_capture`', '`tcpdump -i any`'],
+          ['Routing i ARP', '`show routing route` / `show arp all`', '`show route` / `show arp dynamic all`', '`tmsh show net route` / `tmsh show net arp`', '`show routes` / `show arp`', '`ip route show` / `ip neigh show`'],
+          ['Zapis konfiguracji', '`commit`', '`save config`', '`tmsh save sys config`', 'Auto-zapis po `set`', 'Push z chmury / `systemctl restart`']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Aplikacja za F5 BIG-IP i Palo Alto / Check Point NGFW nie odpowiada dla użytkowników zdalnych Zscaler ZPA',
+          causes: [
+            'ZPA App Connector nie rozwiązuje wewnętrznego DNS (`dig <domain>`) lub traci sesję TLS do chmury (`curl -I https://gateway.zscaler.net`).',
+            'Członkowie puli na F5 są niedostępni (`tmsh show ltm pool`) albo NGFW odrzuca ruch asymetryczny (`show counter global` / `fw ctl pstat`).'
+          ],
+          resolution: [
+            'Na ZPA Connector sprawdź `systemctl status zpa-connector`, `journalctl -u zpa-connector -f`, `dig <domain>` i `chronyc tracking` (dryf zegara zrywa TLS).',
+            'Na F5 sprawdź `tmsh show ltm virtual` i `tmsh show ltm pool`; na NGFW sprawdź `show session all` / `fw tab -t connections -s`.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Jak przeprowadzić diagnostykę CLI awarii Zscaler ZPA App Connector, skoro Zscaler nie ma własnego CLI przełączników?',
+          a: 'Zscaler jest usługą chmurową SSE/SASE, więc diagnostyka CLI odbywa się na maszynie wirtualnej Linux ZPA App Connector: sprawdzamy usługę (`systemctl status zpa-connector`, `journalctl -u zpa-connector -f`), wewnętrzny DNS (`resolvectl status`, `dig <domain>`), wychodzący TLS do bramy Zscaler (`curl -I https://gateway.zscaler.net`, `openssl s_client`), czas NTP (`chronyc tracking`) oraz gniazda/routing (`ss -tulnp`, `ip route show`).'
+        }
+      ],
+      labExercise: {
+        title: 'Weryfikacja ścieżki end-to-end Edge → NGFW → ADC',
+        objectives: [
+          'Prześledzić ruch klienta od Zscaler ZPA Connector przez PAN-OS / Check Point Gaia do Virtual Server na F5 BIG-IP z użyciem Infoblox DNS.'
+        ],
+        steps: [
+          'Zweryfikuj rozwiązywanie nazw DNS i synchronizację czasu na ZPA Connector (`dig`, `chronyc tracking`).',
+          'Potwierdź stan HA oraz utworzenie sesji na NGFW (`show high-availability state` / `cphaprob state`).',
+          'Sprawdź Virtual Server, Pool oraz aktywne połączenie na F5 (`tmsh show ltm virtual`, `tmsh show ltm pool`, `tmsh show sys connection`).'
         ]
       }
     }
