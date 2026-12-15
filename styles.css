@@ -1894,3 +1894,14 @@ mark.hl {
     padding-right: 16px;
   }
 }
+
+.academy { max-width: 960px; margin: auto; line-height: 1.65; overflow-wrap: anywhere; }
+.academy nav { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:1.5rem }
+.academy a, .academy summary, .academy h3 { color:var(--accent); }
+.academy article, .academy details { background:var(--bg-surface); border:1px solid var(--accent-dim); padding:clamp(.65rem,2vw,1.35rem); margin:.8rem 0; border-radius:12px; }
+.academy p, .academy #history { margin:.85rem 0; white-space:pre-line }
+.academy :is(button,select,input,textarea,nav a) { max-width:100%; background:var(--bg-surface-alt); color:var(--text-primary); padding:.65rem; border:1px solid var(--accent-dim); border-radius:7px; font:inherit; margin:.2rem; }
+.academy :is(button,summary,select) { cursor:pointer }
+.academy textarea { display:block; width:98%; margin:.75rem 0 }
+.academy :is(button:hover,nav a[aria-current],:focus-visible) { outline:2px solid var(--accent); color:var(--accent) }
+.academy [hidden] { display:none }

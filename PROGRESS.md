@@ -1,0 +1,7 @@
+# Academy checkpoint • 2026-12-15
+
+Clean baseline 4943bdb archived locally before edits. No original data files changed. See AUDIT.md and CHANGELOG.md. The new PAN case sequence pairs 30 assignments with existing overviews and links. These are exercises, not additional full topics. Role predictions derive from the supplied description. The offer is user-supplied. Selected official sources were consulted for NAT, cloud transit, weekly labs and the Palo Alto NGFW Engineer credential. No comprehensive release, certification, job market or link audit yet.
+
+Passed node validate.cjs and git diff --check (Windows line ending warnings). Passed node browser-test.cjs in isolated headless Chrome with 390px file and 1440px HTTP runs. Checks cover original topic routes, OSPF search, bookmark and completion storage, drill and roadmap rendering, mock scoring, lab persistence across navigation, escaped notes, export payload interception and invalid import rejection. These are DOM checks, not a visual or accessibility audit.
+
+Next verify successful import and reload, storage failures, cross-origin transfer, keyboard navigation, layout, performance and console output. Translate practice material and controls, add stable practice IDs before reordering, index exercises in global search, expand PAN version and risk metadata, supply executable lab artifacts and validate on licensed images. Continue vendor expansion per DEVELOPMENT_PLAN.md. No device tests performed. Inventory targets and full 22-field authoring remain open.

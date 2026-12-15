@@ -739,6 +739,7 @@
     });
 
     if (parts[0] === 'roadmap') return { view: 'roadmap' };
+    if (parts[0] === 'academy') return { view: 'academy', track: parts[1] };
     if (parts[0] === 'drill') return { view: 'drill' };
     if (parts[0] === 'vendor' && parts[1]) {
       return {
@@ -934,6 +935,9 @@
   // 10. RENDERING ORCHESTRATION
   // --------------------------------------------------------------------------
   function renderApp() {
+    window.academyStop?.();
+    const academyTitle = {en:'Academy',pl:'Akademia',uk:'Академія'}[state.lang];
+    document.getElementById('academy-nav').textContent = academyTitle;
     updateGlobalStatsUI();
 
     const searchActive = isSearchOverlayActive();
@@ -948,6 +952,13 @@
       return;
     }
 
+    if (state.route.view === 'academy') {
+      renderSidebar(null);
+      renderBreadcrumbs([{label:t('breadcrumbHome'),href:'#/home'}, {label:academyTitle}]);
+      dom.resultCount.textContent = academyTitle + ' · EN';
+      window.renderAcademy(dom.main,state,escapeHtml,STORAGE_KEYS);
+      return;
+    }
     if (state.route.view === 'roadmap') {
       renderSidebar(null);
       const roadmap = getLocalizedRoadmap();
@@ -1770,11 +1781,26 @@
         }
 
         <div class="topic-body">
+          <details class="academy">
+            <summary>${{en:'Personal notes',pl:'Moje notatki',uk:'Особисті нотатки'}[state.lang]}</summary>
+            <textarea id="topic-notes" rows="4" aria-label="${escapeHtml(topic.title)}"></textarea>
+          </details>
           ${sectionsHtml.join('')}
         </div>
       </article>
       ${pagerHtml}
     `;
+
+    const notes = dom.main.querySelector('#topic-notes');
+    const recordKey = 'topic:' + key;
+    notes.value = loadJson('sne_academy_v1', {})?.[recordKey] || '';
+    notes.oninput = () => {
+      try {
+        const data = loadJson('sne_academy_v1', {}) || {};
+        data[recordKey] = notes.value;
+        localStorage.setItem('sne_academy_v1', JSON.stringify(data));
+      } catch { showToast('Notes could not be saved'); }
+    };
 
     // Wire copy buttons using exact raw code strings from topic.cliConfigs
     dom.main.querySelectorAll('.copy-btn').forEach(btn => {
@@ -2357,6 +2383,14 @@
   // 17. GLOBAL EVENT LISTENERS & INIT
   // --------------------------------------------------------------------------
   function bindGlobalEvents() {
+    document.getElementById('academy-nav').onclick = () => {
+      if (isSearchOverlayActive()) resetSearchAndFilters();
+      navigate('#/academy');
+    };
+    dom.skipLink.onclick = event => {
+      event.preventDefault();
+      dom.main.focus();
+    };
     window.addEventListener('hashchange', handleRouteChange);
 
     dom.themeBtn.addEventListener('click', cycleTheme);

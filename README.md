@@ -455,3 +455,15 @@ console.log('Validated topics:', keys.size, 'Errors:', err);
 if (err) process.exit(1);
 "
 ```
+
+## Academy extension (2026-12-15)
+
+Open index.html and select Academy. The inventory above describes the vendor registry. Academy exercises are separate and do not inflate topic counts.
+
+- #/academy/role opens 100 English predictions across 14 days. For a one-week sprint pair days 1 and 8 through 7 and 14. A mock samples up to five matching cards without replacement. Each answer gets 90 seconds before automatic reveal. Ratings are manual. Scores 0 through 3 schedule review after 0, 1, 3 or 7 days. Weak scores below 2 stay immediately available.
+- #/academy/pan extends the existing bootcamp with a 30-day practice sequence.
+- #/academy/weeks provides 12 lab assignments including two capstones. The hours are planning budgets, not measured durations.
+- #/academy/career shows evidence prompts, readiness and JSON transfer. Notes and history are plain local data. Keep exports private. Import into the same curriculum version. Local conflicts win. Browser storage varies by origin and file path. Export before moving.
+- English practice content is shared across languages. Only the Academy navigation and topic note labels currently have Polish and Ukrainian variants.
+
+Run node validate.cjs from the repository root for schema and inventory checks. Run node browser-test.cjs with Chrome installed (set CHROME to override its Windows path). The smoke test copies page assets into temporary storage and uses isolated browser profiles. Neither tool is required for studying. Keep role, day and week order stable because v1 practice records use positional indices.
