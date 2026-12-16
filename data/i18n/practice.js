@@ -1,6 +1,7 @@
 // Category-level translations. Do not mark the underlying English lessons as translated.
 {
  const names={
+ 'cat-spare-matrix':['Catalyst · sprzęt, kontrola ruchu i routing','Catalyst · обладнання, контроль трафіку й маршрутизація'],
  'aws-acl-return':['AWS · ścieżki aplikacji i usługi','AWS · шляхи застосунків і служби'],
  'az-transit':['Azure · trasy, sondy i DNS','Azure · маршрути, перевірки й DNS'],
  'gcp-sa-target':['Google Cloud · tożsamość i dostęp prywatny','Google Cloud · ідентичність і приватний доступ'],

@@ -7,6 +7,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     catch { main.querySelector('#notice').textContent='Storage unavailable. Export before leaving.' }
   }
   const tracks={
+    evidence:['Evidence challenges','Analiza dowodów','Аналіз даних'],
     library:['Practice library','Biblioteka ćwiczeń','Бібліотека вправ'],
     fortinet:['Fortinet engineering','Inżynieria Fortinet','Інженерія Fortinet'],
     cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],
@@ -33,6 +34,38 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   work.oninput=e=>{
     const id=e.target.dataset.note
     if(id){records[id]=e.target.value;save()}
+  }
+  if(track==='evidence'){
+    const bank=window.FIELD_REVIEWS
+    work.innerHTML=`<article><label>Cross-vendor investigation <select id="investigation">${bank.map(([id,title])=>`<option value="${id}">${esc(title)}</option>`).join('')}</select></label>
+      <p>All evidence is simulated. Choose the most defensible next action, then explain what would disprove it. The first choice is scored against a fixed key. The timed interview is self-rated.</p>
+      <div id="evidence"></div></article>`
+    const select=$('#investigation')
+    if(bank.some(row=>row[0]===state.route.item))select.value=state.route.item
+    function showEvidence(){
+      const [id,title,brief,answer,topics,trace,choices,key,task]=bank.find(row=>row[0]===select.value)
+      const entries=topics.split(' ').map(topic=>state.topicEntries.find(e=>e.topic.id===topic))
+      $('#evidence').innerHTML=`<h2>${esc(title)}</h2>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(trace)}</pre>
+        ${choices.map(([choice],i)=>`<button data-decision="${i}">${esc(choice)}</button>`).join('')}
+        <p id="reason" role="status"></p><details id="handoff" hidden><summary>Handoff and related labs</summary>
+        <p>${esc(task)}</p>${note('field:'+id)}
+        ${entries.map(e=>`<p><a href="${esc(e.route)}">${esc(e.topic.title)}</a></p>`).join('')}
+        <a href="#/academy/panels/field-${id}">Start the timed panel</a></details>`
+      work.querySelectorAll('[data-decision]').forEach(button=>button.onclick=()=>{
+        const idx=Number(button.dataset.decision)
+        const score=Number(idx===key)
+        $('#reason').textContent=score+'/1 · '+choices[idx][1]+(score?'':' Recommended action · '+choices[key][0])
+        work.querySelectorAll('[data-decision]').forEach(b=>b.disabled=true)
+        $('#handoff').hidden=false
+        $('#handoff').open=true
+        records.history=[new Date().toLocaleString()+' · '+title+' · '+score+'/1',...(records.history||[])]
+        save()
+      })
+    }
+    select.onchange=showEvidence
+    showEvidence()
+    return
   }
   if(track==='library')return window.renderLibrary(work,state,esc)
   if(track==='fortinet')return window.fortinetStudy(work,state,esc,note)
@@ -125,6 +158,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     return
   }
   function valid(id,v){
+    if(id.startsWith('field:'))return typeof v==='string'&&FIELD_REVIEWS.some(row=>'field:'+row[0]===id)
     if(id.startsWith('panel:'))return typeof v==='string' && window.INTERVIEW_PANELS.some(p=>Array.from({length:5},(_,i)=>'panel:'+p.id+':'+i).includes(id))
     if(id.startsWith('topic:'))return state.topicByKey.has(id.slice(6))&&typeof v==='string'
     if(/^(career|notes?\d+|pan\d+|weeks\d+)$/.test(id))return typeof v==='string'

@@ -1661,7 +1661,7 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
     },
     'cisco-eigrp-dual-wide-metrics': {
       title: 'Architektura EIGRP: matematyka DUAL, Classic vs Wide Metrics, Named Mode i RTP',
-      overview: 'Choć OSPF i BGP dominują w wielowendorowych sieciach WAN, Cisco EIGRP (RFC 7868) pozostaje szeroko wdrożony w kampusach, nakładkach DMVPN i stykach SD-Access — i jest częstym filtrem na rozmowach Principal. Opanowanie Reliable Transport Protocol (RTP), matematyki DUAL Feasibility Condition, przyczyn awarii metryk Classic 32-bit powyżej 1 Gbps, 64-bitowych Wide Metrics (`metric rib-scale`), Named Mode oraz ograniczania zapytań Stuck-in-Active (SIA) odróżnia architekta Cisco od operatora CLI.',
+      overview: 'W dużej sieci EIGRP sprawdź warunek wykonalności DUAL przed uznaniem ścieżki za zapasową. Porównaj rozdzielczość metryk klasycznych i szerokich, odróżnij metrykę topologii od wartości w RIB i ogranicz zakres zapytań podczas awarii.',
       keyConcepts: [
         {
           term: 'Reliable Transport Protocol (RTP — IP Protocol 88)',
@@ -1673,15 +1673,15 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
         },
         {
           term: 'Classic 32-bit vs Wide 64-bit Metrics',
-          detail: 'Metryka klasyczna `256 * (10^7/min_BW + sum(Delay)/10)` zawodzi powyżej 1G, ponieważ minimalne opóźnienie interfejsu to `10 usec` — przez co łącza 1G, 10G i 100G wyglądają identycznie! Named Mode włącza 64-bitowe Wide Metrics (opóźnienie w pikosekundach + mnożnik `65536` do 4.2 Tbps) z `metric rib-scale 128` dla 32-bitowego RIB.'
+          detail: 'Dla domyślnych wartości K składnik pasma to dzielenie całkowite 10^7 przez najmniejszą przepustowość w kb/s. Dla 1 Gb/s wynosi 10, a dla 10 Gb/s wynosi 1. Szybsze łącza mogą utracić rozdzielczość. Liczy się też opóźnienie. Wide Metrics zwiększają precyzję, a metric rib-scale skaluje wynik dla RIB.'
         },
         {
           term: 'DUAL: FD, RD/AD i Feasibility Condition',
-          detail: 'Reported/Advertised Distance (RD/AD) = metryka sąsiada do celu. Feasible Distance (FD) = najlepsza wyliczona metryka lokalnego routera przez Successora. Feasibility Condition (gwarancja braku pętli): ścieżka zapasowa staje się Feasible Successorem TYLKO wtedy, gdy jej `RD < bieżący Successor FD`.'
+          detail: 'RD to odległość zgłoszona przez sąsiada. FD jest najmniejszą lokalną odległością od ostatniego przejścia ze stanu Active do Passive. Może być mniejsza od bieżącej metryki sukcesora. Warunek RD < FD jest ścisły. Jego niespełnienie nie dowodzi istnienia pętli.'
         },
         {
           term: 'Nierównokosztowe równoważenie obciążenia (`variance`)',
-          detail: 'Z `variance N` (1–128) EIGRP instaluje do `maximum-paths` bezpętlowych ścieżek TYLKO jeśli ścieżka jest już Feasible Successorem (`RD < FD`) ORAZ jej całkowita metryka jest `< N * FD`.'
+          detail: 'Najpierw sprawdź RD < FD. Porównaj całkowitą metrykę kandydata z metryką najlepszej ścieżki pomnożoną przez variance. Sprawdź maximum-paths oraz zainstalowane trasy. Variance nie omija warunku wykonalności.'
         },
         {
           term: 'Stan Active i Stuck-in-Active (SIA)',
@@ -1701,7 +1701,7 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
         title: 'EIGRP Classic Mode vs Named Mode (Wide Metrics)',
         headers: ['Cecha', 'Classic Mode (`router eigrp <AS>`)', 'Named Mode (`router eigrp <NAME>`)'],
         rows: [
-          ['Rozdzielczość metryki', '32-bitowa (zawodzi przy > 1 Gbps)', '64-bitowa Wide Metrics (skala pikosekundowa do 4.2 Tbps)'],
+          ['Rozdzielczość metryki', '32 bity · ograniczona precyzja na szybkich łączach', '64-bitowa Wide Metrics (skala pikosekundowa do 4.2 Tbps)'],
           ['Wsparcie Address Family', 'Oddzielne `router eigrp` i `ipv6 router eigrp`', 'Zunifikowane AF IPv4 i IPv6 w jednym nazwanym bloku'],
           ['Uwierzytelnianie', 'Tylko MD5 przez key-chain', 'Natywny HMAC-SHA-256 + MD5'],
           ['Zakres konfiguracji interfejsów', 'Rozproszony między `interface` a `router`', 'Scentralizowany `af-interface default` + nadpisania'],
@@ -1725,14 +1725,14 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
             'Ścieżka zapasowa nie spełnia warunku DUAL Feasibility Condition (`Reported Distance >= bieżący Successor Feasible Distance`), więc EIGRP odrzuca ją jako potencjalną pętlę.'
           ],
           resolution: [
-            'Porównaj `FD` i `RD` w `show ip eigrp topology all-links`. Dostrój `delay` na interfejsie (w Named Mode `af-interface`), tak aby `RD < FD`, jeśli topologia jest bezpętlowa.'
+            'Porównaj RD z historycznym FD za pomocą show ip eigrp topology all-links. Lokalne opóźnienie zmienia koszt ścieżki, ale nie wartość podaną przez sąsiada. Zbadaj jego metrykę przed zmianami w laboratorium.'
           ]
         }
       ],
       interviewQA: [
         {
           q: 'Dlaczego EIGRP Classic Mode nie rozróżnia łączy 10G, 25G i 100G i jak rozwiązuje to Named Mode Wide Metrics?',
-          a: 'Classic Mode używa 32-bitowej metryki, gdzie minimalne konfigurowalne opóźnienie interfejsu wynosi 10 mikrosekund — co sprawia, że łącza 1G, 10G, 25G i 100G wyliczają niemal identyczne metryki i równoważą ruch po równo. Named Mode wprowadza 64-bitowe Wide Metrics mierzące opóźnienie w pikosekundach (`10^7 * 65536 / Bw`), precyzyjnie rozróżniając łącza do 4.2 Tbps i skalując wynik przez `metric rib-scale` do 32-bitowego RIB.',
+          a: 'Zaokrąglenia w klasycznej metryce mogą zrównać składnik przepustowości szybkich łączy. Porównaj minimalne pasmo i sumę opóźnień obu ścieżek. Wide Metrics w trybie Named Mode dają większą precyzję. Oddziel wynik topologii od wartości przeskalowanej dla RIB.',
           difficulty: 'Principal'
         },
         {
@@ -1755,7 +1755,7 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
     },
     'cisco-pbr-fhrp-nsf-sso': {
       title: 'Policy-Based Routing (PBR), dostrajanie HSRPv1/v2 i GLBP oraz HA przełączników (RPR / SSO / NSF)',
-      overview: 'Tablice routingu oparte na adresie docelowym nie realizują kierowania ruchu do ISP według źródła, przekierowania do czyszczenia czy asymetrycznego wyjścia — tu wkracza Policy-Based Routing (PBR). W połączeniu z precyzyjnym strojeniem FHRP (HSRPv1/v2, VRRP, GLBP) oraz trybami sprzętowej nadmiarowości supervisorów (RPR, RPR+, SSO, NSF) inżynierowie Principal zapewniają deterministyczny ruch i przełączenie control plane <200 ms.',
+      overview: 'PBR może wybrać łącze według źródła. FHRP wybiera bramę, a SSO i NSF wspierają odbudowę płaszczyzny sterowania. Zbadaj każdą awarię osobno. Zmierz straty pakietów i powrót transakcji przed określeniem czasu odtworzenia.',
       keyConcepts: [
         {
           term: 'Policy-Based Routing (PBR)',
@@ -1775,7 +1775,7 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
         },
         {
           term: 'HA supervisorów: RPR vs RPR+ vs SSO vs NSF',
-          detail: 'RPR (<2 min, restartuje wszystkie karty liniowe); RPR+ (<30 s, karty pozostają włączone, ale stany L2/L3 się resetują); SSO (<1 s sprzętowo, Standby SUP w pełni zainicjowany ze zsynchronizowaną konfiguracją i L2); NSF + SSO (<200 ms przerwy ruchu, CEF przekazuje pakiety podczas odbudowy RIB przez Graceful Restart).'
+          detail: 'RPR i RPR+ różnią się stopniem inicjalizacji rezerwy na obsługiwanych platformach. SSO synchronizuje obsługiwany stan. NSF może utrzymać przekazywanie podczas odbudowy routingu ze zgodnymi sąsiadami. Oddzielnie zmierz utratę pakietów, powrót routingu i aplikacji.'
         }
       ],
       architectureDetails: [
@@ -1791,10 +1791,10 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
         title: 'Tryby nadmiarowości supervisorów przełączników Catalyst',
         headers: ['Tryb nadmiarowości', 'Stan Standby Supervisor', 'Zachowanie kart liniowych', 'Przerwa przy przełączeniu'],
         rows: [
-          ['RPR (Route Processor Redundancy)', 'Częściowo uruchomiony; konfiguracja niezsynchronizowana', 'Restartuje WSZYSTKIE karty liniowe przy przełączeniu', '< 2 minut'],
-          ['RPR+ (Enhanced RPR)', 'Uruchomiony route engine; puste tablice L2/L3', 'Karty liniowe zostają włączone, lecz porty/sesje się resetują', '< 30 sekund'],
-          ['SSO (Stateful Switchover)', 'W pełni uruchomiony; config + L2/MAC + stan portów zsynchronizowane', 'Brak restartu kart; porty pozostają up', '< 1 sekundy'],
-          ['NSF + SSO (Nonstop Forwarding)', 'SSO + zachowanie RIB/CEF przez Graceful Restart', 'ASIC/CEF przekazuje pakiety bez przerw w trakcie odbudowy RIB', '< 200 ms przerwy ruchu']
+          ['RPR (Route Processor Redundancy)', 'Częściowo uruchomiony; konfiguracja niezsynchronizowana', 'Restartuje WSZYSTKIE karty liniowe przy przełączeniu', 'Zmierz na urządzeniu'],
+          ['RPR+ (Enhanced RPR)', 'Uruchomiony route engine; puste tablice L2/L3', 'Karty liniowe zostają włączone, lecz porty/sesje się resetują', 'Zmierz na urządzeniu'],
+          ['SSO (Stateful Switchover)', 'W pełni uruchomiony; config + L2/MAC + stan portów zsynchronizowane', 'Brak restartu kart; porty pozostają up', 'Zmierz na urządzeniu'],
+          ['NSF + SSO (Nonstop Forwarding)', 'SSO + zachowanie RIB/CEF przez Graceful Restart', 'ASIC/CEF przekazuje pakiety bez przerw w trakcie odbudowy RIB', 'Zmierz na urządzeniu']
         ]
       },
       troubleshooting: [
@@ -1825,7 +1825,7 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
         },
         {
           q: 'Dlaczego NSF wymaga SSO i dlaczego należy łączyć HSRP `preempt` z `delay minimum`?',
-          a: 'SSO utrzymuje karty liniowe i interfejsy L2 przy życiu podczas przełączenia supervisora (<1 s), podczas gdy NSF zachowuje sprzętowe tablice CEF i korzysta z BGP/OSPF Graceful Restart u sąsiadów, aby pakiety płynęły (<200 ms przerwy), gdy nowy Active SUP odbudowuje RIB. Podobnie `preempt delay minimum` powstrzymuje świeżo uruchomiony przełącznik przed przejęciem bramy domyślnej przed zbieżnością tablicy routingu.',
+          a: 'SSO utrzymuje obsługiwany stan podczas zmiany supervisora. NSF wymaga obsługi protokołu i współpracy sąsiadów. Opóźnij preempcję HSRP do potwierdzenia łączności z siecią nadrzędną. Zmierz czas przerwy i sprawdź aktualność następnych skoków.',
           difficulty: 'Senior'
         }
       ],

@@ -84,5 +84,15 @@
   "https://www.rfc-editor.org/rfc/rfc2136.html": "HTTP 200 during services review",
   "https://help.zscaler.com/downloads/zia/reference-architecture/traffic-forwarding-zscaler-internet-access/Traffic-Fowarding-in-ZIA-Reference-Architecture.pdf": "HTTP 200 during services review",
   "https://help.zscaler.com/downloads/zia/reference-architecture/user-provisioning-and-authentication-zscaler-services/User-Provisioning-and-Authentication-to-Zscaler-Services-Reference-Architecture.pdf": "HTTP 200 during services review",
-  "https://help.zscaler.com/downloads/zpa/reference-architecture/zero-trust-user-to-app-segmentation-zpa/zero-trust-user-to-app-segmentation-with-zpa.pdf": "HTTP 200 during services review"
+  "https://help.zscaler.com/downloads/zpa/reference-architecture/zero-trust-user-to-app-segmentation-zpa/zero-trust-user-to-app-segmentation-with-zpa.pdf": "HTTP 200 during services review",
+  "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/217714-understand-ipv4-hardware-resources-on-ca.pdf": "HTTP 200 during Cisco ENCOR review",
+  "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg.html": "HTTP 200 during Cisco ENCOR review",
+  "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf": "HTTP 200 during Cisco ENCOR review",
+  "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vtp.html": "HTTP 200 during Cisco ENCOR review",
+  "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/qos/b_1715_qos_9300_cg.pdf": "HTTP 200 during Cisco ENCOR review",
+  "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conmgt/configuration/xe-3s/qos-conmgt-xe-3s-book.pdf": "HTTP 200 during Cisco ENCOR review",
+  "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ire-wid-met.html": "HTTP 200 during Cisco ENCOR review",
+  "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-sha-256.html": "HTTP 200 during Cisco ENCOR review",
+  "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-i1.html?dtid=osscdc000283": "HTTP 200 during Cisco ENCOR review",
+  "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/ha/b_1715_ha_9500_cg.html": "HTTP 200 during Cisco ENCOR review"
 }

@@ -3,6 +3,8 @@ require('./validate.cjs')
 const fs=require('node:fs'), assert=require('node:assert/strict')
 const target={'core-engineering':60,cisco:60,aruba:40,'palo-alto':60,fortinet:80,juniper:35,arista:30,extreme:25,cloud:30,automation:30,services:40}
 const manifest={...require('./reference-review.json'),...require('./resume-references.json')}
+const encor=new Set(['cisco-cef-cam-tcam-paths','cisco-enterprise-arch-intervlan','cisco-iosxe-qos-mqc','cisco-eigrp-dual-wide-metrics','cisco-pbr-fhrp-nsf-sso'])
+const extension=t=>Boolean(t.reviewDate)||encor.has(t.id)
 const unique=a=>new Set(a).size
 const accessible=new Set(fs.readFileSync('fortinet-links.txt','utf8').trim().split(/\r?\n/).filter(l=>l.startsWith('200 ')).map(l=>l.split(' ')[1]))
 const report=['# Curriculum inventory • 2026-12-16','',
@@ -15,7 +17,7 @@ const gap=[]
 let translations=0
 for(const v of LEARNING_HUB.vendors){
  const ts=v.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics))
- const old=ts.filter(t=>!t.reviewDate)
+ const old=ts.filter(t=>!extension(t))
  const measures=[t=>1,t=>t.interviewQA.length,t=>t.cliConfigs.length,t=>t.troubleshooting.length,t=>+!!t.labExercise,t=>+!!t.designBrief]
  const cells=measures.map((f,i)=>[old,ts].map((list,j)=>{
   const n=list.reduce((sum,t)=>sum+f(t),0)
@@ -29,9 +31,15 @@ for(const v of LEARNING_HUB.vendors){
  report.push('|'+[v.name,...cells,overlays.join(' / '),missing].join('|')+'|')
  all.push(...ts)
 }
-assert.equal(totals[0][0],111)
+assert.equal(totals[0][0],106)
 report.push('|Total|'+totals.map(pair=>pair.join(' → ')).join('|')+'|'+translations+' / '+translations+'|'+gap.reduce((a,b)=>a+b,0)+'|')
-const added=all.filter(t=>t.reviewDate)
+const added=all.filter(extension)
+const byMode={}
+for(const block of all.flatMap(t=>t.cliConfigs)){
+ const hint=blockContext(block)
+ byMode[hint]=(byMode[hint]||0)+1
+}
+report.push('','## Procedure labels','','Display hints from command-context.js are pattern matches across all blocks. Each block has one primary hint. Mixed procedures can contain additional commands. These counts do not measure verified command syntax or production safety.','',...Object.entries(byMode).map(([k,v])=>'- '+k+' · '+v))
 const questions=all.flatMap(t=>t.interviewQA.map(x=>x.q)).concat(ROLE_DECK.map(x=>x[1]),INTERVIEW_PANELS.map(p=>p.brief),DIAGNOSTICS.map(r=>r[1]))
 assert.equal(unique(questions.map(q=>q.toLowerCase().trim())),questions.length)
 report.push('', 'The diagnostic quiz contributes '+DIAGNOSTICS.length+' additional multiple-choice questions with explanations.')
@@ -44,7 +52,7 @@ for(const url of refs){
 const commands=/^(?:ip (?:link set|route add|prefix-list)|sysctl -w|interface |router (?:bgp|ospf)|route-map |spanning-tree |set (?:interfaces|protocols|policy-options|firewall|services)|enable jumbo-frame|monitor session|sflow destination|config system |aws ec2 (?:create|enable)|gcloud (?:dns|compute) .*create|az network route-table route create|vsx$|arp access-list|track \d)/mi
 const configs=added.filter(t=>commands.test(t.cliConfigs[0].code))
 report.push('','The Academy role deck adds '+ROLE_DECK.length+' predicted prompts and the timed interviews add '+INTERVIEW_PANELS.length+' opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks '+unique(questions.map(q=>q.toLowerCase().trim()))+' of '+questions.length+' prompts have distinct normalized text. Semantic overlap is possible. The '+PAN_PATH.length+' PAN assignments and '+WEEKS.length+' weekly exercises are tracked separately.',
- '', 'A conservative command-pattern check finds '+configs.length+' new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. Every new case also has a verification block. A like-for-like executable CLI count is unavailable for legacy mixed blocks.',
+ '', 'A conservative command-pattern check finds '+configs.length+' new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. The incident modules pair exercises with verification. The '+ENCOR_CHECKS.length+' ENCOR trace exercises and '+FIELD_REVIEWS.length+' scored evidence reviews are counted separately from embedded interview questions. A like-for-like executable CLI count is unavailable for legacy mixed blocks.',
  '', 'Matched topic IDs: '+configs.map(t=>t.id).join(', ')+'.',
  '', '## Reference coverage', '', 'Distinct new topic reference URLs after removing section anchors: '+refs.length+'. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.')
 for(const [state,urls] of Object.entries(groups)){

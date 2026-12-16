@@ -25,3 +25,14 @@
 - Integrated all 5 new Cisco ENCOR topics into Weeks 2, 3, and 4 of `data/roadmap.js` (now 86 mapped study items) with matching `uk` and `pl` overlays (`data/i18n/roadmap-uk.js`, `data/i18n/roadmap-pl.js`).
 - Updated `.gitignore` to exclude `Cisco Enterprise Network Core Technologies Course/`, `*.tar`, `node_modules/`, and `.DS_Store`.
 - Updated `inventory.cjs` baseline assertion (`106` → `111`) and regenerated `INVENTORY.md` (511 total topics, 1,122 topic interview Q&As, 1,069 config/CLI blocks, 560 troubleshooting playbooks, 511 labs, 71 design briefs).
+
+## 2026-12-16 • Cisco review and multilingual incident practice
+
+Added six scored evidence reviews, linked five multilingual ENCOR trace exercises to incidents, repaired Cisco references and enabled thirteen more localized lessons per language. Corrected the inventory baseline and distinguished written exercises from device runs.
+
+## 2026-12-16 • Phase 3 Technical Audit, Incident Integration & Governance
+
+- Completed independent technical audit of Cortex ENCOR/Phase 3 changes (`TECHNICAL_REVIEW.md`, `ENCOR_COVERAGE.md`, `technical-verification.json` covering 338 URLs and 60 ENCOR lessons across 8 modules).
+- Wired the 5 unwired Phase 3 modules (`phase-fortinet.js`, `phase-cross.js`, `phase-identity.js`, `phase-fabric.js`, `phase-roles.js`) into `index.html`, rendered all 36 `PHASE_CASES.slice(8)` incident investigations with collapsed root-cause reveals on topic pages (`#sec-phase-incidents`), added lab classification badges (`Executable`, `Virtual appliance`, `Hardware-dependent`, `Simulated`, `Architecture worksheet`), and rendered all 8 `ENGINEERING_ROLES` tracks in `#/academy/career`.
+- Extended `validate.cjs` and `browser-test.cjs` to enforce schema, route, and DOM checks for all 44 `PHASE_CASES` and 8 `ENGINEERING_ROLES`.
+- Added persistent AI collaboration governance (`AGENTS.md`, `AI_HANDOFF.md`).

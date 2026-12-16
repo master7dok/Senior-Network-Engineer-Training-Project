@@ -8,8 +8,8 @@
 
 ## Current queue
 
-Consult INVENTORY.md and the last section of PROGRESS.md before authoring. Prioritize Catalyst lifecycle, FortiOS operations and Extreme Fabric Engine. Complete per-release lab validation and translated cases alongside the domain gaps. Track verified walkthroughs separately from runnable scripts, device captures and modeled evidence.
+All eleven domain volume targets are met. Catalyst lifecycle, FortiManager reconciliation, SPBM migration and ISE PSN availability are in the incident library. Preserve their routes.
 
-The initial Catalyst lifecycle and core Linux batches are complete. Next implement FortiManager database reconciliation and scoped recovery in the Fortinet track. See the latest PROGRESS.md section for the active acceptance backlog.
-
-FortiManager reconciliation and SPBM migration shipped in the incident library. Next up is Cisco ISE PSN availability during EAP-TLS reauthentication. The other domain deficits are listed in INVENTORY.md.
+1. Continue Polish and Ukrainian Junos walkthroughs at `jn-damping`. Check the cause, expected observation and recovery against the canonical English lesson.
+2. Rehearse device examples on licensed disposable images. Record release, topology, preconditions, actual output and rollback for each run. Keep simulations labeled.
+3. Review outstanding links in INVENTORY.md and compare older CLI examples with the supported release. Repeat keyboard and assistive technology tests after navigation changes.

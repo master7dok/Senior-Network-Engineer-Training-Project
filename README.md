@@ -37,11 +37,13 @@ See [INVENTORY.md](INVENTORY.md) for before-and-after counts, translation gaps a
 | 7 | `arista` | `ARISTA` | Arista Networks (EOS Sysdb, MLAG/VARP, EVPN-VXLAN/BGP Unnumbered, CloudVision, eAPI/AVD) | `data/arista.js` | 5 | 7 | 10 |
 | 8 | `extreme` | `EXTREME` | Extreme Networks (Universal HW, Switch Engine/EXOS, Fabric Engine/VOSS SPB, ExtremeCloud IQ) | `data/extreme.js` | 4 | 5 | 6 |
 
-### Current Expanded Registry Totals (including Academy & Incident Extensions)
+### Current Expanded Registry Totals (including Academy & Phase 3 Extensions)
 
-- **11 Vendor / Domain Modules** (`8` base/expanded domains + `cloud`, `services`, `automation`): **122 categories**, **163 subcategories**, **511 deep-dive topics** (`111` base/ENCOR topics + `400` incident/expansion topics), **1,069 CLI/config blocks**, **1,122 topic interview Q&As**, **511 hands-on labs**, **560 troubleshooting playbooks**, and **71 design briefs**.
+- **11 Vendor / Domain Modules** (`8` base/expanded domains + `cloud`, `services`, `automation`): **123 categories**, **164 subcategories**, **519 deep-dive topics** (`111` base/ENCOR topics + `408` incident/expansion topics), **1,085 mixed command, procedure and fixture blocks**, **1,138 topic interview Q&As**, **519 exercises** (classified as Executable, Virtual Appliance, Hardware-Dependent, Simulated, or Architecture Worksheet), **568 troubleshooting playbooks**, and **77 design briefs**.
+- **Phase 3 Incident & Role Extensions**: **44** deep cross-vendor production incident extensions (`window.PHASE_CASES` across Cisco, PAN-OS, Aruba, Fortinet, Cross-Vendor, Identity, and Fabric) + **8** structured role-based senior/principal interview tracks (`window.ENGINEERING_ROLES`).
 - **12-Week Study Roadmap (`data/roadmap.js`)**: **86** mapped study items across 4 phases and 12 weeks (including all 5 Principal Cisco ENCOR topics in Weeks 2–4), with 100% EN/UK/PL parity.
-- **Academy Practice Extensions**: **100** role-deck prompts (`ROLE_DECK`), **30** PAN-OS practice days (`PAN_PATH`), **12** weekly assignments (`WEEKS`), **20** five-round timed interview panels (`INTERVIEW_PANELS`), and **40** scored diagnostic quiz questions (`DIAGNOSTICS`).
+- **Academy Practice Extensions**: **100** role-deck prompts (`ROLE_DECK`), **30** PAN-OS practice days (`PAN_PATH`), **12** weekly assignments (`WEEKS`), **31** five-round timed interview panels (`INTERVIEW_PANELS`), and **40** scored diagnostic quiz questions (`DIAGNOSTICS`).
+- **Governance & Audit Docs**: See `AGENTS.md`, `AI_HANDOFF.md`, `TECHNICAL_REVIEW.md`, `ENCOR_COVERAGE.md`, and `technical-verification.json`.
 
 ---
 
@@ -474,7 +476,10 @@ Run node validate.cjs from the repository root for schema and inventory checks. 
 ## Practice library and exercise files
 
 - Open Academy → Incident & design labs to filter by domain, completion or whiteboard exercise. Each weekly assignment includes related lessons, an assessment and a mock. The 30-day PAN practice track has two related lessons per day.
-- Academy → Mock interviews has 20 timed panels. Each starts with a three-minute briefing and includes four two-minute incident rounds. Use the visible self-assessment criteria. Academy → Diagnostic quiz scores a random ten or all forty questions against explicit keys. History is local to the browser.
+- Academy → Mock interviews has 31 timed panels. Each starts with a three-minute briefing and includes four two-minute incident rounds. Use the visible self-assessment criteria. Academy → Diagnostic quiz scores a random ten or all forty questions against explicit keys. History is local to the browser.
 - Search includes the Academy role deck, panels and study sequences. The home page retains six recent routes in sne_recent_routes. The English drill preference is independent of the UI language.
 - Download examples directly from the lesson. [Linux isolated links](labs/linux/README.md) and [FRRouting dual-AS lab](labs/frr/README.md) have separate setup instructions. Device actions, shell fragments and cloud CLI examples require an authorized disposable environment. Expected output is illustrative unless a test is explicitly recorded.
 - New curriculum categories are searchable in English, Polish and Ukrainian. English lesson bodies remain available through fallback. See [the review inventory](INVENTORY.md) for precise coverage.
+
+- Open [Evidence reviews](index.html#/academy/evidence) to score six decisions, save handoff notes and revisit the linked incidents. Each of the five Cisco ENCOR lessons in weeks 2–4 includes a simulated trace. Explain your decision before expanding the answer.
+- Polish and Ukrainian each cover 132 topic overlays. The other 379 lessons use English fallback. Commands retain their original syntax.

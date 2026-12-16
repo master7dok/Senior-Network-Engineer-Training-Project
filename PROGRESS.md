@@ -34,3 +34,16 @@ Next vendor and category: Cisco / Identity Services Engine / PSN failover during
 - Completed 100% EN/UK/PL overlays for all 5 ENCOR topics (`data/i18n/cisco-uk.js`, `data/i18n/cisco-pl.js`) and integrated them into Weeks 2–4 of the 12-week roadmap (`data/roadmap.js`, `roadmap-uk.js`, `roadmap-pl.js`; 86/86 roadmap items verified with 0 broken links).
 - Updated `.gitignore` to exclude `Cisco Enterprise Network Core Technologies Course/` (~593 MB saved HTML course mirror), `*.tar`, `node_modules/`, and `.DS_Store`.
 - Regenerated `INVENTORY.md` via `node inventory.cjs` (updated base non-`reviewDate` assertion from `106` to `111`) and verified `node validate.cjs` + `node browser-test.cjs` (isolated headless Chrome 390px `file://` and 1440px `http://` suites).
+
+## 2026-12-16 • Cisco review and multilingual incident practice
+
+Resumed from dcd8717. Preserved all five Cisco additions and the 86 roadmap mappings. Added related incident routes and revealable answers to each ENCOR trace. Activated six evidence reviews with scoring, notes and timed follow-up. Enabled eight campus and Check Point translations and added five Junos translations through jn-ospf-forwarding. Each language now has 132 overlays with 379 English fallbacks. Next Junos case is jn-damping.
+
+Validation uses node validate.cjs, node browser-test.cjs, node python-test.cjs, node fortinet-test.cjs --report and node inventory.cjs. Use PYTHON=python3.15 on this workstation. The inventory baseline at 17469d4 is 106 topics. The five later ENCOR lessons count as additions. No hardware runs are claimed.
+
+## 2026-12-16 • Independent Phase 3 Audit, Wiring & Governance (Antigravity)
+
+- Verified and wired all 5 previously unwired Phase 3 data modules (`data/phase-fortinet.js`, `data/phase-cross.js`, `data/phase-identity.js`, `data/phase-fabric.js`, `data/phase-roles.js`) into `index.html`, `app.js` (`#sec-phase-incidents` collapsed investigations + lab classification badges), `career.js` (`#engineering-role-tracks`), `validate.cjs`, and `browser-test.cjs`.
+- Verified 44/44 unique URLs in `PHASE_CASES` (`HTTP < 400`) and checked platform hardware/software claims against official vendor documentation (`TECHNICAL_REVIEW.md`, `technical-verification.json`).
+- Audited all 60 HTML lessons across 8 modules in `Cisco Enterprise Network Core Technologies Course/` (`ENCOR_COVERAGE.md`: 57 complete, 3 partial, 0 missing).
+- Added persistent AI workflow governance (`AGENTS.md`, `AI_HANDOFF.md`) and regenerated `INVENTORY.md` (519 topics, 1,138 embedded Q&As, 1,085 blocks, 568 troubleshooting playbooks, 77 design briefs).

@@ -5,29 +5,40 @@ Before and after counts use the 17469d4 checkout and the additive curriculum mod
 |Domain|Topics|Interview Q&A|Blocks|Troubleshooting|Labs|Design|PL / UK topic overlays|Remaining topics|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 |Core & Cross-Vendor Engineering|27 → 60|36 → 103|43 → 109|28 → 61|27 → 60|0 → 1|27 / 27|0|
-|Cisco Systems|22 → 65|33 → 121|26 → 113|38 → 81|22 → 65|0 → 12|25 / 25|0|
+|Cisco Systems|17 → 73|24 → 137|21 → 129|28 → 89|17 → 73|0 → 18|29 / 29|0|
 |HPE Aruba Networking|14 → 40|28 → 83|21 → 73|23 → 49|14 → 40|0 → 3|14 / 14|0|
 |Palo Alto Networks|15 → 60|27 → 117|16 → 106|16 → 61|15 → 60|0 → 5|15 / 15|0|
 |Fortinet|7 → 96|9 → 315|7 → 304|7 → 112|7 → 96|0 → 25|9 / 9|0|
-|Juniper Networks|10 → 35|18 → 70|14 → 64|13 → 38|10 → 35|0 → 4|10 / 10|0|
+|Juniper Networks|10 → 35|18 → 70|14 → 64|13 → 38|10 → 35|0 → 4|15 / 15|0|
 |Arista Networks|10 → 30|13 → 55|10 → 50|11 → 31|10 → 30|0 → 3|10 / 10|0|
 |Extreme Networks|6 → 25|11 → 51|6 → 44|8 → 27|6 → 25|0 → 3|6 / 6|0|
 |Cloud Networking|0 → 30|0 → 63|0 → 64|0 → 30|0 → 30|0 → 6|0 / 0|0|
-|Application and Security Services|0 → 40|0 → 82|0 → 82|0 → 40|0 → 40|0 → 7|3 / 3|0|
+|Application and Security Services|0 → 40|0 → 82|0 → 82|0 → 40|0 → 40|0 → 7|7 / 7|0|
 |Network Automation|0 → 30|0 → 62|0 → 60|0 → 30|0 → 30|0 → 2|0 / 0|0|
-|Total|111 → 511|175 → 1122|143 → 1069|144 → 560|111 → 511|0 → 71|119 / 119|0|
+|Total|106 → 519|166 → 1138|138 → 1085|134 → 568|106 → 519|0 → 77|132 / 132|0|
+
+## Procedure labels
+
+Display hints from command-context.js are pattern matches across all blocks. Each block has one primary hint. Mixed procedures can contain additional commands. These counts do not measure verified command syntax or production safety.
+
+- config · 160
+- capture · 16
+- inspect · 198
+- mixed · 660
+- disruptive · 5
+- file · 46
 
 The diagnostic quiz contributes 40 additional multiple-choice questions with explanations.
 
-The Academy role deck adds 100 predicted prompts and the timed interviews add 25 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 1287 of 1287 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
+The Academy role deck adds 100 predicted prompts and the timed interviews add 31 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 1309 of 1309 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
 
-A conservative command-pattern check finds 67 new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. Every new case also has a verification block. A like-for-like executable CLI count is unavailable for legacy mixed blocks.
+A conservative command-pattern check finds 74 new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. The incident modules pair exercises with verification. The 5 ENCOR trace exercises and 6 scored evidence reviews are counted separately from embedded interview questions. A like-for-like executable CLI count is unavailable for legacy mixed blocks.
 
-Matched topic IDs: ipv6-ptb, ra-forwarding, ecmp-hash-skew, frr-ebgp-policy, frr-aggregate, frr-next-hop, frr-community, frr-ospf-stub, frr-ospf-drain, linux-source-policy, linux-vrf-isolation, linux-vlan-parent, linux-bridge-vlan, linux-vxlan, linux-bond, linux-blackhole, linux-rpf, linux-mtu-route, c9300-lacp-rehearsal, c9300-edge-boundary, c9300-dhcp-boundary, c9300-dai-static-cell, c9300-mst-boundary, c9300-root-contract, c9300-loopguard-evidence, ios-hsrp-tracking, c9300-ospf-passive, c9300-ospf-maintenance, cat-udld, cat-ipsg, cat-poe, xe-isis-level, nxos-msite, cx6200-ap-trunk, cx6200-lldp-audit, cx-vsx-downlink, cx-vsx-peer-health, cx-checkpoint, cx-relay-scope, cx-lacp-partner, fg-fgcp-udp, ft-trial, ft-admin, ft-relay, ft-clock, ftw-zones, jn-isis-net, jn-ldp-path, jn-filter-range, jn-passive-edge, jn-rpm-source, jn-count-terms, jn-31-underlay, jn-re-sync, eos-minlinks, eos-mirror-direction, eos-sflow-bias, eos-root-boundary, eos-bgp-route-budget, eos-preboot, eos-default-contract, exos-jumbo-path, aws-nat-return, aws-tgw-separation, azure-nva-asymmetry, gcp-tagged-route, gcp-dns-shadow.
+Matched topic IDs: ipv6-ptb, ra-forwarding, ecmp-hash-skew, frr-ebgp-policy, frr-aggregate, frr-next-hop, frr-community, frr-ospf-stub, frr-ospf-drain, linux-source-policy, linux-vrf-isolation, linux-vlan-parent, linux-bridge-vlan, linux-vxlan, linux-bond, linux-blackhole, linux-rpf, linux-mtu-route, cisco-enterprise-arch-intervlan, cisco-iosxe-qos-mqc, cisco-pbr-fhrp-nsf-sso, c9300-lacp-rehearsal, c9300-edge-boundary, c9300-dhcp-boundary, c9300-dai-static-cell, c9300-mst-boundary, c9300-root-contract, c9300-loopguard-evidence, ios-hsrp-tracking, c9300-ospf-passive, c9300-ospf-maintenance, cat-udld, cat-ipsg, cat-poe, xe-isis-level, nxos-msite, cat-ra-trust, cat-ssm-source, cat-vrf-handoff, cat-bgp-export, cx6200-ap-trunk, cx6200-lldp-audit, cx-vsx-downlink, cx-vsx-peer-health, cx-checkpoint, cx-relay-scope, cx-lacp-partner, fg-fgcp-udp, ft-trial, ft-admin, ft-relay, ft-clock, ftw-zones, jn-isis-net, jn-ldp-path, jn-filter-range, jn-passive-edge, jn-rpm-source, jn-count-terms, jn-31-underlay, jn-re-sync, eos-minlinks, eos-mirror-direction, eos-sflow-bias, eos-root-boundary, eos-bgp-route-budget, eos-preboot, eos-default-contract, exos-jumbo-path, aws-nat-return, aws-tgw-separation, azure-nva-asymmetry, gcp-tagged-route, gcp-dns-shadow.
 
 ## Reference coverage
 
-Distinct new topic reference URLs after removing section anchors: 376. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
+Distinct new topic reference URLs after removing section anchors: 395. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
 
 ### Opened primary source (239)
 
@@ -422,3 +433,28 @@ Distinct new topic reference URLs after removing section anchors: 376. Review st
 - <https://www.arista.com/en/um-eos/eos-port-channels-and-lacp>
 - <https://www.arista.com/en/um-eos/eos-quality-of-service>
 - <https://www.arista.com/en/um-eos/eos-transceiver-performance-monitoring?searchword=eos+9+1+overview>
+
+### Pending review (9)
+
+- <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html>
+- <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9400-series-switches/nb-06-cat9400-architecture-cte-en.html>
+- <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9600-series-switches/nb-06-cat9600-architecture-cte-en.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr.pdf>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/mpls/b_1712_mpls_9300_cg.pdf>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_ipv6_first_hop_security.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/sec/b_26x_sec_9300_cg/configuring_control_plane_policing/r_monitoring_copp.html>
+- <https://www.rfc-editor.org/info/rfc8212/>
+- <https://www.rfc-editor.org/rfc/rfc4607.html>
+
+### HTTP 200 during Cisco ENCOR review (10)
+
+- <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/217714-understand-ipv4-hardware-resources-on-ca.pdf>
+- <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-i1.html?dtid=osscdc000283>
+- <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conmgt/configuration/xe-3s/qos-conmgt-xe-3s-book.pdf>
+- <https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-sha-256.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ire-wid-met.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vtp.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/qos/b_1715_qos_9300_cg.pdf>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/ha/b_1715_ha_9500_cg.html>

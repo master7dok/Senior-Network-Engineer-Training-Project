@@ -756,7 +756,7 @@ show ip cef exact-route 10.10.10.5 10.20.30.15
 show adjacency detail
 show adjacency summary
 
-! === 2. Prevent CEF Polarization Across ECMP Tiers ===
+! === 2. Router-only example on supported images. Verify ASIC hashing separately. ===
 ip cef load-sharing algorithm include-ports source destination
 ! (Verify unique per-box seed & active ECMP hash)
 show ip cef platform
@@ -831,8 +831,8 @@ show platform software fed switch active punt cause summary`
               },
               references: [
                 {
-                  label: 'Cisco IOS XE 17 IP Switching: Cisco Express Forwarding Configuration Guide',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipswitch_cef/configuration/xe-17/isw-cef-xe-17-book.html'
+                  label: 'Cisco Catalyst 9000 · IPv4 hardware forwarding resources',
+                  url: 'https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/217714-understand-ipv4-hardware-resources-on-ca.pdf'
                 }
               ]
             }
@@ -884,7 +884,8 @@ show platform software fed switch active punt cause summary`
                   platform: 'Cisco IOS-XE 17.15 (Catalyst 9300/9500)',
                   code: `! === 1. Eliminate VTPv1/v2 Overwrite Risk ===
 vtp mode off
-! (Or if centralized VLAN DB required: vtp version 3 / vtp mode primary)
+! Alternative only for an approved VTPv3 lab domain, not part of this off-mode example.
+! Configure version 3 and server mode first. Privileged EXEC command: vtp primary vlan
 
 ! === 2. Hardened 802.1Q Trunk (No DTP, Dedicated Unused Native VLAN) ===
 vlan 999
@@ -971,6 +972,14 @@ test etherchannel load-balance interface port-channel 10 ip 10.10.110.50 10.20.3
                 {
                   label: 'Cisco Campus LAN Design & Layer 2 Configuration Guide (IOS-XE 17.15)',
                   url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg.html'
+                },
+                {
+                  label: 'Cisco Catalyst 9300 · 17.15 Layer 2 and Layer 3 commands',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf'
+                },
+                {
+                  label: 'Cisco VTP primary role · IOS XE 17.18 reference',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vtp.html'
                 }
               ]
             },
@@ -1027,15 +1036,19 @@ class-map match-any SCAVENGER_CS1
 !
 policy-map ACCESS_UNTRUSTED_IN
  class class-default
-  set dscp default                  ! Reset all untrusted PC traffic to DSCP 0 (BE)
+  set dscp default
+! Attach service-policy input ACCESS_UNTRUSTED_IN only to an isolated PC-only access port.
+! Do not reset trusted phone markings on a shared edge without separate classification.
 !
 ! === 2. WAN Edge HQoS Child Policy (LLQ + CBWFQ + WRED) ===
 policy-map WAN_CHILD_QUEUING
  class VOICE_EF
-  priority percent 20               ! Strict LLQ capped at 20% to prevent starvation
+  ! LLQ congestion-time policing on the supported WAN router. Not a permanent rate limiter.
+  priority percent 20
  class VIDEO_AF41
   bandwidth remaining percent 30
-  random-detect dscp-based          ! WRED prevents TCP global synchronization
+  ! WRED can reduce synchronized TCP losses on supported queues.
+  random-detect dscp-based
  class class-default
   bandwidth remaining percent 50
   random-detect dscp-based
@@ -1105,8 +1118,12 @@ show policy-map interface GigabitEthernet0/0/0`
               },
               references: [
                 {
-                  label: 'Cisco Catalyst 9000 IOS XE 17.15 Quality of Service Configuration Guide',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9000/software/release/17-15/configuration_guide/qos/b_1715_qos_9000_cg.html'
+                  label: 'Cisco Catalyst 9300 · IOS XE 17.15 QoS',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/qos/b_1715_qos_9300_cg.pdf'
+                },
+                {
+                  label: 'Cisco IOS XE · router LLQ concepts, historical guide. Verify target support.',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conmgt/configuration/xe-3s/qos-conmgt-xe-3s-book.pdf'
                 }
               ]
             }
@@ -2052,7 +2069,7 @@ show platform hardware qfp active feature sdwan datapath statistics`
               level: 'Principal',
               studyTime: '3 hrs',
               tags: ['IOS-XE 17.15', 'EIGRP', 'DUAL', 'Wide Metrics', 'Named Mode', 'RTP', 'SIA', 'Variance'],
-              overview: 'Although OSPF and BGP dominate multi-vendor WANs, Cisco EIGRP (RFC 7868) remains heavily deployed in enterprise campuses, DMVPN overlays, and SD-Access underlays/handoffs—and is a favorite Principal-level interview filter. Mastering Reliable Transport Protocol (RTP), DUAL Feasibility Condition math, why Classic 32-bit metrics fail above 1 Gbps, Wide 64-bit metrics (`metric rib-scale`), Named Mode, and Stuck-in-Active (SIA) query bounding separates true Cisco architects from rote CLI operators.',
+              overview: 'In a large EIGRP network, test the DUAL feasibility condition before assuming that variance provides a backup. Compare the resolution of classic and wide metrics, distinguish the topology metric from its scaled RIB value and bound the query domain during failure.',
               keyConcepts: [
                 {
                   term: 'Reliable Transport Protocol (RTP — IP Protocol 88)',
@@ -2064,15 +2081,15 @@ show platform hardware qfp active feature sdwan datapath statistics`
                 },
                 {
                   term: 'Classic 32-bit vs Wide 64-bit Metrics',
-                  detail: 'Classic metric `256 * (10^7/min_BW + sum(Delay)/10)` fails at >1G because minimum interface delay is `10 usec`—making 1G, 10G, and 100G links look identical! Named Mode enables 64-bit Wide Metrics (`picoseconds` latency + `65536` scale factor up to 4.2 Tbps) with `metric rib-scale 128` to fit the 32-bit IOS RIB.'
+                  detail: 'With default K values the classic bandwidth term uses integer division of 10^7 by minimum bandwidth in kbps. For 1 Gbps the term is 10, for 10 Gbps it is 1. Faster links can lose resolution. Delay also contributes. Wide metrics increase precision and metric rib-scale scales the result for RIB installation.'
                 },
                 {
                   term: 'DUAL: FD, RD/AD & Feasibility Condition',
-                  detail: 'Reported/Advertised Distance (RD/AD) = neighbor\'s metric to destination. Feasible Distance (FD) = local router\'s best calculated metric via Successor. Feasibility Condition (loop-free guarantee): a backup path becomes a Feasible Successor ONLY if its `RD < current Successor FD`.'
+                  detail: 'RD is the distance reported by the neighbor. FD is the lowest local distance recorded since the last transition from Active to Passive. It can be lower than the current successor metric. A candidate with RD < FD meets the feasibility condition. Equality fails. Failure of this test does not prove a loop exists.'
                 },
                 {
                   term: 'Unequal-Cost Load Balancing (`variance`)',
-                  detail: 'With `variance N` (1–128), EIGRP installs multiple loop-free paths up to `maximum-paths` ONLY if the path is already a Feasible Successor (`RD < FD`) AND its total metric is `< N * FD`.'
+                  detail: 'For unequal-cost sharing first test RD < FD. Compare the total candidate metric with the variance multiplier applied to the best path metric. Check maximum-paths and the actual installed routes. Variance cannot override feasibility.'
                 },
                 {
                   term: 'Active State & Stuck-in-Active (SIA)',
@@ -2089,11 +2106,9 @@ show platform hardware qfp active feature sdwan datapath statistics`
                 {
                   title: 'IOS-XE 17.15 EIGRP Named Mode (64-bit Wide Metrics, SHA-256, Stub & Variance)',
                   platform: 'Cisco IOS-XE 17.15 (Catalyst 8300 / 9500)',
-                  code: `key chain EIGRP_SHA256
- key 1
-  key-string 7 <REDACTED>
-  cryptographic-algorithm hmac-sha-256
-!
+                  code: `! Isolated lab. HMAC-SHA-256 here uses a direct shared secret, not an MD5 key chain.
+! Replace the placeholder privately on both peers. Type 0 is clear input.
+! Changing metric rib-scale can reinstall routes. Keep the existing scale on operational equipment.
 router eigrp CORE_FABRIC
  !
  address-family ipv4 unicast autonomous-system 65100
@@ -2102,13 +2117,13 @@ router eigrp CORE_FABRIC
   !
   af-interface default
    passive-interface
-   authentication mode hmac-sha-256 <REDACTED>
+   authentication mode hmac-sha-256 0 <DISPOSABLE-LAB-SECRET>
   exit-af-interface
   !
   af-interface TwentyFiveGigE1/0/1
    no passive-interface
-   bfd
-   summary-address 10.10.0.0/16
+   ! Add BFD only on a supported peer pair with matching test settings.
+   summary-address 10.10.0.0 255.255.0.0
   exit-af-interface
   !
   topology base
@@ -2133,7 +2148,7 @@ show ip route eigrp`
                 title: 'EIGRP Classic Mode vs Named Mode (Wide Metrics)',
                 headers: ['Feature', 'Classic Mode (`router eigrp <AS>`)', 'Named Mode (`router eigrp <NAME>`)'],
                 rows: [
-                  ['Metric Resolution', '32-bit (breaks > 1 Gbps interfaces)', '64-bit Wide Metrics (picosecond scale up to 4.2 Tbps)'],
+                  ['Metric Resolution', '32-bit · coarse resolution on fast links', '64-bit Wide Metrics (picosecond scale up to 4.2 Tbps)'],
                   ['Address Family Support', 'Separate `router eigrp` vs `ipv6 router eigrp`', 'Unified IPv4 & IPv6 AFs under single named stanza'],
                   ['Authentication', 'MD5 only via key-chain', 'HMAC-SHA-256 native + MD5'],
                   ['Interface Scoping', 'Scattered across `interface` submode + `router` mode', 'Centralized `af-interface default` + per-interface overrides'],
@@ -2157,14 +2172,14 @@ show ip route eigrp`
                     'The backup path fails the DUAL Feasibility Condition (`Reported Distance >= current Successor Feasible Distance`), so EIGRP excludes it as a potential loop.'
                   ],
                   resolution: [
-                    'Compare `FD` vs `RD` in `show ip eigrp topology all-links`. Adjust interface `delay` (e.g., `delay 100` in Named Mode `af-interface`) so `RD < FD` if loop-free topology permits.'
+                    'Compare RD and historical FD using show ip eigrp topology all-links. A local interface delay changes the local path cost, not the neighbor advertisement. Inspect the downstream metric before considering any lab-only change.'
                   ]
                 }
               ],
               interviewQA: [
                 {
                   q: 'Why does EIGRP Classic Mode fail to differentiate 10G, 25G, and 100G links, and how does Named Mode Wide Metrics solve it?',
-                  a: 'Classic Mode uses a 32-bit metric where the minimum configurable interface delay is 10 microseconds—causing 1G, 10G, 25G, and 100G links to produce nearly identical composite metrics and load-balance equally across unequal links. Named Mode introduces 64-bit Wide Metrics measuring latency in picoseconds (`10^7 * 65536 / Bw` and sub-microsecond scaling), accurately differentiating links up to 4.2 Tbps while scaling down with `metric rib-scale` for the 32-bit RIB.',
+                  a: 'Classic metrics can collapse distinct fast links to the same bandwidth contribution through integer rounding. Inspect minimum bandwidth and accumulated delay on both paths before predicting a tie. Named-mode wide metrics give finer resolution. Compare the topology result and scaled RIB value separately.',
                   difficulty: 'Principal'
                 },
                 {
@@ -2186,8 +2201,16 @@ show ip route eigrp`
               },
               references: [
                 {
-                  label: 'Cisco IOS XE 17 IP Routing: EIGRP Configuration Guide (Named Mode & Wide Metrics)',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-17/ire-xe-17-book.html'
+                  label: 'Cisco IOS XE 17 · EIGRP wide metrics',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ire-wid-met.html'
+                },
+                {
+                  label: 'Cisco EIGRP · HMAC-SHA-256 authentication',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-sha-256.html'
+                },
+                {
+                  label: 'Cisco EIGRP · metric rib-scale',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-i1.html?dtid=osscdc000283'
                 }
               ]
             },
@@ -2197,7 +2220,7 @@ show ip route eigrp`
               level: 'Principal',
               studyTime: '3 hrs',
               tags: ['IOS-XE 17.15', 'PBR', 'Route-Map', 'HSRP', 'VRRP', 'GLBP', 'RPR', 'SSO', 'NSF'],
-              overview: 'Destination-based routing tables cannot satisfy source-based ISP steering, WAN security scrubbing insertion, or asymmetric multi-ISP egress—which is where Policy-Based Routing (PBR) steps in. Combined with surgical FHRP tuning (HSRPv1/v2, VRRP, GLBP) and supervisor hardware redundancy modes (RPR, RPR+, SSO, NSF), Principal engineers ensure deterministic traffic engineering and <200ms control-plane failover.',
+              overview: 'PBR can select an upstream by source. FHRP elects the gateway, while SSO and NSF address control-plane recovery. Test each failure separately. Measure packet loss and successful transactions before promising a recovery time.',
               keyConcepts: [
                 {
                   term: 'Policy-Based Routing (PBR)',
@@ -2217,7 +2240,7 @@ show ip route eigrp`
                 },
                 {
                   term: 'Supervisor HA: RPR vs RPR+ vs SSO vs NSF',
-                  detail: 'RPR (<2 min failover, reloads all line cards); RPR+ (<30s failover, line cards stay powered but L2/L3 state resets); SSO (<1s hardware failover, Standby SUP fully initialized with synced config & L2 tables); NSF + SSO (<200ms traffic hit, keeps CEF forwarding while RIB/BGP/OSPF rebuilds via Graceful Restart).'
+                  detail: 'RPR and RPR+ provide different levels of standby initialization on supported platforms. SSO synchronizes supported state. NSF can retain forwarding during routing recovery with compatible peers. Measure traffic loss, control-plane recovery and application recovery separately.'
                 }
               ],
               architectureDetails: [
@@ -2273,10 +2296,10 @@ show redundancy states`
                 title: 'Catalyst Switch Supervisor Redundancy Modes',
                 headers: ['Redundancy Mode', 'Standby Supervisor State', 'Line Card Behavior', 'Failover Outage'],
                 rows: [
-                  ['RPR (Route Processor Redundancy)', 'Partially booted; config not synced', 'Reloads ALL line cards on switchover', '< 2 minutes'],
-                  ['RPR+ (Enhanced RPR)', 'Booted to route engine; L2/L3 tables empty', 'Line cards stay up, but ports/sessions reset', '< 30 seconds'],
-                  ['SSO (Stateful Switchover)', 'Fully booted; config + L2/MAC + port state synced', 'Zero line-card reload; ports stay up', '< 1 second'],
-                  ['NSF + SSO (Nonstop Forwarding)', 'SSO + graceful restart RIB/CEF preservation', 'ASIC/CEF forwards packets uninterrupted during RIB rebuild', '< 200 ms traffic hit']
+                  ['RPR (Route Processor Redundancy)', 'Partially booted; config not synced', 'Reloads ALL line cards on switchover', 'Measure on target'],
+                  ['RPR+ (Enhanced RPR)', 'Booted to route engine; L2/L3 tables empty', 'Line cards stay up, but ports/sessions reset', 'Measure on target'],
+                  ['SSO (Stateful Switchover)', 'Fully booted; config + L2/MAC + port state synced', 'Zero line-card reload; ports stay up', 'Measure on target'],
+                  ['NSF + SSO (Nonstop Forwarding)', 'SSO + graceful restart RIB/CEF preservation', 'ASIC/CEF forwards packets uninterrupted during RIB rebuild', 'Measure on target']
                 ]
               },
               troubleshooting: [
@@ -2307,7 +2330,7 @@ show redundancy states`
                 },
                 {
                   q: 'Why does NSF require SSO, and why must you pair HSRP `preempt` with `delay minimum`?',
-                  a: 'SSO keeps line cards and L2 interfaces alive across a supervisor switchover (<1s), while NSF preserves CEF forwarding tables in hardware and relies on BGP/OSPF Graceful Restart neighbors so packets flow (<200ms hit) while the new Active SUP rebuilds its RIB. Similarly, HSRP `preempt delay minimum` prevents a newly booted distribution switch from reclaiming the default gateway before its OSPF/BGP routing table has converged.',
+                  a: 'SSO maintains supported state during supervisor takeover. NSF depends on protocol and peer support to preserve forwarding while routes recover. Delay HSRP preemption until upstream reachability is proven. Measure the failover interval on the actual platform and monitor for stale next hops.',
                   difficulty: 'Senior'
                 }
               ],

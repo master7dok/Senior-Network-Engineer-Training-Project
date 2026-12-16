@@ -20,6 +20,17 @@ window.renderCareerPaths=(state,records,esc)=>{
  return `<article><h2>Role-specific readiness</h2>
  <p>Each ratio counts practice prompts you rated at least 2/3. A score reflects your self-assessment. Use the portfolio test to check it against evidence. The same skill can matter for several roles.</p>
  ${summary}</article>
+ ${(window.ENGINEERING_ROLES && window.ENGINEERING_ROLES.length) ? `<article id="engineering-role-tracks"><h2>Role-Based Senior &amp; Principal Interview Tracks (${window.ENGINEERING_ROLES.length})</h2>
+ <p>Structured oral rehearsal scenarios across eight senior infrastructure, security, automation, and architecture tracks. Attempt your 30-second executive summary before revealing the model response and scoring rubric.</p>
+ ${window.ENGINEERING_ROLES.map(r => `<details><summary>${esc(r.name)} · ${esc((r.groups || []).join(' · '))}</summary>
+ <p><strong>Scenario:</strong> ${esc(r.question)}</p>
+ <details><summary>Reveal Model Answer, Worked Example &amp; Scoring Criteria</summary>
+ <p><strong>Short Interview Answer:</strong> ${esc(r.short)}</p>
+ <p><strong>Expanded Technical Reasoning:</strong> ${esc(r.expanded)}</p>
+ <p><strong>Worked Example:</strong> ${esc(r.example)}</p>
+ <p><strong>Panel Follow-Ups:</strong> ${esc(r.followup)}</p>
+ <p><strong>Scoring Criteria:</strong></p><ul>${(r.criteria || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+ </details></details>`).join('')}</article>` : ''}
  <article><h2>Certification decisions · reviewed 16 December 2026</h2>
  <p>Pick a role first. Check the linked vendor page for exam language, regional availability, prerequisites and retirement before paying. An exam code alone does not establish a credential.</p>
  <details><summary>Security and firewall operations</summary>

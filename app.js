@@ -1552,6 +1552,18 @@
 
     const tocLinks = [];
     const sectionsHtml = [];
+    const check=window.ENCOR_CHECKS.find(([id])=>id===topic.id)
+    if(check){
+      const [,ids,trace,question,answer]=check
+      const lang=['en','pl','uk'].indexOf(state.lang)
+      const label=['ENCOR · simulated trace','ENCOR · symulacja','ENCOR · моделювання'][lang]
+      const links=ids.split(' ').map(id=>state.topicEntries.find(e=>e.topic.id===id))
+      tocLinks.push({id:'encor-trace',label})
+      sectionsHtml.push(`<section id="encor-trace"><h2 class="topic-section-title">${label}</h2>
+        <pre class="cli-pre" style="white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(trace)}</pre>
+        <details><summary>${escapeHtml(question[lang])}</summary><p class="overview-text">${escapeHtml(answer[lang])}</p></details>
+        <ul>${links.map(e=>`<li><a href="${escapeHtml(e.route)}">${escapeHtml(getLocalizedTopic(e.vendor.id,e.topic).title)}</a></li>`).join('')}</ul></section>`)
+    }
 
     if (topic.overview) {
       tocLinks.push({ id: 'sec-overview', label: t('tocOverview') });
@@ -1718,10 +1730,21 @@
 
     if (topic.labExercise) {
       const lab = topic.labExercise;
+      const labBlob = [topic.id, topic.platform || '', lab.title || '', ...(lab.steps || []), ...(topic.cliConfigs || []).map(c => (c.file || '') + ' ' + (c.platform || ''))].join(' ').toLowerCase();
+      let labClass = 'Simulated troubleshooting exercise';
+      if (topic.cliConfigs.some(c => c.file && /\.(py|js|cjs|sh)$/i.test(c.file)) || /\b(packet_lab|containerlab|python)\b/.test(labBlob)) {
+        labClass = /\b(containerlab|frr|vm-series|eve-ng|gns3|cml)\b/.test(labBlob)
+          ? 'Virtual appliance laboratory'
+          : 'Executable laboratory';
+      } else if (/\b(hardware|uadp|np7|dom|otdr|stackwise|poe|vsx|physical)\b/.test(labBlob)) {
+        labClass = 'Hardware-dependent laboratory';
+      } else if (topic.designBrief || /\b(architecture|whiteboard|design|matrix)\b/.test(labBlob)) {
+        labClass = 'Architecture worksheet';
+      }
       tocLinks.push({ id: 'sec-lab', label: t('tocLab') });
       sectionsHtml.push(`
         <section id="sec-lab">
-          <h2 class="topic-section-title"><span>${escapeHtml(t('secLab'))}</span></h2>
+          <h2 class="topic-section-title"><span>${escapeHtml(t('secLab'))}</span> <span class="cli-platform">${escapeHtml(labClass)}</span></h2>
           <div class="lab-card">
             <div class="lab-title">${escapeHtml(lab.title || t('labDefaultTitle'))}</div>
             <div class="lab-cols">
@@ -1734,6 +1757,57 @@
                 <ol>${(lab.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ol>
               </div>
             </div>
+          </div>
+        </section>
+      `);
+    }
+
+    const phaseExtensions = (window.PHASE_CASES || []).slice(8).filter(c => c.topic === topic.id);
+    if (phaseExtensions.length) {
+      tocLinks.push({ id: 'sec-phase-incidents', label: `Production Incidents (${phaseExtensions.length})` });
+      sectionsHtml.push(`
+        <section id="sec-phase-incidents">
+          <h2 class="topic-section-title"><span>🔬 Cross-Vendor Production Incident Investigation (${phaseExtensions.length})</span></h2>
+          <div class="accordion-list">
+            ${phaseExtensions.map((pc, idx) => `
+              <article class="lab-card" style="margin-bottom:14px">
+                <div class="lab-title">${idx + 1}. ${escapeHtml(pc.title)}</div>
+                <div class="meta-pills" style="margin-bottom:10px">
+                  <span class="meta-pill">${escapeHtml(pc.platform || '')}</span>
+                  <span class="meta-pill">${escapeHtml(pc.status || 'Simulated incident')}</span>
+                </div>
+                <p class="overview-text"><strong>Business Impact:</strong> ${escapeHtml(pc.impact)}</p>
+                <p class="overview-text"><strong>Topology:</strong> ${escapeHtml(pc.topology)}</p>
+                <p class="overview-text"><strong>Initial Symptoms:</strong> ${escapeHtml(pc.symptoms)}</p>
+                <p class="overview-text"><strong>Operational Risk:</strong> ${escapeHtml(pc.risk)}</p>
+                <div class="cli-block" style="margin:10px 0">
+                  <div class="cli-block-header"><strong>Configuration &amp; Scope</strong></div>
+                  <pre class="cli-pre"><code>${escapeHtml(pc.config)}</code></pre>
+                </div>
+                <div class="cli-block" style="margin:10px 0">
+                  <div class="cli-block-header"><strong>Representative Command Output (Simulated Evidence)</strong></div>
+                  <pre class="cli-pre"><code>${escapeHtml(pc.output)}</code></pre>
+                </div>
+                <p class="overview-text"><strong>Packet Flow:</strong> ${escapeHtml(pc.flow)}</p>
+                <p class="overview-text"><strong>Competing Hypotheses:</strong> ${escapeHtml(pc.hypotheses)}</p>
+                <p class="overview-text" style="white-space:pre-line"><strong>Investigation Workflow:</strong>\n${escapeHtml(pc.workflow)}</p>
+                <details class="accordion-item" style="margin-top:10px">
+                  <summary class="accordion-summary">
+                    <span>Reveal Root Cause, Corrective Action, Rollback, Validation &amp; Interview Follow-Up</span>
+                    <span class="difficulty-badge">Investigate First</span>
+                  </summary>
+                  <div class="accordion-body">
+                    <p><strong>Root Cause:</strong> ${escapeHtml(pc.cause)}</p>
+                    <p><strong>Corrective Action:</strong> ${escapeHtml(pc.fix)}</p>
+                    <p><strong>Rollback Plan:</strong> ${escapeHtml(pc.rollback)}</p>
+                    <p><strong>Service Restoration Validation:</strong> ${escapeHtml(pc.validate)}</p>
+                    <p><strong>Preventive Measures:</strong> ${escapeHtml(pc.prevent)}</p>
+                    <p><strong>Interview Follow-Up Questions:</strong> ${escapeHtml(pc.questions)}</p>
+                    <p><a class="doc-link-chip" href="${escapeHtml(sanitizeUrl(pc.source))}" target="_blank" rel="noopener noreferrer">📄 Official Reference ↗</a></p>
+                  </div>
+                </details>
+              </article>
+            `).join('')}
           </div>
         </section>
       `);

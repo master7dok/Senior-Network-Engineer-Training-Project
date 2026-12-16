@@ -1,0 +1,1432 @@
+{
+  "generatedAt": "2026-12-16",
+  "verifiedBy": "Antigravity (Gemini 4 Hydrogen)",
+  "statusLegend": [
+    "Documentation verified",
+    "Executed successfully",
+    "Simulated example",
+    "Hardware required",
+    "License required",
+    "Pending verification",
+    "Correction required"
+  ],
+  "executableLabs": {
+    "labs/phase3/packet_lab.py": {
+      "status": "Executed successfully",
+      "runtime": "Python 3.15.3 (5/5 unit tests PASS)",
+      "notes": "Generates 5 synthetic 802.1Q PCAP files; Wireshark/TShark visual inspection pending local install"
+    },
+    "labs/ospf-mtu/lab.py": {
+      "status": "Virtual appliance laboratory",
+      "runtime": "Python 3.15.3 static/unit checks PASS (6/6); Containerlab 0.81.1 + FRR 10.7.1 pending live Linux Docker VM",
+      "notes": "Live container convergence unexecuted on Windows host"
+    },
+    "labs/linux/link.sh": {
+      "status": "Pending verification",
+      "runtime": "Shell syntax parsed; Linux network namespace execution pending Linux VM",
+      "notes": "Requires iproute2 + tc on Linux host"
+    },
+    "labs/frr/r1.conf": {
+      "status": "Simulated example",
+      "runtime": "Configuration artifact",
+      "notes": "Starter FRR config requiring Linux/FRR instance"
+    },
+    "python-test.cjs": {
+      "status": "Executed successfully",
+      "runtime": "Python 3.15.3 (37/37 checks PASS)",
+      "notes": "Offline Python/JS logic and fixture verification"
+    }
+  },
+  "platformClaimsChecked": [
+    {
+      "claim": "Cisco Catalyst 9200 (StackWise-160, C9200-STACK-KIT) vs 9200L (StackWise-80, C9200L-STACK-KIT) incompatibility",
+      "status": "Documentation verified",
+      "source": "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html"
+    },
+    {
+      "claim": "Cisco Catalyst 9400 SUP-1 (UADP 2.0 XL) vs SUP-2XL (UADP 3.0sec) architecture",
+      "status": "Documentation verified",
+      "source": "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9400-series-switches/nb-06-cat9400-architecture-cte-en.html"
+    },
+    {
+      "claim": "Cisco Catalyst 9600 SUP-2 uses Cisco Silicon One Q200 up to 400G",
+      "status": "Documentation verified",
+      "source": "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9600-series-switches/nb-06-cat9600-architecture-cte-en.html"
+    },
+    {
+      "claim": "Cisco IOS XE 26.x CoPP monitoring (show policy-map control-plane / system-cpp-policy)",
+      "status": "Documentation verified",
+      "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/sec/b_26x_sec_9300_cg/configuring_control_plane_policing/r_monitoring_copp.html"
+    },
+    {
+      "claim": "HPE Aruba 700 Series (730/750) AOS 10.7.x disables 802.11r internally when EHT is enabled",
+      "status": "Documentation verified",
+      "source": "https://arubanetworking.hpe.com/techdocs/central-on-premises/olh/304x/get-started/creating-an-access-type-wlan-profile.html"
+    },
+    {
+      "claim": "Cisco Nexus 9000 NX-OS 10.6(x) VXLAN EVPN support",
+      "status": "Documentation verified",
+      "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-106x/m_configuring_vxlan_bgp_evpn.html"
+    },
+    {
+      "claim": "Simulated vendor appliance CLI outputs in data/phase-*.js and data/expand-*.js",
+      "status": "Hardware required",
+      "source": "local-audit",
+      "notes": "Labeled simulated evidence; requires licensed appliances/VMs for live verification"
+    }
+  ],
+  "urls": {
+    "https://www.rfc-editor.org/rfc/rfc8201": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.rfc-editor.org/rfc/rfc4861": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.rfc-editor.org/rfc/rfc2308": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.rfc-editor.org/rfc/rfc2131": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.rfc-editor.org/rfc/rfc2992": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.tia.siemens.cloud/r/en-us/v20/configuring-scalance-x/w/m/configuring-scalance-x/useful-information/redundancy-mode/mrp/configuration-in-step-7?contentId=YuVzDzq1mvy9rjcsMJHwMQ": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3X00/software/17_4/b_redundancy_17-4_iot_switch_cg/m_prp_17-4.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3X00/software/17_4/b_redundancy_17-4_iot_switch_cg/m_hsr_iosxe_iotswitch.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.tia.siemens.cloud/r/simatic_s7_1500_et_200mp_manual_collection_eses_21/device-specific-information/interface-modules/interface-module-im-155-5-mf-hf-6es7155-5mu00-0cn0/profinet-io/profinet-io-functions/device-replacement-with-topology-configuration": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/IIOT/switches/ie3x00/config/sys-mgmt/sys-mgmt-ie3x00/g_configuring-precision-time-protocol/ptp-config-guidelines.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/ip_mcast_rtng/b_1712_ip_mcast_rtng_9300_cg.pdf": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.isa.org/documents/d/isa-public/white-paper-iiot-system-implementation-and-certification-based-on-isa-iec-62443": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.frrouting.org/en/stable-10.2/bgp.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.frrouting.org/en/stable-10.2/ospfd.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg.pdf": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/ip/b_1712_ip_9300_cg/configuring_dhcp.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_dynamic_arp_inspection.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/support/docs/ip/hot-standby-router-protocol-hsrp/13780-6.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/rtng/b_1712_rtng_9300_cg.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/config-guide/New-Configuration-Model/b_catalyst-9800-configuration-model.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/c9800-best-practices.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/218396-troubleshoot-catalyst-9800-ap-join-or-di.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-2/config-guide/b_wl_17_2_cg/high_availability.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-10/config-guide/b_wl_17_10_cg/m_dfs_ewlc.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arubanetworks.com/techdocs/AOS-CX/10.13/PDF/l2_bridging_4100i-6000-6100-6200.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arubanetworks.com/techdocs/AOS-CX/10.13/PDF/monitoring_6200.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arubanetworks.com/techdocs/AOS-CX/10.13/PDF/vsx.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Monitoring/session_details.htm": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/ClearPass/6.10/PolicyManager/Content/CPPM_UserGuide/identity/ConfiguringRoleMapping.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/HTML/security_6200-6300-6400/Content/Chp_Port_acc/Port_acc_gen_cmds/sho-por-acc-cli-det-fl-ml-pl-10.htm": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/central/latest/content/nms/clients/wireless-live-events.htm?TocPath=Home%7CClients%7CWireless+Client+Details%7C_____2": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/AirWave/8304/AirWave_8.3.0_Helpdesk_Guide.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/aos/aos10/design/forwarding/": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/aos/aos10/design/gw-clusters/roles/": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/aos/aos10/services/airgroup/architecture/": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/central/latest/content/aos10x/cfg/aps/conf_wlan_ssid.htm?TocPath=Home%7CConfiguring+APs+in+ArubaOS+10%7CConfiguring+WLAN+Properties+on+APs%7C_____3": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/CLI-Bank/Content/aos8/sh-ap-pwrmgmt-stat.htm": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Command%20Line%20Interface%20Guide/s/show-configuration.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/PDF/fundamentals_6200.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/PDF/cli_6200.pdf": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/HTML/link_aggregation/Content/Chp_LAG/LACP_LAG_cmds/sho-lac-int-10.htm": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/PDF/monitoring_6200.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/HTML/fundamentals_6200/Content/Chp_IfaceCfg/Iface_cmds/sho-int-tra-10.htm": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/networking/nat/nat-policy-rules": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/troubleshooting": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/help/12-1/monitor/monitor-packet-capture/building-blocks-for-a-custom-packet-capture": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/administration/high-availability/ha-links-and-backup-links": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/administration/firewall-administration/launch-the-web-interface/commit-validate-and-preview-firewall-configuration-changes": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/administration/high-availability/set-up-activepassive-ha/define-ha-failover-conditions/define-ha-failover-conditions-pan-os": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/administration/app-id/application-default": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/help/11-1/policies/policies-decryption": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/api/pan-os-xml-api-request-types-and-actions/asynchronous-and-synchronous-requests-to-the-pan-os-xml-api": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/network-security/security-policy/administration/policy-based-forwarding": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/networking/ospf/configure-ospf-graceful-restart": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/networking/advanced-routing": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-tunnel-monitoring/define-a-tunnel-monitoring-profile": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/panorama/administration/manage-firewalls/manage-device-groups/manage-the-rule-hierarchy": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/panorama/administration/manage-firewalls/manage-templates-and-template-stacks/configure-a-template-stack": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/help/11-2/objects/move-clone-override-or-revert-objects/override-or-revert-an-object": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/panorama/administration/administer-panorama/preview-validate-or-commit-configuration-changes": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/panorama/administration/manage-firewalls/transition-a-firewall-to-panorama-management/migrate-a-firewall-to-panorama-management": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/globalprotect/administration/globalprotect-user-authentication/set-up-client-certificate-authentication": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/help/11-1/globalprotect/network-globalprotect-gateways/globalprotect-gateways-agent-tab/client-settings-tab": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/administration/authentication/pre-logon-followed-by-saml-authentication": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/help/10-1/globalprotect/network-globalprotect-portals/globalprotect-portals-agent-configuration-tab/globalprotect-portals-agent-internal-tab": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/globalprotect/administration/get-started/enable-ssl-between-globalprotect-components/globalprotect-certificate-best-practices": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/network-security/security-policy/administration/security-profiles/security-profile-groups": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/advanced-wildfire/administration/monitor-wildfire-activity/configure-wildfire-submissions-log-settings/enable-logging-for-benign-and-grayware-samples": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/help/10-2/objects/objects-security-profiles-url-filtering/url-filtering-categories": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/dns-security/administration/monitor-dns-security/view-dns-security-logs": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/advanced-threat-prevention/administration/configure-threat-prevention/create-threat-exceptions": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/network-security/decryption/administration/monitoring-decryption/decryption-monitoring-tools": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/network-security/decryption/administration/decryption-exclusions": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-pan-os/upgrade-the-firewall-pan-os/upgrade-an-ha-firewall-pair": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/help/12-1/device/device-software": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/administration/app-id/security-policy-rule-optimization": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/user-id": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/configure-log-forwarding": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/certificate-management": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-networking-admin/dns": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-networking-admin/dhcp": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-networking-admin/configure-interfaces": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-networking-admin/bgp": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-networking-admin/ospf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/ngfw/administration/zone-protection-and-dos-protection/zone-defense/take-baseline-cps-measurements-for-setting-flood-thresholds": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/external-dynamic-lists": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.fortinet.com/document/fortigate/7.6.1/administration-guide/421028/central-snat": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/443514/configuring-vips": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortigate/7.6.2/administration-guide/597696/vdom-overview": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.10/administration-guide/955521/session-pickup": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.10/administration-guide/926361/diagnosing-npu-based-interfaces": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/256748": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.1/administration-guide/044240/ipsec-related-diagnose-commands": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.10/administration-guide/399023/rest-api-administrator": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.4/administration-guide/535228/route-maps": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/concept/isis-configuring-understanding.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/en_US/day-one-books/MPLS_UR.pdf": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/routing-policy-security-route-based-match-condition-understanding.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/ospf/topics/topic-map/configuring-ospf-interfaces.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-services-rpm-probe-results.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/routing-policy/topics/concept/firewall-filter-stateless-guidelines-for-configuring.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/evpn/topics/task/configuring-mac-mobility-settings.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/evpn/topics/concept/evpn-route-type5-understanding.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/evpn/topics/topic-map/evpn-mh-df-election.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.rfc-editor.org/rfc/rfc4456.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.rfc-editor.org/rfc/rfc3021.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arista.com/en/um-eos/eos-data-transfer": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arista.com/en/um-eos/eos-sflow": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp": {
+      "status": "Documentation verified",
+      "detail": "Vendor page accessed through web reader"
+    },
+    "https://www.arista.com/en/um-eos/eos-quality-of-service": {
+      "status": "Documentation verified",
+      "detail": "Vendor page accessed through web reader"
+    },
+    "https://www.arista.com/en/um-eos/eos-latency-analyzer-lanz": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arista.com/en/um-eos/eos-ipv4": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arista.com/en/um-eos/eos-ethernet-ports": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arista.com/en/um-eos/eos-vxlan-commands": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arista.com/en/um-eos/eos-evpn-and-vcs-commands": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/exos_commands_32.7.1/GUID-AC34764D-8E5F-4D8F-BC11-D851017C01EC.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/exos_commands_31.2/GUID-24F46AC6-481D-4551-BC95-76417D556A68.shtml": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://documentation.extremenetworks.com/exos_commands_32.5/GUID-92BE3B9F-B4CF-4E87-91BC-DEDA67897D3C.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/exos_commands_31.2/GUID-94CC1765-B44C-4CD8-A694-0EC23F563F28.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/exos_31.5/GUID-15FD4E87-34A3-46B1-B146-2B327BD5514C.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.cloud.google.com/vpc/docs/routes": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.cloud.google.com/dns/docs/zones/zones-overview": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://learn.microsoft.com/en-us/azure/expressroute/designing-for-high-availability-with-expressroute": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://learn.microsoft.com/azure/vpn-gateway/about-active-active-gateways": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://learn.microsoft.com/azure/virtual-wan/how-to-routing-policies": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/topologies": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.cloud.google.com/network-connectivity/docs/router/how-to/create-network-set-modes": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.cloud.google.com/network-connectivity/docs/interconnect/tutorials/dedicated-creating-9999-availability": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/manuals/product/ltm-concepts-11-5-1/6.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/manuals/product/ltm-concepts-11-5-1/17.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/manuals/product/ltm-concepts-11-5-1/11.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/manuals/product/ltm-profiles-reference-13-0-0/6.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/CP_R82_SecurityManagement_AdminGuide.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Installation_and_Upgrade_Guide/CP_R82_Installation_and_Upgrade_Guide.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://help.zscaler.com/zpa/about-connector-groups": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://help.zscaler.com/downloads/zia/reference-architecture/traffic-forwarding-zscaler-internet-access/Traffic-Fowarding-in-ZIA-Reference-Architecture.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://help.zscaler.com/downloads/zia/reference-architecture/tlsssl-inspection-zscaler-internet-access/TLS-SSL-Inspection-with-Zscaler-Internet-Access.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://ipam.illinois.edu/wapidoc/objects/view.html": {
+      "status": "Documentation verified",
+      "detail": "Opened documentation mirror"
+    },
+    "https://ipam.illinois.edu/wapidoc/objects/dhcpfailover.html": {
+      "status": "Documentation verified",
+      "detail": "Opened documentation mirror"
+    },
+    "https://ipam.illinois.edu/wapidoc/index.html": {
+      "status": "Documentation verified",
+      "detail": "Opened documentation mirror"
+    },
+    "https://docs.python.org/3/library/ipaddress.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/difflib.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/graphlib.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/concurrent.futures.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/xml.etree.elementtree.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.rfc-editor.org/rfc/rfc6241.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.rfc-editor.org/rfc/rfc8040.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://developer.hashicorp.com/terraform/cli/commands/validate": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://developer.hashicorp.com/terraform/cli/commands/plan": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.ansible.com/ansible/latest/collections/ansible/builtin/assert_module.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://netbox.readthedocs.io/en/stable/integrations/rest-api/": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://netbox.readthedocs.io/en/stable/reference/filtering/": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/decimal.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/collections.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/hashlib.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/csv.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/datetime.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/statistics.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/json.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/re.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/string.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/sqlite3.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/unittest.mock.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/contextlib.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/enum.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/uuid.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/fnmatch.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.python.org/3/library/itertools.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/release_notes/ol-17-12-9300/upgrading_the_switch_software.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/stck_mgr_ha/b_1712_stck_mgr_ha_9300_cg.pdf": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://man7.org/linux/man-pages/man8/tc-tbf.8.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://man7.org/linux/man-pages/man8/tc-netem.8.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://man7.org/linux/man-pages/man8/tc-fq_codel.8.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://man7.org/linux/man-pages/man8/ip-rule.8.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.kernel.org/networking/vrf.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://man7.org/linux/man-pages/man8/ip-link.8.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://man7.org/linux/man-pages/man8/bridge.8.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.kernel.org/networking/vxlan.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.kernel.org/networking/bonding.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://man7.org/linux/man-pages/man8/ss.8.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://man7.org/linux/man-pages/man8/ip-route.8.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.kernel.org/networking/ip-sysctl.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.fortinet.com/document/fortimanager/7.6.6/administration-guide/804314/viewing-configuration-status": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortimanager/7.6.0/best-practices/51427/configuration-management": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortimanager/7.6.6/administration-guide/267078/per-device-and-per-platform-dynamic-mapping": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortimanager/7.6.3/administration-guide/54616/adom-revisions": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortimanager/7.6.4/administration-guide/233813/workspace": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://docs.fortinet.com/document/fortimanager/7.6.6/administration-guide/383449/install-device-settings-only": {
+      "status": "Documentation verified",
+      "detail": "Indexed excerpt only"
+    },
+    "https://documentation.extremenetworks.com/Fabric%20Engine%20v9.4%20Command%20References/Switch_Operating_Systems/VOSS_and_Fabric_Engine/fabric_engine_cli_commands_reference/User_EXEC/show_vlan_i_sid.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/FABRICENGINE/SW/89/FabricEngineUserGuide/GUID-9CEFD4CF-9B51-4632-B924-FA2994A1BB6D.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/Fabric%20Engine%20v9.4%20Command%20References/Switch_Operating_Systems/VOSS_and_Fabric_Engine/fabric_engine_cli_commands_reference/User_EXEC/show_isis_spbm_unicast_fib.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/Fabric%20Engine%20v9.4%20Command%20References/Switch_Operating_Systems/VOSS_and_Fabric_Engine/fabric_engine_cli_commands_reference/User_EXEC/show_isis_spbm_multicast_fib.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/Fabric%20Engine%20v9.4%20Command%20References/Switch_Operating_Systems/VOSS_and_Fabric_Engine/fabric_engine_cli_commands_reference/User_EXEC/show_isis_spbm_ip_unicast_fib.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/Fabric%20Engine%20v9.2%20Command%20References/Switch_Operating_Systems/VOSS_and_Fabric_Engine/fabric_engine_cli_commands_reference/User_EXEC/show_fa_assignment.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/FABRICENGINE/SW/88/FabricEngineUserGuide/GUID-B4024197-F16E-4F04-A7A1-D0816258A4D8.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/security/ise/3-2/admin_guide/b_ise_admin_3_2/b_ISE_admin_32_integration.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/support/docs/security/identity-services-engine/214975-configure-eap-tls-authentication-with-is.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_guest.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/c-configure-udld.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/ip-source-guard.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/int_hw/b_1717_int_and_hw_9300_cg/configuring_poe.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/network-services/network-services/m_fhrp-vrrpv3-xe.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book/ire-eigrp-stub-rtg.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr3-fwd/isis/is-is-configuration-guide/is-is.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mpls/mpls-configuration-guide/mpls-layer-3-vpn.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/segment-routing/segment-routing-guide/m_seg-routing-isis.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/support/docs/technical-details/222179-understand-arp-flooding-and-arp-gleaning.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/products/collateral/networking/cloud-networking/application-centric-infrastructure/contract-guide.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/application-policy-infrastructure-controller-apic/218046-troubleshoot-aci-external-forwarding.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-103x/m_configuring_multisite_93x.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.meraki.com/SASE_and_SD-WAN/MX/Troubleshooting_and_Support/Troubleshooting/Site-to-Site_VPN_Troubleshooting": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.meraki.com/SASE_and_SD-WAN/MX/Design_and_Configure/Deployment_Guides/MX_Warm_Spare_-_High_Availability_Pair": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/route-leaking-between-vpns-ref/configure-route-leaking.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/customer-success/cisco-catalyst-sd-wan/getting-started-guide/define-central-control-policies-and-data-policies-on-vsmart--vsm.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/support/docs/security/secure-firewall-management-center/221985-configure-hairpin-with-firepower-managem.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/730/management-center-admin-73/events-connection-logging.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/netconf_protocol.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/statement/prefix-segment-edit-policy-options-policy-statement-policy-name-then.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-mpls-lsp.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-route-forwarding-table.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/bgp/topics/topic-map/troubleshooting-bgp-sessions.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-ospf-database.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-route-damping.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-lacp-interfaces.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/security-services/topics/topic-map/understanding_and_using_persistent_mac_learning.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-dhcp-relay-binding.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-ethernet-switching-interfaces-qfx-series.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-security-policies-hit-count.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-security-flow-session.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/synchronising-routing-engines.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.juniper.net/documentation/us/en/software/junos/chassis/topics/topic-map/chassis-guide-tm-error-handling-alarms.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://www.arista.com/en/um-eos/eos-layer-1-profiles": {
+      "status": "Documentation verified",
+      "detail": "Vendor page accessed through web reader"
+    },
+    "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp": {
+      "status": "Documentation verified",
+      "detail": "Vendor page accessed through web reader"
+    },
+    "https://www.arista.com/en/um-eos/eos-igmp-and-igmp-snooping": {
+      "status": "Documentation verified",
+      "detail": "Vendor page accessed through web reader"
+    },
+    "https://www.arista.com/en/um-eos/eos-bidirectional-forwarding-detection?tmpl=component": {
+      "status": "Documentation verified",
+      "detail": "Vendor page accessed through web reader"
+    },
+    "https://www.arista.com/en/um-eos/eos-transceiver-performance-monitoring?searchword=eos+9+1+overview": {
+      "status": "Documentation verified",
+      "detail": "Vendor page accessed through web reader"
+    },
+    "https://documentation.extremenetworks.com/exos_commands_30.7/GUID-FC841A78-4CBF-4C61-B12A-D978D19870C8.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/exos_31.5/GUID-B2707AF4-BF7B-4A69-AECF-D4521B22D4C6.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/exos_commands_32.5/GUID-3C202437-336B-469A-93BA-34277870A7AA.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/exos_commands_32.4/GUID-3CCF5677-8764-4721-8774-3614C6D1F847.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/exos_commands_31.3/GUID-53675F50-3059-4670-B833-FE9A964C92C6.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/ExtremeCloud%20IQ%20Classic%20v25.9.0%20User%20Guide/ExtremeCloud_IQ/XIQ_User_Guide/topics/configure_channel_selection.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://documentation.extremenetworks.com/XIQ/user_guide/GUID-6815F908-B51D-46F5-8789-77766CBDC095.shtml": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.aws.amazon.com/en_en/elasticloadbalancing/latest/application/edit-target-group-attributes.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-outbound-queries-configuring.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-different-region": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://learn.microsoft.com/azure/virtual-network/diagnose-network-traffic-filter-problem": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://learn.microsoft.com/en-us/azure/dns/private-resolver-endpoints-rulesets": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-backend-health-troubleshooting": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.cloud.google.com/firewall/docs/firewalls?hl=en": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.cloud.google.com/vpc/docs/configure-private-services-access?hl=en": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.cloud.google.com/vpc/docs/configure-private-service-connect-services": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.cloud.google.com/nat/docs/troubleshooting": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://docs.cloud.google.com/load-balancing/docs/proxy-only-subnets": {
+      "status": "Documentation verified",
+      "detail": "Opened primary source"
+    },
+    "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_AdminGuide/CP_R82_Gaia_AdminGuide.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SitetoSiteVPN_AdminGuide/CP_R82_SitetoSiteVPN_AdminGuide.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_ClusterXL_AdminGuide/CP_R82_ClusterXL_AdminGuide.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://techdocs.f5.com/en-us/bigip-15-0-0/big-ip-dns-load-balancing/global-server-load-balancing.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://techdocs.f5.com/content/kb/en-us/products/big-ip_ltm/manuals/product/bigip-system-device-service-clustering-administration-13-1-0/_jcr_content/pdfAttach/download/file.res/BIG-IP_Device_Service_Clustering__Administration.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/manuals/product/bigip-system-irules-concepts-11-6-0/2.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://techdocs.f5.com/kb/en-us/products/big-ip_asm/manuals/product/big-ip-asm-attack-and-bot-signatures-14-1-0/01.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://techdocs.f5.com/kb/en-us/products/big-ip_ltm/manuals/product/ltm-concepts-11-5-1/8.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://www.rfc-editor.org/rfc/rfc2308.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://www.rfc-editor.org/rfc/rfc2317.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://www.rfc-editor.org/rfc/rfc1982.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://www.rfc-editor.org/rfc/rfc2131.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.infoblox.com/download/attachments/15433773/Infoblox_NIOS_9.0.x_Documentation.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://docs.infoblox.com/download/attachments/15433773/Infoblox%20NIOS%20WAPI%209.x%20Reference%20Guide.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://www.rfc-editor.org/rfc/rfc2136.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://help.zscaler.com/downloads/zia/reference-architecture/user-provisioning-and-authentication-zscaler-services/User-Provisioning-and-Authentication-to-Zscaler-Services-Reference-Architecture.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://help.zscaler.com/downloads/zpa/reference-architecture/zero-trust-user-to-app-segmentation-zpa/zero-trust-user-to-app-segmentation-with-zpa.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during services review"
+    },
+    "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/217714-understand-ipv4-hardware-resources-on-ca.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during Cisco ENCOR review"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during Cisco ENCOR review"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during Cisco ENCOR review"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vtp.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during Cisco ENCOR review"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/qos/b_1715_qos_9300_cg.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during Cisco ENCOR review"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conmgt/configuration/xe-3s/qos-conmgt-xe-3s-book.pdf": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during Cisco ENCOR review"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ire-wid-met.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during Cisco ENCOR review"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-sha-256.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during Cisco ENCOR review"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-i1.html?dtid=osscdc000283": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during Cisco ENCOR review"
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/ha/b_1715_ha_9500_cg.html": {
+      "status": "Documentation verified",
+      "detail": "HTTP 200 during Cisco ENCOR review"
+    },
+    "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9400-series-switches/nb-06-cat9400-architecture-cte-en.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9600-series-switches/nb-06-cat9600-architecture-cte-en.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/sec/b_26x_sec_9300_cg/configuring_control_plane_policing/r_monitoring_copp.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_ipv6_first_hop_security.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/mpls/b_1712_mpls_9300_cg.pdf": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr.pdf": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.paloaltonetworks.com/ngfw/networking/nat/dynamic-ip-and-port-nat-oversubscription": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.paloaltonetworks.com/ngfw/administration/user-id/user-id-concepts/user-mapping/port-mapping": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.paloaltonetworks.com/ngfw/networking/bgp/configure-bgp": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.paloaltonetworks.com/ngfw/administration/zone-protection-and-dos-protection/zone-defense/packet-buffer-protection": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.paloaltonetworks.com/ngfw/administration/high-availability/ha-firewall-states": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.paloaltonetworks.com/ngfw/help/10-2/globalprotect/network-globalprotect-gateways/globalprotect-gateways-agent-tab/client-ip-pool-tab": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://arubanetworking.hpe.com/techdocs/central-on-premises/olh/304x/get-started/creating-an-access-type-wlan-profile.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Consolidated%20User%20Guide/6-ghz-radio/channels-in-6-ghz-radio.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://arubanetworking.hpe.com/techdocs/central/latest/content/aos10x/aos10x-overview/aos10-bridgemode.htm": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Auth/AuthMethod_eap-tls.htm": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/PolicyProfile/Profile_overview.htm": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Services/ServiceTemplates_GuestMAC.htm": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.0/cli-reference/267620/config-firewall-ippool": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.5/hardware-acceleration/30072/checking-that-traffic-is-offloaded-by-np-processors": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/790613/phase-1-configuration": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.9/administration-guide/208103/passive-wan-health-measurement": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/564710/cluster-virtual-mac-addresses": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.5/administration-guide/968606/configuring-multicast-forwarding": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-12/configuration_guide/ha/b_1712_ha_9500_cg.pdf": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.rfc-editor.org/rfc/rfc2328.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.rfc-editor.org/info/rfc2923/": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference/473204947/diagnose-hardware": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/release_notes/ol-17-12-9300.pdf": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8606-redist.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/security/ise/cisco-ise-performance-scalability-and-best-practices.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_3_4/b_ISE_admin_basic_setup.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_radius.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/cts/cisco-trustsec-configuration-guide/security-group-acls.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-104x/m_configuring_vpcs_9x.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-106x/m_configuring_vxlan_bgp_evpn.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    },
+    "https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/221734-configure-and-troubleshoot-sd-wan-networ.html": {
+      "status": "Documentation verified",
+      "httpStatus": 200
+    }
+  }
+}

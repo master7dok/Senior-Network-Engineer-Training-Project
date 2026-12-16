@@ -47,6 +47,23 @@ function test(){
  check($('#work details[open] summary').textContent.includes(WEEKS[9].title))
  route('/academy/panels/fiber')
  check($('#panel').value==='fiber')
+ route('/academy/career')
+ check($('#engineering-role-tracks')&&document.querySelectorAll('#engineering-role-tracks > details').length===8)
+  route('/vendor/cisco/datacenter-nxos/nxos-vpc-mastery/vpc-consistency-checks')
+ check($('#sec-phase-incidents')&&!$('#sec-phase-incidents details').open)
+ click('#sec-phase-incidents details summary')
+ check($('#sec-phase-incidents details').open)
+ for(const [id,,,,,,choices,key] of FIELD_REVIEWS){
+   route('/academy/evidence/'+id)
+   check($('#investigation').value===id)
+   click('[data-decision="'+key+'"]')
+   check($('#reason').textContent.startsWith('1/1')&&$('#handoff').open)
+   check($('#handoff > a:last-child').hash==='#/academy/panels/field-'+id)
+   check(document.querySelectorAll('#handoff a').length===5)
+ }
+ const fieldNote=$('#handoff textarea')
+ fieldNote.value='timeline <script>test<\/script>'
+ fieldNote.dispatchEvent(new Event('input',{bubbles:true}))
  const hash=location.hash
  click('#skip-link')
  check(document.activeElement===$('#main-content')&&location.hash===hash)
@@ -125,6 +142,17 @@ function test(){
    if(counter++%4!==Number(location.search.slice(1)))continue
    route('/vendor/'+[v.id,c.id,s.id,t.id].join('/'))
    check($('#topic-notes')&&$('#topic-bookmark-btn').dataset.topicKey===v.id+'::'+t.id)
+   const exercise=ENCOR_CHECKS.find(r=>r[0]===t.id)
+   if(exercise){
+     for(const [i,lang] of [[1,'pl'],[2,'uk'],[0,'en']]){
+       click('.lang-btn[data-lang="'+lang+'"]')
+       check($('#encor-trace pre').textContent===exercise[2])
+       check($('#encor-trace summary').textContent===exercise[3][i])
+       click('#encor-trace summary')
+       check($('#encor-trace details').open&&$('#encor-trace p').textContent===exercise[4][i])
+       check($('#encor-trace a').hash.startsWith('#/vendor/'))
+     }
+   }
    for(const cfg of t.cliConfigs.filter(c=>c.file)){
      const file=$('a[download="'+cfg.file+'"]')
      check(file&&decodeURIComponent(file.href.split(',').slice(1).join(','))===cfg.code)
@@ -176,7 +204,7 @@ function test(){
  HTMLAnchorElement.prototype.click=()=>{}
  click('#export')
  const backup=JSON.parse(payload)
- check(backup.completed.length===1&&backup.bookmarks.length===1&&backup.records.history.length===3)
+ check(backup.completed.length===1&&backup.bookmarks.length===1&&backup.records.history.length===3+FIELD_REVIEWS.length)
  const isolated=document.createElement('main')
  const storage={completed:'test_c',bookmarks:'test_b',drill:'test_d'}
  const state={route:{track:'career'},lang:'en',topicByKey:new Set([...backup.completed,'fortinet::ft-project-plant']),completed:new Set(),bookmarks:new Set(),drillStatus:{}}
@@ -200,6 +228,7 @@ function test(){
  check(JSON.parse(localStorage.test_b)[0]===backup.bookmarks[0])
  check(JSON.parse(localStorage.sne_academy_v1).history[0]===backup.records.history[0])
  check(JSON.parse(localStorage.sne_academy_v1)['topic:fortinet::ft-project-plant']==='simulated test')
+ check(JSON.parse(localStorage.sne_academy_v1)['field:optics']===fieldNote.value)
  if(window.hubErrors.length)throw Error(window.hubErrors.join(' / '))
  document.body.dataset.result='passed'
  }catch(e){document.body.dataset.result=e.stack}
