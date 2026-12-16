@@ -1827,6 +1827,54 @@
       `);
     }
 
+    const byTopicId = new Map(state.topicEntries.map(e => [e.topic.id, e]));
+    const relatedIds = [];
+    const subIdx = subcategory.topics.findIndex(x => x.id === topic.id);
+    if (subIdx > 0) relatedIds.push({ id: subcategory.topics[subIdx - 1].id, role: 'prereq' });
+    for (const r of [...(window.PAN_PATH || []), ...(window.WEEKS || [])]) {
+      if (Array.isArray(r.readings) && r.readings.includes(topic.id)) {
+        for (const id of r.readings) if (id !== topic.id) relatedIds.push({ id, role: 'pair' });
+      }
+    }
+    const matchedGlossary = (window.CROSS_VENDOR_GLOSSARY || []).filter(g => (g.topics || []).includes(topic.id));
+    for (const g of matchedGlossary) {
+      for (const id of g.topics || []) if (id !== topic.id) relatedIds.push({ id, role: 'cross' });
+    }
+    const seenRelated = new Set();
+    const relatedLinks = [];
+    for (const item of relatedIds) {
+      if (seenRelated.has(item.id)) continue;
+      const targetEntry = byTopicId.get(item.id);
+      if (!targetEntry) continue;
+      seenRelated.add(item.id);
+      relatedLinks.push({ entry: targetEntry, role: item.role });
+      if (relatedLinks.length >= 6) break;
+    }
+    if (relatedLinks.length || matchedGlossary.length) {
+      const langIdx = ['en', 'pl', 'uk'].indexOf(state.lang);
+      const secTitle = ['Prerequisites & Related Topics', 'Wymagania wstępne i powiązane tematy', 'Передумови та пов’язані теми'][langIdx];
+      const tocLabel = ['Related', 'Powiązane', 'Пов’язані'][langIdx];
+      const roleLabels = {
+        prereq: ['Prerequisite', 'Poprzedni krok', 'Передумова'][langIdx],
+        pair: ['Paired Module', 'Moduł powiązany', 'Пов’язаний модуль'][langIdx],
+        cross: ['Cross-Vendor', 'Międzyvendorowy', 'Міжвендорний'][langIdx]
+      };
+      tocLinks.push({ id: 'sec-related', label: tocLabel });
+      sectionsHtml.push(`
+        <section id="sec-related">
+          <h2 class="topic-section-title"><span>🔗 ${escapeHtml(secTitle)}</span></h2>
+          <div class="docs-links">
+            ${relatedLinks.map(({ entry: re, role }) => {
+              const rTopic = getLocalizedTopic(re.vendor.id, re.topic);
+              const rVendor = getLocalizedVendor(re.vendor);
+              return `<a class="doc-link-chip" href="${escapeHtml(re.route)}"><strong>${escapeHtml(roleLabels[role])}:</strong> ${escapeHtml(rVendor.shortCode)} · ${escapeHtml(rTopic.title)}</a>`;
+            }).join('')}
+            ${matchedGlossary.length ? `<a class="doc-link-chip" href="#/academy/library/glossary">📖 ${escapeHtml(['Technical Glossary', 'Słownik techniczny', 'Технічний глосарій'][langIdx])}: ${escapeHtml(matchedGlossary.map(g => g.term).slice(0, 2).join(', '))}</a>` : ''}
+          </div>
+        </section>
+      `);
+    }
+
     const prevTitle = prevEntry ? getLocalizedTopic(prevEntry.vendor.id, prevEntry.topic).title : '';
     const nextTitle = nextEntry ? getLocalizedTopic(nextEntry.vendor.id, nextEntry.topic).title : '';
 

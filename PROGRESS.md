@@ -41,9 +41,15 @@ Resumed from dcd8717. Preserved all five Cisco additions and the 86 roadmap mapp
 
 Validation uses node validate.cjs, node browser-test.cjs, node python-test.cjs, node fortinet-test.cjs --report and node inventory.cjs. Use PYTHON=python3.15 on this workstation. The inventory baseline at 17469d4 is 106 topics. The five later ENCOR lessons count as additions. No hardware runs are claimed.
 
-## 2026-12-16 • Independent Phase 3 Audit, Wiring & Governance (Antigravity)
+## 2026-12-16 • Independent Phase 3 Audit, Wiring & Governance (Antigravity — `9ccc845`)
 
 - Verified and wired all 5 previously unwired Phase 3 data modules (`data/phase-fortinet.js`, `data/phase-cross.js`, `data/phase-identity.js`, `data/phase-fabric.js`, `data/phase-roles.js`) into `index.html`, `app.js` (`#sec-phase-incidents` collapsed investigations + lab classification badges), `career.js` (`#engineering-role-tracks`), `validate.cjs`, and `browser-test.cjs`.
 - Verified 44/44 unique URLs in `PHASE_CASES` (`HTTP < 400`) and checked platform hardware/software claims against official vendor documentation (`TECHNICAL_REVIEW.md`, `technical-verification.json`).
 - Audited all 60 HTML lessons across 8 modules in `Cisco Enterprise Network Core Technologies Course/` (`ENCOR_COVERAGE.md`: 57 complete, 3 partial, 0 missing).
-- Added persistent AI workflow governance (`AGENTS.md`, `AI_HANDOFF.md`) and regenerated `INVENTORY.md` (519 topics, 1,138 embedded Q&As, 1,085 blocks, 568 troubleshooting playbooks, 77 design briefs).
+- Added persistent AI workflow governance (`AGENTS.md`, `AI_HANDOFF.md`) and published checkpoint `9ccc845` to `origin/main`.
+
+## 2026-12-16 • Complementary Localization (`gaps: 774 → 0`), Glossary & Career Gap Phase (Antigravity)
+
+- Completed authentic technical Ukrainian (`uk`) and Polish (`pl`) translations for all `387` remaining English-only topics across all 11 domains (`phase2-aruba-i18n.js`, `phase2-auto-i18n.js`, `phase2-cisco-i18n.js`, `phase2-cloud-i18n.js`, `phase2-cloud-pl2-i18n.js`, `phase2-core-i18n.js`, `phase2-dc-edge-i18n.js`, `phase2-extreme-i18n.js`, `phase2-fortinet-a-i18n.js`, `phase2-fortinet-b-i18n.js`, `phase2-fortinet-c-i18n.js`, `phase2-pan-i18n.js`, `phase2-services-i18n.js`), keeping canonical CLI/config blocks and protocol acronyms strictly in English (`519 / 519` topics covered in EN/UK/PL, `gaps: 0`).
+- Added a 30-term Cross-Vendor Technical Glossary (`data/glossary.js`, `#/academy/library/glossary` in `library.js`) and automatic Prerequisites & Related Topics cross-links (`#sec-related` in `app.js`).
+- Authored `CAREER_GAP_ANALYSIS.md` evaluating European Senior Network Engineer & Security Engineer readiness and updated `DEVELOPMENT_PLAN.md`, `AI_HANDOFF.md`, `CHANGELOG.md`, and `README.md`.

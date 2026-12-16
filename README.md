@@ -2,7 +2,7 @@
 
 An offline-first, zero-build, multi-vendor interactive learning portal, 12-week study planner, and interview drill application for **Senior & Principal Network Engineers**.
 
-Open index.html directly or use a static HTTP server. The English curriculum includes Polish and Ukrainian overlays for the original 111 core/vendor topics (106 initial + 5 Principal Cisco ENCOR topics) plus translated category overlays for the incident extensions. New incident cases use English fallback. Commands are preserved in every language.
+Open `index.html` directly or use a static HTTP server. All **519 topics across all 11 domains** include complete **English (`en`), Ukrainian (`uk`), and Polish (`pl`)** overlays (`gaps: 0`), a trilingual Cross-Vendor Technical Glossary (`#/academy/library/glossary`), and automatic Prerequisites & Related-Topic cross-links. CLI commands, configuration blocks, and protocol acronyms remain strictly canonical in English.
 
 ---
 
@@ -43,7 +43,7 @@ See [INVENTORY.md](INVENTORY.md) for before-and-after counts, translation gaps a
 - **Phase 3 Incident & Role Extensions**: **44** deep cross-vendor production incident extensions (`window.PHASE_CASES` across Cisco, PAN-OS, Aruba, Fortinet, Cross-Vendor, Identity, and Fabric) + **8** structured role-based senior/principal interview tracks (`window.ENGINEERING_ROLES`).
 - **12-Week Study Roadmap (`data/roadmap.js`)**: **86** mapped study items across 4 phases and 12 weeks (including all 5 Principal Cisco ENCOR topics in Weeks 2–4), with 100% EN/UK/PL parity.
 - **Academy Practice Extensions**: **100** role-deck prompts (`ROLE_DECK`), **30** PAN-OS practice days (`PAN_PATH`), **12** weekly assignments (`WEEKS`), **31** five-round timed interview panels (`INTERVIEW_PANELS`), and **40** scored diagnostic quiz questions (`DIAGNOSTICS`).
-- **Governance & Audit Docs**: See `AGENTS.md`, `AI_HANDOFF.md`, `TECHNICAL_REVIEW.md`, `ENCOR_COVERAGE.md`, and `technical-verification.json`.
+- **Governance, Audit & Career Docs**: See `AGENTS.md`, `AI_HANDOFF.md`, `TECHNICAL_REVIEW.md`, `ENCOR_COVERAGE.md`, `CAREER_GAP_ANALYSIS.md`, and `technical-verification.json`.
 
 ---
 
@@ -479,7 +479,8 @@ Run node validate.cjs from the repository root for schema and inventory checks. 
 - Academy → Mock interviews has 31 timed panels. Each starts with a three-minute briefing and includes four two-minute incident rounds. Use the visible self-assessment criteria. Academy → Diagnostic quiz scores a random ten or all forty questions against explicit keys. History is local to the browser.
 - Search includes the Academy role deck, panels and study sequences. The home page retains six recent routes in sne_recent_routes. The English drill preference is independent of the UI language.
 - Download examples directly from the lesson. [Linux isolated links](labs/linux/README.md) and [FRRouting dual-AS lab](labs/frr/README.md) have separate setup instructions. Device actions, shell fragments and cloud CLI examples require an authorized disposable environment. Expected output is illustrative unless a test is explicitly recorded.
-- New curriculum categories are searchable in English, Polish and Ukrainian. English lesson bodies remain available through fallback. See [the review inventory](INVENTORY.md) for precise coverage.
+- New curriculum categories and all `519 / 519` topic lessons are localized in English, Polish (`pl`), and Ukrainian (`uk`), with CLI blocks preserved in English. See [the review inventory](INVENTORY.md) for verified counts (`gaps: 0`).
+- Open `#/academy/library/glossary` for the 30-term Cross-Vendor Technical Glossary (EN/UK/PL) and use the **Prerequisites & Related Topics** section (`#sec-related`) on any topic page to jump between prerequisites, paired modules, and cross-vendor equivalents.
 
 - Open [Evidence reviews](index.html#/academy/evidence) to score six decisions, save handoff notes and revisit the linked incidents. Each of the five Cisco ENCOR lessons in weeks 2–4 includes a simulated trace. Explain your decision before expanding the answer.
-- Polish and Ukrainian each cover 132 topic overlays. The other 379 lessons use English fallback. Commands retain their original syntax.
+- All 519 topic overlays are active in both Polish (`pl`) and Ukrainian (`uk`) (`gaps: 0`). Canonical CLI commands retain their original English syntax.

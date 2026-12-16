@@ -4,18 +4,18 @@ Before and after counts use the 17469d4 checkout and the additive curriculum mod
 
 |Domain|Topics|Interview Q&A|Blocks|Troubleshooting|Labs|Design|PL / UK topic overlays|Remaining topics|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-|Core & Cross-Vendor Engineering|27 → 60|36 → 103|43 → 109|28 → 61|27 → 60|0 → 1|27 / 27|0|
-|Cisco Systems|17 → 73|24 → 137|21 → 129|28 → 89|17 → 73|0 → 18|29 / 29|0|
-|HPE Aruba Networking|14 → 40|28 → 83|21 → 73|23 → 49|14 → 40|0 → 3|14 / 14|0|
-|Palo Alto Networks|15 → 60|27 → 117|16 → 106|16 → 61|15 → 60|0 → 5|15 / 15|0|
-|Fortinet|7 → 96|9 → 315|7 → 304|7 → 112|7 → 96|0 → 25|9 / 9|0|
-|Juniper Networks|10 → 35|18 → 70|14 → 64|13 → 38|10 → 35|0 → 4|15 / 15|0|
-|Arista Networks|10 → 30|13 → 55|10 → 50|11 → 31|10 → 30|0 → 3|10 / 10|0|
-|Extreme Networks|6 → 25|11 → 51|6 → 44|8 → 27|6 → 25|0 → 3|6 / 6|0|
-|Cloud Networking|0 → 30|0 → 63|0 → 64|0 → 30|0 → 30|0 → 6|0 / 0|0|
-|Application and Security Services|0 → 40|0 → 82|0 → 82|0 → 40|0 → 40|0 → 7|7 / 7|0|
-|Network Automation|0 → 30|0 → 62|0 → 60|0 → 30|0 → 30|0 → 2|0 / 0|0|
-|Total|106 → 519|166 → 1138|138 → 1085|134 → 568|106 → 519|0 → 77|132 / 132|0|
+|Core & Cross-Vendor Engineering|27 → 60|36 → 103|43 → 109|28 → 61|27 → 60|0 → 1|60 / 60|0|
+|Cisco Systems|17 → 73|24 → 137|21 → 129|28 → 89|17 → 73|0 → 18|73 / 73|0|
+|HPE Aruba Networking|14 → 40|28 → 83|21 → 73|23 → 49|14 → 40|0 → 3|40 / 40|0|
+|Palo Alto Networks|15 → 60|27 → 117|16 → 106|16 → 61|15 → 60|0 → 5|60 / 60|0|
+|Fortinet|7 → 96|9 → 315|7 → 304|7 → 112|7 → 96|0 → 25|96 / 96|0|
+|Juniper Networks|10 → 35|18 → 70|14 → 64|13 → 38|10 → 35|0 → 4|35 / 35|0|
+|Arista Networks|10 → 30|13 → 55|10 → 50|11 → 31|10 → 30|0 → 3|30 / 30|0|
+|Extreme Networks|6 → 25|11 → 51|6 → 44|8 → 27|6 → 25|0 → 3|25 / 25|0|
+|Cloud Networking|0 → 30|0 → 63|0 → 64|0 → 30|0 → 30|0 → 6|30 / 30|0|
+|Application and Security Services|0 → 40|0 → 82|0 → 82|0 → 40|0 → 40|0 → 7|40 / 40|0|
+|Network Automation|0 → 30|0 → 62|0 → 60|0 → 30|0 → 30|0 → 2|30 / 30|0|
+|Total|106 → 519|166 → 1138|138 → 1085|134 → 568|106 → 519|0 → 77|519 / 519|0|
 
 ## Procedure labels
 

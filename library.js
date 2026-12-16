@@ -11,7 +11,8 @@ window.renderLibrary=(work,state,esc)=>{
   ['cli',tr('Command reference and procedures','Polecenia i procedury','Команди й процедури')],
   ['fault',tr('Troubleshooting','Diagnostyka','Діагностика')],
   ['design',tr('Design scenarios','Scenariusze projektowe','Проєктні сценарії')],
-  ['qa',tr('Interview answers','Odpowiedzi rekrutacyjne','Відповіді на співбесіді')]
+  ['qa',tr('Interview answers','Odpowiedzi rekrutacyjne','Відповіді на співбесіді')],
+  ['glossary',tr('Technical glossary','Słownik techniczny','Технічний глосарій')]
  ]
  const all=tr('All','Wszystkie','Усі')
  const select=(name,label,values)=>`<label>${label} <select id="lib-${name}">${options(values)}</select></label>`
@@ -31,10 +32,14 @@ window.renderLibrary=(work,state,esc)=>{
  function append(){
   const target=el('list')
   const page=hits.slice(offset,offset+24)
-  target.insertAdjacentHTML('beforeend',page.map(({e,label,body})=>`
-   <details><summary>${state.completed.has(e.key)?'✓ ':''}${esc(e.vendor.name)} · ${esc(label)}</summary>
-   <p><a href="${esc(e.route)}">${esc(e.topic.title)}</a> · ${esc(e.topic.studyTime)}</p>
-   <pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(body)}</pre></details>`).join(''))
+  target.insertAdjacentHTML('beforeend',page.map(item=>item.glossary?`
+   <details open><summary>📖 ${esc(item.label)} · <span class="badge">${esc(item.category)}</span></summary>
+   <p>${esc(item.body)}</p>
+   <p><strong>${esc(tr('Cross-vendor mapping:','Odpowiedniki międzyvendorowe:','Міжвендорні еквіваленти:'))}</strong> ${esc(item.equivalents)}</p>
+   ${item.links.length?`<div class="docs-links">${item.links.map(l=>`<a class="doc-link-chip" href="${esc(l.route)}">${esc(l.title)}</a>`).join('')}</div>`:''}</details>`:`
+   <details><summary>${state.completed.has(item.e.key)?'✓ ':''}${esc(item.e.vendor.name)} · ${esc(item.label)}</summary>
+   <p><a href="${esc(item.e.route)}">${esc(item.e.topic.title)}</a> · ${esc(item.e.topic.studyTime)}</p>
+   <pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(item.body)}</pre></details>`).join(''))
   offset+=page.length
   el('more').hidden=offset>=hits.length
   el('count').textContent=offset+' / '+hits.length
@@ -43,7 +48,16 @@ window.renderLibrary=(work,state,esc)=>{
   const [kind,vendor,level,priority,status]=['kind','vendor','level','priority','status'].map(id=>el(id).value)
   const q=el('text').value.trim().toLowerCase()
   hits=[]
-  for(const e of rows){
+  if(kind==='glossary'){
+   const byId=new Map(rows.map(r=>[r.topic.id,r]))
+   for(const g of (window.CROSS_VENDOR_GLOSSARY||[])){
+    if(vendor&&!g.vendors.includes(vendor))continue
+    const text=[g.term,g.category,g.equivalents,g[state.lang]||g.en].join(' ').toLowerCase()
+    if(q&&!text.includes(q))continue
+    const links=(g.topics||[]).map(id=>byId.get(id)).filter(Boolean).map(r=>({route:r.route,title:r.vendor.shortCode+' · '+r.topic.title}))
+    hits.push({glossary:true,label:g.term,category:g.category,body:g[state.lang]||g.en,equivalents:g.equivalents,links})
+   }
+  }else for(const e of rows){
    const t=e.topic
    if(vendor&&e.vendor.id!==vendor)continue
    if(status&&state.completed.has(e.key)!==(status==='done'))continue

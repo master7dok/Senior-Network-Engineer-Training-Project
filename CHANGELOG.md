@@ -35,4 +35,10 @@ Added six scored evidence reviews, linked five multilingual ENCOR trace exercise
 - Completed independent technical audit of Cortex ENCOR/Phase 3 changes (`TECHNICAL_REVIEW.md`, `ENCOR_COVERAGE.md`, `technical-verification.json` covering 338 URLs and 60 ENCOR lessons across 8 modules).
 - Wired the 5 unwired Phase 3 modules (`phase-fortinet.js`, `phase-cross.js`, `phase-identity.js`, `phase-fabric.js`, `phase-roles.js`) into `index.html`, rendered all 36 `PHASE_CASES.slice(8)` incident investigations with collapsed root-cause reveals on topic pages (`#sec-phase-incidents`), added lab classification badges (`Executable`, `Virtual appliance`, `Hardware-dependent`, `Simulated`, `Architecture worksheet`), and rendered all 8 `ENGINEERING_ROLES` tracks in `#/academy/career`.
 - Extended `validate.cjs` and `browser-test.cjs` to enforce schema, route, and DOM checks for all 44 `PHASE_CASES` and 8 `ENGINEERING_ROLES`.
-- Added persistent AI collaboration governance (`AGENTS.md`, `AI_HANDOFF.md`).
+- Added persistent AI collaboration governance (`AGENTS.md`, `AI_HANDOFF.md`) and published checkpoint `9ccc845`.
+
+## 2026-12-16 • 100% EN/UK/PL Topic Localization, Cross-Vendor Glossary & Career Gap Analysis
+
+- Added 13 verified `data/i18n/phase2-*.js` modules translating all `387` remaining topics into professional Ukrainian (`uk`) and Polish (`pl`) while preserving canonical English CLI, code, protocol names, and acronyms (`774 → 0` translation gaps across all `519` topics / `11` domains).
+- Added `data/glossary.js` (`30` cross-vendor terms in EN/UK/PL with direct topic links) wired into `#/academy/library/glossary` (`library.js`), plus automatic `#sec-related` prerequisite and cross-vendor topic navigation in `app.js`.
+- Added `CAREER_GAP_ANALYSIS.md` for European Senior Network Engineer & Network Security Engineer hiring readiness and synchronized `DEVELOPMENT_PLAN.md`, `AI_HANDOFF.md`, `PROGRESS.md`, `INVENTORY.md`, and `README.md`.
