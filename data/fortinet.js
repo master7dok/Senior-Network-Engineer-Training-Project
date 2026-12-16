@@ -124,7 +124,7 @@ end`
               overview: 'Configure FortiOS 7.4/7.6 NGFW Security Policies, contrast Flow-Based vs Proxy-Based inspection modes (including 2GB RAM model constraints in 7.4/7.6), engineer Deep SSL Inspection vs Certificate Inspection, and implement Zero Trust Network Access (ZTNA) Access Proxy.',
               keyConcepts: [
                 { term: 'Flow-Based vs Proxy-Based Inspection', detail: 'Flow-based (default) inspects streams inline via `ipsengine` for max speed and lower RAM; Proxy-based terminates connections in `wad` for full header/content rewriting, ICAP, and ZTNA HTTP/TCP proxying.' },
-                { term: '7.4 / 7.6 2GB Model Proxy Restrictions', detail: 'Starting in FortiOS 7.4.4 / 7.6.x, entry-level 2GB RAM FortiGates removed Proxy-based inspection features (and SSL-VPN) to preserve memory stability—requiring Flow mode or larger 4GB+ models.' },
+                { term: '7.4 / 7.6 2GB Model Proxy Restrictions', detail: 'FortiOS 7.4.4 restricted proxy features on affected models with 2 GB RAM or less. Check model and patch exceptions, including email proxy support in 7.6.5. SSL VPN has a separate release history.' },
                 { term: 'Certificate Inspection vs Deep Inspection', detail: 'Certificate Inspection inspects only TLS ClientHello SNI and server certificate CN/SAN without decrypting payload; Deep Inspection acts as MitM Sub-CA to decrypt TLS 1.3/1.2 for full IPS/AV/DLP visibility.' },
                 { term: 'ZTNA Access Proxy', detail: 'Replaces legacy broad VPN access with per-application HTTPS/TCP reverse proxying (`vip` type `access-proxy`), verifying client device certificates and FortiClient EMS ZTNA Posture Tags on every session.' }
               ],
@@ -293,7 +293,8 @@ end
 
 # Verify SD-WAN SLA & ADVPN Shortcut Status
 # diagnose sys sdwan health-check
-# diagnose sys sdwan service
+# Before 7.4.4: diagnose sys sdwan service
+# 7.4.4+ IPv4: diagnose sys sdwan service4
 # diagnose vpn ike gateway list`
                 }
               ],
@@ -346,7 +347,7 @@ end
               overview: 'Master Route-Based IKEv2 Site-to-Site IPsec VPNs and Remote Access Dial-Up IPsec—including the critical 2026–2027 industry shift in **FortiOS 7.6.3+** where Fortinet permanently removed SSL-VPN tunnel mode in favor of IPsec VPN (including TCP port 443 encapsulation) and ZTNA.',
               keyConcepts: [
                 { term: 'FortiOS 7.6.3 SSL-VPN Tunnel Mode Removal', detail: 'Starting in FortiOS 7.6.3 (following removal on 2GB models in 7.6.1), **SSL-VPN tunnel mode is completely removed** from GUI and CLI and is NOT auto-migrated on upgrade. Web mode was renamed **Agentless VPN**.' },
-                { term: 'IPsec over TCP/443 (FortiOS 7.4/7.6)', detail: 'Replaces SSL-VPN firewall traversal advantages by encapsulating IKEv2/ESP inside TCP/443 (`set transport tcp`, `set tcp-port 443`) while preserving IPsec cryptography and FortiClient/native OS integration.' },
+                { term: 'IPsec over TCP/443 (FortiOS 7.6.3)', detail: 'In 7.6.3 use set transport tcp in Phase 1 and check set ike-tcp-port 443 under config system settings. Check for GUI listener conflicts and verify client support.' },
                 { term: 'Route-Based IPsec (`vpn ipsec phase1-interface`)', detail: 'Creates a virtual tunnel interface (`wan1-to-hq`) routed via static routes, OSPF, BGP, or SD-WAN rules, supporting `0.0.0.0/0` Phase 2 selectors.' },
                 { term: 'DPD (Dead Peer Detection)', detail: '`on-idle` or `on-demand` probes detect unresponsive peers quickly and tear down stale SAs so backup routes/SD-WAN take over.' }
               ],

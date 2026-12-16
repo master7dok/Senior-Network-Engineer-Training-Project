@@ -105,7 +105,7 @@ window.LEARNING_I18N.pl.vendors['fortinet'] = {
       overview: 'Konfiguruj polityki NGFW w FortiOS 7.4/7.6, rozróżniaj tryby inspekcji Flow-Based i Proxy-Based (z uwzględnieniem ograniczeń modeli 2GB RAM w 7.4/7.6), wdrażaj Deep SSL Inspection vs Certificate Inspection oraz konfiguruj Zero Trust Network Access (ZTNA) Access Proxy.',
       keyConcepts: [
         { term: 'Inspekcja Flow-Based vs Proxy-Based', detail: 'Flow-based (domyślna) skanuje strumienie w locie przez `ipsengine` dla maksymalnej wydajności i oszczędności RAM; Proxy-based terminuje TCP w `wad` dla pełnej modyfikacji nagłówków/treści, ICAP i proxy ZTNA HTTP/TCP.' },
-        { term: 'Ograniczenia Proxy w modelach 2GB (7.4 / 7.6)', detail: 'Od FortiOS 7.4.4 / 7.6.x podstawowe modele FortiGate z 2GB RAM utraciły wsparcie dla inspekcji Proxy-based (oraz SSL-VPN) dla stabilności pamięci — wymagany jest tryb Flow lub modele 4GB+.' },
+        { term: 'Ograniczenia Proxy w modelach 2GB (7.4 / 7.6)', detail: 'Od wersji 7.4.4 ograniczono funkcje proxy na wybranych modelach z pamięcią do 2 GB. Sprawdź wyjątki dla danej wersji, w tym obsługę poczty w 7.6.5. SSL VPN ma osobny harmonogram zmian.' },
         { term: 'Certificate Inspection vs Deep Inspection', detail: 'Certificate Inspection sprawdza wyłącznie SNI w TLS ClientHello oraz CN/SAN certyfikatu serwera bez deszyfrowania; Deep Inspection działa jako MitM Sub-CA do pełnego odszyfrowania TLS 1.3/1.2 dla IPS/AV/DLP.' },
         { term: 'ZTNA Access Proxy', detail: 'Zastępuje szeroki dostęp VPN punktowym reverse proxy HTTPS/TCP (`vip` typu `access-proxy`), weryfikującym certyfikat urządzenia oraz tagi postawy FortiClient EMS przy każdej sesji.' }
       ],
@@ -199,7 +199,7 @@ window.LEARNING_I18N.pl.vendors['fortinet'] = {
       overview: 'Opanuj Route-Based IKEv2 Site-to-Site IPsec VPN oraz zdalny dostęp Dial-Up IPsec — w tym przełomową zmianę na lata 2026–2027 w **FortiOS 7.6.3+**, gdzie Fortinet definitywnie usunął tryb tunelowy SSL-VPN na rzecz IPsec VPN (włącznie z enkapsulacją TCP/443) i ZTNA.',
       keyConcepts: [
         { term: 'Usunięcie SSL-VPN Tunnel Mode w FortiOS 7.6.3', detail: 'Od FortiOS 7.6.3 (po wcześniejszym usunięciu na modelach 2GB w 7.6.1) **SSL-VPN tunnel mode został całkowicie usunięty** z GUI i CLI i NIE podlega automatycznej migracji przy aktualizacji. Tryb web przemianowano na **Agentless VPN**.' },
-        { term: 'IPsec po TCP/443 (FortiOS 7.4/7.6)', detail: 'Przejmuje zalety przechodzenia przez zapory znane ze SSL-VPN, zamykając IKEv2/ESP w TCP/443 (`set transport tcp`, `set tcp-port 443`) przy zachowaniu kryptografii IPsec i wsparcia FortiClient.' },
+        { term: 'IPsec po TCP/443 (FortiOS 7.6.3)', detail: 'W 7.6.3 użyj set transport tcp w fazie 1 i sprawdź set ike-tcp-port 443 w config system settings. Sprawdź kolizje z portem GUI i zgodność klienta.' },
         { term: 'Route-Based IPsec (`vpn ipsec phase1-interface`)', detail: 'Tworzy wirtualny interfejs tunelowy (`wan1-to-hq`) routowany statycznie, przez OSPF, BGP lub SD-WAN z selektorami Phase 2 `0.0.0.0/0`.' },
         { term: 'DPD (Dead Peer Detection)', detail: 'Tryby `on-idle` lub `on-demand` szybko wykrywają niedostępność partnera i usuwają martwe SA, pozwalając przejąć ruch trasom zapasowym lub SD-WAN.' }
       ],

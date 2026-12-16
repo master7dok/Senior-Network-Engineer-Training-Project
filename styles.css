@@ -1905,3 +1905,23 @@ mark.hl {
 .academy textarea { display:block; width:98%; margin:.75rem 0 }
 .academy :is(button:hover,nav a[aria-current],:focus-visible) { outline:2px solid var(--accent); color:var(--accent) }
 .academy [hidden] { display:none }
+.academy #work table { border-collapse: collapse; width: 100%; }
+.academy #work td, .academy #work th { white-space: pre-wrap; min-width: 13rem; padding: .8rem; vertical-align: top; border-bottom: 1px solid #8794a755; text-align: left; }
+.academy #ft-days summary, .academy #ft-results summary { padding: .5rem; cursor: pointer; }
+.academy #lib-filters {display:flex;flex-wrap:wrap;gap:1rem}
+.academy #lib-filters :is(label,select,input),.academy #work select {max-width:100%;min-width:0}
+.academy #lib-list summary,.academy #ft-bank summary {cursor:pointer;padding:.6rem;overflow-wrap:anywhere}
+.academy #lib-list pre {font-size:.92rem;line-height:1.55;padding:.6rem}
+#academy-jump {display:none}
+#close-compact-menu {display:none}
+@media (max-width:980px) {
+  #close-compact-menu {display:block;margin-left:auto}
+  .topic-sidebar {max-width:92vw}
+}
+@media (max-width:640px) {
+  .academy nav {display:none}
+  #academy-jump {display:block;width:100%;margin:0;border-color:var(--accent)}
+  .academy h1 {font-size:1.4rem}
+  .academy #work :is(select,input,textarea) {margin-inline:0}
+  .academy #lib-filters label {width:100%;display:grid;gap:.2rem}
+}

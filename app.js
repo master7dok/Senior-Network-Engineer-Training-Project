@@ -583,6 +583,7 @@
       tags: Array.isArray(t.tags) ? t.tags.map(String) : [],
       overview: String(t.overview || ''),
       designBrief: t.designBrief || '',
+      reviewDate: t.reviewDate || '',
       expected: t.expected || '',
       keyConcepts: Array.isArray(t.keyConcepts) ? t.keyConcepts : [],
       architectureDetails: Array.isArray(t.architectureDetails) ? t.architectureDetails : [],
@@ -767,6 +768,7 @@
   }
 
   function handleRouteChange() {
+    compactMenuOpen = false;
     state.route = parseHash(window.location.hash);
     renderApp();
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -1015,6 +1017,17 @@
   // --------------------------------------------------------------------------
   // 11. SIDEBAR (4-LEVEL TREE NAVIGATION)
   // --------------------------------------------------------------------------
+  const narrowMenu = window.matchMedia('(max-width: 980px)');
+  let compactMenuOpen = false;
+  function syncMenu() {
+    const expanded = narrowMenu.matches ? compactMenuOpen : state.sidebarOpen;
+    dom.sidebarToggle.setAttribute('aria-expanded',String(expanded));
+    dom.sidebar.classList.toggle('collapsed',!expanded);
+  }
+  narrowMenu.addEventListener('change',()=>{
+    compactMenuOpen=false;
+    syncMenu();
+  });
   function renderSidebar(ctx) {
     if (!ctx || !ctx.vendor) {
       dom.sidebar.classList.add('hidden');
@@ -1023,9 +1036,8 @@
     }
 
     dom.sidebarToggle.classList.remove('hidden');
-    dom.sidebarToggle.setAttribute('aria-expanded', String(state.sidebarOpen));
     dom.sidebar.classList.remove('hidden');
-    dom.sidebar.classList.toggle('collapsed', !state.sidebarOpen);
+    syncMenu();
 
     const { vendor, category, subcategory, topic } = ctx;
     const lVendor = getLocalizedVendor(vendor);
@@ -1084,6 +1096,7 @@
       .join('');
 
     dom.sidebar.innerHTML = `
+      <button type="button" class="btn" id="close-compact-menu">${escapeHtml(({en:'Close menu',pl:'Zamknij menu',uk:'Закрити меню'})[state.lang])}</button>
       <div class="sidebar-vendor-head">
         <a href="${topicRoute(vendor.id)}" class="sidebar-vendor-title">
           <span>${escapeHtml(lVendor.icon)}</span>
@@ -1305,6 +1318,7 @@
     const prog = getVendorProgress(vendor);
     const docsHtml = vendor.officialDocs.length
       ? `<div class="docs-links">
+           ${vendor.id==='fortinet' ? '<a class="doc-link-chip" href="#/academy/fortinet">'+({pl:'Fortinet · plany nauki i diagnostyka',uk:'Fortinet · навчальні плани й діагностика',en:'Fortinet · study plans and troubleshooting'}[state.lang])+'</a>' : ''}
            ${vendor.officialDocs
              .map(d => `<a class="doc-link-chip" href="${escapeHtml(sanitizeUrl(d.url))}" target="_blank" rel="noopener noreferrer">📄 ${escapeHtml(d.label)} ↗</a>`)
              .join('')}
@@ -1545,6 +1559,7 @@
         <section id="sec-overview">
           <h2 class="topic-section-title"><span>${escapeHtml(t('secOverview'))}</span></h2>
           <p class="overview-text">${escapeHtml(topic.overview)}</p>
+          ${topic.reviewDate?`<small>${escapeHtml(({en:'Content review',pl:'Przegląd materiału',uk:'Перегляд матеріалу'})[state.lang])} · ${escapeHtml(topic.reviewDate)}</small>`:''}
         </section>
       `);
     }
@@ -1602,6 +1617,7 @@
                   <div>
                     <strong>${escapeHtml(cfg.title || t('configTitleFallback', { n: idx + 1 }))}</strong>
                     ${cfg.platform ? `<span class="cli-platform">${escapeHtml(cfg.platform)}</span>` : ''}
+                    <span class="cli-platform">${escapeHtml(window.commandContextLabel(cfg,state.lang))}</span>
                   </div>
                   ${cfg.file ? `<a class="btn" href="data:text/plain;charset=utf-8,${encodeURIComponent(cfg.code)}" download="${escapeHtml(cfg.file)}">${{en:'Download',pl:'Pobierz',uk:'Завантажити'}[state.lang]}</a>` : ''}
                   <button type="button" class="copy-btn" data-copy-index="${idx}">${escapeHtml(t('copy'))}</button>
@@ -2197,6 +2213,27 @@
     state.drill.revealed = false;
   }
 
+  function renderDrillDebrief(current) {
+    const topic=current.topic
+    const issue=topic.troubleshooting[0]
+    if (!issue) return ''
+    const lang=state.drill.english?'en':state.lang
+    const labels={
+      en:['Production follow-up','What would you test first?','Compare the diagnosis','Score one point each for a defensible mechanism, a test with an expected observation and a safe next action.','Related question'],
+      pl:['Przykład z praktyki','Co sprawdzisz najpierw?','Porównaj diagnozę','Przyznaj po jednym punkcie za wyjaśnienie mechanizmu, test z oczekiwanym wynikiem i bezpieczne działanie.','Powiązane pytanie'],
+      uk:['Практичний приклад','Що перевірите спочатку?','Порівняйте діагноз','Додайте по балу за пояснення механізму, тест з очікуваним результатом і безпечну дію.','Пов’язане запитання']
+    }[lang]
+    const i=topic.interviewQA.findIndex(q=>q.q===current.q)
+    const follow=topic.interviewQA[(i+1)%topic.interviewQA.length]
+    return `<details class="drill-answer-box" id="drill-case">
+      <summary>${labels[0]}</summary><p>${escapeHtml(topic.overview)}</p>
+      <p>${escapeHtml(issue.symptom)} ${labels[1]}</p>
+      <details><summary>${labels[2]}</summary><p>${escapeHtml(issue.causes.join(' '))}</p>
+      <ol>${issue.resolution.map(s=>`<li>${escapeHtml(s)}</li>`).join('')}</ol></details>
+      ${topic.interviewQA.length>1?`<p>${labels[4]} · ${escapeHtml(follow.q)}</p>`:''}
+      <p>${labels[3]}</p><a href="${escapeHtml(current.route)}">${escapeHtml(topic.title)}</a></details>`
+  }
+
   function renderDrillView() {
     if (!state.qaPool.length) {
       dom.main.innerHTML = `
@@ -2295,7 +2332,8 @@
 
             ${
               state.drill.revealed
-                ? `<div class="drill-answer-box">${escapeHtml(current.a)}</div>`
+                ? `<div class="drill-answer-box">${escapeHtml(current.a)}</div>
+                  ${renderDrillDebrief(current)}`
                 : ''
             }
 
@@ -2451,10 +2489,22 @@
     dom.navDrillBtn.addEventListener('click', () => navigate('#/drill'));
 
     dom.sidebarToggle.addEventListener('click', () => {
+      if(narrowMenu.matches){
+        compactMenuOpen=!compactMenuOpen;
+        syncMenu();
+        if(compactMenuOpen)document.getElementById('close-compact-menu').focus();
+        return;
+      }
       state.sidebarOpen = !state.sidebarOpen;
       saveString(STORAGE_KEYS.sidebarOpen, String(state.sidebarOpen));
-      dom.sidebar.classList.toggle('collapsed', !state.sidebarOpen);
-      dom.sidebarToggle.setAttribute('aria-expanded', String(state.sidebarOpen));
+      syncMenu();
+    });
+    dom.sidebar.addEventListener('click',event=>{
+      if(compactMenuOpen&&event.target.closest('a,#close-compact-menu')){
+        compactMenuOpen=false;
+        syncMenu();
+        dom.sidebarToggle.focus();
+      }
     });
 
     const brandLink = document.getElementById('brand-home-link');
@@ -2492,6 +2542,12 @@
     });
 
     document.addEventListener('keydown', evt => {
+      if(evt.key==='Escape'&&compactMenuOpen){
+        compactMenuOpen=false;
+        syncMenu();
+        dom.sidebarToggle.focus();
+        return;
+      }
       const tag = document.activeElement ? document.activeElement.tagName : '';
       const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 

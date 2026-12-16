@@ -19,6 +19,10 @@ function test(){
  window.onload=async()=>{
  try{
  check($('#main-content').children.length)
+ document.dispatchEvent(new KeyboardEvent('keydown',{key:'/'}))
+ check(document.activeElement===$('#global-search'))
+ document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))
+ check(document.activeElement!==$('#global-search'))
  $('#global-search').value='OSPF'
  $('#global-search').dispatchEvent(new Event('input'))
  check($('.search-result-card'))
@@ -43,22 +47,87 @@ function test(){
  check($('#work details[open] summary').textContent.includes(WEEKS[9].title))
  route('/academy/panels/fiber')
  check($('#panel').value==='fiber')
+ const hash=location.hash
+ click('#skip-link')
+ check(document.activeElement===$('#main-content')&&location.hash===hash)
+ route('/academy/library/cli')
+ check($('#lib-kind').value==='cli')
+ click('#lib-more')
+ check(document.querySelectorAll('#lib-list details').length===48)
+ $('#lib-vendor').value='cloud'
+ $('#lib-text').value='ErrorPortAllocation'
+ $('#lib-text').dispatchEvent(new Event('input',{bubbles:true}))
+ check($('#lib-list a').hash.endsWith('/aws-nat-ports'))
+ check($('#lib-filters').scrollWidth<=$('#lib-filters').clientWidth+2)
+ route('/academy/library/design')
+ check($('#lib-list details'))
+ route('/academy/fortinet')
+ check(document.querySelectorAll('#work tbody tr').length===37)
+ check(document.querySelectorAll('#ft-domain option').length===20)
+ for(let i=0;i<20;i++){
+   $('#ft-domain').selectedIndex=i
+   $('#ft-domain').dispatchEvent(new Event('change'))
+   check($('#ft-bank details'))
+ }
+ $('#ft-lab').value='ftw-ike'
+ $('#ft-lab').dispatchEvent(new Event('change'))
+ check($('#ft-appliance')&&$('#ft-appliance').querySelectorAll('h3').length===4)
+ $('#ft-lab').value='ft-project-plant'
+ $('#ft-lab').dispatchEvent(new Event('change'))
+ const plan=$('#ft-bench a[download]')
+ check(plan.download==='ft-project-plant-change-plan.md'&&decodeURIComponent(plan.href).includes('last rollback decision'))
+ $('#ft-bench textarea').value='simulated test'
+ $('#ft-bench textarea').dispatchEvent(new Event('input',{bubbles:true}))
+ check(JSON.parse(localStorage.sne_academy_v1)['topic:fortinet::ft-project-plant']==='simulated test')
+ for(const [index,n] of [7,30,60].entries()){
+   $('#ft-plan').selectedIndex=index
+   $('#ft-plan').dispatchEvent(new Event('change'))
+   check(document.querySelectorAll('#ft-days details').length===n)
+ }
+ check(document.querySelectorAll('#ft-results details').length>=100)
+ $('#ft-query').value='conserve'
+ $('#ft-query').dispatchEvent(new Event('input'))
+ check($('#ft-results details'))
+ route('/academy/panels/forti-security')
+ check($('#panel').value==='forti-security')
+ search('Conserve mode and recovery hysteresis')
+ check($('.search-result-card[href$="/ft-memory"]'))
+ click('#clear-search-btn')
+ click('.lang-btn[data-lang="pl"]')
+ route('/vendor/fortinet/practice-ft-size/incident-labs/ft-memory')
+ if(matchMedia('(max-width:980px)').matches){
+   check($('#topic-sidebar').classList.contains('collapsed'))
+   click('#sidebar-toggle-btn')
+   check(document.activeElement===$('#close-compact-menu'))
+   document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))
+   check($('#topic-sidebar').classList.contains('collapsed')&&document.activeElement===$('#sidebar-toggle-btn'))
+ }
+ check($('#main-content').textContent.includes('histereza'))
+ const originalCommands=[...document.querySelectorAll('.cli-pre code')].map(e=>e.textContent)
+ check(originalCommands[1].includes('diagnose hardware sysinfo conserve'))
+ click('.lang-btn[data-lang="uk"]')
+ check($('#main-content').textContent.includes('гістерезис'))
+ check(originalCommands.every((s,i)=>s===document.querySelectorAll('.cli-pre code')[i].textContent))
  click('.lang-btn[data-lang="pl"]')
  route('/drill')
  click('#drill-english')
  check($('#drill-english').checked)
+ click('#drill-reveal-btn')
+ check($('#drill-case').textContent.includes('Production follow-up'))
+ click('#drill-case summary')
+ check($('#drill-case').open)
  click('#drill-english')
  click('.lang-btn[data-lang="uk"]')
  check(document.documentElement.lang==='uk')
  click('.lang-btn[data-lang="en"]')
  let counter=0
  for(const v of LEARNING_HUB.vendors)for(const c of v.categories)for(const s of c.subcategories)for(const t of s.topics){
-   if(counter++%3!==Number(location.search.slice(1)))continue
+   if(counter++%4!==Number(location.search.slice(1)))continue
    route('/vendor/'+[v.id,c.id,s.id,t.id].join('/'))
    check($('#topic-notes')&&$('#topic-bookmark-btn').dataset.topicKey===v.id+'::'+t.id)
-   if(t.cliConfigs[0]?.file){
-     const file=$('a[download]')
-     check(file.download===t.cliConfigs[0].file&&decodeURIComponent(file.href.split(',').slice(1).join(','))===t.cliConfigs[0].code)
+   for(const cfg of t.cliConfigs.filter(c=>c.file)){
+     const file=$('a[download="'+cfg.file+'"]')
+     check(file&&decodeURIComponent(file.href.split(',').slice(1).join(','))===cfg.code)
    }
  }
  click('#topic-bookmark-btn')
@@ -71,7 +140,7 @@ function test(){
  click('#drill-english');check($('#drill-english').checked)
  route('/academy/cases')
  click('#design')
- check(document.querySelectorAll('#results article').length===30)
+ check(document.querySelectorAll('#results article').length===LEARNING_HUB.vendors.flatMap(v=>v.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics))).filter(t=>t.designBrief&&t.expected).length)
  click('#results a')
  route('/academy/role')
  route('/academy')
@@ -110,7 +179,7 @@ function test(){
  check(backup.completed.length===1&&backup.bookmarks.length===1&&backup.records.history.length===3)
  const isolated=document.createElement('main')
  const storage={completed:'test_c',bookmarks:'test_b',drill:'test_d'}
- const state={route:{track:'career'},lang:'en',topicByKey:new Set(backup.completed),completed:new Set(),bookmarks:new Set(),drillStatus:{}}
+ const state={route:{track:'career'},lang:'en',topicByKey:new Set([...backup.completed,'fortinet::ft-project-plant']),completed:new Set(),bookmarks:new Set(),drillStatus:{}}
  let reloaded=false
  localStorage.removeItem('sne_academy_v1')
  renderAcademy(isolated,state,String,storage,()=>{reloaded=true})
@@ -130,11 +199,20 @@ function test(){
  check(reloaded&&JSON.parse(localStorage.test_c)[0]===backup.completed[0])
  check(JSON.parse(localStorage.test_b)[0]===backup.bookmarks[0])
  check(JSON.parse(localStorage.sne_academy_v1).history[0]===backup.records.history[0])
+ check(JSON.parse(localStorage.sne_academy_v1)['topic:fortinet::ft-project-plant']==='simulated test')
+ if(window.hubErrors.length)throw Error(window.hubErrors.join(' / '))
  document.body.dataset.result='passed'
  }catch(e){document.body.dataset.result=e.stack}
  }
 }
 const index=path.join(root,'index.html')
+fs.writeFileSync(index,fs.readFileSync(index,'utf8').replace('<head>',`<head><script>
+window.hubErrors=[]
+addEventListener('error',e=>hubErrors.push(e.message))
+addEventListener('unhandledrejection',e=>hubErrors.push(String(e.reason)))
+const logError=console.error
+console.error=(...args)=>{hubErrors.push(args.join(' '));logError(...args)}
+</script>`))
 fs.appendFileSync(index,'<script>('+test.toString()+')()</script>')
 const server=http.createServer((req,res)=>{
  const f=req.url.slice(1).split('?')[0]
@@ -145,7 +223,7 @@ const server=http.createServer((req,res)=>{
 server.listen(0,'127.0.0.1',async()=>{
  try{
  for(const [w,url] of [[390,pathToFileURL(index).href],[1440,'http://127.0.0.1:'+server.address().port+'/index.html']]){
- for(const batch of [0,1,2]){
+ for(const batch of [0,1,2,3]){
  const {stdout}=await require('node:util').promisify(execFile)(chrome,['--headless','--disable-gpu','--no-first-run','--user-data-dir='+path.join(root,'profile'+w+'-'+batch),'--window-size='+w+',900','--dump-dom',url+'?'+batch],{windowsHide:true,timeout:20000,maxBuffer:5000000})
  const result=stdout.match(/<body[^>]*data-result="([^"]*)"/)?.[1]
  console.log(w,result||stdout.slice(-600))

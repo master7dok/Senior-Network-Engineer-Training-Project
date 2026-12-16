@@ -7,6 +7,8 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     catch { main.querySelector('#notice').textContent='Storage unavailable. Export before leaving.' }
   }
   const tracks={
+    library:['Practice library','Biblioteka ćwiczeń','Бібліотека вправ'],
+    fortinet:['Fortinet engineering','Inżynieria Fortinet','Інженерія Fortinet'],
     cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],
     panels:['Mock interviews','Rozmowy próbne','Пробні співбесіди'],
     quiz:['Diagnostic quiz','Test diagnostyczny','Діагностичний тест'],
@@ -20,15 +22,20 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   const deck=window.ROLE_DECK
   const groups=[...new Set(deck.map(q=>q[0]))]
   const $=s=>main.querySelector(s)
-  main.innerHTML=`<section class="academy"><nav>${Object.entries(tracks).map(([id,label])=>
+  main.innerHTML=`<section class="academy">
+    <select id="academy-jump" aria-label="${['Academy section','Sekcja akademii','Розділ академії'][lang]}">${Object.entries(tracks).map(([id,label])=>`<option value="${id}" ${track===id?'selected':''}>${label[lang]}</option>`).join('')}</select>
+    <nav>${Object.entries(tracks).map(([id,label])=>
     `<a href="#/academy/${id}" ${track===id?'aria-current="page"':''}>${label[lang]}</a>`).join('')}</nav>
     <p role="status" id="notice"></p><h1>${tracks[track][lang]}</h1><div id="work"></div></section>`
   const work=$('#work')
+  $('#academy-jump').onchange=e=>{location.hash='/academy/'+e.target.value}
   const note=id=>`<label>Evidence & study notes<textarea data-note="${id}" rows="3" placeholder="Record your reasoning without credentials or internal data.">${esc(records[id]||'')}</textarea></label>`
   work.oninput=e=>{
     const id=e.target.dataset.note
     if(id){records[id]=e.target.value;save()}
   }
+  if(track==='library')return window.renderLibrary(work,state,esc)
+  if(track==='fortinet')return window.fortinetStudy(work,state,esc,note)
   if(track==='cases'){
     const rows=state.topicEntries.filter(e=>e.topic.expected)
     work.innerHTML=`<label>Domain <select id="domain"><option value="">All</option>${state.vendors.map(v=>`<option value="${esc(v.id)}">${esc(v.name)}</option>`).join('')}</select></label>
@@ -51,7 +58,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     return
   }
   if(track==='career'){
-    work.innerHTML=`<article><h2>Readiness by skill</h2>Self-rated at 2 or higher / available prompts
+    work.innerHTML=window.renderCareerPaths(state,records,esc)+`<article><h2>Readiness by skill</h2>Self-rated at 2 or higher / available prompts
     ${groups.map(g=>{
       const qs=deck.filter(q=>q[0]===g)
       return `<p>${esc(g)} · ${qs.filter(q=>records['q'+deck.indexOf(q)]?.score>=2).length} / ${qs.length}</p>`

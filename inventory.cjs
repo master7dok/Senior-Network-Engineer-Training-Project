@@ -1,11 +1,12 @@
 // Usage: node inventory.cjs. Counts source records, not rendered screenshots.
 require('./validate.cjs')
 const fs=require('node:fs'), assert=require('node:assert/strict')
-const target={'core-engineering':60,cisco:60,aruba:40,'palo-alto':60,fortinet:40,juniper:35,arista:30,extreme:25,cloud:30,automation:30,services:40}
-const manifest=JSON.parse(fs.readFileSync('reference-review.json','utf8'))
+const target={'core-engineering':60,cisco:60,aruba:40,'palo-alto':60,fortinet:80,juniper:35,arista:30,extreme:25,cloud:30,automation:30,services:40}
+const manifest={...require('./reference-review.json'),...require('./resume-references.json')}
 const unique=a=>new Set(a).size
-const report=['# Curriculum inventory • 2026-12-15','',
-'Before and after counts use the 17469d4 checkout and the additive curriculum modules. Each cell shows baseline → current. Design counts separately tagged whiteboard briefs in design.js. Older architecture explanations are excluded from that count. Labs include worksheets and simulations. Blocks include verification commands, GUI instructions, configuration, code and fixtures. They are not all executable CLI examples.','',
+const accessible=new Set(fs.readFileSync('fortinet-links.txt','utf8').trim().split(/\r?\n/).filter(l=>l.startsWith('200 ')).map(l=>l.split(' ')[1]))
+const report=['# Curriculum inventory • 2026-12-16','',
+'Before and after counts use the 17469d4 checkout and the additive curriculum modules. Each cell shows baseline → current. Design counts separately tagged whiteboard briefs. Older architecture explanations are excluded from that count. Labs include worksheets and simulations. Blocks include verification commands, GUI instructions, configuration, code and fixtures. They are not all executable CLI examples. See FORTINET_BACKLOG.md for the dedicated comparison against 6fac746.','',
 '|Domain|Topics|Interview Q&A|Blocks|Troubleshooting|Labs|Design|PL / UK topic overlays|Remaining topics|',
 '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
 const all=[]
@@ -37,7 +38,7 @@ report.push('', 'The diagnostic quiz contributes '+DIAGNOSTICS.length+' addition
 const refs=[...new Set(added.flatMap(t=>t.references.map(r=>r.url.split('#')[0])))].sort()
 const groups={}
 for(const url of refs){
- const state=manifest[url]||'Pending review'
+ const state=manifest[url]||(accessible.has(url)?'HTTP 200 during Fortinet review':'Pending review')
  ;(groups[state]??=[]).push(url)
 }
 const commands=/^(?:ip (?:link set|route add|prefix-list)|sysctl -w|interface |router (?:bgp|ospf)|route-map |spanning-tree |set (?:interfaces|protocols|policy-options|firewall|services)|enable jumbo-frame|monitor session|sflow destination|config system |aws ec2 (?:create|enable)|gcloud (?:dns|compute) .*create|az network route-table route create|vsx$|arp access-list|track \d)/mi

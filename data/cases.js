@@ -21,9 +21,10 @@
      vendors.push(v)
    }
    const topics=cases.map(x=>{
+     const reviewDate=x.reviewDate||window.addCases.reviewDate||'2026-12-15'
      const {id,title,platform,source,why,flow,config,verify,expected,fault,diagnose,lab,rollback,qa}=x
      const steps=s=>Array.isArray(s)?s:[s]
-     const file=platform.startsWith('Python 3.11+')?id+'.py':fixtures[id]
+     const file=x.file||(platform.startsWith('Python 3.11+')?id+'.py':fixtures[id])
      let code=config
      if(fixtures[id]){
        const lines=config.split('\n')
@@ -35,10 +36,10 @@
        ?'Disruptive runbook · isolated lab only'
        :id==='fg-debug-fastpath'?'Debugging · isolated lab only'
        :file?'Offline fixture · '+file:'Lab only · configuration or fixture'
-     return {
+     const topic={
        id,title,level:'Senior',studyTime:'60 min',tags:[platform,'Incident lab','EN'],
-       reviewDate:'2026-12-15',expected,overview:why,
-       keyConcepts:[{term:'Scope · 2026-12-15',detail:platform+' · Isolated practice only. Use licensed images or a disposable tenant. Check release support and save a baseline before changing state.'},
+       reviewDate,expected,overview:why,
+       keyConcepts:[{term:'Scope · '+reviewDate,detail:platform+' · Isolated practice only. Use licensed images or a disposable tenant. Check release support and save a baseline before changing state.'},
          {term:'Change risk and recovery',detail:rollback}],
        architectureDetails:[flow],
        cliConfigs:[{title:risk,platform,code,file},
@@ -48,6 +49,16 @@
        labExercise:{title,objectives:[fault,'Expected evidence (simulated) · '+expected],steps:[...steps(lab),rollback]},
        references:[{url:source,label:platform+' · technical reference'}]
      }
+     if(x.second){
+       const [symptom,reason,fix]=x.second
+       topic.troubleshooting.push({symptom,causes:[reason],resolution:[fix,expected,rollback]})
+     }
+     if(x.design){
+       topic.designBrief=x.design
+       topic.architectureDetails.push(x.design,'Score one point each for trust boundaries, forwarding and return paths, failure containment and a measurable rollback gate.')
+     }
+     if(x.kind)topic.cliConfigs[0].title=x.kind
+     return topic
    })
    const id='practice-'+cases[0].id
    v.categories.push({id,name,icon:'◈',summary:topics.map(t=>t.title).join(' · '),

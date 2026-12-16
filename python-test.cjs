@@ -12,6 +12,13 @@ for(const topic of tests){
  console.log('PASS',topic.id)
 }
 const topics=LEARNING_HUB.vendors.flatMap(v=>v.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics)))
+for(const [file,out] of Object.entries(WORKSHOP_OUTPUTS)){
+ const matches=topics.flatMap(t=>t.cliConfigs).filter(c=>c.file===file)
+ assert.equal(matches.length,1,file)
+ const txt=execFileSync(process.env.PYTHON||'python3',['-I','-c',matches[0].code],{encoding:'utf8',timeout:5000})
+ assert.equal(txt.trim().replaceAll('\r',''),out,file)
+ console.log('PASS',file)
+}
 for(const [id,index,output] of [
  ['fg-api-vdom',0,'HOLD'],
  ['pan-api-job-proof',0,'RECONCILE\nRECONCILE\nHOLD\nTEST'],

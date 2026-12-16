@@ -1,0 +1,126 @@
+200 https://docs.fortinet.com/document/fortigate/7.6.0/hardware-acceleration/448300/hardware-acceleration Hardware acceleration | FortiGate / FortiOS 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/product/fortigate/7.6 FortiGate / FortiOS | Fortinet Document Library
+200 https://docs.fortinet.com/product/fortimanager/7.6 FortiManager | Fortinet Document Library
+200 https://docs.fortinet.com/product/fortianalyzer/7.6 FortiAnalyzer | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.1/administration-guide/421028/central-snat Central SNAT | FortiGate / FortiOS 7.6.1 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/443514/configuring-vips Configuring VIPs | FortiGate / FortiOS 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.2/administration-guide/597696/vdom-overview VDOM overview | FortiGate / FortiOS 7.6.2 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.10/administration-guide/955521/session-pickup Session pickup | FortiGate / FortiOS 7.4.10 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.10/administration-guide/926361/diagnosing-npu-based-interfaces Diagnosing NPU-based interfaces | FortiGate / FortiOS 7.4.10 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/256748 Controlling traffic with BGP route mapping and service rules | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.1/administration-guide/044240/ipsec-related-diagnose-commands IPsec related diagnose commands | FortiGate / FortiOS 7.4.1 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.10/administration-guide/399023/rest-api-administrator REST API administrator | FortiGate / FortiOS 7.4.10 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.4/administration-guide/535228/route-maps Route maps | FortiGate / FortiOS 7.4.4 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.6.6/administration-guide/804314/viewing-configuration-status Viewing configuration status | FortiManager 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.6.0/best-practices/51427/configuration-management Configuration Management | FortiManager 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.6.6/administration-guide/267078/per-device-and-per-platform-dynamic-mapping Per-device and per-platform dynamic mapping | FortiManager 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.6.3/administration-guide/54616/adom-revisions ADOM revisions | FortiManager 7.6.3 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.6.4/administration-guide/233813/workspace Workspace | FortiManager 7.6.4 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.6.6/administration-guide/383449/install-device-settings-only Install device settings only | FortiManager 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/152469/checking-cpu-and-memory-resources Checking CPU and memory resources | FortiGate / FortiOS 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/441460/permanent-trial-mode-for-fortigate-vm Permanent trial mode for FortiGate-VM | FortiGate / FortiOS 7.6.4 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/14906/administrator-account-options Administrator account options | FortiGate / FortiOS 7.6.4 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/836009/checking-fortios-network-settings Checking FortiOS network settings | FortiGate / FortiOS 7.6.4 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/84878 System date and time settings | FortiGate / FortiOS 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.3/administration-guide/194558/conserve-mode Conserve mode | FortiGate / FortiOS 7.6.3 | Fortinet Document Library
+200 https://community.fortinet.com/fortigate-3/recommended-release-for-fortios-116639 Recommended release for FortiOS | Community
+200 https://docs.fortinet.com/document/fortigate/7.6.3/administration-guide/122078/deep-inspection Deep inspection | FortiGate / FortiOS 7.6.3 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/680955/security-profiles Security Profiles | FortiGate / FortiOS 7.6.4 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortisase/latest/concept-guide/890870/spa SPA | FortiSASE 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate-public-cloud/7.6.0/azure-administration-guide/983245/ha-for-fortigate-vm-on-azure HA for FortiGate-VM on Azure | FortiGate Public Cloud 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/6.4.0/new-features/253599/geneve-support-for-aws-gateway-load-balancer-6-4-4 GENEVE support for AWS gateway load balancer 6.4.4 | FortiGate / FortiOS 6.4.0 | Fortinet Document Library
+200 https://docs.ansible.com/projects/ansible/latest/collections/fortinet/fortios/fortios_configuration_fact_module.html fortinet.fortios.fortios_configuration_fact module – Retrieve Facts of FortiOS Configurable Objects. &mdash; Ansible Community Documentation
+200 https://registry.terraform.io/providers/fortinetdev/fortios/latest/docs/resources/fortios_firewall_address Terraform Registry
+200 https://docs.fortinet.com/document/fortigate/7.6.4/cli-reference/225348970/config-automation-setting config automation setting | FortiGate / FortiOS 7.6.4 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/656084/firewall-policy Firewall policy | FortiGate / FortiOS 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/240691/ipv6-mac-addresses-and-usage-in-firewall-policies IPv6 MAC addresses and usage in firewall policies | FortiGate / FortiOS 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/576158/configuring-fsso-firewall-authentication Configuring FSSO firewall authentication | FortiGate / FortiOS 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/363127/local-in-policy Local-in policy | FortiGate / FortiOS 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/849970/internet-services Internet Services | FortiGate / FortiOS 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/143041/dns-session-helpers DNS session helpers | FortiGate / FortiOS 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.0/new-features/769882/custom-port-ranges-for-pba-and-fpr-ip-pools Custom port ranges for PBA and FPR IP pools | FortiGate / FortiOS 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/736522/hairpin-nat Hairpin NAT | FortiGate / FortiOS 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.5/administration-guide/426761 Site-to-site VPN with overlapping subnets | FortiGate / FortiOS 7.6.5 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/25967/equal-cost-multi-path Equal cost multi-path | FortiGate / FortiOS 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.1/administration-guide/144044/policy-routes Policy routes | FortiGate / FortiOS 7.6.1 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/771813/bfd BFD | FortiGate / FortiOS 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.2/administration-guide/3583/prefix-lists Prefix lists | FortiGate / FortiOS 7.6.2 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/752950/implementing-vrf Implementing VRF | FortiGate / FortiOS 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/896987/multicast-routing-and-pim-support Multicast routing and PIM support | FortiGate / FortiOS 7.6.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.8/administration-guide/790613/phase-1-configuration Phase 1 configuration | FortiGate / FortiOS 7.4.8 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/604285/phase-2-configuration Phase 2 configuration | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/11062/amazon-web-services Amazon Web Services | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.10/administration-guide/637049/advpn-2-0-edge-discovery-and-path-management ADVPN 2.0 edge discovery and path management | FortiGate / FortiOS 7.4.10 | Fortinet Document Library
+200 https://community.fortinet.com/fortigate-3/ip-packet-fragmentation-over-ipsec-tunnel-interface-explained-140303 IP Packet fragmentation over IPsec tunnel interface explained | Community
+200 https://docs.fortinet.com/document/fortigate/7.6.3/fortios-release-notes/173430/ssl-vpn-tunnel-mode-no-longer-supported SSL VPN tunnel mode replaced with IPsec VPN | FortiGate / FortiOS 7.6.3 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.4/administration-guide/942095/sd-wan-members-and-zones SD-WAN members and zones | FortiGate / FortiOS 7.4.4 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/584396/performance-sla Performance SLA | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/22371 Best quality strategy | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.2/administration-guide/342836 Lowest cost (SLA) strategy | FortiGate / FortiOS 7.4.2 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.7/administration-guide/216765/implicit-rule Implicit rule | FortiGate / FortiOS 7.4.7 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.4.6/administration-guide/419942/sd-wan-templates SD-WAN templates | FortiManager 7.4.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/996846/ha-primary-unit-selection-criteria HA primary unit selection criteria | FortiGate / FortiOS 7.6.4 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/latest/administration-guide/593267/best-practices Best practices | FortiGate / FortiOS 8.0.3 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/062403/fgcp FGCP | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/63913/check-ha-sync-status Check HA synchronization status | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.2/administration-guide/668583/fgsp FGSP | FortiGate / FortiOS 7.4.2 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/247944/upgrading-fortigates-in-an-ha-cluster Upgrading FortiGates in an HA cluster | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/032293/general-configurations General configurations | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/597696/vdom-overview VDOM overview | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/317358/inter-vdom-routing-configuration-example-partial-mesh-vdoms Inter-VDOM routing configuration example: Partial-mesh VDOMs | FortiGate / FortiOS 7.4.6 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.4.9/administration-guide/731405/managing-adoms Managing ADOMs | FortiManager 7.4.9 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.4.9/administration-guide/153046/installing-policy-packages-and-device-settings Installing policy packages and device settings | FortiManager 7.4.9 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.4.9/administration-guide/424502/workflow-mode Workflow mode | FortiManager 7.4.9 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.4.9/administration-guide/680244/sequence-of-operations-for-installation-to-managed-devices Sequence of operations for installation to managed devices | FortiManager 7.4.9 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortianalyzer/7.4.5/administration-guide/885/authorizing-devices Authorizing devices | FortiAnalyzer 7.4.5 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortianalyzer/7.4.5/administration-guide/761825/analytics-and-archive-logs Analytics and Archive logs | FortiAnalyzer 7.4.5 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortianalyzer/7.4.0/administration-guide/19991/configuring-log-forwarding Configuring log forwarding | FortiAnalyzer 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortiswitch/7.4.0/fortiswitchos-administration-guide/755567/introduction Introduction | FortiSwitch 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortiswitch/7.4.0/fortilink-guide/780635/switch-redundancy-with-mclag Switch redundancy with MCLAG | FortiSwitch 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortiswitch/7.4.8/fortiswitchos-administration-guide/110300/port-security Port security | FortiSwitch 7.4.8 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortiap/7.4.0/fortiwifi-and-fortiap-configuration-guide/307228 Defining a wireless network interface (SSID) | FortiAP / FortiWiFi 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortiap/7.4.10/fortiwifi-and-fortiap-configuration-guide/233803/wpa3-security WPA3 Security | FortiAP / FortiWiFi 7.4.10 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/new-features/838871/operational-technology-security-service-7-4-1 Operational Technology Security Service 7.4.1 | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf
+200 https://docs.fortinet.com/document/fortigate/7.4.0/new-features/519079/proxy-related-features-no-longer-supported-on-fortigate-2-gb-ram-models-7-4-4 Proxy-related features no longer supported on FortiGate 2 GB RAM models 7.4.4 | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.3/administration-guide/567401/dialup-ipsec-vpn-using-custom-tcp-port Dialup IPsec VPN using custom TCP port | FortiGate / FortiOS 7.6.3 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.6.4/fortios-release-notes/760203/introduction-and-supported-models Introduction and supported models | FortiGate / FortiOS 7.6.4 | Fortinet Document Library
+200 https://fortiguard.fortinet.com/psirt PSIRT Advisories | FortiGuard Labs
+200 https://docs.fortinet.com/document/fortianalyzer/7.6.4/release-notes/385600 Feature support | FortiAnalyzer 7.6.4 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortimanager/7.6.4/administration-guide/685996/view-licensing-status View licensing status | FortiManager 7.6.4 | Fortinet Document Library
+200 https://www.rfc-editor.org/rfc/rfc7296 RFC 7296: Internet Key Exchange Protocol Version 2 (IKEv2) | RFC Editor
+200 https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/900885 HA active-passive cluster setup | FortiGate / FortiOS 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/sdwan Secure SD-WAN | Fortinet Document Library
+200 https://csrc.nist.gov/pubs/sp/800/82/r3/final SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security | CSRC
+200 https://docs.fortinet.com/document/fortigate/7.4.0/cli-troubleshooting-cheat-sheet/420966/cli-troubleshooting-cheat-sheet CLI troubleshooting cheat sheet | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/562859/using-a-session-table Using a session table | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.5/hardware-acceleration/30072/checking-that-traffic-is-offloaded-by-np-processors Checking that traffic is offloaded by NP processors | FortiGate / FortiOS 7.4.5 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.2/administration-guide/54688/debugging-the-packet-flow Debugging the packet flow | FortiGate / FortiOS 7.4.2 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference/309172113/diagnose-vpn-ike diagnose vpn ike | FortiGate / FortiOS 7.4.8 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/818746/sd-wan-related-diagnose-commands SD-WAN related diagnose commands | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/194558 Conserve mode | FortiGate / FortiOS 7.4.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/7.4.10/cli-reference/209945028/execute-log execute log | FortiGate / FortiOS 7.4.10 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortianalyzer/7.4.8/administration-guide/368629/filtering-messages Filtering messages | FortiAnalyzer 7.4.8 | Fortinet Document Library
+200 https://docs.paloaltonetworks.com/ngfw/networking/nat/nat-policy-rules Clear
+200 https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/760/management-center-device-config-76/access-policies.html
+200 https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/CP_R82_SecurityManagement_AdminGuide.pdf
+200 https://www.juniper.net/documentation/us/en/software/junos/security-policies/topics/concept/policy-overview.html Security Policies Overview | Junos OS | Juniper Networks
+200 https://docs.paloaltonetworks.com/panorama/administration/manage-firewalls/manage-device-groups/manage-the-rule-hierarchy Manage the Rule Hierarchy
+200 https://docs.fortinet.com/document/fortianalyzer/7.6.6/administration-guide/743670/configuring-log-storage-policy Configuring log storage policy | FortiAnalyzer 7.6.6 | Fortinet Document Library
+200 https://www.cisco.com/c/en/us/customer-success/cisco-catalyst-sd-wan/getting-started-guide/configure-and-apply-application-aware-routing--aar--policies-for.html
+200 https://docs.fortinet.com/document/fortiswitch/7.6.0/fortilink-guide/546342/configuring-vlans Configuring VLANs | FortiSwitch 7.6.0 | Fortinet Document Library
+200 https://docs.fortinet.com/document/fortigate/latest/administration-guide/855420/zero-trust-network-access-introduction Zero Trust Network Access introduction | FortiGate / FortiOS 8.0.3 | Fortinet Document Library
+200 https://community.fortinet.com/fortimanager-27/technical-tip-how-to-monitor-a-task-via-the-fortimanager-api-221152
+200 https://community.fortinet.com/fortianalyzer-6/technical-tip-api-calls-to-search-logs-from-analytics-database-logview-in-fortianalyzer-188625
+200 https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/702257/configuration-backups-and-reset
+200 https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/567758/aggregation-and-redundancy
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/457149/snmp-v3-users
+200 https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/313152/out-of-band-management-with-reserved-management-interfaces
+200 https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/929997/ssl-ssh-inspection
+200 https://docs.fortinet.com/document/fortigate/7.6.4/cli-reference/857448677/config-system-ha
+200 https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/597174/community-lists
+200 https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/157796/configuring-vip-groups
+200 https://docs.fortinet.com/document/fortigate/7.6.0/parallel-path-processing-life-of-a-packet/364543/parallel-path-processing
+200 https://docs.fortinet.com/document/fortigate/7.6.4/cli-reference/314783845/config-system-zone
+200 https://docs.fortinet.com/document/fortigate/7.6.0/best-practices/133704/registration
+200 https://docs.fortinet.com/document/fortigate/7.6.7/fortios-release-notes/760203/introduction-and-supported-models

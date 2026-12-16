@@ -1,6 +1,41 @@
 // Category-level translations. Do not mark the underlying English lessons as translated.
 {
  const names={
+ 'aws-acl-return':['AWS · ścieżki aplikacji i usługi','AWS · шляхи застосунків і служби'],
+ 'az-transit':['Azure · trasy, sondy i DNS','Azure · маршрути, перевірки й DNS'],
+ 'gcp-sa-target':['Google Cloud · tożsamość i dostęp prywatny','Google Cloud · ідентичність і приватний доступ'],
+ 'ise-psn-timeline':['ISE i dostęp gościnny','ISE і гостьовий доступ'],
+ 'cat-udld':['Odporność łączy i urządzeń końcowych','Стійкість каналів і кінцевих пристроїв'],
+ 'xe-eigrp-dual':['Routing rdzeniowy i usługi operatora','Маршрутизація ядра і послуги оператора'],
+ 'aci-arp':['ACI i ruch między lokalizacjami','ACI і трафік між майданчиками'],
+ 'mx-registry':['Obsługa WAN Meraki i Catalyst','Експлуатація WAN Meraki і Catalyst'],
+ 'ftd-hairpin':['Zapory i zarządzanie modelami','Міжмережеві екрани й керування за моделями'],
+ 'jn-sr-mpls':['Junos · routing i usługi','Junos · маршрутизація й служби'],
+ 'eos-breakout':['EOS · łącza i usługi centrum danych','EOS · канали й служби центру обробки даних'],
+ 'exos-stack':['Extreme · stosy i dostęp','Extreme · стеки й доступ'],
+ 'cp-gaia-route':['Check Point · routing i reguły','Check Point · маршрутизація і правила'],
+ 'f5-wideip':['F5 · dostępność aplikacji','F5 · доступність застосунків'],
+ 'ddi-expiry':['Infoblox · eksploatacja DDI','Infoblox · експлуатація DDI'],
+ 'zia-gre':['Zscaler · obsługa ruchu','Zscaler · обробка трафіку'],
+ 'ft-size':['Platforma i cykl życia','Платформа й життєвий цикл'],
+ 'ft-tls':['Inspekcja, tożsamość i chmura','Інспекція, ідентичність і хмара'],
+ 'ft-delta':['Automatyzacja i audyt','Автоматизація й аудит'],
+ 'ft-r-order':['Reguły zapory i tożsamość','Правила захисту й ідентичність'],
+ 'ft-r-isdb':['Klasyfikacja ruchu i sesje','Класифікація трафіку й сеанси'],
+ 'ft-r-pool':['Projektowanie i migracja NAT','Проєктування й міграція NAT'],
+ 'ft-r-ecmp':['Wybór tras i sąsiedztwo','Вибір маршрутів і сусідство'],
+ 'ft-r-bgp':['Dystrybucja i izolacja tras','Поширення й ізоляція маршрутів'],
+ 'ftw-ike':['IPsec i dostęp zdalny','IPsec і віддалений доступ'],
+ 'ftw-zones':['Bezpieczne SD-WAN','Захищена SD-WAN'],
+ 'ftw-election':['Odporność i wysoka dostępność','Стійкість і висока доступність'],
+ 'ftc-mgmt':['VDOM i usługi wspólne','VDOM і спільні служби'],
+ 'ftc-adom':['FortiManager i kontrola zmian','FortiManager і контроль змін'],
+ 'ftc-intake':['FortiAnalyzer i analiza logów','FortiAnalyzer і аналіз журналів'],
+ 'ftc-switch-owner':['Migracja FortiSwitch i FortiAP','Міграція FortiSwitch і FortiAP'],
+ 'ftc-ot-visibility':['Granice sieci OT i odzyskiwanie','Межі мережі OT й відновлення'],
+ 'ft-project-hq':['Projekty końcowe','Підсумкові проєкти'],
+ 'ft-project-wan':['Projekt SD-WAN','Проєкт SD-WAN'],
+ 'ft-project-plant':['Projekt przemysłowy','Промисловий проєкт'],
  'fe-vlan-move':['Fabric Engine · migracja usług SPBM','Fabric Engine · міграція служб SPBM'],
  'fm-revision-drift':['FortiManager · uzgadnianie zmian i odtwarzanie konfiguracji','FortiManager · узгодження змін і відновлення конфігурації'],
  'qos-tbf':['Linux · kolejki, opóźnienia i routing','Linux · черги, затримки та маршрутизація'],
@@ -67,7 +102,8 @@
        if(!name)continue
        const count=c.subcategories[0].topics.length
        const summary=[`Liczba ćwiczeń po angielsku — ${count}. Wybierz przypadek, sprawdź objawy i uzasadnij decyzję o wycofaniu zmiany.`,`Кількість вправ англійською — ${count}. Виберіть випадок, перевірте симптоми й обґрунтуйте рішення щодо відкату змін.`][i]
-       overlay.categories[c.id]={name,summary}
+       overlay.categories[c.id]={name,summary:c.id==='practice-ft-size'?
+         ['Ćwiczenia dotyczące CPU i pamięci są dostępne po polsku. Pozostałe materiały są po angielsku.','Вправи з CPU і пам’яті доступні українською. Решта матеріалів англійською.'][i]:summary}
        overlay.subcategories['incident-labs']={name:['Ćwiczenia praktyczne · EN','Практичні вправи · EN'][i]}
      }
    }
