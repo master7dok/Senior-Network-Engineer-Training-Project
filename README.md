@@ -2,7 +2,7 @@
 
 An offline-first, zero-build, multi-vendor interactive learning portal, 12-week study planner, and interview drill application for **Senior & Principal Network Engineers**.
 
-Open index.html directly or use a static HTTP server. The English curriculum includes Polish and Ukrainian overlays for the original 106 topics. New cases use English fallback. Commands are preserved in every language.
+Open index.html directly or use a static HTTP server. The English curriculum includes Polish and Ukrainian overlays for the original 111 core/vendor topics (106 initial + 5 Principal Cisco ENCOR topics) plus translated category overlays for the incident extensions. New incident cases use English fallback. Commands are preserved in every language.
 
 ---
 
@@ -29,13 +29,19 @@ See [INVENTORY.md](INVENTORY.md) for before-and-after counts, translation gaps a
 | Order | `vendor.id` | `shortCode` | Module Name | File | Categories | Subcategories | Topics |
 | :---: | --- | --- | --- | --- | ---: | ---: | ---: |
 | 1 | `core-engineering` | `CORE` | Core & Cross-Vendor Engineering (L2, OSPF/BGP/EVPN, Wi-Fi 1–8 & CSMA/CA, Optics, ZTNA, Automation, Cloud) | `data/core.js` | 9 | 22 | 27 |
-| 2 | `cisco` | `CISCO` | Cisco Systems (IOS-XE 17.15, NX-OS 10.4 vPC/EVPN, Catalyst SD-WAN, ISE 3.4, MDT) | `data/cisco.js` | 5 | 11 | 17 |
+| 2 | `cisco` | `CISCO` | Cisco Systems (IOS-XE 17.15, NX-OS 10.4 vPC/EVPN, CEF/CAM/TCAM, QoS/EIGRP/PBR, Catalyst SD-WAN, ISE 3.4, MDT) | `data/cisco.js` | 5 | 14 | 22 |
 | 3 | `aruba` | `ARUBA` | HPE Aruba Networking (AOS-CX VSX/VSF, AOS-8/10 & Wi-Fi 7, Central, AirWave, ClearPass 6.12) | `data/aruba.js` | 4 | 12 | 14 |
 | 4 | `palo-alto` | `PAN-OS` | Palo Alto Networks (7-Day PAN-OS Bootcamp, SP3, App-ID/Decryption, NAT, IPsec, HA, Panorama/SCM) | `data/paloalto.js` | 4 | 8 | 15 |
 | 5 | `fortinet` | `FORTI` | Fortinet (FortiOS 7.4/7.6, SPU/NP7, SD-WAN/ADVPN, IPsec/ZTNA, FGCP HA, FortiManager) | `data/fortinet.js` | 3 | 5 | 7 |
 | 6 | `juniper` | `JUNOS` | Juniper Networks (Junos OS, QFX/EX EVPN-VXLAN, MX BGP/OSPF, SRX HA/VPN, Mist AI/Marvis) | `data/juniper.js` | 5 | 7 | 10 |
 | 7 | `arista` | `ARISTA` | Arista Networks (EOS Sysdb, MLAG/VARP, EVPN-VXLAN/BGP Unnumbered, CloudVision, eAPI/AVD) | `data/arista.js` | 5 | 7 | 10 |
 | 8 | `extreme` | `EXTREME` | Extreme Networks (Universal HW, Switch Engine/EXOS, Fabric Engine/VOSS SPB, ExtremeCloud IQ) | `data/extreme.js` | 4 | 5 | 6 |
+
+### Current Expanded Registry Totals (including Academy & Incident Extensions)
+
+- **11 Vendor / Domain Modules** (`8` base/expanded domains + `cloud`, `services`, `automation`): **122 categories**, **163 subcategories**, **511 deep-dive topics** (`111` base/ENCOR topics + `400` incident/expansion topics), **1,069 CLI/config blocks**, **1,122 topic interview Q&As**, **511 hands-on labs**, **560 troubleshooting playbooks**, and **71 design briefs**.
+- **12-Week Study Roadmap (`data/roadmap.js`)**: **86** mapped study items across 4 phases and 12 weeks (including all 5 Principal Cisco ENCOR topics in Weeks 2–4), with 100% EN/UK/PL parity.
+- **Academy Practice Extensions**: **100** role-deck prompts (`ROLE_DECK`), **30** PAN-OS practice days (`PAN_PATH`), **12** weekly assignments (`WEEKS`), **20** five-round timed interview panels (`INTERVIEW_PANELS`), and **40** scored diagnostic quiz questions (`DIAGNOSTICS`).
 
 ---
 

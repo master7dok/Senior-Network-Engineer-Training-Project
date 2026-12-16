@@ -29,7 +29,7 @@ for(const v of LEARNING_HUB.vendors){
  report.push('|'+[v.name,...cells,overlays.join(' / '),missing].join('|')+'|')
  all.push(...ts)
 }
-assert.equal(totals[0][0],106)
+assert.equal(totals[0][0],111)
 report.push('|Total|'+totals.map(pair=>pair.join(' → ')).join('|')+'|'+translations+' / '+translations+'|'+gap.reduce((a,b)=>a+b,0)+'|')
 const added=all.filter(t=>t.reviewDate)
 const questions=all.flatMap(t=>t.interviewQA.map(x=>x.q)).concat(ROLE_DECK.map(x=>x[1]),INTERVIEW_PANELS.map(p=>p.brief),DIAGNOSTICS.map(r=>r[1]))

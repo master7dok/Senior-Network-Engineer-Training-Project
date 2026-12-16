@@ -18,3 +18,10 @@
 - Added localized category navigation, Catalyst lifecycle, AOS-CX handover, PAN branch operations, Linux forwarding labs and in-page downloads. Corrected executable fixture headers and verified import recovery after a failed storage write.
 
 - Expanded FortiManager change control with six cases covering drift, mappings, scope and restore decisions. Added seven Fabric Engine service migration cases. Increased route test partitioning to three batches per environment.
+
+## 2026-12-16 • Cisco ENCOR Principal Expansion & Repo Hygiene
+
+- Added 5 Principal-level Cisco ENCOR topics (3 new subcategories) to `data/cisco.js` (`estimatedHours: 58`, now 5 categories / 14 subcategories / 22 base topics): `cisco-cef-cam-tcam-paths`, `cisco-enterprise-arch-intervlan`, `cisco-iosxe-qos-mqc`, `cisco-eigrp-dual-wide-metrics`, and `cisco-pbr-fhrp-nsf-sso`, plus full Ukrainian (`data/i18n/cisco-uk.js`) and Polish (`data/i18n/cisco-pl.js`) translations.
+- Integrated all 5 new Cisco ENCOR topics into Weeks 2, 3, and 4 of `data/roadmap.js` (now 86 mapped study items) with matching `uk` and `pl` overlays (`data/i18n/roadmap-uk.js`, `data/i18n/roadmap-pl.js`).
+- Updated `.gitignore` to exclude `Cisco Enterprise Network Core Technologies Course/`, `*.tar`, `node_modules/`, and `.DS_Store`.
+- Updated `inventory.cjs` baseline assertion (`106` → `111`) and regenerated `INVENTORY.md` (511 total topics, 1,122 topic interview Q&As, 1,069 config/CLI blocks, 560 troubleshooting playbooks, 511 labs, 71 design briefs).

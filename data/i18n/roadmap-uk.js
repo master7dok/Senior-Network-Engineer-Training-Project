@@ -10,7 +10,7 @@ window.LEARNING_I18N.uk.roadmap = {
     },
     'phase-2-fabrics-campus': {
       name: 'Етап 2: Фабрики дата-центрів та бездротові мережі Wi-Fi 7/8',
-      goal: 'Проєктувати мультивендорні фабрики EVPN-VXLAN (Cisco NX-OS, Arista EOS, Juniper QFX), Extreme SPB, Cisco SD-Access та сучасні кампусні мережі Wi-Fi 6E/7/8.'
+      goal: 'Проєктувати мультивендорні фабрики EVPN-VXLAN (Cisco NX-OS, Arista EOS, Juniper QFX), IOS-XE QoS/MQC, Extreme SPB, Cisco SD-Access та сучасні кампусні мережі Wi-Fi 6E/7/8.'
     },
     'phase-3-security-sdwan-nac': {
       name: 'Етап 3: Zero Trust, безпека NGFW, SD-WAN та NAC',
@@ -41,12 +41,12 @@ window.LEARNING_I18N.uk.roadmap = {
       ]
     },
     2: {
-      title: 'Глибокий розбір OSPF, тріаж суміжності та продакшн-безпека BGP',
-      focus: 'Опрацюйте типи LSA/областей OSPF і точні причини збоїв суміжності, а також 13-кроковий вибір маршруту BGP, спільноти, RPKI ROV та Graceful Restart.',
+      title: 'OSPF, EIGRP DUAL, PBR/FHRP/HA та продакшн-безпека BGP',
+      focus: 'Опрацюйте LSA/області OSPF і збої суміжності, EIGRP DUAL і 64-бітні Wide Metrics, PBR/HSRP/GLBP/SSO/NSF, а також 13-кроковий Best-Path BGP, спільноти, RPKI ROV та Graceful Restart.',
       outcomes: [
         'Діагностувати кожен стан зависання OSPF (EXSTART, INIT, FULL-без-маршрутів)',
-        'Детерміновано керувати вхідним та вихідним трафіком BGP',
-        'Розгортати RPKI ROV і BFD-захист на IOS-XE та Junos'
+        'Розраховувати EIGRP DUAL FD/RD/variance та налаштовувати PBR/SSO/NSF',
+        'Детерміновано керувати BGP і розгортати RPKI ROV та BFD-захист'
       ],
       itemLabels: [
         'CORE: Стани OSPF, DR/BDR, типи областей та типи LSA (1–5, 7)',
@@ -54,16 +54,18 @@ window.LEARNING_I18N.uk.roadmap = {
         'CORE: iBGP проти eBGP, 4-байтові ASN та 13-кроковий Best-Path BGP',
         'CORE: Спільноти BGP, фільтрація, RPKI (ROA/ROV) та Graceful Restart',
         'CISCO: Продакшн-загартування BGP та OSPF на IOS-XE (BFD, NSF, VRF-Lite)',
+        'CISCO: EIGRP DUAL, Classic проти Wide Metrics, Named Mode та RTP',
+        'CISCO: Policy-Based Routing (PBR), HSRP/GLBP тюнінг та RPR/SSO/NSF',
         'JUNOS: BGP policy-options, спільноти, мультиобласний OSPF та BFD'
       ]
     },
     3: {
-      title: 'Темне волокно, оптика 10G–400G/800G, DWDM та оптична діагностика',
-      focus: 'Сформуйте повне володіння фізичним рівнем: від фізики SMF/MMF і 400ZR оптики до CWDM/DWDM/EDFA, пошуку низького RX за OTDR та захисту <50 мс.',
+      title: 'Темне волокно, оптика 10G–800G, Cisco Switching Paths та кампус',
+      focus: 'Опануйте фізику SMF/MMF, 400ZR/DWDM/EDFA та OTDR-діагностику разом із Control/Data plane Cisco, CAM/TCAM/CEF, 3-Tier/Collapsed Core та Inter-VLAN/VTP/DTP.',
       outcomes: [
-        'Розраховувати оптичний бюджет втрат і підбирати SR/LR/ER/ZR+ оптику',
-        'Діагностувати низький RX через DOM, мікроскоп, вигини та OTDR',
-        'Проєктувати SRLG-диверсифіковані траси темного волокна з BFD і OLP'
+        'Розраховувати оптичний бюджет і діагностувати низький RX через DOM/OTDR',
+        'Проєктувати SRLG-диверсифіковані траси темного волокна з BFD і OLP',
+        'Діагностувати Cisco CEF FIB/Adjacency, вичерпання CAM/TCAM і 3-Tier дизайн'
       ],
       itemLabels: [
         'CORE: Одномодове (OS2) проти багатомодового (OM3/OM4/OM5) та дисперсія',
@@ -71,22 +73,25 @@ window.LEARNING_I18N.uk.roadmap = {
         'CORE: Темне волокно, CWDM та DWDM (сітка ITU, ROADM, EDFA та DCM)',
         'CORE: Діагностика низького RX (DOM/DDM, вигини та рефлектограми OTDR)',
         'CORE: Диверсифікація кабелю, Optical Line Protection (OLP) та BFD <50 мс',
+        'CISCO: Switching Paths — Control проти Data Plane, CAM/TCAM та CEF',
+        'CISCO: Архітектура Enterprise, 3-Tier/Collapsed Core та Inter-VLAN/VTP/DTP',
         'CISCO: Routed Access (L3 до доступу) проти класичного L2 Access',
         'JUNOS: Control проти Forwarding Plane, Candidate Config та Commit Confirmed'
       ]
     },
     4: {
-      title: 'Фабрики EVPN-VXLAN, Nexus vPC та eBGP-андерлеї Arista',
-      focus: 'Розберіть типи маршрутів MP-BGP EVPN 1–5, Symmetric IRB, Cisco NX-OS vPC/Anycast VTEP та ненумеровані eBGP-фабрики Arista за RFC 7938/5549.',
+      title: 'Фабрики EVPN-VXLAN, Nexus vPC, eBGP-андерлеї Arista та IOS-XE QoS',
+      focus: 'Розберіть маршрути MP-BGP EVPN 1–5, Symmetric IRB, Cisco NX-OS vPC/Anycast VTEP, ненумеровані eBGP-фабрики Arista за RFC 7938/5549 та архітектуру QoS MQC/LLQ/WRED у IOS-XE.',
       outcomes: [
         'Простежувати маршрути EVPN Type 2/3/5 та потік пакетів Symmetric IRB',
         'Усувати збої перевірок Type-1/Type-2 у Nexus vPC та Anycast VTEP',
-        'Будувати фабрики Arista RFC 7938 + RFC 5549 BGP Unnumbered'
+        'Будувати фабрики Arista eBGP і налаштовувати IOS-XE DSCP/MQC/LLQ/WRED QoS'
       ],
       itemLabels: [
         'CORE: Типи маршрутів MP-BGP EVPN 1–5, L2/L3VNI та Anycast Gateway',
         'CISCO: Архітектура Nexus 9000 vPC, Orphan-порти та Auto-Recovery',
         'CISCO: Андерлей NX-OS VXLAN EVPN, Anycast GW та Symmetric IRB',
+        'CISCO: Архітектура IOS-XE QoS — DSCP/CoS, Trust, MQC, LLQ та WRED',
         'ARISTA: Глибокий розбір MLAG — Peer-Link, Keepalive та Reload-Delay',
         'ARISTA: RFC 7938 eBGP Leaf-Spine андерлей та BGP Unnumbered (RFC 5549)',
         'ARISTA: Типи маршрутів EOS EVPN-VXLAN 2/3/5 та Symmetric IRB'

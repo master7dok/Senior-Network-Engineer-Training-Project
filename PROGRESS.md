@@ -27,3 +27,10 @@ Next exact lesson: Fortinet / FortiManager operations / Resolve a device databas
 Both items above are complete. Current counts in INVENTORY.md supersede all earlier snapshots. The route tests now run three batches per environment. English-only lesson bodies use localized category navigation. The parallel research quota was reached during the Aruba expansion. The new operating-system families, tenant workflows and all cloud actions still need validation on the intended platforms.
 
 Next vendor and category: Cisco / Identity Services Engine / PSN failover during EAP-TLS reauthentication. Use separate endpoint, NAD and policy-server timelines, include RADIUS accounting continuity, compare an explicit rejection with timeout and document recovery ordering. Keep the existing ISE overlay intact. Remaining volume and coverage targets are tracked in INVENTORY.md.
+
+## 2026-12-16 • Cisco ENCOR Principal Expansion Checkpoint
+
+- Added 5 Principal-level Cisco ENCOR topics in `data/cisco.js` (`cisco-cef-cam-tcam-paths`, `cisco-enterprise-arch-intervlan`, `cisco-iosxe-qos-mqc`, `cisco-eigrp-dual-wide-metrics`, `cisco-pbr-fhrp-nsf-sso`) across 3 new subcategories (`cisco-switching-paths`, `cisco-enterprise-campus-qos`, `eigrp-pbr-redundancy`), bringing `cisco` to 65 total topics (22 base/ENCOR + 43 incident/expansion) and the full portal to **511 topics / 1,122 topic interview Q&As / 1,069 CLI & config blocks / 560 troubleshooting playbooks / 511 labs** across 11 modules.
+- Completed 100% EN/UK/PL overlays for all 5 ENCOR topics (`data/i18n/cisco-uk.js`, `data/i18n/cisco-pl.js`) and integrated them into Weeks 2–4 of the 12-week roadmap (`data/roadmap.js`, `roadmap-uk.js`, `roadmap-pl.js`; 86/86 roadmap items verified with 0 broken links).
+- Updated `.gitignore` to exclude `Cisco Enterprise Network Core Technologies Course/` (~593 MB saved HTML course mirror), `*.tar`, `node_modules/`, and `.DS_Store`.
+- Regenerated `INVENTORY.md` via `node inventory.cjs` (updated base non-`reviewDate` assertion from `106` to `111`) and verified `node validate.cjs` + `node browser-test.cjs` (isolated headless Chrome 390px `file://` and 1440px `http://` suites).

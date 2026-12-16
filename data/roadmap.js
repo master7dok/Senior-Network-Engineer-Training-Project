@@ -83,13 +83,13 @@ window.LEARNING_HUB.roadmap = {
         },
         {
           week: 2,
-          title: 'OSPF Deep Dive, Adjacency Triage & Production BGP Security',
-          focus: 'Drill OSPF LSAs/areas and exact adjacency failure states, then master the 13-step BGP tie-breaker, communities, RPKI ROV, and Graceful Restart.',
-          hours: 16,
+          title: 'OSPF, EIGRP DUAL, PBR/FHRP/HA & Production BGP Security',
+          focus: 'Drill OSPF LSAs/areas and adjacency failures, EIGRP DUAL & 64-bit Wide Metrics, PBR/HSRP/GLBP/SSO/NSF, plus the 13-step BGP tie-breaker, communities, RPKI ROV, and Graceful Restart.',
+          hours: 22,
           outcomes: [
             'Diagnose every OSPF stuck-state (EXSTART, INIT, FULL-no-routes)',
-            'Steer BGP inbound/outbound traffic deterministically',
-            'Deploy RPKI ROV & BFD hardening on IOS-XE & Junos'
+            'Calculate EIGRP DUAL FD/RD/variance & engineer PBR/SSO/NSF failover',
+            'Steer BGP deterministically and deploy RPKI ROV & BFD hardening'
           ],
           items: [
             {
@@ -133,6 +133,22 @@ window.LEARNING_HUB.roadmap = {
               estHours: 3
             },
             {
+              vendorId: 'cisco',
+              categoryId: 'routing-sdwan',
+              subcategoryId: 'eigrp-pbr-redundancy',
+              topicId: 'cisco-eigrp-dual-wide-metrics',
+              label: 'CISCO: EIGRP DUAL Math, Classic vs Wide Metrics, Named Mode & RTP',
+              estHours: 3
+            },
+            {
+              vendorId: 'cisco',
+              categoryId: 'routing-sdwan',
+              subcategoryId: 'eigrp-pbr-redundancy',
+              topicId: 'cisco-pbr-fhrp-nsf-sso',
+              label: 'CISCO: Policy-Based Routing (PBR), HSRP/GLBP Tuning & RPR/SSO/NSF',
+              estHours: 3
+            },
+            {
               vendorId: 'juniper',
               categoryId: 'junos-enterprise-sp-routing',
               subcategoryId: 'junos-bgp-ospf-policy',
@@ -144,13 +160,13 @@ window.LEARNING_HUB.roadmap = {
         },
         {
           week: 3,
-          title: 'Dark Fiber, 10G–400G/800G Optics, DWDM & Optical Diagnostics',
-          focus: 'Build complete physical-layer mastery from SMF/MMF physics and 400ZR optics to CWDM/DWDM/EDFA, OTDR low-RX troubleshooting, and sub-50ms optical/BFD protection.',
-          hours: 15,
+          title: 'Dark Fiber, 10G–800G Optics, Cisco Switching Paths & Enterprise Campus',
+          focus: 'Master SMF/MMF physics, 400ZR/DWDM/EDFA & OTDR diagnostics alongside Cisco Control/Data plane, CAM/TCAM/CEF internals, 3-Tier/Collapsed Core, and Inter-VLAN/VTP/DTP.',
+          hours: 20.5,
           outcomes: [
-            'Calculate fiber link loss budgets & choose SR/LR/ER/ZR+ optics',
-            'Diagnose low RX power via DOM, scopes, bends & OTDR traces',
-            'Design SRLG-diverse dark fiber paths with BFD & OLP'
+            'Calculate fiber link loss budgets & diagnose low RX via DOM/OTDR',
+            'Design SRLG-diverse dark fiber paths with BFD & OLP',
+            'Debug Cisco CEF FIB/Adjacency, CAM/TCAM exhaustion & 3-Tier Campus design'
           ],
           items: [
             {
@@ -196,6 +212,22 @@ window.LEARNING_HUB.roadmap = {
             {
               vendorId: 'cisco',
               categoryId: 'campus-switching',
+              subcategoryId: 'cisco-switching-paths',
+              topicId: 'cisco-cef-cam-tcam-paths',
+              label: 'CISCO: Switching Paths — Control vs Data Plane, CAM/TCAM & CEF',
+              estHours: 3
+            },
+            {
+              vendorId: 'cisco',
+              categoryId: 'campus-switching',
+              subcategoryId: 'cisco-enterprise-campus-qos',
+              topicId: 'cisco-enterprise-arch-intervlan',
+              label: 'CISCO: Enterprise Architecture, 3-Tier/Collapsed Core & Inter-VLAN/VTP/DTP',
+              estHours: 2.5
+            },
+            {
+              vendorId: 'cisco',
+              categoryId: 'campus-switching',
               subcategoryId: 'campus-l2-l3-design',
               topicId: 'routed-access-vs-l2-access',
               label: 'CISCO: Routed Access (L3 to the Edge) vs Traditional L2 Access',
@@ -217,17 +249,17 @@ window.LEARNING_HUB.roadmap = {
       id: 'phase-2-fabrics-campus',
       name: 'Phase 2: Data Center Fabrics & Next-Gen Campus Wireless',
       weeksRange: 'Weeks 4–6',
-      goal: 'Architect multi-vendor EVPN-VXLAN spine-leaf fabrics (Cisco NX-OS, Arista EOS, Juniper QFX), Extreme SPB, and modern Wi-Fi 6E/7 campus architectures.',
+      goal: 'Architect multi-vendor EVPN-VXLAN spine-leaf fabrics (Cisco NX-OS, Arista EOS, Juniper QFX), IOS-XE QoS/MQC, Extreme SPB, and modern Wi-Fi 6E/7 campus architectures.',
       weeks: [
         {
           week: 4,
-          title: 'EVPN-VXLAN Fabrics, Nexus vPC & Arista eBGP Underlays',
-          focus: 'Understand MP-BGP EVPN Route Types 1–5, Symmetric IRB, Cisco NX-OS vPC/Anycast VTEP, and Arista RFC 7938/5549 unnumbered eBGP spine-leaf designs.',
-          hours: 18.5,
+          title: 'EVPN-VXLAN Fabrics, Nexus vPC, Arista eBGP Underlays & IOS-XE QoS',
+          focus: 'Understand MP-BGP EVPN Route Types 1–5, Symmetric IRB, Cisco NX-OS vPC/Anycast VTEP, Arista RFC 7938/5549 unnumbered eBGP fabrics, and IOS-XE MQC/LLQ/WRED QoS.',
+          hours: 21.5,
           outcomes: [
             'Trace EVPN Type 2/3/5 routes & Symmetric IRB packet flow',
             'Troubleshoot Nexus vPC Type-1/Type-2 consistency & Anycast VTEPs',
-            'Build Arista RFC 7938 + RFC 5549 BGP unnumbered fabrics'
+            'Build Arista eBGP fabrics & engineer IOS-XE DSCP/MQC/LLQ/WRED QoS'
           ],
           items: [
             {
@@ -253,6 +285,14 @@ window.LEARNING_HUB.roadmap = {
               topicId: 'vxlan-evpn-underlay-control-plane',
               label: 'CISCO: NX-OS VXLAN EVPN Underlay, Anycast GW & Symmetric IRB',
               estHours: 4
+            },
+            {
+              vendorId: 'cisco',
+              categoryId: 'campus-switching',
+              subcategoryId: 'cisco-enterprise-campus-qos',
+              topicId: 'cisco-iosxe-qos-mqc',
+              label: 'CISCO: IOS-XE QoS Architecture — DSCP/CoS, Trust, MQC, LLQ & WRED',
+              estHours: 3
             },
             {
               vendorId: 'arista',

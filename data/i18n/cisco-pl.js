@@ -71,6 +71,18 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
     'cat-center-epc-packet-trace': {
       name: 'Catalyst Center Assurance, EPC i diagnostyka Packet-Trace',
       summary: 'Eksploatacja Cisco Catalyst Center 2.3.7 Assurance i SWIM wraz z wbudowanym przechwytywaniem pakietów IOS-XE Embedded Packet Capture (EPC) oraz śledzeniem FED/QFP Packet-Trace.'
+    },
+    'cisco-switching-paths': {
+      name: 'Ścieżki przełączania Cisco, CAM/TCAM i architektura CEF',
+      summary: 'Mechanika przekazywania sprzętowego vs programowego w IOS-XE: płaszczyzny Control/Data/Management, Process/Fast/CEF switching, wyczerpanie CAM/TCAM VMR/SDM oraz przepisywanie FIB/Adjacency.'
+    },
+    'cisco-enterprise-campus-qos': {
+      name: 'Architektura korporacyjna, Inter-VLAN Routing i IOS-XE QoS',
+      summary: 'Modularny projekt Cisco Enterprise (3-tier vs Collapsed Core), modele Inter-VLAN routing, pułapki VTP/DTP/PAgP oraz kompleksowy IOS-XE MQC QoS (DSCP/CoS, Trust Boundaries, LLQ/CBWFQ, WRED, Policing vs Shaping).'
+    },
+    'eigrp-pbr-redundancy': {
+      name: 'EIGRP DUAL, Policy-Based Routing (PBR) i HA przełączników (RPR/SSO/NSF)',
+      summary: 'Zagadnienia poziomu Principal: EIGRP Named Mode, 64-bitowe Wide Metrics, warunek wykonalności DUAL i ochrona przed SIA, Policy-Based Routing (PBR), dostrajanie FHRP (HSRPv1/v2, GLBP) oraz tryby HA supervisorów Catalyst (RPR/RPR+/SSO/NSF).'
     }
   },
   topics: {
@@ -1373,6 +1385,459 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
           'Utwórz `CAP_FILTER` dla konkretnej pary hostów testowych i skonfiguruj `monitor capture MY_CAP` z buforem 10 MB i limitem 30 s.',
           'Uruchom przechwytywanie, wygeneruj ruch HTTP/ICMP, zatrzymaj je i wyeksportuj `flash:issue_cap.pcap` przez SCP/TFTP do Wiresharka.',
           'Wykonaj `no monitor capture MY_CAP`, aby czysto usunąć punkt przechwytywania.'
+        ]
+      }
+    },
+    'cisco-cef-cam-tcam-paths': {
+      title: 'Ścieżki przełączania Cisco: Control vs Data Plane, CAM/TCAM i CEF (FIB oraz Adjacency)',
+      overview: 'Gdy zawodzi sprzętowe przekazywanie pakietów lub przełącznik wyczerpuje pamięć TCAM, samo sprawdzenie konfiguracji CLI nigdy nie wskaże przyczyny źródłowej. Inżynierowie Principal śledzą pakiety przez płaszczyzny Control, Data i Management, rozróżniają Process, Fast i topologiczny CEF switching, dekodują wyszukiwanie CAM/TCAM Value-Mask-Result (VMR) oraz diagnozują stany CEF FIB/Adjacency i polaryzację równoważenia obciążenia.',
+      keyConcepts: [
+        {
+          term: 'Control vs Data vs Management Plane',
+          detail: 'Control Plane (CPU/Route Processor: OSPF, BGP, EIGRP, STP, ARP) buduje tablice RIB/ARP i programuje tablice sprzętowe. Data Plane (ASIC/QFP/UADP) przesyła ruch tranzytowy z szybkością linii. Management Plane (SSH, NETCONF, gNMI, SNMP) obsługuje telemetrię i ruch sterujący kierowany do CPU.'
+        },
+        {
+          term: 'Process vs Fast vs CEF Switching',
+          detail: 'Process switching analizuje każdy pakiet w CPU (najwolniejszy, pełne przeszukanie RIB). Fast switching buforuje pierwszy pakiet przepływu w route cache (`ip route-cache`). CEF (Cisco Express Forwarding) z wyprzedzeniem buduje sprzętowe tablice FIB + Adjacency z RIB/ARP, dzięki czemu nawet pierwszy pakiet przełączany jest sprzętowo.'
+        },
+        {
+          term: 'CAM vs TCAM (VMR: Value, Mask, Result)',
+          detail: 'CAM (Content Addressable Memory) wykonuje dokładne binarne dopasowanie `0/1` dla mapowań L2 MAC->port->VLAN (`show mac address-table`). TCAM (Ternary CAM) dodaje trzeci stan `X` (dowolny) do dopasowania masek w jednym cyklu zegara dla ACL, klasyfikacji QoS, PBR i L3 longest-prefix match.'
+        },
+        {
+          term: 'Stany tablic CEF FIB i Adjacency',
+          detail: 'FIB odzwierciedla RIB dla L3 next-hopów; Adjacency Table przechowuje gotowe nagłówki L2 z ARP/ND. Specjalne wpisy: `Glean` (podsieć podłączona jeszcze bez ARP — kieruje pakiet do CPU, aby wysłać ARP), `Punt` (wymaga obsługi CPU), `Drop`/`Discard`/`Null` (blackhole/ACL/Null0).'
+        },
+        {
+          term: 'Polaryzacja CEF (CEF Polarization)',
+          detail: 'Gdy wiele równokosztowych przeskoków L3 ECMP na dwóch warstwach przełączników haszuje ruch przy użyciu identycznych pól 5-tuple i ziarna (seed), każdy kolejny przeskok wybiera ten sam indeks łącza — pozostawiając równoległe ścieżki ECMP całkowicie puste.'
+        }
+      ],
+      architectureDetails: [
+        'Pułapka rozbieżności starzenia CAM i ARP: domyślny czas starzenia CAM wynosi `300` sekund (5 min), podczas gdy domyślny timeout ARP w Cisco to `14 400` sekund (4 godziny). Ruch jednokierunkowy (np. UDP Syslog lub NetFlow) bez ramek powrotnych wygasa z tablicy CAM po 5 minutach, gdy ARP pozostaje ważny przez 4 godziny — zamieniając ruch unicast w ciągłe Unknown Unicast Flooding w całym VLAN-ie do czasu dostrojenia `mac address-table aging-time` lub powrotu ruchu.',
+        'Awaria przy przepełnieniu CAM: w przeciwieństwie do routingu IP, adresów MAC L2 nie można sumaryzować. Gdy tablica CAM się przepełni (atak MAC flooding lub zbyt duża płaska sieć L2), przełącznik zachowuje się jak hub i zalewa cały ruch unknown unicast po domenie rozgłoszeniowej.',
+        'Wyczerpanie TCAM i szablony SDM: każdy Catalyst 9000 dzieli skończoną pamięć TCAM między Security ACL, QoS, Routing (FIB) i SGT/EVPN poprzez szablony `sdm prefer` (wymaga restartu). Rozbudowane ACL z wieloma zakresami portów TCP (`gt`/`lt`/`range`) zużywają rejestry LOU i wpisy TCAM; po zapełnieniu TCAM IOS-XE kieruje ruch do CPU (`FED punt`) lub przełącza programowo.',
+        'Nowoczesny IOS-XE Catalyst 9000 wymusza CEF na stałe w układach UADP ASIC (`ip cef` nie można wyłączyć w sprzętowej ścieżce danych na C9K, w przeciwieństwie do routerów programowych/IOL, gdzie `no ip route-cache cef` włącza Process/Fast switching do diagnostyki).',
+        'Eliminacja polaryzacji CEF: IOS-XE stosuje `ip cef load-sharing algorithm universal` (generuje unikalny per-router hash seed) lub `include-ports source destination`, aby kolejne warstwy ECMP obliczały różne indeksy.'
+      ],
+      cliTitles: [
+        'Weryfikacja CEF, Adjacency, CAM/TCAM oraz sprzętowego UADP w IOS-XE'
+      ],
+      comparisonTable: {
+        title: 'Porównanie mechanizmów przełączania i pamięci wyszukiwania Cisco',
+        headers: ['Mechanizm / Pamięć', 'Klucz wyszukiwania i sprzęt', 'Obciążenie CPU', 'Zachowanie i tryb awarii'],
+        rows: [
+          ['Process Switching', 'Pełne przeszukanie RIB + ARP na CPU dla każdego pakietu', 'Krytyczne (nasyca CPU)', 'Ostateczność dla funkcji spoza CEF; wysoki jitter i straty'],
+          ['Fast Switching', 'Pierwszy pakiet do CPU; przepływ w cache programowym', 'Umiarkowane (pierwszy pakiet)', 'Starsze unieważnianie cache przy zmianach topologii'],
+          ['CEF (FIB + Adjacency)', 'Zbudowany z góry sprzętowy FIB + nagłówek L2', 'Prawie zerowe (line rate)', 'Domyślna ścieżka sprzętowa; `Glean` kieruje brakujące ARP do CPU'],
+          ['CAM Table', 'Dokładny `0/1` MAC + VLAN -> port wyjściowy', 'Zerowe (ASIC)', 'Starzenie 300 s vs 4 h ARP; zalewa VLAN po przepełnieniu'],
+          ['TCAM Table', 'Trójstanowy `0/1/X` VMR (ACL, QoS, PBR, LPM)', 'Zerowe do zapełnienia', 'Równoległe dopasowanie w 1 cyklu; przepełnienie kieruje do CPU (`FED`)']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Obciążenie CPU przełącznika osiąga 90%+, a `show platform software fed switch active punt cause summary` pokazuje masowe `Glean` lub `ACL` punts',
+          causes: [
+            'Skanowanie/ruch robaków trafiający w nieprzydzielone adresy IP w dużej podsieci `/16` na SVI wyzwala tysiące wpisów `Glean` do CPU w celu rozwiązania ARP.',
+            'Region TCAM ACL lub Routing został wyczerpany (`100%` w `tcam utilization`), zmuszając niedopasowane przepływy do obsługi programowej.'
+          ],
+          resolution: [
+            'Sprawdź zajętość TCAM przez `show platform hardware fed switch active fwd-asic resource tcam utilization`; skonsoliduj ACL używając `object-group` lub zmień profil `sdm prefer`.',
+            'Ogranicz szybkość `Glean` ARP przez CoPP (`system cpp`) i unikaj zbyt dużych podłączonych SVI `/16` na routerach rdzeniowych.'
+          ]
+        },
+        {
+          symptom: 'Połowa 4-łączowej wiązki L3 ECMP spine-leaf przenosi 0% ruchu, podczas gdy dwa łącza się nasycają',
+          causes: [
+            'Polaryzacja CEF: routery górnej i dolnej warstwy używają identycznego algorytmu haszowania oraz ziarna, kierując przepływy w te same przedziały.'
+          ],
+          resolution: [
+            'Skonfiguruj `ip cef load-sharing algorithm include-ports source destination` (lub `universal`) i zweryfikuj wybór ścieżki za pomocą `show ip cef exact-route <src> <dst>`.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Prześledź, co dzieje się wewnątrz CEF, gdy Catalyst 9500 odbiera pierwszy pakiet dla bezpośrednio podłączonego hosta, którego ARP nie został jeszcze rozwiązany.',
+          a: 'Wpis FIB dla podłączonej podsieci `/24` wskazuje na sąsiedztwo `Glean` zamiast gotowego nagłówka L2. Ponieważ nie istnieje jeszcze przepisanie MAC, sprzęt kieruje pakiet do CPU (`Glean` punt), co wyzwala wysłanie ARP Request na danym SVI (z limitem CoPP). Po otrzymaniu ARP Reply CPU uzupełnia cache ARP i programuje pełny wpis Adjacency w układzie ASIC, aby kolejne pakiety szły z prędkością linii.',
+          difficulty: 'Principal'
+        },
+        {
+          q: 'Dlaczego 300-sekundowy timer starzenia CAM w połączeniu z 4-godzinnym timeoutem ARP powoduje ciche zalewanie ruchem w Data Center?',
+          a: 'W przypadku ruchu jednokierunkowego (jak UDP Syslog, eksport NetFlow czy asymetryczne ścieżki przez firewall) przełącznik uczy się MAC serwera tylko wtedy, gdy ten wyśle pakiet lub odpowiedź ARP. Po 300 sekundach ciszy ze strony serwera przełącznik usuwa jego MAC z CAM, podczas gdy klienci nadal trzymają wpis ARP przez 4 godziny i wysyłają ramki unicast — zmuszając przełącznik do rozsyłania ich na wszystkie porty VLAN-u.',
+          difficulty: 'Senior'
+        }
+      ],
+      labExercise: {
+        title: 'Laboratorium: Przejście CEF Glean->Adjacency, zajętość TCAM i haszowanie Exact-Route',
+        objectives: [
+          'Zaobserwować wypełnianie FIB/Adjacency z ARP oraz routingu i zweryfikować dywersyfikację hasza ECMP.'
+        ],
+        steps: [
+          'Wyczyść ARP na testowym SVI (`clear ip arp <ip>`), uruchom `show ip cef <subnet> detail`, aby zobaczyć `Glean` adjacency, następnie spinguj hosta i potwierdź pojawienie się przepisania L2 MAC w `show adjacency detail`.',
+          'Wykonaj `show platform hardware fed switch active fwd-asic resource tcam utilization`, aby sprawdzić procentowe zużycie TCAM przez Security ACL, QoS i FIB.',
+          'Przetestuj 4 różne przepływy TCP za pomocą `show ip cef exact-route <src> <dst> <src-port> <dst-port>`, potwierdzając rozkład po ścieżkach ECMP.'
+        ]
+      }
+    },
+    'cisco-enterprise-arch-intervlan': {
+      title: 'Architektura korporacyjna Cisco, 3-Tier/Collapsed Core, Inter-VLAN Routing i VTP/DTP/PAgP',
+      overview: 'Starsi architekci sieciowi muszą uzasadniać modularność fizyczną i logiczną — wiedząc dokładnie, kiedy dwuwarstwowy Collapsed Core osiąga limit pełnej siatki (`B x (N - 2)`) i wymaga wydzielonej warstwy Core, wybierając optymalny model Inter-VLAN routing oraz eliminując pułapki starszych protokołów L2, takich jak DTP, nadpisanie rewizji VTPv1/v2 czy błędne negocjacje EtherChannel.',
+      keyConcepts: [
+        {
+          term: 'Modularna architektura Cisco Enterprise',
+          detail: 'Dzieli sieć na odizolowane awaryjnie bloki funkcjonalne: Enterprise Campus (Access/Distribution/Core + Data Center Spine-Leaf), Enterprise Edge (ISP/VPN/WAN), Service Provider Edge oraz Remote Locations (Oddziały/Cloud OnRamp).'
+        },
+        {
+          term: '3-Tier Campus vs 2-Tier Collapsed Core',
+          detail: 'Collapsed Core łączy Distribution i Core w jednej parze urządzeń (idealny dla 1–2 budynków). Powyżej 2–3 bloków dystrybucji łączenie ich bez warstwy Core wymaga pełnej siatki (`B x (N - 2)` łączy między blokami — np. 4 bloki x 2 switche = 24 łącza!), co wymusza dedykowany rdzeń L3 Core.'
+        },
+        {
+          term: 'Modele Inter-VLAN Routing',
+          detail: 'Router-on-a-Stick (podinterfejsy 802.1Q na jednym łączu — wąskie gardło hairpin), Multilayer Switch SVI (`interface VlanX` — routing z szybkością ASIC) oraz Routed Switch Ports (`no switchport` — dedykowane uplinki L3 P2P).'
+        },
+        {
+          term: 'Zagrożenie VTPv1/v2 vs VTPv3 / VTP Off',
+          detail: 'VTPv1/v2 bezwarunkowo nadpisuje `vlan.dat` całego kampusu, jeśli podłączy się przełącznik testowy z wyższym Configuration Revision Number! Praktyką produkcyjną jest `vtp mode off` (lub `transparent`) albo VTPv3 (wybór Primary Server + ukryte hasła + rozszerzone VLAN-y).'
+        },
+        {
+          term: 'Utwardzanie DTP i Native VLAN',
+          detail: 'Dynamic Trunking Protocol (`dynamic auto`/`desirable`) niesie ryzyko nieautoryzowanego zestawienia trunka (VLAN hopping). Zawsze ustawiaj `switchport mode access` lub `switchport mode trunk` ORAZ `switchport nonegotiate`, a Native VLAN przenieś z VLAN 1 na nieużywany odizolowany VLAN.'
+        }
+      ],
+      architectureDetails: [
+        'Matematyka Collapsed Core vs wydzielony Core: przy 2 przełącznikach dystrybucyjnych na blok budynku (`N = 2B`) pełna siatka między blokami wymaga `B * (N - 2)` łączy międzyblokowych (2 bloki = 4 łącza, 3 bloki = 12 łączy, 4 bloki = 24 łącza) i wykładniczo większej liczby sąsiedztw routingu. Wstawienie dedykowanej pary Core redukuje okablowanie do `2 * B` uplinków (`O(N)`) i izoluje zmiany od szkieletu.',
+        'Macierz negocjacji EtherChannel: LACP (`active`/`active` lub `active`/`passive`) to otwarty standard IEEE 802.3ad/802.1AX; PAgP (`desirable`/`desirable` lub `desirable`/`auto`) to własnościowy protokół Cisco (domyślnie `non-silent` na `desirable`, `silent` na `auto`); statyczny `on` (`on`/`on`) nie wysyła PDU i grozi pętlami przy błędzie po stronie sąsiada. Pary `passive`+`passive` i `auto`+`auto` NIGDY nie tworzą wiązki!',
+        'Zawsze dobieraj potęgę dwójki (2, 4 lub 8 aktywnych łączy) w wiązce EtherChannel. Ponieważ hasz XOR odczytuje najmłodsze 1, 2 lub 3 bity (`00, 01, 10, 11`), wiązka 3-łączowa rozkłada ruch nierównomiernie w proporcji `2:1:1`!',
+        'Sprawdzaj haszowanie EtherChannel przed wymianą światłowodów: polecenie `test etherchannel load-balance interface port-channel <id> ip <src> <dst>` w IOS-XE wskazuje dokładny port fizyczny wybierany dla danego przepływu.'
+      ],
+      cliTitles: [
+        'Utwardzanie VLAN/Trunk w kampusie, routing SVI i weryfikacja EtherChannel'
+      ],
+      comparisonTable: {
+        title: 'Zestawienie opcji Inter-VLAN Routing i negocjacji EtherChannel',
+        headers: ['Opcja / Tryb', 'Control Plane / Protokół', 'Przepustowość i sprzęt', 'Werdykt produkcyjny'],
+        rows: [
+          ['Router-on-a-Stick (ROAS)', 'Podinterfejsy 802.1Q (`encapsulation dot1Q`)', 'Jedno łącze fizyczne; pasmo dzielone na pół przez hairpin', 'Tylko obrzeże oddziału / DMZ firewalla; nigdy rdzeń kampusu'],
+          ['Multilayer SVI (`interface Vlan`)', 'Lokalny interfejs L3 na ASIC przełącznika', 'Sprzętowe przełączanie CEF z prędkością linii', 'Standardowa brama kampusu/DC dla lokalnych VLAN-ów'],
+          ['Routed Switch Port (`no switchport`)', 'Dedykowany interfejs P2P L3 (`/31`)', 'Prędkość CEF; zerowy narzut STP', 'Standard dla uplinków Core/Distribution i Routed Access'],
+          ['LACP (`active`/`active` lub `passive`)', 'IEEE 802.3ad / 802.1AX PDU', 'Do 8 aktywnych + 8 zapasowych łączy', 'Obowiązkowy standard wielowendorowy w firmach'],
+          ['PAgP (`desirable`/`auto`)', 'Własnościowe PDU Cisco', 'Do 8 aktywnych łączy', 'Starsze środowiska wyłącznie Cisco; unikać w nowych projektach'],
+          ['Static (`on`/`on`)', 'Brak (bez walidacji sąsiada)', 'Bezwarunkowe łączenie', 'Ryzykowne (ciche pętle); tylko gdy partner nie wspiera LACP']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'EtherChannel Guard wprowadza porty w `err-disabled` (`%PM-SP-4-ERR_DISABLE: channel-misconfig`)',
+          causes: [
+            'Jedna strona trunka pracuje w `mode on`, podczas gdy druga nie jest zagregowana lub jest niezgodna, przez co identyczne ramki BPDU z różnymi Port ID docierają na porty w wiązce.'
+          ],
+          resolution: [
+            'Uruchom `show etherchannel summary` oraz `show lacp neighbor` na OBU przełącznikach.',
+            'Przełącz obie strony na `channel-group <id> mode active`, wyrównaj `allowed vlan` i `native vlan`, a następnie wykonaj `shut` / `no shut`.'
+          ]
+        },
+        {
+          symptom: 'SVI `Vlan110` pozostaje w stanie `up/down` (`line protocol is down`) po utworzeniu',
+          causes: [
+            'VLAN 110 nie istnieje w lokalnej bazie VLAN (`vlan 110` nieutworzony) lub żaden aktywny port access/trunk nie przenosi VLAN 110 w stanie STP Forwarding (reguła `autostate`).'
+          ],
+          resolution: [
+            'Sprawdź, czy istnieje `show vlan id 110` oraz czy `show interfaces trunk` wykazuje VLAN 110 aktywny w forwarding, albo dodaj `no autostate` pod `interface Vlan110`.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Dlaczego w EtherChannel należy zawsze konfigurować parzystą liczbę łączy będącą potęgą dwójki (2, 4, 8) zamiast 3 lub 5 łączy?',
+          a: 'Układy ASIC wyliczają hasz XOR wskazanych pól i odczytują N najmłodszych bitów (1 bit dla 2 łączy, 2 bity dla 4, 3 bity dla 8) do indeksowania tablicy port-channel. Dla 3 łączy ASIC nadal musi analizować 2 bity (4 przedziały: 00, 01, 10, 11) i przypisuje dwa przedziały jednemu łączu — tworząc asymetryczny rozkład obciążenia 2:1:1.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Jak młodszy inżynier może przypadkowo skasować wszystkie VLAN-y w kampusie przez VTPv2 i jak trwale temu zapobiec?',
+          a: 'W trybach VTPv1/v2 Server lub Client dowolny przełącznik dołączający do tej samej domeny VTP z wyższym Configuration Revision Number nadpisuje bazę VLAN wszystkich przełączników w domenie — kasując nawet wszystkie produkcyjne VLAN-y, jeśli sam posiada tylko VLAN 1. Zabezpiecz się trwale ustawiając `vtp mode off` (lub `transparent`) na wszystkich przełącznikach albo wdrażając VTPv3 z jednym wyznaczonym Primary Server.',
+          difficulty: 'Senior'
+        }
+      ],
+      labExercise: {
+        title: 'Laboratorium: Utwardzone trunki, SVI Autostate i weryfikacja hasza EtherChannel',
+        objectives: [
+          'Wyeliminować ryzyko DTP/VTP, skonfigurować routing SVI oraz przetestować rozkład XOR w 2-łączowym LACP.'
+        ],
+        steps: [
+          'Ustaw `vtp mode off` i skonfiguruj trunk 802.1Q z `switchport nonegotiate` oraz `switchport trunk native vlan 999`.',
+          'Utwórz `interface Vlan110` zanim jakikolwiek port użyje VLAN 110, aby zaobserwować `up/down` autostate, następnie przypisz aktywny port i potwierdź `up/up`.',
+          'Uruchom `test etherchannel load-balance interface port-channel 10 ip ...` z kolejnymi i zróżnicowanymi adresami IP, aby zbadać wybór przedziałów.'
+        ]
+      }
+    },
+    'cisco-iosxe-qos-mqc': {
+      title: 'Architektura IOS-XE QoS: DSCP/CoS, granice zaufania, MQC, LLQ/CBWFQ i WRED',
+      overview: 'Samo dokładanie przepustowości nigdy nie chroni głosu VoIP/wideo przed jitterem w trakcie mikro-skoków ani przy niedopasowaniu prędkości LAN/WAN (np. port 10G podłączony do łącza 500M DIA). Inżynierowie Principal projektują kompleksowy QoS w oparciu o ścisłe wejściowe Trust Boundaries, znakowanie RFC 4594 DSCP/CoS, Modular QoS CLI (MQC), kolejkowanie Low Latency Queuing (LLQ) + CBWFQ, unikanie przeciążeń WRED oraz wyjściowy Shaping vs wejściowy Policing.',
+      keyConcepts: [
+        {
+          term: 'Budżety SLA aplikacji (Głos / Wideo / Dane)',
+          detail: 'Interaktywny głos toleruje <= 150 ms opóźnienia w jedną stronę, <= 30 ms jittera i <= 1% utraty pakietów (przewidywalne ~24–100 kbps/rozmowę). Interaktywne wideo toleruje <= 150 ms opóźnienia, <= 30 ms jittera i <= 0.1–1% strat przy skokach klatek kluczowych.'
+        },
+        {
+          term: 'CoS (802.1p 3-bitowy) vs DSCP (6-bitowy PHB)',
+          detail: 'CoS (0–7) istnieje tylko w tagu 802.1Q L2 i znika na przeskokach L3. DSCP (0–63) utrzymuje się od końca do końca w nagłówku IP: `EF (46)` dla głosu, `AF41 (34)` dla interaktywnego wideo, `CS3 (24)`/`AF31` dla sygnalizacji połączeń, `AF21 (18)` dla danych transakcyjnych i `CS1 (8)` dla ruchu Scavenger.'
+        },
+        {
+          term: 'Trust Boundary (Granica zaufania)',
+          detail: 'Dokładna krawędź wejściowa, na której niezaufane urządzenia (PC/drukarki) są zerowane/przeznakowane na `DSCP 0`, aby użytkownicy nie fałszowali `EF 46`, podczas gdy zaufane urządzenia (telefony IP Cisco przez CDP/LLDP, AP, zaufane trunki) zachowują swoje znaczniki.'
+        },
+        {
+          term: 'MQC (Modular QoS CLI)',
+          detail: 'Trzyetapowy szkielet IOS-XE: `class-map` (CO dopasować po DSCP/ACL/NBAR2), `policy-map` (JAK traktować każdą klasę — priority, bandwidth, queue-limit, police, shape) oraz `service-policy` (GDZIE zastosować wejście/wyjście).'
+        },
+        {
+          term: 'LLQ (`priority`) vs CBWFQ (`bandwidth`)',
+          detail: 'CBWFQ gwarantuje minimalny udział pasma poprzez ważone kolejki sprawiedliwe przy przeciążeniu. LLQ dodaje ścisłą kolejkę priorytetową (`priority percent` — utrzymuj <= 33% łącza!) obsługiwaną PRZED wszystkimi innymi, wbudowanie ograniczaną (policed), by głos nie zagłodził BGP/OSPF/danych.'
+        },
+        {
+          term: 'WRED vs Tail Drop oraz Policing vs Shaping',
+          detail: 'Tail Drop odrzuca wszystkie nadchodzące pakiety po zapełnieniu kolejki, wywołując TCP Global Synchronization. WRED losowo odrzuca pakiety TCP o niższym priorytecie wcześniej, rozkładając wycofania okien w czasie. Policing zrzuca/przeznakowuje nadmiar (wywołuje retransmisje TCP); Shaping buforuje nadmiar w kolejce (wygładza skoki pod wolniejsze łącze WAN/CIR).'
+        }
+      ],
+      architectureDetails: [
+        'Nigdy nie konfiguruj `priority` (LLQ) bez jawnego sufitu (`priority percent 20` lub `priority <kbps>`) — nieograniczona kolejka priorytetowa może całkowicie zagłodzić BGP/OSPF/SSH (`CS6`) i ruch masowy podczas skoku ruchu lub pętli.',
+        'Hierarchical QoS (HQoS) na krawędzi WAN: ponieważ łącza Metro-Ethernet / DIA pracują fizycznie na 1G/10G Ethernet, gdy ISP wymusza policer 200 Mbps CIR, interfejs routera NIGDY nie widzi sprzętowego przeciążenia! Musisz zastosować nadrzędną `policy-map` z `shape average 200000000` i zagnieździć w niej podrzędną `service-policy` LLQ/CBWFQ/WRED, aby kolejki zadziałały na TWOIM routerze zanim ślepy policer ISP zrzuci pakiety EF.',
+        'Starsze `mls qos` (Catalyst 2960/3750) jest przestarzałe na Catalyst 9000 IOS-XE! Catalyst 9000 używa natywnego MQC (`class-map` / `policy-map` / `table-map`) w układach UADP ASIC, a `auto qos` generuje standardowe szablony MQC.',
+        'W kampusach korporacyjnych klasyfikuj i znakuj RAZ na wejściowej granicy zaufania przełącznika dostępowego, ufaj DSCP na trunkach szkieletowych (`trust dscp`), a kolejkowanie/planowanie stosuj WYŁĄCZNIE w punktach przeciążenia (nadsubskrypcja uplinków lub wyjście WAN).'
+      ],
+      cliTitles: [
+        'IOS-XE 17.15 Trust Boundary w kampusie i WAN HQoS (Shaper + LLQ + CBWFQ + WRED)'
+      ],
+      comparisonTable: {
+        title: 'Porównanie narzędzi Policing, Shaping i kolejkowania',
+        headers: ['Narzędzie', 'Zachowanie przy nadmiarze', 'Wpływ na bufor / opóźnienie', 'Gdzie wdrażać'],
+        rows: [
+          ['Policing (`police`)', 'Natychmiast odrzuca lub przeznakowuje nadmiar (Token Bucket)', 'Zerowe opóźnienie buforowania; wyzwala straty/retransmisje TCP', 'Wejściowa Trust Boundary / egzekwowanie na styku ISP'],
+          ['Shaping (`shape average`)', 'Buforuje nadmiar w kolejkach do odnowienia tokenów', 'Dodaje opóźnienie kolejki; zapobiega tail drop u ISP', 'Wyjście WAN na łączach sub-rate CIR (nadrzędny HQoS)'],
+          ['LLQ (`priority`)', 'Ścisła obsługa przed innymi kolejkami (ograniczony sufit)', '< 5 ms jittera kolejki; odrzuca powyżej limitu', 'Głos czasu rzeczywistego (`EF 46`) i krytyczne sterowanie'],
+          ['CBWFQ (`bandwidth`)', 'Gwarantowany minimalny udział pasma przy zatorze', 'Elastyczne buforowanie do `queue-limit`', 'Wideo (`AF41`), ERP (`AF21`), sygnalizacja (`CS3`)'],
+          ['WRED (`random-detect`)', 'Probabilistycznie odrzuca TCP przed zapełnieniem kolejki', 'Zapobiega TCP Global Synchronization / bufferbloat', 'Klasy z dominacją TCP `AF`/`BE` (nigdy na UDP Voice `EF`!)']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Dźwięk VoIP tnie podczas dużych backupów na łączu 200M ISP z portem 1G mimo włączonego `priority percent 20`',
+          causes: [
+            'Brakuje nadrzędnej polityki `shape average 200000000` w HQoS! Ponieważ port fizyczny działa z prędkością 1000 Mbps, IOS-XE nie widzi zatoru lokalnie i omija kolejkowanie LLQ — wpuszczając piki 1G prosto w ślepy policer 200M operatora.'
+          ],
+          resolution: [
+            'Owiń podrzędną politykę kolejek w nadrzędną `policy-map` z `shape average 200000000` (~95% CIR uwzględniając narzut L2) i sprawdź zrzuty w `show policy-map interface`.'
+          ]
+        },
+        {
+          symptom: '`show policy-map interface` wykazuje 0 dopasowań dla `VOICE_EF`, mimo że telefony wysyłają RTP',
+          causes: [
+            'Wcześniejszy port przełącznika miał niezaufaną politykę wejściową zerującą `EF` na `DSCP 0` lub klasyfikacja QoS zachodzi po szyfrowaniu IPsec bez `qos pre-classify`.'
+          ],
+          resolution: [
+            'Zweryfikuj znaczniki od końca do końca przez EPC/Wireshark, sprawdź Trust Boundary na portach telefonów IP (`auto qos voip cisco-phone` / zaufanie CDP) i dodaj `qos pre-classify` na tunelach GRE/IPsec.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Dlaczego NIGDY nie konfiguruje się WRED dla klasy głosu LLQ (`EF`) i dlaczego HQoS Shaping jest konieczny na łączach WAN sub-rate?',
+          a: 'Po pierwsze, WRED jest przeznaczony dla przepływów TCP, aby nadawcy zmniejszali okna przeciążenia przed wystąpieniem tail-drop; VoIP używa UDP (które nie zwalnia przy losowych stratach), więc WRED wyłącznie psułby jakość rozmów. Po drugie, na fizycznym porcie 1G/10G z limitem ISP 200 Mbps CIR karta sieciowa nie odczuwa nasycenia i omija kolejkowanie, dopóki nadrzędny `shape average 200M` sztucznie nie uruchomi podrzędnego harmonogramu LLQ/CBWFQ.',
+          difficulty: 'Principal'
+        }
+      ],
+      labExercise: {
+        title: 'Laboratorium: Budowa i test obciążeniowy HQoS Parent Shaper + Child LLQ/WRED',
+        objectives: [
+          'Zweryfikować zerową utratę pakietów DSCP `EF` podczas nasycania ukształtowanego łącza 50 Mbps ruchem TCP `class-default` iPerf.'
+        ],
+        steps: [
+          'Skonfiguruj `WAN_CHILD_QUEUING` (`EF` `priority percent 20`, `class-default` `bandwidth remaining percent 80` + `random-detect dscp-based`) wewnątrz polityki nadrzędnej `shape average 50000000`.',
+          'Nasyć łącze ruchem 80 Mbps TCP `DSCP 0` równolegle ze strumieniem 2 Mbps UDP `DSCP EF`.',
+          'Wykonaj `show policy-map interface` i potwierdź, że `class-default` notuje odrzucenia WRED/tail-drop, podczas gdy `VOICE_EF` ma 0 strat i minimalny jitter.'
+        ]
+      }
+    },
+    'cisco-eigrp-dual-wide-metrics': {
+      title: 'Architektura EIGRP: matematyka DUAL, Classic vs Wide Metrics, Named Mode i RTP',
+      overview: 'Choć OSPF i BGP dominują w wielowendorowych sieciach WAN, Cisco EIGRP (RFC 7868) pozostaje szeroko wdrożony w kampusach, nakładkach DMVPN i stykach SD-Access — i jest częstym filtrem na rozmowach Principal. Opanowanie Reliable Transport Protocol (RTP), matematyki DUAL Feasibility Condition, przyczyn awarii metryk Classic 32-bit powyżej 1 Gbps, 64-bitowych Wide Metrics (`metric rib-scale`), Named Mode oraz ograniczania zapytań Stuck-in-Active (SIA) odróżnia architekta Cisco od operatora CLI.',
+      keyConcepts: [
+        {
+          term: 'Reliable Transport Protocol (RTP — IP Protocol 88)',
+          detail: 'Silnik transportowy EIGRP działający bezpośrednio nad IPv4/IPv6 z multicastem `224.0.0.10` / `FF02::A` i retransmisjami unicast. Pięć typów pakietów: Hello i ACK (niezawodne nie są), Update, Query oraz Reply (niezawodne ze śledzeniem sekwencji/ACK przez SRTT/RTO).'
+        },
+        {
+          term: 'Dokładne wymagania sąsiedztwa EIGRP',
+          detail: 'Sąsiedzi MUSZĄ mieć zgodne: (1) numer Autonomous System (lub AS w Named Mode), (2) wartości K (`K1–K5` / `K6`), (3) podstawową podsieć IP (adresy wtórne nie zestawiają sąsiedztwa!) i (4) uwierzytelnianie (`hmac-sha-256` / MD5). Timery Hello/Hold NIE muszą być zgodne (w przeciwieństwie do OSPF).'
+        },
+        {
+          term: 'Classic 32-bit vs Wide 64-bit Metrics',
+          detail: 'Metryka klasyczna `256 * (10^7/min_BW + sum(Delay)/10)` zawodzi powyżej 1G, ponieważ minimalne opóźnienie interfejsu to `10 usec` — przez co łącza 1G, 10G i 100G wyglądają identycznie! Named Mode włącza 64-bitowe Wide Metrics (opóźnienie w pikosekundach + mnożnik `65536` do 4.2 Tbps) z `metric rib-scale 128` dla 32-bitowego RIB.'
+        },
+        {
+          term: 'DUAL: FD, RD/AD i Feasibility Condition',
+          detail: 'Reported/Advertised Distance (RD/AD) = metryka sąsiada do celu. Feasible Distance (FD) = najlepsza wyliczona metryka lokalnego routera przez Successora. Feasibility Condition (gwarancja braku pętli): ścieżka zapasowa staje się Feasible Successorem TYLKO wtedy, gdy jej `RD < bieżący Successor FD`.'
+        },
+        {
+          term: 'Nierównokosztowe równoważenie obciążenia (`variance`)',
+          detail: 'Z `variance N` (1–128) EIGRP instaluje do `maximum-paths` bezpętlowych ścieżek TYLKO jeśli ścieżka jest już Feasible Successorem (`RD < FD`) ORAZ jej całkowita metryka jest `< N * FD`.'
+        },
+        {
+          term: 'Stan Active i Stuck-in-Active (SIA)',
+          detail: 'Gdy zawiedzie Successor i brak Feasible Successora, trasa przechodzi w stan `Active` i wysyła niezawodne pakiety Query do sąsiadów. Jeśli sąsiad nie odpowie w czasie Active timer (domyślnie 3 min), EIGRP wysyła `SIA-Query` w 90. sekundzie; brak `SIA-Reply` zrywa sąsiedztwo.'
+        }
+      ],
+      architectureDetails: [
+        'Dlaczego zmiana Delay przewyższa zmianę Bandwidth: EIGRP bierze MINIMALNĄ przepustowość wzdłuż trasy i SKUMULOWANE opóźnienie. Zmiana `bandwidth` może zepsuć wyliczenia procentowe QoS/telemetrii albo zostać zignorowana przez wolniejsze łącze dalej; zmiana `delay` (lub `offset-list`) deterministycznie steruje EIGRP bez skutków ubocznych.',
+        'Classic vs Named Mode: `router eigrp <NAME>` (Named Mode) łączy address-family IPv4 i IPv6 w jednym procesie, automatycznie aktywuje 64-bitowe Wide Metrics, wspiera HMAC-SHA-256 (`af-interface default`) i porządkuje timery/passive/summary na poziomie interfejsów.',
+        'Ograniczanie zasięgu zapytań EIGRP (ochrona przed burzami SIA): zawsze konfiguruj `eigrp stub connected summary` w oddziałach/spokes, aby Hub NIGDY nie wysyłał Query w stronę oddziałów przy flapach WAN, oraz sumaryzuj trasy na granicach dystrybucji (`summary-address`) — Query zatrzymuje się natychmiast na routerze, którego sumaryzacja obejmuje prefiks bez trasy składowej.',
+        'MTU i Hop Count w EIGRP: choć MTU jest przenoszone w aktualizacjach EIGRP, NIE wchodzi do wzoru metryki (`K5=0` domyślnie); służy wyłącznie jako ostateczny rozstrzygacz, gdy liczba równokosztowych ścieżek przekracza `maximum-paths`.'
+      ],
+      cliTitles: [
+        'EIGRP Named Mode w IOS-XE 17.15 (64-bit Wide Metrics, SHA-256, Stub i Variance)'
+      ],
+      comparisonTable: {
+        title: 'EIGRP Classic Mode vs Named Mode (Wide Metrics)',
+        headers: ['Cecha', 'Classic Mode (`router eigrp <AS>`)', 'Named Mode (`router eigrp <NAME>`)'],
+        rows: [
+          ['Rozdzielczość metryki', '32-bitowa (zawodzi przy > 1 Gbps)', '64-bitowa Wide Metrics (skala pikosekundowa do 4.2 Tbps)'],
+          ['Wsparcie Address Family', 'Oddzielne `router eigrp` i `ipv6 router eigrp`', 'Zunifikowane AF IPv4 i IPv6 w jednym nazwanym bloku'],
+          ['Uwierzytelnianie', 'Tylko MD5 przez key-chain', 'Natywny HMAC-SHA-256 + MD5'],
+          ['Zakres konfiguracji interfejsów', 'Rozproszony między `interface` a `router`', 'Scentralizowany `af-interface default` + nadpisania'],
+          ['Zgodność z RIB', 'Natywne 32-bitowe wartości RIB', 'Skaluje 64-bitową metrykę przez `metric rib-scale` (domyślnie 128)']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'Sąsiedztwo EIGRP cyklicznie się zrywa z `%DUAL-5-NBRCHANGE: ... stuck-in-active` lub timeoutami `SIA-Query`',
+          causes: [
+            'Flap łącza szkieletowego dla trasy bez Feasible Successora rozesłał pakiety Query do wielu oddziałów non-stub przez przeciążone/jednokierunkowe łącza WAN, przekraczając 3-minutowy Active timer.'
+          ],
+          resolution: [
+            'Uruchom `show ip eigrp topology active` w trakcie zdarzenia, aby wskazać zablokowany prefiks i nieodpowiadającego sąsiada.',
+            'Skonfiguruj `eigrp stub connected summary` na wszystkich routerach oddziałowych/spoke oraz sumaryzuj prefiksy na granicach dystrybucji, aby zatrzymać propagację Query.'
+          ]
+        },
+        {
+          symptom: 'Ścieżka zapasowa widnieje w `show ip eigrp topology all-links`, ale NIE przejmuje ruchu natychmiast ani nie wchodzi do `variance 2`',
+          causes: [
+            'Ścieżka zapasowa nie spełnia warunku DUAL Feasibility Condition (`Reported Distance >= bieżący Successor Feasible Distance`), więc EIGRP odrzuca ją jako potencjalną pętlę.'
+          ],
+          resolution: [
+            'Porównaj `FD` i `RD` w `show ip eigrp topology all-links`. Dostrój `delay` na interfejsie (w Named Mode `af-interface`), tak aby `RD < FD`, jeśli topologia jest bezpętlowa.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Dlaczego EIGRP Classic Mode nie rozróżnia łączy 10G, 25G i 100G i jak rozwiązuje to Named Mode Wide Metrics?',
+          a: 'Classic Mode używa 32-bitowej metryki, gdzie minimalne konfigurowalne opóźnienie interfejsu wynosi 10 mikrosekund — co sprawia, że łącza 1G, 10G, 25G i 100G wyliczają niemal identyczne metryki i równoważą ruch po równo. Named Mode wprowadza 64-bitowe Wide Metrics mierzące opóźnienie w pikosekundach (`10^7 * 65536 / Bw`), precyzyjnie rozróżniając łącza do 4.2 Tbps i skalując wynik przez `metric rib-scale` do 32-bitowego RIB.',
+          difficulty: 'Principal'
+        },
+        {
+          q: 'Wyjaśnij DUAL Feasibility Condition i dlaczego `variance` odmawia równoważenia ruchu przez ścieżkę o metryce mniejszej niż `2 * FD`.',
+          a: 'Trasa staje się Feasible Successorem wyłącznie wtedy, gdy Advertised/Reported Distance sąsiada (`RD`) jest ostro mniejsze od bieżącego Feasible Distance lokalnego routera (`RD < FD`) — co gwarantuje, że sąsiad jest bliżej celu i nie zawróci pętli przez nas. Polecenie `variance` bierze pod uwagę WYŁĄCZNIE Feasible Successors; jeśli ścieżka nie spełnia `RD < FD`, `variance` ją ignoruje niezależnie od całkowitej metryki.',
+          difficulty: 'Senior'
+        }
+      ],
+      labExercise: {
+        title: 'Laboratorium: EIGRP Named Mode, Feasibility Condition i ograniczanie zapytań Stub',
+        objectives: [
+          'Skonfigurować EIGRP Named Mode z SHA-256 + `variance 2`, sprawdzić `RD < FD` w `topology all-links` i udowodnić zatrzymanie Query przez `eigrp stub`.'
+        ],
+        steps: [
+          'Zbuduj trójkąt 3 routerów w `router eigrp CORE_FABRIC` w Named Mode z `metric rib-scale 128`.',
+          'Dobierz opóźnienia tak, by Ścieżka B stała się Feasible Successorem (`RD < FD`), włącz `variance 2` i potwierdź nierównokosztowe wpisy w `show ip route`.',
+          'Skonfiguruj `eigrp stub connected summary` na routerze oddziałowym, włącz `debug eigrp packets query` i wyłącz loopback Huba, aby potwierdzić zerowe rozchodzenie się Query poza stub.'
+        ]
+      }
+    },
+    'cisco-pbr-fhrp-nsf-sso': {
+      title: 'Policy-Based Routing (PBR), dostrajanie HSRPv1/v2 i GLBP oraz HA przełączników (RPR / SSO / NSF)',
+      overview: 'Tablice routingu oparte na adresie docelowym nie realizują kierowania ruchu do ISP według źródła, przekierowania do czyszczenia czy asymetrycznego wyjścia — tu wkracza Policy-Based Routing (PBR). W połączeniu z precyzyjnym strojeniem FHRP (HSRPv1/v2, VRRP, GLBP) oraz trybami sprzętowej nadmiarowości supervisorów (RPR, RPR+, SSO, NSF) inżynierowie Principal zapewniają deterministyczny ruch i przełączenie control plane <200 ms.',
+      keyConcepts: [
+        {
+          term: 'Policy-Based Routing (PBR)',
+          detail: 'Nadpisuje standardowe przeszukanie RIB według celu na wejściu (`ip policy route-map`) lub dla ruchu generowanego przez router (`ip local policy route-map`) za pomocą `route-map` (źródło/cel IP, porty L4, długość `length`, DSCP), wymuszając niestandardowe next-hopy.'
+        },
+        {
+          term: '`set ip next-hop` vs `set ip default next-hop`',
+          detail: 'Kluczowa różnica kolejności: `set ip next-hop` nadpisuje tablicę routingu JAKO PIERWSZE (wraca do RIB tylko gdy next-hop jest niedostępny). `set ip default next-hop` NAJPIERW sprawdza RIB pod kątem konkretnej trasy i uruchamia PBR wyłącznie wtedy, gdy brak konkretnego wpisu (lub istnieje tylko trasa domyślna).'
+        },
+        {
+          term: 'PBR + IP SLA Verify-Availability',
+          detail: 'Zwykłe `set ip next-hop` sprawdza jedynie lokalny ARP/interfejs — po cichu tworząc blackhole, gdy łącze padnie głębiej w sieci ISP! Połączenie `set ip next-hop verify-availability <ip> <seq> track <id>` z IP SLA + Object Tracking nadaje PBR świadomość kondycji ścieżki.'
+        },
+        {
+          term: 'HSRPv1 vs HSRPv2 vs VRRP vs GLBP',
+          detail: 'HSRPv1 (`224.0.0.2`, grupy 0–255, vMAC `0000.0c07.acXX`); HSRPv2 (`224.0.0.102`, grupy 0–4095 zgodne z VLAN ID, IPv6, vMAC `0000.0c9f.fXXX`); VRRP (RFC 5798, `224.0.0.18`, vMAC `0000.5e00.01XX`); GLBP (pojedynczy AVG przydziela do 4 vMAC AVF `0007.b400.XXYY` przez `round-robin`/`weighted`/`host-dependent` — tylko dla topologii bez pętli).'
+        },
+        {
+          term: 'HA supervisorów: RPR vs RPR+ vs SSO vs NSF',
+          detail: 'RPR (<2 min, restartuje wszystkie karty liniowe); RPR+ (<30 s, karty pozostają włączone, ale stany L2/L3 się resetują); SSO (<1 s sprzętowo, Standby SUP w pełni zainicjowany ze zsynchronizowaną konfiguracją i L2); NSF + SSO (<200 ms przerwy ruchu, CEF przekazuje pakiety podczas odbudowy RIB przez Graceful Restart).'
+        }
+      ],
+      architectureDetails: [
+        'Matematyka Preempt Delay w HSRP/VRRP: nigdy nie włączaj `standby <g> preempt` bez `delay minimum` (ok. 50% dłużej niż czas startu i zbieżności IGP, np. `preempt delay minimum 180`). Bez opóźnienia restartujący przełącznik dystrybucji natychmiast odbiera rolę HSRP Active zaraz po wstaniu SVI — zanim OSPF/BGP odbuduje trasy do rdzenia — wywołując 100% blackhole ruchu wyjściowego w VLAN-ie!',
+        'PBR przełączany w CEF vs Process-switched: na nowoczesnych IOS-XE Catalyst 9000/8000 standardowy PBR (`match ip address` + `set ip next-hop`) działa sprzętowo w CEF/QFP (`show ip policy`). Złożone `set ip next-hop recursive` lub `match length` mogą jednak trafiać do CPU zależnie od ASIC — zawsze sprawdzaj liczniki TCAM/QFP w laboratorium.',
+        'Automat stanowy HSRP i Gratuitous ARP: routery przechodzą `Initial -> Listen -> Speak -> Standby -> Active`. Po przełączeniu nowy Active rozsyła 3 ramki Gratuitous ARP (GARP) dla Virtual IP/MAC, aby dolne przełączniki L2 natychmiast zaktualizowały swoje tablice CAM.',
+        'Dlaczego GLBP nie może pracować w zapętlonych topologiach L2: GLBP opiera się na jednym AVG odpowiadającym na ARP klientów różnymi adresami MAC AVF. W topologiach z pętlami STP lub vPC/SVL asymetryczne ścieżki powrotne i zablokowane łącza STP psują GLBP; stosuj go tylko na bezpętlowych agregacjach.'
+      ],
+      cliTitles: [
+        'PBR z weryfikacją IP SLA (Verify-Availability), MHSRP i NSF/SSO'
+      ],
+      comparisonTable: {
+        title: 'Tryby nadmiarowości supervisorów przełączników Catalyst',
+        headers: ['Tryb nadmiarowości', 'Stan Standby Supervisor', 'Zachowanie kart liniowych', 'Przerwa przy przełączeniu'],
+        rows: [
+          ['RPR (Route Processor Redundancy)', 'Częściowo uruchomiony; konfiguracja niezsynchronizowana', 'Restartuje WSZYSTKIE karty liniowe przy przełączeniu', '< 2 minut'],
+          ['RPR+ (Enhanced RPR)', 'Uruchomiony route engine; puste tablice L2/L3', 'Karty liniowe zostają włączone, lecz porty/sesje się resetują', '< 30 sekund'],
+          ['SSO (Stateful Switchover)', 'W pełni uruchomiony; config + L2/MAC + stan portów zsynchronizowane', 'Brak restartu kart; porty pozostają up', '< 1 sekundy'],
+          ['NSF + SSO (Nonstop Forwarding)', 'SSO + zachowanie RIB/CEF przez Graceful Restart', 'ASIC/CEF przekazuje pakiety bez przerw w trakcie odbudowy RIB', '< 200 ms przerwy ruchu']
+        ]
+      },
+      troubleshooting: [
+        {
+          symptom: 'PBR nie przełącza ruchu po awarii łącza głębiej u ISP, wycinając `10.99.0.0/16` mimo obecności zapasowej trasy domyślnej BGP',
+          causes: [
+            'W `route-map` użyto `set ip next-hop <isp-gw>` bez `verify-availability ... track`; ponieważ lokalny port Ethernet do CPE operatora jest up/up i ARP jest ważny, PBR ciągle pcha ruch do martwego ISP.'
+          ],
+          resolution: [
+            'Skonfiguruj IP SLA + `track` monitorujące zdalny przeskok u ISP i zmień PBR na `set ip next-hop verify-availability <gw> 10 track 10`.'
+          ]
+        },
+        {
+          symptom: 'Budynek traci łączność zewnętrzną na 90 sekund za każdym razem, gdy Distribution-1 kończy restart',
+          causes: [
+            'W HSRP `standby preempt` brakuje `delay minimum` — Distribution-1 natychmiast przejmuje rolę HSRP Active zanim OSPF/BGP zbiegnie trasy na uplinkach.'
+          ],
+          resolution: [
+            'Dodaj `standby <group> preempt delay minimum 180` (oraz `nsf`), aby Distribution-1 zaczekał na pełne sąsiedztwa IGP/BGP i wypełnienie RIB przed odzyskaniem roli Active.'
+          ]
+        }
+      ],
+      interviewQA: [
+        {
+          q: 'Jaka jest dokładna różnica w działaniu między `set ip next-hop` a `set ip default next-hop` w route-map PBR?',
+          a: '`set ip next-hop` ewaluuje PBR PRZED tablicą routingu — wymuszając wysłanie dopasowanych pakietów na ten next-hop nawet jeśli w RIB istnieje bardziej szczegółowa trasa (wraca do RIB tylko przy nieosiągalności next-hopu). `set ip default next-hop` NAJPIERW sprawdza RIB; jeśli istnieje konkretna trasa niedomyślna do celu, wygrywa normalny routing, a PBR uruchamia się tylko przy braku konkretnej trasy.',
+          difficulty: 'Principal'
+        },
+        {
+          q: 'Dlaczego NSF wymaga SSO i dlaczego należy łączyć HSRP `preempt` z `delay minimum`?',
+          a: 'SSO utrzymuje karty liniowe i interfejsy L2 przy życiu podczas przełączenia supervisora (<1 s), podczas gdy NSF zachowuje sprzętowe tablice CEF i korzysta z BGP/OSPF Graceful Restart u sąsiadów, aby pakiety płynęły (<200 ms przerwy), gdy nowy Active SUP odbudowuje RIB. Podobnie `preempt delay minimum` powstrzymuje świeżo uruchomiony przełącznik przed przejęciem bramy domyślnej przed zbieżnością tablicy routingu.',
+          difficulty: 'Senior'
+        }
+      ],
+      labExercise: {
+        title: 'Laboratorium: Test `set ip next-hop` vs `set ip default next-hop` i przełączenie PBR przez IP SLA',
+        objectives: [
+          'Zweryfikować liczniki trafień PBR, porównać kolejność `next-hop` i `default next-hop` oraz wywołać automatyczny powrót przez IP SLA.'
+        ],
+        steps: [
+          'Zastosuj `RM_PBR_GUEST` na `Vlan99` z `set ip next-hop verify-availability ... track 10` i potwierdź przyrost liczników w `show route-map`.',
+          'Spinguj trasę wewnętrzną obecną w RIB używając `set ip next-hop` (nadpisuje RIB) vs `set ip default next-hop` (wygrywa RIB).',
+          'Zablokuj ICMP do monitorowanego celu IP SLA; zweryfikuj przejście `show track 10` w `Down` i płynny powrót ruchu do standardowego RIB.'
         ]
       }
     }

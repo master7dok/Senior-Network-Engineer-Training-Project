@@ -10,7 +10,7 @@ window.LEARNING_I18N.pl.roadmap = {
     },
     'phase-2-fabrics-campus': {
       name: 'Etap 2: Fabryki centrów danych i nowoczesne sieci Wi-Fi 7/8',
-      goal: 'Projektować wielowendorowe fabryki EVPN-VXLAN (Cisco NX-OS, Arista EOS, Juniper QFX), Extreme SPB, Cisco SD-Access oraz korporacyjne sieci bezprzewodowe Wi-Fi 6E/7/8.'
+      goal: 'Projektować wielowendorowe fabryki EVPN-VXLAN (Cisco NX-OS, Arista EOS, Juniper QFX), IOS-XE QoS/MQC, Extreme SPB, Cisco SD-Access oraz korporacyjne sieci bezprzewodowe Wi-Fi 6E/7/8.'
     },
     'phase-3-security-sdwan-nac': {
       name: 'Etap 3: Zero Trust, bezpieczeństwo NGFW, SD-WAN i NAC',
@@ -41,12 +41,12 @@ window.LEARNING_I18N.pl.roadmap = {
       ]
     },
     2: {
-      title: 'Dogłębny OSPF, diagnostyka sąsiedztwa i produkcyjne bezpieczeństwo BGP',
-      focus: 'Przećwicz typy LSA/obszarów OSPF i dokładne przyczyny błędów sąsiedztwa oraz 13-krokowy wybór ścieżki BGP, społeczności, RPKI ROV i Graceful Restart.',
+      title: 'OSPF, EIGRP DUAL, PBR/FHRP/HA i produkcyjne bezpieczeństwo BGP',
+      focus: 'Przećwicz LSA/obszary OSPF i awarie sąsiedztwa, EIGRP DUAL i 64-bitowe Wide Metrics, PBR/HSRP/GLBP/SSO/NSF oraz 13-krokowy Best-Path BGP, społeczności, RPKI ROV i Graceful Restart.',
       outcomes: [
         'Diagnozować każdy stan zawieszenia OSPF (EXSTART, INIT, FULL-bez-tras)',
-        'Deterministycznie sterować ruchem wychodzącym i przychodzącym w BGP',
-        'Wdrażać RPKI ROV i ochronę BFD na IOS-XE oraz Junos'
+        'Obliczać EIGRP DUAL FD/RD/variance i projektować PBR/SSO/NSF',
+        'Deterministycznie sterować BGP oraz wdrażać RPKI ROV i BFD'
       ],
       itemLabels: [
         'CORE: Stany OSPF, DR/BDR, typy obszarów i typy LSA (1–5, 7)',
@@ -54,16 +54,18 @@ window.LEARNING_I18N.pl.roadmap = {
         'CORE: iBGP vs eBGP, 4-bajtowe ASN i 13-krokowy Best-Path BGP',
         'CORE: Społeczności BGP, filtrowanie, RPKI (ROA/ROV) i Graceful Restart',
         'CISCO: Produkcyjne utwardzanie BGP i OSPF w IOS-XE (BFD, NSF, VRF-Lite)',
+        'CISCO: EIGRP DUAL, Classic vs Wide Metrics, Named Mode i RTP',
+        'CISCO: Policy-Based Routing (PBR), strojenie HSRP/GLBP i RPR/SSO/NSF',
         'JUNOS: BGP policy-options, społeczności, wieloobszarowy OSPF i BFD'
       ]
     },
     3: {
-      title: 'Ciemne włókna, optyka 10G–400G/800G, DWDM i diagnostyka optyczna',
-      focus: 'Zbuduj pełne zrozumienie warstwy fizycznej: od fizyki SMF/MMF i modułów 400ZR po CWDM/DWDM/EDFA, analizę niskiej mocy RX przez OTDR oraz ochronę <50 ms.',
+      title: 'Ciemne włókna, optyka 10G–800G, Cisco Switching Paths i kampus',
+      focus: 'Opanuj fizykę SMF/MMF, 400ZR/DWDM/EDFA i diagnostykę OTDR wraz z Control/Data plane Cisco, CAM/TCAM/CEF, architekturą 3-Tier/Collapsed Core oraz Inter-VLAN/VTP/DTP.',
       outcomes: [
-        'Obliczać budżet strat łącza i dobierać optykę SR/LR/ER/ZR+',
-        'Diagnozować niski RX przez DOM, mikroskop, zgięcia i ślady OTDR',
-        'Projektować trasy ciemnych włókien o dywersyfikacji SRLG z BFD i OLP'
+        'Obliczać budżet strat łącza i diagnozować niski RX przez DOM/OTDR',
+        'Projektować trasy ciemnych włókien o dywersyfikacji SRLG z BFD i OLP',
+        'Diagnozować Cisco CEF FIB/Adjacency, wyczerpanie CAM/TCAM i 3-Tier Campus'
       ],
       itemLabels: [
         'CORE: Jednomodowe (OS2) vs wielomodowe (OM3/OM4/OM5) i dyspersja',
@@ -71,22 +73,25 @@ window.LEARNING_I18N.pl.roadmap = {
         'CORE: Ciemne włókna, CWDM i DWDM (siatka ITU, ROADM, EDFA i DCM)',
         'CORE: Diagnostyka niskiej mocy RX (DOM/DDM, zgięcia i wykresy OTDR)',
         'CORE: Dywersyfikacja kabli, Optical Line Protection (OLP) i BFD <50 ms',
+        'CISCO: Switching Paths — Control vs Data Plane, CAM/TCAM i CEF',
+        'CISCO: Architektura Enterprise, 3-Tier/Collapsed Core i Inter-VLAN/VTP/DTP',
         'CISCO: Routed Access (L3 do dostępu) vs klasyczny L2 Access',
         'JUNOS: Control vs Forwarding Plane, Candidate Config i Commit Confirmed'
       ]
     },
     4: {
-      title: 'Fabryki EVPN-VXLAN, Nexus vPC i underlaye eBGP Arista',
-      focus: 'Poznaj typy tras MP-BGP EVPN 1–5, Symmetric IRB, Cisco NX-OS vPC/Anycast VTEP oraz nienumerowane fabryki eBGP Arista wg RFC 7938/5549.',
+      title: 'Fabryki EVPN-VXLAN, Nexus vPC, underlaye eBGP Arista i IOS-XE QoS',
+      focus: 'Poznaj trasy MP-BGP EVPN 1–5, Symmetric IRB, Cisco NX-OS vPC/Anycast VTEP, nienumerowane fabryki eBGP Arista wg RFC 7938/5549 oraz architekturę QoS MQC/LLQ/WRED w IOS-XE.',
       outcomes: [
         'Śledzić trasy EVPN Type 2/3/5 i przepływ pakietów w Symmetric IRB',
         'Rozwiązywać błędy spójności Type-1/Type-2 w Nexus vPC i Anycast VTEP',
-        'Budować fabryki Arista RFC 7938 + RFC 5549 BGP Unnumbered'
+        'Budować fabryki Arista eBGP oraz projektować IOS-XE DSCP/MQC/LLQ/WRED QoS'
       ],
       itemLabels: [
         'CORE: Typy tras MP-BGP EVPN 1–5, L2/L3VNI i Anycast Gateway',
         'CISCO: Architektura Nexus 9000 vPC, porty Orphan i Auto-Recovery',
         'CISCO: Underlay NX-OS VXLAN EVPN, Anycast GW i Symmetric IRB',
+        'CISCO: Architektura IOS-XE QoS — DSCP/CoS, Trust, MQC, LLQ i WRED',
         'ARISTA: Dogłębny MLAG — Peer-Link, Keepalive i Reload-Delay',
         'ARISTA: Underlay RFC 7938 eBGP Leaf-Spine i BGP Unnumbered (RFC 5549)',
         'ARISTA: Typy tras EOS EVPN-VXLAN 2/3/5 i Symmetric IRB'

@@ -5,7 +5,7 @@ Before and after counts use the 17469d4 checkout and the additive curriculum mod
 |Domain|Topics|Interview Q&A|Blocks|Troubleshooting|Labs|Design|PL / UK topic overlays|Remaining topics|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 |Core & Cross-Vendor Engineering|27 → 60|36 → 103|43 → 109|28 → 61|27 → 60|0 → 1|27 / 27|0|
-|Cisco Systems|17 → 60|24 → 112|21 → 108|28 → 71|17 → 60|0 → 12|20 / 20|0|
+|Cisco Systems|22 → 65|33 → 121|26 → 113|38 → 81|22 → 65|0 → 12|25 / 25|0|
 |HPE Aruba Networking|14 → 40|28 → 83|21 → 73|23 → 49|14 → 40|0 → 3|14 / 14|0|
 |Palo Alto Networks|15 → 60|27 → 117|16 → 106|16 → 61|15 → 60|0 → 5|15 / 15|0|
 |Fortinet|7 → 96|9 → 315|7 → 304|7 → 112|7 → 96|0 → 25|9 / 9|0|
@@ -15,11 +15,11 @@ Before and after counts use the 17469d4 checkout and the additive curriculum mod
 |Cloud Networking|0 → 30|0 → 63|0 → 64|0 → 30|0 → 30|0 → 6|0 / 0|0|
 |Application and Security Services|0 → 40|0 → 82|0 → 82|0 → 40|0 → 40|0 → 7|3 / 3|0|
 |Network Automation|0 → 30|0 → 62|0 → 60|0 → 30|0 → 30|0 → 2|0 / 0|0|
-|Total|106 → 506|166 → 1113|138 → 1064|134 → 550|106 → 506|0 → 71|114 / 114|0|
+|Total|111 → 511|175 → 1122|143 → 1069|144 → 560|111 → 511|0 → 71|119 / 119|0|
 
 The diagnostic quiz contributes 40 additional multiple-choice questions with explanations.
 
-The Academy role deck adds 100 predicted prompts and the timed interviews add 25 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 1278 of 1278 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
+The Academy role deck adds 100 predicted prompts and the timed interviews add 25 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 1287 of 1287 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
 
 A conservative command-pattern check finds 67 new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. Every new case also has a verification block. A like-for-like executable CLI count is unavailable for legacy mixed blocks.
 

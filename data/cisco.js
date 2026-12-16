@@ -11,7 +11,7 @@ window.LEARNING_HUB.vendors.push({
   accentColor: '#049fd9',
   tagline: 'IOS-XE Catalyst 9000, NX-OS Nexus 9000 vPC/EVPN, ISE 3.4, Catalyst SD-WAN & Telemetry',
   versionFocus: 'IOS-XE 17.15 · NX-OS 10.4 · ISE 3.4 · Catalyst Center (2026–2027)',
-  estimatedHours: 48,
+  estimatedHours: 58,
   officialDocs: [
     {
       label: 'Cisco Catalyst 9000 IOS XE 17.15.x Release Notes',
@@ -700,6 +700,413 @@ show access-session interface GigabitEthernet1/0/5 details`
                 {
                   label: 'Cisco Catalyst Center 2.3.7.x: Provision SD-Access LISP Fabric Network',
                   url: 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-management/catalyst-center/user-guide/release-2-3-7/b_cisco_catalyst_center_user_guide_2_3_7_x/b_cisco_catalyst_center_user_guide_2_3_7_x_chapter_01100.html'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cisco-switching-paths',
+          name: 'Cisco Switching Paths, CAM/TCAM & CEF Architecture',
+          summary: 'Hardware vs software forwarding internals on IOS-XE: Control/Data/Management planes, Process/Fast/CEF switching, CAM vs TCAM VMR/SDM exhaustion, and FIB/Adjacency rewrite mechanics.',
+          topics: [
+            {
+              id: 'cisco-cef-cam-tcam-paths',
+              title: 'Cisco Switching Paths: Control vs Data Plane, CAM/TCAM & CEF (FIB & Adjacency)',
+              level: 'Principal',
+              studyTime: '3 hrs',
+              tags: ['IOS-XE 17.15', 'CEF', 'FIB', 'Adjacency Table', 'CAM', 'TCAM', 'SDM', 'Polarization'],
+              overview: 'When hardware forwarding breaks or a switch hits TCAM exhaustion, CLI config checks alone will never reveal the root cause. Principal engineers trace packets across Control, Data, and Management planes, understand Process vs Fast vs CEF topology-based switching, decode CAM/TCAM Value-Mask-Result (VMR) lookups, and diagnose CEF FIB/Adjacency states and load-sharing polarization.',
+              keyConcepts: [
+                {
+                  term: 'Control vs Data vs Management Plane',
+                  detail: 'Control Plane (CPU/Route Processor: OSPF, BGP, EIGRP, STP, ARP) builds RIB/ARP and programs hardware tables. Data Plane (ASIC/QFP/UADP) forwards transit packets at line rate. Management Plane (SSH, NETCONF, gNMI, SNMP) handles admin telemetry and punted control traffic.'
+                },
+                {
+                  term: 'Process vs Fast vs CEF Switching',
+                  detail: 'Process switching examines every packet on CPU (slowest, full RIB lookup). Fast switching caches the first flow packet in a route cache (`ip route-cache`). CEF (Cisco Express Forwarding) pre-builds hardware FIB + Adjacency tables from RIB/ARP so even the very first packet is hardware-switched.'
+                },
+                {
+                  term: 'CAM vs TCAM (VMR: Value, Mask, Result)',
+                  detail: 'CAM (Content Addressable Memory) performs exact binary `0/1` lookups for L2 MAC->port->VLAN mappings (`show mac address-table`). TCAM (Ternary CAM) adds a third `X` (don\'t-care) state to match wildcards in a single clock cycle for ACLs, QoS classification, PBR, and L3 longest-prefix match.'
+                },
+                {
+                  term: 'CEF FIB & Adjacency Table States',
+                  detail: 'FIB mirrors the RIB for L3 prefix next-hops; Adjacency Table stores pre-built L2 rewrite headers from ARP/ND. Special adjacencies: `Glean` (connected subnet without ARP yet—punts to CPU to trigger ARP), `Punt` (requires CPU handling), `Drop`/`Discard`/`Null` (blackhole/ACL/Null0).'
+                },
+                {
+                  term: 'CEF Polarization',
+                  detail: 'When multiple equal-cost L3 ECMP hops hash using identical 5-tuple inputs and seeds across two tiers of switches, every downstream hop selects the same deterministic link index—leaving parallel ECMP paths completely idle.'
+                }
+              ],
+              architectureDetails: [
+                'CAM vs ARP Aging Mismatch Trap: Default CAM aging time is `300` seconds (5 min), while default Cisco ARP timeout is `14,400` seconds (4 hours). Unidirectional flows (e.g., UDP Syslog or NetFlow) without return frames age out of the switch CAM table after 5 minutes while ARP remains valid for 4 hours—turning unicast streams into continuous Unknown Unicast Flooding across the VLAN until `mac address-table aging-time` is tuned or return traffic occurs.',
+                'CAM Exhaustion Failure Mode: Unlike IP routing, Layer 2 MAC addresses cannot be summarized. When a CAM table overflows (e.g., MAC flooding attack or flat L2 sprawl), the switch fails open and floods all unknown unicasts like a hub across the broadcast domain.',
+                'TCAM Exhaustion & SDM Templates: Each Catalyst 9000 switch partitions finite on-chip TCAM between Security ACLs, QoS, Routing (FIB), and SGT/EVPN via `sdm prefer` templates (reload required). Expanding an ACL with many TCP port ranges (`gt`/`lt`/`range`) consumes multiple LOU (Logical Operation Unit) registers and TCAM entries; if TCAM fills up, IOS-XE punts traffic to CPU (`FED punt`) or falls back to software switching.',
+                'Modern IOS-XE Catalyst 9000 enforces CEF permanently in UADP ASICs (`ip cef` cannot be disabled in hardware forwarding paths on C9K, unlike software routers/IOL where `no ip route-cache cef` forces Process/Fast switching for debugging).',
+                'Fixing CEF Polarization: IOS-XE uses `ip cef load-sharing algorithm universal` (auto-generates a unique per-router hash seed) or `include-ports source destination` so Tier-1 and Tier-2 ECMP switches compute different bucket hashes.'
+              ],
+              cliConfigs: [
+                {
+                  title: 'IOS-XE CEF, Adjacency, CAM/TCAM & UADP Hardware Verification',
+                  platform: 'Cisco IOS-XE 17.15 (Catalyst 9300/9500 & Catalyst 8000)',
+                  code: `! === 1. Inspect CEF FIB, Adjacency Rewrites & Special Entries ===
+show ip cef 10.10.20.0 255.255.255.0 detail
+show ip cef exact-route 10.10.10.5 10.20.30.15
+show adjacency detail
+show adjacency summary
+
+! === 2. Prevent CEF Polarization Across ECMP Tiers ===
+ip cef load-sharing algorithm include-ports source destination
+! (Verify unique per-box seed & active ECMP hash)
+show ip cef platform
+
+! === 3. Inspect CAM Capacity & Tune Aging Time ===
+show mac address-table count
+show mac address-table aging-time
+mac address-table aging-time 900 vlan 110
+
+! === 4. Inspect TCAM Utilization & SDM Partitioning (Catalyst 9000) ===
+show sdm prefer
+show platform hardware fed switch active fwd-asic resource tcam utilization
+show platform software fed switch active acl info summary
+show platform software fed switch active punt cause summary`
+                }
+              ],
+              comparisonTable: {
+                title: 'Cisco Switching Mechanisms & Memory Lookups Compared',
+                headers: ['Mechanism / Memory', 'Lookup Key & Hardware', 'CPU Impact', 'Operational Behavior & Failure Mode'],
+                rows: [
+                  ['Process Switching', 'Full RIB + ARP lookup per packet on CPU', 'Critical (saturates CPU)', 'Last resort for un-CEFable options; causes extreme jitter/drops'],
+                  ['Fast Switching', 'First packet punted; flow cached in software', 'Moderate (first packet)', 'Legacy cache invalidation on topology changes'],
+                  ['CEF (FIB + Adjacency)', 'Pre-built hardware FIB + L2 rewrite header', 'Near Zero (line rate)', 'Default hardware path; `Glean` punts unresolved ARPs to CPU'],
+                  ['CAM Table', 'Exact `0/1` MAC + VLAN -> Egress Port', 'Zero (ASIC)', '300s default aging vs 4h ARP; floods VLAN if exhausted'],
+                  ['TCAM Table', 'Ternary `0/1/X` VMR (ACLs, QoS, PBR, LPM)', 'Zero until full', 'Parallel single-cycle match; overflow punts to CPU (`FED`)']
+                ]
+              },
+              troubleshooting: [
+                {
+                  symptom: 'Switch CPU hits 90%+ and `show platform software fed switch active punt cause summary` shows massive `Glean` or `ACL` punts',
+                  causes: [
+                    'Scanning/worm traffic hitting unallocated IPs in a large `/16` connected SVI triggers thousands of `Glean` adjacencies to CPU for ARP resolution.',
+                    'TCAM ACL or Routing region exhausted (`100%` in `tcam utilization`), forcing unmatched flows to punt to software.'
+                  ],
+                  resolution: [
+                    'Verify TCAM capacity with `show platform hardware fed switch active fwd-asic resource tcam utilization`; consolidate ACLs with `object-group` or switch `sdm prefer` profile.',
+                    'Rate-limit `Glean` ARP punts via CoPP (`system cpp`) and avoid oversized connected `/16` SVIs on core routers.'
+                  ]
+                },
+                {
+                  symptom: 'Half of a 4-link L3 ECMP spine-leaf bundle carries 0% traffic while two links saturate',
+                  causes: [
+                    'CEF polarization: upstream and downstream routers share the same default hash algorithm and seed, mapping traffic to identical link buckets.'
+                  ],
+                  resolution: [
+                    'Configure `ip cef load-sharing algorithm include-ports source destination` (or `universal`) and verify path selection via `show ip cef exact-route <src> <dst>`.'
+                  ]
+                }
+              ],
+              interviewQA: [
+                {
+                  q: 'Trace what happens inside CEF when a Catalyst 9500 receives the very first packet for a connected host whose ARP is not yet resolved.',
+                  a: 'The FIB entry for the connected `/24` subnet points to a `Glean` adjacency rather than a complete L2 rewrite header. Because no MAC rewrite exists yet, the hardware punts the packet to the CPU (`Glean` punt), which triggers an ARP Request on that SVI (subject to CoPP rate limits). Once the host replies with ARP, the CPU populates the ARP cache and programs a valid Adjacency rewrite entry into the hardware ASIC so all subsequent packets forward at line rate.',
+                  difficulty: 'Principal'
+                },
+                {
+                  q: 'Why does a 300-second CAM aging timer paired with a 4-hour ARP timeout cause silent broadcast-like flooding in data centers?',
+                  a: 'For unidirectional traffic (such as UDP Syslog, NetFlow exports, or asymmetric firewall paths), the switch learns the server\'s MAC only when it sends a packet or ARP reply. After 300 seconds of silence from that server, the switch purges its MAC from the CAM table, while clients still keep its ARP mapping for 4 hours and continue sending unicast frames—forcing the switch to flood those frames out every port in the VLAN.',
+                  difficulty: 'Senior'
+                }
+              ],
+              labExercise: {
+                title: 'Lab: Inspect CEF Glean->Adjacency Transition, TCAM Utilization & Exact-Route Hashing',
+                objectives: [
+                  'Observe FIB/Adjacency population from ARP and routing updates, and verify ECMP hash diversification.'
+                ],
+                steps: [
+                  'Clear ARP on a test SVI (`clear ip arp <ip>`), run `show ip cef <subnet> detail` to observe `Glean` adjacency, then ping the host and confirm `show adjacency detail` populates the L2 MAC rewrite.',
+                  'Run `show platform hardware fed switch active fwd-asic resource tcam utilization` to audit Security ACL, QoS, and FIB TCAM percentages.',
+                  'Test 4 different source/dest TCP flows with `show ip cef exact-route <src> <dst> <src-port> <dst-port>` to confirm ECMP distribution.'
+                ]
+              },
+              references: [
+                {
+                  label: 'Cisco IOS XE 17 IP Switching: Cisco Express Forwarding Configuration Guide',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipswitch_cef/configuration/xe-17/isw-cef-xe-17-book.html'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cisco-enterprise-campus-qos',
+          name: 'Enterprise Architecture, Inter-VLAN Routing & IOS-XE QoS',
+          summary: 'Cisco Enterprise modular design (3-tier vs Collapsed Core), Inter-VLAN routing options, VTP/DTP/PAgP pitfalls, and end-to-end IOS-XE MQC QoS (DSCP/CoS, Trust Boundaries, LLQ/CBWFQ, WRED, Policing vs Shaping).',
+          topics: [
+            {
+              id: 'cisco-enterprise-arch-intervlan',
+              title: 'Cisco Enterprise Architecture, 3-Tier/Collapsed Core, Inter-VLAN Routing & VTP/DTP/PAgP',
+              level: 'Senior',
+              studyTime: '2.5 hrs',
+              tags: ['Enterprise Architecture', 'Collapsed Core', 'Inter-VLAN', 'SVI', 'VTPv3', 'DTP', 'PAgP', 'LACP'],
+              overview: 'Senior network architects must justify physical vs logical modularity—knowing exactly when a 2-tier Collapsed Core hits full-mesh scaling limits (`B x (N - 2)`) and requires a dedicated Core tier, choosing the optimal Inter-VLAN routing model, and eliminating legacy Layer 2 protocol traps like DTP, VTPv1/v2 revision overwrites, and mismatched EtherChannel negotiation.',
+              keyConcepts: [
+                {
+                  term: 'Cisco Enterprise Modular Architecture',
+                  detail: 'Divides the network into fault-isolated functional blocks: Enterprise Campus (Access/Distribution/Core + Data Center Spine-Leaf), Enterprise Edge (ISP/VPN/WAN), Service Provider Edge, and Remote Locations (Branches/Cloud OnRamp).'
+                },
+                {
+                  term: '3-Tier Campus vs 2-Tier Collapsed Core',
+                  detail: 'Collapsed Core combines Distribution and Core into one chassis pair (ideal for 1–2 buildings). Beyond 2–3 distribution blocks, interconnecting blocks without a Core requires a full mesh (`B x (N - 2)` links across blocks—e.g., 4 blocks x 2 switches = 24 links!), making a dedicated L3 Core mandatory.'
+                },
+                {
+                  term: 'Inter-VLAN Routing Models',
+                  detail: 'Router-on-a-Stick (802.1Q subinterfaces on a single WAN/firewall link—hairpin bottleneck), Multilayer Switch SVIs (`interface VlanX`—wire-speed ASIC routing), and Routed Switch Ports (`no switchport`—dedicated L3 P2P uplinks).'
+                },
+                {
+                  term: 'VTPv1/v2 Threat vs VTPv3 / VTP Off',
+                  detail: 'VTPv1/v2 blindly overwrites the entire campus `vlan.dat` if a lab switch is plugged in with a higher configuration revision number! Production best practice is `vtp mode off` (or `vtp mode transparent`) or VTPv3 (primary server election + hidden passwords + extended VLAN support).'
+                },
+                {
+                  term: 'DTP & Native VLAN Hardening',
+                  detail: 'Dynamic Trunking Protocol (`dynamic auto`/`desirable`) risks unauthorized trunk formation (VLAN hopping). Always set `switchport mode access` or `switchport mode trunk` PLUS `switchport nonegotiate`, and move Native VLAN away from VLAN 1 to an unused parked VLAN.'
+                }
+              ],
+              architectureDetails: [
+                'Collapsed Core vs Dedicated Core Math: With 2 distribution switches per building block (`N = 2B`), a full mesh between distribution blocks requires `B * (N - 2)` inter-block links (2 blocks = 4 links, 3 blocks = 12 links, 4 blocks = 24 links), plus exponentially more routing adjacencies. Inserting a dedicated Core pair reduces inter-block cabling to `2 * B` uplinks (`O(N)` scaling) and isolates configuration changes from the backbone.',
+                'EtherChannel Negotiation Matrix: LACP (`active`/`active` or `active`/`passive`) is the open IEEE 802.3ad/802.1AX standard; PAgP (`desirable`/`desirable` or `desirable`/`auto`) is Cisco-proprietary (default `non-silent` on `desirable`, `silent` on `auto`); Static `on` (`on`/`on`) sends NO PDUs and risks loops if the peer is misconfigured. Note: `passive`+`passive` and `auto`+`auto` NEVER form a bundle!',
+                'Always choose powers of 2 (2, 4, or 8 active links) in an EtherChannel bundle. Because the XOR hash uses the low-order 1, 2, or 3 bits (`00, 01, 10, 11`), a 3-link bundle unevenly distributes flows in a `2:1:1` ratio!',
+                'Verify EtherChannel hashing before blaming fiber: use `test etherchannel load-balance interface port-channel <id> ip <src> <dst>` on IOS-XE to confirm which exact physical member port a flow selects.'
+              ],
+              cliConfigs: [
+                {
+                  title: 'Campus VLAN/Trunk Hardening, SVI Routing & EtherChannel Verification',
+                  platform: 'Cisco IOS-XE 17.15 (Catalyst 9300/9500)',
+                  code: `! === 1. Eliminate VTPv1/v2 Overwrite Risk ===
+vtp mode off
+! (Or if centralized VLAN DB required: vtp version 3 / vtp mode primary)
+
+! === 2. Hardened 802.1Q Trunk (No DTP, Dedicated Unused Native VLAN) ===
+vlan 999
+ name NATIVE_UNUSED_BLACKHOLE
+!
+interface Port-channel10
+ description TRUNK-TO-ACCESS-IDF2
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,110,120
+
+! === 3. Wire-Speed SVI Inter-VLAN Routing ===
+ip routing
+interface Vlan110
+ description CORP_DATA
+ ip address 10.10.110.1 255.255.255.0
+ no ip redirects
+!
+! === 4. EtherChannel Hashing & Diagnostics ===
+port-channel load-balance src-dst-mixed-ip-port
+show etherchannel summary
+show interfaces trunk
+test etherchannel load-balance interface port-channel 10 ip 10.10.110.50 10.20.30.40`
+                }
+              ],
+              comparisonTable: {
+                title: 'Inter-VLAN Routing & EtherChannel Negotiation Reference',
+                headers: ['Option / Mode', 'Control Plane / Protocol', 'Throughput & Hardware', 'Production Verdict'],
+                rows: [
+                  ['Router-on-a-Stick (ROAS)', '802.1Q subinterfaces (`encapsulation dot1Q`)', 'Single physical link; hairpin bandwidth cut by 50%', 'Branch / Firewall DMZ edge only; never campus core'],
+                  ['Multilayer SVI (`interface Vlan`)', 'Local L3 interface on switch ASIC', 'Wire-speed hardware CEF switching', 'Standard campus/DC gateway when VLANs exist locally'],
+                  ['Routed Switch Port (`no switchport`)', 'Dedicated P2P L3 interface (`/31`)', 'Wire-speed CEF; zero STP overhead', 'Standard for Core/Distribution uplinks & Routed Access'],
+                  ['LACP (`active`/`active` or `passive`)', 'IEEE 802.3ad / 802.1AX PDUs', 'Up to 8 active + 8 standby links', 'Mandatory enterprise standard across all vendors'],
+                  ['PAgP (`desirable`/`auto`)', 'Cisco proprietary PDUs', 'Up to 8 active links', 'Legacy Cisco-only; avoid in new greenfield designs'],
+                  ['Static (`on`/`on`)', 'None (no peer validation)', 'Unconditional bundling', 'Dangerous (silent loops); use only if peer lacks LACP']
+                ]
+              },
+              troubleshooting: [
+                {
+                  symptom: 'EtherChannel Guard puts ports into `err-disabled` (`%PM-SP-4-ERR_DISABLE: channel-misconfig`)',
+                  causes: [
+                    'One side of the trunk is configured as `mode on` while the other side is unbundled or mismatched, causing identical BPDUs with different source port IDs to arrive on bundled members.'
+                  ],
+                  resolution: [
+                    'Run `show etherchannel summary` and `show lacp neighbor` on BOTH switches.',
+                    'Switch both ends to `channel-group <id> mode active`, verify matching `allowed vlan` and `native vlan`, then `shut` / `no shut` the err-disabled interfaces.'
+                  ]
+                },
+                {
+                  symptom: 'SVI `Vlan110` remains `up/down` (`line protocol is down`) after creation',
+                  causes: [
+                    'VLAN 110 is missing from the local VLAN database (`vlan 110` not created), or zero active access/trunk ports carry VLAN 110 in STP Forwarding state (`autostate` rule).'
+                  ],
+                  resolution: [
+                    'Verify `show vlan id 110` exists and `show interfaces trunk` shows VLAN 110 active/forwarding, or add `no autostate` under `interface Vlan110` if intended as a persistent loopback-like SVI.'
+                  ]
+                }
+              ],
+              interviewQA: [
+                {
+                  q: 'Why should you always configure an even power-of-2 number of links (2, 4, 8) in an EtherChannel rather than 3 or 5 links?',
+                  a: 'Switch ASICs take the XOR hash of the configured fields and read the lowest N bits (1 bit for 2 links, 2 bits for 4 links, 3 bits for 8 links) to index the port-channel table. For 3 links, the ASIC must still evaluate 2 bits (4 buckets: 00, 01, 10, 11) and map two buckets to one link—creating an asymmetric 2:1:1 load imbalance.',
+                  difficulty: 'Senior'
+                },
+                {
+                  q: 'How can a junior engineer accidentally wipe out every VLAN in a campus using VTPv2, and how do you permanently prevent it?',
+                  a: 'In VTPv1/v2 Server or Client mode, any switch joining the same VTP domain with a higher Configuration Revision Number overwrites the VLAN database of every switch in the domain—even deleting all production VLANs if its database only holds VLAN 1. Prevent it permanently by running `vtp mode off` (or `transparent`) on all Catalyst switches, or using VTPv3 with a single designated Primary Server.',
+                  difficulty: 'Senior'
+                }
+              ],
+              labExercise: {
+                title: 'Lab: Hardened Trunking, SVI Autostate & EtherChannel Hash Verification',
+                objectives: [
+                  'Eliminate DTP/VTP exposure, configure SVI routing, and test LACP 2-link XOR hash distribution.'
+                ],
+                steps: [
+                  'Set `vtp mode off` and configure an 802.1Q trunk with `switchport nonegotiate` and `switchport trunk native vlan 999`.',
+                  'Create `interface Vlan110` before any port uses VLAN 110 to observe `up/down` autostate, then assign an active port and confirm `up/up`.',
+                  'Run `test etherchannel load-balance interface port-channel 10 ip ...` with sequential vs mixed IPs to observe bucket selection.'
+                ]
+              },
+              references: [
+                {
+                  label: 'Cisco Campus LAN Design & Layer 2 Configuration Guide (IOS-XE 17.15)',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg.html'
+                }
+              ]
+            },
+            {
+              id: 'cisco-iosxe-qos-mqc',
+              title: 'Cisco IOS-XE QoS Architecture: DSCP/CoS, Trust Boundaries, MQC, LLQ/CBWFQ & WRED',
+              level: 'Principal',
+              studyTime: '3 hrs',
+              tags: ['IOS-XE 17.15', 'QoS', 'MQC', 'DSCP', 'CoS', 'Trust Boundary', 'LLQ', 'CBWFQ', 'WRED', 'Policing', 'Shaping'],
+              overview: 'Throwing raw bandwidth at a link never prevents VoIP/video jitter during micro-bursts or WAN speed mismatches (e.g., 10G LAN feeding a 500M DIA circuit). Principal engineers design end-to-end QoS using strict Ingress Trust Boundaries, RFC 4594 DSCP/CoS markings, Modular QoS CLI (MQC), Low Latency Queuing (LLQ) + CBWFQ, WRED congestion avoidance, and egress Shaping vs ingress Policing.',
+              keyConcepts: [
+                {
+                  term: 'Application SLA Budgets (Voice / Video / Data)',
+                  detail: 'Interactive Voice tolerates <= 150ms one-way latency, <= 30ms jitter, and <= 1% packet loss (predictable ~24–100 kbps/call). Interactive Video tolerates <= 150ms latency, <= 30ms jitter, <= 0.1–1% loss with bursty keyframes.'
+                },
+                {
+                  term: 'CoS (802.1p 3-bit) vs DSCP (6-bit PHB)',
+                  detail: 'CoS (0–7) lives only in 802.1Q L2 tags and is stripped on L3 hops. DSCP (0–63) persists end-to-end in the IP header: `EF (46)` for Voice, `AF41 (34)` for Interactive Video, `CS3 (24)`/`AF31` for Call Signaling, `AF21 (18)` for Transactional Data, and `CS1 (8)` for Scavenger.'
+                },
+                {
+                  term: 'Trust Boundary',
+                  detail: 'The exact ingress edge where untrusted endpoints (PCs/printers) are stripped/re-marked to `DSCP 0` so users cannot spoof `EF 46`, while trusted devices (Cisco IP Phones via CDP/LLDP, APs, or trusted trunks) keep their markings.'
+                },
+                {
+                  term: 'MQC (Modular QoS CLI)',
+                  detail: 'Three-stage IOS-XE framework: `class-map` (WHAT traffic to match via DSCP/ACL/NBAR2), `policy-map` (HOW to treat each class—priority, bandwidth, queue-limit, police, shape), and `service-policy` (WHERE to apply input/output).'
+                },
+                {
+                  term: 'LLQ (`priority`) vs CBWFQ (`bandwidth`)',
+                  detail: 'CBWFQ guarantees minimum bandwidth percentages via weighted fair queues during congestion. LLQ adds a strict Priority Queue (`priority percent`—keep <= 33% of link!) serviced BEFORE all other queues, inherently policed during congestion so voice never starves control plane/data.'
+                },
+                {
+                  term: 'WRED vs Tail Drop & Policing vs Shaping',
+                  detail: 'Tail Drop drops all incoming packets when a queue fills, causing TCP Global Synchronization (all flows back off and burst together). WRED randomly drops lower-precedence TCP packets early to stagger backoffs. Policing drops/re-marks excess traffic (causes TCP retransmits); Shaping buffers excess traffic in a queue (smooths bursts onto slower WAN/CIR circuits).'
+                }
+              ],
+              architectureDetails: [
+                'Never configure `priority` (LLQ) without an explicit ceiling (`priority percent 20` or `priority <kbps>`)—an unpoliced strict priority queue can completely starve BGP/OSPF/SSH (`CS6`) and bulk traffic during a burst or loop.',
+                'Hierarchical QoS (HQoS) on WAN Edges: Because sub-rate Metro-Ethernet / DIA WAN handoffs run physically at 1G/10G Ethernet while the ISP enforces a 200 Mbps CIR policer, the router interface NEVER sees hardware backpressure! You MUST apply a parent `policy-map` with `shape average 200000000` and nest your child LLQ/CBWFQ/WRED `service-policy` inside it so congestion queues fire on YOUR router before the ISP policer blindly drops EF voice packets.',
+                'Legacy `mls qos` (Catalyst 2960/3750) is obsolete on Catalyst 9000 IOS-XE! Catalyst 9000 uses native MQC (`class-map` / `policy-map` / `table-map`) in UADP ASICs with `auto qos` generating standard MQC templates you can inspect and customize.',
+                'In enterprise campuses, classify and mark ONCE at the access-switch ingress Trust Boundary, trust DSCP across core/distribution trunks (`trust dscp`), and perform queueing/scheduling ONLY at congestion points (uplink oversubscription or WAN egress).'
+              ],
+              cliConfigs: [
+                {
+                  title: 'IOS-XE 17.15 Campus Trust Boundary & WAN HQoS (Shaper + LLQ + CBWFQ + WRED)',
+                  platform: 'Cisco IOS-XE 17.15 (Catalyst 9300 / Catalyst 8300)',
+                  code: `! === 1. Access Switch Ingress Trust Boundary (Strip Untrusted PC Markings) ===
+class-map match-any VOICE_EF
+ match dscp ef
+class-map match-any VIDEO_AF41
+ match dscp af41
+class-map match-any SCAVENGER_CS1
+ match dscp cs1
+!
+policy-map ACCESS_UNTRUSTED_IN
+ class class-default
+  set dscp default                  ! Reset all untrusted PC traffic to DSCP 0 (BE)
+!
+! === 2. WAN Edge HQoS Child Policy (LLQ + CBWFQ + WRED) ===
+policy-map WAN_CHILD_QUEUING
+ class VOICE_EF
+  priority percent 20               ! Strict LLQ capped at 20% to prevent starvation
+ class VIDEO_AF41
+  bandwidth remaining percent 30
+  random-detect dscp-based          ! WRED prevents TCP global synchronization
+ class class-default
+  bandwidth remaining percent 50
+  random-detect dscp-based
+!
+! === 3. WAN Edge Parent Shaper (Matches 200 Mbps ISP CIR) ===
+policy-map WAN_PARENT_200M
+ class class-default
+  shape average 200000000
+   service-policy WAN_CHILD_QUEUING
+!
+interface GigabitEthernet0/0/0
+ bandwidth 200000
+ service-policy output WAN_PARENT_200M
+!
+! === Verify Queue Drops, Priority Hits & WRED ===
+show policy-map interface GigabitEthernet0/0/0`
+                }
+              ],
+              comparisonTable: {
+                title: 'Policing vs Shaping & Queuing Mechanisms',
+                headers: ['Tool', 'Behavior on Excess Traffic', 'Buffer / Latency Impact', 'Where to Deploy'],
+                rows: [
+                  ['Policing (`police`)', 'Drops or remarks excess packets immediately (Token Bucket)', 'Zero buffering delay; triggers TCP drops/retransmits', 'Ingress Trust Boundary / ISP peering enforcement'],
+                  ['Shaping (`shape average`)', 'Buffers excess traffic in queues until tokens refill', 'Adds queueing delay; prevents ISP tail drops', 'WAN Egress on sub-rate CIR circuits (HQoS parent)'],
+                  ['LLQ (`priority`)', 'Strict low-latency service ahead of all queues (policed ceiling)', '< 5ms queueing jitter; drops if > configured cap', 'Real-time Voice (`EF 46`) & critical interactive control'],
+                  ['CBWFQ (`bandwidth`)', 'Guaranteed minimum bandwidth share under congestion', 'Elastic buffering up to `queue-limit`', 'Video (`AF41`), ERP (`AF21`), Signaling (`CS3`)'],
+                  ['WRED (`random-detect`)', 'Probabilistically drops TCP early before queue fills', 'Prevents TCP Global Synchronization / bufferbloat', 'TCP-heavy `AF` / `BE` classes (never on UDP Voice `EF`)']
+                ]
+              },
+              troubleshooting: [
+                {
+                  symptom: 'VoIP audio chops during large backups over a 200M ISP circuit connected via 1G handoff, even with `priority percent 20` configured',
+                  causes: [
+                    'Missing parent `shape average 200000000` HQoS policy! Because the physical interface runs at 1000 Mbps, IOS-XE never experiences congestion locally and skips LLQ queuing—sending 1G bursts straight into the ISP\'s blind 200M policer.'
+                  ],
+                  resolution: [
+                    'Wrap the child queuing policy inside a parent `policy-map` with `shape average 200000000` (set ~95% of CIR to account for L2 overhead) and verify `Output Queue` drops appear in `show policy-map interface` rather than ISP drops.'
+                  ]
+                },
+                {
+                  symptom: '`show policy-map interface` shows 0 matches on `VOICE_EF` even though phones send RTP',
+                  causes: [
+                    'Upstream switchport had an untrusted ingress policy resetting `EF` to `DSCP 0`, or QoS classification occurs after IPsec encryption before `qos pre-classify` is enabled.'
+                  ],
+                  resolution: [
+                    'Check markings end-to-end with EPC/Wireshark, verify Trust Boundary on IP phone access ports (`auto qos voip cisco-phone` / CDP trust), and add `qos pre-classify` on GRE/IPsec tunnel interfaces.'
+                  ]
+                }
+              ],
+              interviewQA: [
+                {
+                  q: 'Why do you NEVER configure WRED on a Low Latency Queuing (LLQ) Voice (`EF`) class, and why is HQoS Shaping required on sub-rate WAN circuits?',
+                  a: 'First, WRED targets TCP flows so individual senders halve their congestion windows before tail-drop occurs; VoIP uses UDP (which does not back off on random drops), so WRED simply degrades voice audio needlessly. Second, on a 1G/10G physical interface with a 200 Mbps ISP CIR, the router\'s NIC never sees physical backpressure and bypasses queuing completely unless a parent `shape average 200M` policy artificially triggers the child LLQ/CBWFQ scheduler.',
+                  difficulty: 'Principal'
+                }
+              ],
+              labExercise: {
+                title: 'Lab: Build & Stress-Test HQoS Parent Shaper + Child LLQ/WRED',
+                objectives: [
+                  'Verify LLQ zero-drop protection for DSCP `EF` traffic while saturating a shaped 50 Mbps link with `class-default` iPerf.'
+                ],
+                steps: [
+                  'Configure `WAN_CHILD_QUEUING` (`EF` `priority percent 20`, `class-default` `bandwidth remaining percent 80` + `random-detect dscp-based`) nested inside a 50M `shape average 50000000` parent policy.',
+                  'Saturate the link with 80 Mbps of TCP `DSCP 0` traffic alongside a 2 Mbps `DSCP EF` UDP stream.',
+                  'Run `show policy-map interface` and confirm `class-default` records WRED/tail drops while `VOICE_EF` records 0 drops and minimal jitter.'
+                ]
+              },
+              references: [
+                {
+                  label: 'Cisco Catalyst 9000 IOS XE 17.15 Quality of Service Configuration Guide',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9000/software/release/17-15/configuration_guide/qos/b_1715_qos_9000_cg.html'
                 }
               ]
             }
@@ -1629,6 +2036,296 @@ show platform hardware qfp active feature sdwan datapath statistics`
                 {
                   label: 'Cisco Catalyst SD-WAN Policies Configuration Guide (IOS XE 17)',
                   url: 'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-set/overview.html'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'eigrp-pbr-redundancy',
+          name: 'EIGRP DUAL, Policy-Based Routing (PBR) & Switch HA (RPR/SSO/NSF)',
+          summary: 'Principal-level EIGRP Named Mode, Wide 64-bit metrics, DUAL feasibility & SIA prevention, Policy-Based Routing (PBR), FHRP tuning (HSRPv1/v2, GLBP), and Catalyst Supervisor HA modes (RPR/RPR+/SSO/NSF).',
+          topics: [
+            {
+              id: 'cisco-eigrp-dual-wide-metrics',
+              title: 'EIGRP Architecture: DUAL Mathematics, Classic vs Wide Metrics, Named Mode & RTP',
+              level: 'Principal',
+              studyTime: '3 hrs',
+              tags: ['IOS-XE 17.15', 'EIGRP', 'DUAL', 'Wide Metrics', 'Named Mode', 'RTP', 'SIA', 'Variance'],
+              overview: 'Although OSPF and BGP dominate multi-vendor WANs, Cisco EIGRP (RFC 7868) remains heavily deployed in enterprise campuses, DMVPN overlays, and SD-Access underlays/handoffs—and is a favorite Principal-level interview filter. Mastering Reliable Transport Protocol (RTP), DUAL Feasibility Condition math, why Classic 32-bit metrics fail above 1 Gbps, Wide 64-bit metrics (`metric rib-scale`), Named Mode, and Stuck-in-Active (SIA) query bounding separates true Cisco architects from rote CLI operators.',
+              keyConcepts: [
+                {
+                  term: 'Reliable Transport Protocol (RTP — IP Protocol 88)',
+                  detail: 'EIGRP\'s transport engine directly atop IPv4/IPv6 using multicast `224.0.0.10` / `FF02::A` and unicast retransmissions. Five packet types: Hello & ACK (unreliable), Update, Query, and Reply (reliable with sequence/ACK tracking via SRTT/RTO).'
+                },
+                {
+                  term: 'Exact EIGRP Adjacency Requirements',
+                  detail: 'Neighbors MUST match: (1) Autonomous System number (or Named Mode virtual-instance AS), (2) K-values (`K1–K5` / `K6`), (3) Primary IP subnet (secondary IPs cannot peer!), and (4) Authentication (`hmac-sha-256` / MD5). Hello/Hold timers do NOT need to match (unlike OSPF).'
+                },
+                {
+                  term: 'Classic 32-bit vs Wide 64-bit Metrics',
+                  detail: 'Classic metric `256 * (10^7/min_BW + sum(Delay)/10)` fails at >1G because minimum interface delay is `10 usec`—making 1G, 10G, and 100G links look identical! Named Mode enables 64-bit Wide Metrics (`picoseconds` latency + `65536` scale factor up to 4.2 Tbps) with `metric rib-scale 128` to fit the 32-bit IOS RIB.'
+                },
+                {
+                  term: 'DUAL: FD, RD/AD & Feasibility Condition',
+                  detail: 'Reported/Advertised Distance (RD/AD) = neighbor\'s metric to destination. Feasible Distance (FD) = local router\'s best calculated metric via Successor. Feasibility Condition (loop-free guarantee): a backup path becomes a Feasible Successor ONLY if its `RD < current Successor FD`.'
+                },
+                {
+                  term: 'Unequal-Cost Load Balancing (`variance`)',
+                  detail: 'With `variance N` (1–128), EIGRP installs multiple loop-free paths up to `maximum-paths` ONLY if the path is already a Feasible Successor (`RD < FD`) AND its total metric is `< N * FD`.'
+                },
+                {
+                  term: 'Active State & Stuck-in-Active (SIA)',
+                  detail: 'When a Successor fails and no Feasible Successor exists, the route turns `Active` and sends reliable Queries to all non-split-horizon neighbors. If a neighbor fails to Reply within the Active timer (default 3 min), EIGRP sends an `SIA-Query` at 90s; missing `SIA-Reply` drops the neighbor adjacency.'
+                }
+              ],
+              architectureDetails: [
+                'Why Delay Manipulation Beats Bandwidth Manipulation: EIGRP uses the MINIMUM bandwidth along the path and the CUMULATIVE delay. Changing `bandwidth` can break QoS/telemetry percentage calculations and may be ignored if a downstream link is slower; changing `delay` (or `offset-list`) deterministically steers EIGRP without side effects.',
+                'Classic vs Named Mode: `router eigrp <NAME>` (Named Mode) consolidates IPv4 and IPv6 address-families under one process, activates 64-bit Wide Metrics automatically, supports SHA-256 HMAC authentication (`af-interface default`), and decouples interface-level timers/passive/summary settings cleanly.',
+                'Bounding EIGRP Query Scope (Preventing SIA Storms): Always configure `eigrp stub connected summary` on remote branch/spoke routers so Hub routers NEVER send Queries toward spokes during WAN flaps, and summarize routes at distribution boundaries (`summary-address`)—a Query stops immediately at a router whose summary covers a prefix missing its component route.',
+                'MTU & Hop Count in EIGRP: Although MTU is carried in EIGRP updates, it is NOT part of the metric formula (`K5=0` by default); it acts only as a last-resort tiebreaker when equal-cost paths exceed `maximum-paths`.'
+              ],
+              cliConfigs: [
+                {
+                  title: 'IOS-XE 17.15 EIGRP Named Mode (64-bit Wide Metrics, SHA-256, Stub & Variance)',
+                  platform: 'Cisco IOS-XE 17.15 (Catalyst 8300 / 9500)',
+                  code: `key chain EIGRP_SHA256
+ key 1
+  key-string 7 <REDACTED>
+  cryptographic-algorithm hmac-sha-256
+!
+router eigrp CORE_FABRIC
+ !
+ address-family ipv4 unicast autonomous-system 65100
+  eigrp router-id 10.255.0.11
+  metric rib-scale 128
+  !
+  af-interface default
+   passive-interface
+   authentication mode hmac-sha-256 <REDACTED>
+  exit-af-interface
+  !
+  af-interface TwentyFiveGigE1/0/1
+   no passive-interface
+   bfd
+   summary-address 10.10.0.0/16
+  exit-af-interface
+  !
+  topology base
+   variance 2
+   maximum-paths 4
+   timers active-time 3
+  exit-af-topology
+  network 10.0.0.0 0.255.255.255
+ exit-address-family
+!
+! === Remote Branch Router Query-Bounding ===
+! (Inside address-family ipv4 unicast):
+!  eigrp stub connected summary
+!
+! === Verification ===
+show eigrp address-family ipv4 neighbors detail
+show eigrp address-family ipv4 topology all-links
+show ip route eigrp`
+                }
+              ],
+              comparisonTable: {
+                title: 'EIGRP Classic Mode vs Named Mode (Wide Metrics)',
+                headers: ['Feature', 'Classic Mode (`router eigrp <AS>`)', 'Named Mode (`router eigrp <NAME>`)'],
+                rows: [
+                  ['Metric Resolution', '32-bit (breaks > 1 Gbps interfaces)', '64-bit Wide Metrics (picosecond scale up to 4.2 Tbps)'],
+                  ['Address Family Support', 'Separate `router eigrp` vs `ipv6 router eigrp`', 'Unified IPv4 & IPv6 AFs under single named stanza'],
+                  ['Authentication', 'MD5 only via key-chain', 'HMAC-SHA-256 native + MD5'],
+                  ['Interface Scoping', 'Scattered across `interface` submode + `router` mode', 'Centralized `af-interface default` + per-interface overrides'],
+                  ['RIB Compatibility', 'Native 32-bit RIB values', 'Scales 64-bit metric down via `metric rib-scale` (default 128)']
+                ]
+              },
+              troubleshooting: [
+                {
+                  symptom: 'EIGRP neighbor flaps repeatedly with `%DUAL-5-NBRCHANGE: ... stuck-in-active` or `SIA-Query` timeouts',
+                  causes: [
+                    'A core link flapped and a route without a Feasible Successor triggered Queries across multiple non-stub remote branches over congested/unidirectional WAN links, exceeding the 3-minute Active timer.'
+                  ],
+                  resolution: [
+                    'Run `show ip eigrp topology active` during the event to identify the exact stuck prefix and unanswered neighbor.',
+                    'Configure `eigrp stub connected summary` on all branch/spoke routers and summarize prefixes at distribution boundaries to halt Query propagation.'
+                  ]
+                },
+                {
+                  symptom: 'Backup path appears in `show ip eigrp topology all-links` but does NOT promote instantly or participate in `variance 2`',
+                  causes: [
+                    'The backup path fails the DUAL Feasibility Condition (`Reported Distance >= current Successor Feasible Distance`), so EIGRP excludes it as a potential loop.'
+                  ],
+                  resolution: [
+                    'Compare `FD` vs `RD` in `show ip eigrp topology all-links`. Adjust interface `delay` (e.g., `delay 100` in Named Mode `af-interface`) so `RD < FD` if loop-free topology permits.'
+                  ]
+                }
+              ],
+              interviewQA: [
+                {
+                  q: 'Why does EIGRP Classic Mode fail to differentiate 10G, 25G, and 100G links, and how does Named Mode Wide Metrics solve it?',
+                  a: 'Classic Mode uses a 32-bit metric where the minimum configurable interface delay is 10 microseconds—causing 1G, 10G, 25G, and 100G links to produce nearly identical composite metrics and load-balance equally across unequal links. Named Mode introduces 64-bit Wide Metrics measuring latency in picoseconds (`10^7 * 65536 / Bw` and sub-microsecond scaling), accurately differentiating links up to 4.2 Tbps while scaling down with `metric rib-scale` for the 32-bit RIB.',
+                  difficulty: 'Principal'
+                },
+                {
+                  q: 'Explain the DUAL Feasibility Condition and why `variance` refuses to load-balance across a path whose metric is within `2 * FD`.',
+                  a: 'A route is only a Feasible Successor if the neighbor\'s Advertised/Reported Distance (`RD`) is strictly less than the local router\'s current Feasible Distance (`FD`)—guaranteeing that the neighbor is closer to the destination and cannot loop back through us. The `variance` command ONLY evaluates Feasible Successors; if a path fails `RD < FD`, `variance` ignores it regardless of its total metric.',
+                  difficulty: 'Senior'
+                }
+              ],
+              labExercise: {
+                title: 'Lab: EIGRP Named Mode, Feasibility Condition & Stub Query Bounding',
+                objectives: [
+                  'Configure EIGRP Named Mode with SHA-256 + `variance 2`, inspect `RD < FD` in `topology all-links`, and prove `eigrp stub` stops Queries.'
+                ],
+                steps: [
+                  'Configure a 3-router triangle running `router eigrp CORE_FABRIC` in Named Mode with `metric rib-scale 128`.',
+                  'Tune link delays so Path B becomes a Feasible Successor (`RD < FD`), enable `variance 2`, and verify unequal-cost entries in `show ip route`.',
+                  'Configure `eigrp stub connected summary` on the branch router, enable `debug eigrp packets query`, and shut the Hub loopback to confirm zero Queries propagate beyond the stub boundary.'
+                ]
+              },
+              references: [
+                {
+                  label: 'Cisco IOS XE 17 IP Routing: EIGRP Configuration Guide (Named Mode & Wide Metrics)',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-17/ire-xe-17-book.html'
+                }
+              ]
+            },
+            {
+              id: 'cisco-pbr-fhrp-nsf-sso',
+              title: 'Policy-Based Routing (PBR), HSRPv1/v2 & GLBP Tuning, and Switch HA (RPR / SSO / NSF)',
+              level: 'Principal',
+              studyTime: '3 hrs',
+              tags: ['IOS-XE 17.15', 'PBR', 'Route-Map', 'HSRP', 'VRRP', 'GLBP', 'RPR', 'SSO', 'NSF'],
+              overview: 'Destination-based routing tables cannot satisfy source-based ISP steering, WAN security scrubbing insertion, or asymmetric multi-ISP egress—which is where Policy-Based Routing (PBR) steps in. Combined with surgical FHRP tuning (HSRPv1/v2, VRRP, GLBP) and supervisor hardware redundancy modes (RPR, RPR+, SSO, NSF), Principal engineers ensure deterministic traffic engineering and <200ms control-plane failover.',
+              keyConcepts: [
+                {
+                  term: 'Policy-Based Routing (PBR)',
+                  detail: 'Overrides standard destination-based RIB lookup on ingress (`ip policy route-map`) or router-generated traffic (`ip local policy route-map`) using `route-map` matches (source/dest IP, L4 ports, packet `length`, DSCP) to force custom next-hops.'
+                },
+                {
+                  term: '`set ip next-hop` vs `set ip default next-hop`',
+                  detail: 'Critical order difference: `set ip next-hop` overrides the routing table FIRST (only falls back to RIB if next-hop is down/unreachable). `set ip default next-hop` checks the RIB FIRST for a specific route and only applies PBR if NO specific route exists (or only a default route exists).'
+                },
+                {
+                  term: 'PBR + IP SLA Verify-Availability',
+                  detail: 'Standard `set ip next-hop` only checks if the next-hop ARP/interface is up—it blindly blackholes packets if the ISP upstream dies! Pairing `set ip next-hop verify-availability <ip> <seq> track <id>` with IP SLA + Object Tracking makes PBR health-aware.'
+                },
+                {
+                  term: 'HSRPv1 vs HSRPv2 vs VRRP vs GLBP',
+                  detail: 'HSRPv1 (`224.0.0.2`, groups 0–255, vMAC `0000.0c07.acXX`); HSRPv2 (`224.0.0.102`, groups 0–4095 matching VLAN IDs, IPv6 support, vMAC `0000.0c9f.fXXX`); VRRP (RFC 5798, `224.0.0.18`, vMAC `0000.5e00.01XX`); GLBP (single Active Virtual Gateway AVG assigns up to 4 Active Virtual Forwarder AVF vMACs `0007.b400.XXYY` via `round-robin`/`weighted`/`host-dependent`—non-looped topologies only).'
+                },
+                {
+                  term: 'Supervisor HA: RPR vs RPR+ vs SSO vs NSF',
+                  detail: 'RPR (<2 min failover, reloads all line cards); RPR+ (<30s failover, line cards stay powered but L2/L3 state resets); SSO (<1s hardware failover, Standby SUP fully initialized with synced config & L2 tables); NSF + SSO (<200ms traffic hit, keeps CEF forwarding while RIB/BGP/OSPF rebuilds via Graceful Restart).'
+                }
+              ],
+              architectureDetails: [
+                'Preempt Delay Math on HSRP/VRRP: Never enable `standby <g> preempt` without `delay minimum` (set ~50% longer than boot/IGP convergence time, e.g., `preempt delay minimum 180`). Without `preempt delay`, a rebooting distribution switch immediately reclaims HSRP Active as soon as its SVI comes up—before OSPF/BGP learns core routes—blackholing 100% of VLAN egress traffic!',
+                'CEF-Switched PBR vs Process-Switched PBR: On modern IOS-XE Catalyst 9000/8000, standard `match ip address` + `set ip next-hop` PBR runs in CEF hardware/QFP (`show ip policy`). However, complex `set ip next-hop recursive` or `match length` can fall back to slower CPU handling depending on ASIC—always verify TCAM/QFP stats in lab before production rollout.',
+                'HSRP State Machine & Gratuitous ARP: Routers transition `Initial -> Listen -> Speak -> Standby -> Active`. Upon failover, the newly promoted Active router broadcasts 3 Gratuitous ARP (GARP) frames for the Virtual IP/MAC so downstream L2 switches immediately re-learn the new port in their CAM tables.',
+                'Why GLBP Cannot Span Looped L2 Topologies: GLBP relies on a single AVG replying to client ARPs with different AVF MAC addresses. On looped STP topologies or vPC/SVL, asymmetric return paths and STP blocked links break GLBP; reserve GLBP for non-looped router-to-WAN-aggregation edges.'
+              ],
+              cliConfigs: [
+                {
+                  title: 'Health-Aware PBR (IP SLA Verify-Availability), MHSRP & NSF/SSO',
+                  platform: 'Cisco IOS-XE 17.15 (Catalyst 9400/9500/9600 & C8300)',
+                  code: `! === 1. Health-Aware PBR Steering Guest Subnet to ISP-2 ===
+ip sla 10
+ icmp-echo 198.51.100.1 source-interface TenGigabitEthernet0/0/1
+ frequency 5
+ip sla schedule 10 life forever start-time now
+track 10 ip sla 10 reachability
+!
+ip access-list extended ACL_GUEST_SRC
+ permit ip 10.99.0.0 0.0.255.255 any
+!
+route-map RM_PBR_GUEST permit 10
+ match ip address ACL_GUEST_SRC
+ set ip next-hop verify-availability 198.51.100.1 10 track 10
+!
+interface Vlan99
+ ip address 10.99.0.1 255.255.0.0
+ ip policy route-map RM_PBR_GUEST
+!
+! === 2. MHSRP Load-Sharing & Preempt Delay Alignment ===
+interface Vlan10
+ standby version 2
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt delay minimum 180
+ standby 10 track 10 decrement 20
+!
+! === 3. Dual-Supervisor SSO + NSF Redundancy ===
+redundancy
+ mode sso
+router ospf 10
+ nsf cisco
+!
+! === Verification ===
+show ip policy
+show route-map RM_PBR_GUEST
+show standby brief
+show redundancy states`
+                }
+              ],
+              comparisonTable: {
+                title: 'Catalyst Switch Supervisor Redundancy Modes',
+                headers: ['Redundancy Mode', 'Standby Supervisor State', 'Line Card Behavior', 'Failover Outage'],
+                rows: [
+                  ['RPR (Route Processor Redundancy)', 'Partially booted; config not synced', 'Reloads ALL line cards on switchover', '< 2 minutes'],
+                  ['RPR+ (Enhanced RPR)', 'Booted to route engine; L2/L3 tables empty', 'Line cards stay up, but ports/sessions reset', '< 30 seconds'],
+                  ['SSO (Stateful Switchover)', 'Fully booted; config + L2/MAC + port state synced', 'Zero line-card reload; ports stay up', '< 1 second'],
+                  ['NSF + SSO (Nonstop Forwarding)', 'SSO + graceful restart RIB/CEF preservation', 'ASIC/CEF forwards packets uninterrupted during RIB rebuild', '< 200 ms traffic hit']
+                ]
+              },
+              troubleshooting: [
+                {
+                  symptom: 'PBR stops routing traffic after an ISP circuit fails upstream, blackholing `10.99.0.0/16` even though backup BGP default route exists',
+                  causes: [
+                    'Route-map used `set ip next-hop <isp-gw>` without `verify-availability ... track`; because the local Ethernet link to the ISP CPE stays up/up and ARP remains valid, PBR keeps forcing packets into the dead ISP.'
+                  ],
+                  resolution: [
+                    'Configure IP SLA + `track` monitoring an upstream ISP hop and update PBR to `set ip next-hop verify-availability <gw> 10 track 10`.'
+                  ]
+                },
+                {
+                  symptom: 'Building loses external connectivity for 90 seconds every time Distribution-1 finishes rebooting',
+                  causes: [
+                    'HSRP `standby preempt` lacks `delay minimum`—Distribution-1 immediately steals HSRP Active before OSPF/BGP finishes converging its uplink routing tables.'
+                  ],
+                  resolution: [
+                    'Add `standby <group> preempt delay minimum 180` (and `delay reload` / `nsf`) so Distribution-1 waits until IGP/BGP adjacency and RIB population complete before reclaiming Active.'
+                  ]
+                }
+              ],
+              interviewQA: [
+                {
+                  q: 'What is the exact behavioral difference between `set ip next-hop` and `set ip default next-hop` in a PBR route-map?',
+                  a: '`set ip next-hop` evaluates PBR BEFORE the routing table—forcing matching packets to that next-hop even if a more specific route exists in the RIB (falling back to RIB only if the next-hop is unreachable). `set ip default next-hop` checks the RIB FIRST; if a specific non-default route matches the destination, normal routing wins, and PBR only kicks in when no specific route exists (acting as a policy-based default route).',
+                  difficulty: 'Principal'
+                },
+                {
+                  q: 'Why does NSF require SSO, and why must you pair HSRP `preempt` with `delay minimum`?',
+                  a: 'SSO keeps line cards and L2 interfaces alive across a supervisor switchover (<1s), while NSF preserves CEF forwarding tables in hardware and relies on BGP/OSPF Graceful Restart neighbors so packets flow (<200ms hit) while the new Active SUP rebuilds its RIB. Similarly, HSRP `preempt delay minimum` prevents a newly booted distribution switch from reclaiming the default gateway before its OSPF/BGP routing table has converged.',
+                  difficulty: 'Senior'
+                }
+              ],
+              labExercise: {
+                title: 'Lab: Test `set ip next-hop` vs `set ip default next-hop` & IP SLA PBR Failover',
+                objectives: [
+                  'Verify PBR policy-hit counters, compare `next-hop` vs `default next-hop` order, and trigger automated PBR fallback via IP SLA.'
+                ],
+                steps: [
+                  'Apply `RM_PBR_GUEST` on `Vlan99` with `set ip next-hop verify-availability ... track 10` and confirm packet match counters increment in `show route-map`.',
+                  'Ping an internal route present in the RIB using `set ip next-hop` (overrides RIB) vs `set ip default next-hop` (RIB wins).',
+                  'Block ICMP to the tracked IP SLA target; verify `show track 10` transitions `Down` and traffic transparently falls back to normal RIB routing.'
+                ]
+              },
+              references: [
+                {
+                  label: 'Cisco IOS XE 17 First Hop Redundancy & High Availability Configuration Guide',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/ha/b_1715_ha_9500_cg.html'
                 }
               ]
             }
