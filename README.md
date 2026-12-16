@@ -2,7 +2,7 @@
 
 An offline-first, zero-build, multi-vendor interactive learning portal, 12-week study planner, and interview drill application for **Senior & Principal Network Engineers**.
 
-Built to work identically over **`file://` (direct local file execution)** and **standard HTTP static servers**, with full **English (`en`)**, **Ukrainian (`uk`)**, and **Polish (`pl`)** localization that translates prose and UI chrome while strictly preserving CLI commands, configuration syntax, and industry-standard technical terminology in English.
+Open index.html directly or use a static HTTP server. The English curriculum includes Polish and Ukrainian overlays for the original 106 topics. New cases use English fallback. Commands are preserved in every language.
 
 ---
 
@@ -22,22 +22,13 @@ Built to work identically over **`file://` (direct local file execution)** and *
 
 ## 1. Curriculum Scale & Verified Inventory
 
-| Metric | Verified Count | Notes |
-| --- | ---: | --- |
-| **Vendor / Engineering Domains** | **8** | 1 Core Engineering + 7 Enterprise/DC/Security Vendors |
-| **Categories** | **38** | Top-level technology domains inside each vendor |
-| **Subcategories** | **75** | Focused architectural sub-tracks |
-| **Deep-Dive Topics** | **103** | Each includes Overview, Key Concepts, Architecture, CLI, Troubleshooting, Q&A, Lab & Docs |
-| **Production CLI & Config Blocks** | **123** | Copyable, platform-tagged syntax blocks (untranslated across all languages) |
-| **Senior Interview Q&As** | **163** | Available inline per topic and inside the global Interview Drill deck |
-| **12-Week Study Roadmap Items** | **81** | 4 Phases across 12 Weeks, bidirectionally synced with topic completion |
-| **Supported Languages** | **3** | `en` (English), `uk` (Ukrainian), `pl` (Polish) — 100% parity across all 103 topics |
+See [INVENTORY.md](INVENTORY.md) for before-and-after counts, translation gaps and the reference review. Rebuild it with **node inventory.cjs**.
 
-### Loaded Modules (`VENDOR_ORDER` in `app.js`)
+### Original modules before incident extensions
 
 | Order | `vendor.id` | `shortCode` | Module Name | File | Categories | Subcategories | Topics |
 | :---: | --- | --- | --- | --- | ---: | ---: | ---: |
-| 1 | `core-engineering` | `CORE` | Core & Cross-Vendor Engineering (L2, OSPF/BGP/EVPN, Wi-Fi 1–8 & CSMA/CA, Optics, ZTNA, Automation, Cloud) | `data/core.js` | 8 | 20 | 24 |
+| 1 | `core-engineering` | `CORE` | Core & Cross-Vendor Engineering (L2, OSPF/BGP/EVPN, Wi-Fi 1–8 & CSMA/CA, Optics, ZTNA, Automation, Cloud) | `data/core.js` | 9 | 22 | 27 |
 | 2 | `cisco` | `CISCO` | Cisco Systems (IOS-XE 17.15, NX-OS 10.4 vPC/EVPN, Catalyst SD-WAN, ISE 3.4, MDT) | `data/cisco.js` | 5 | 11 | 17 |
 | 3 | `aruba` | `ARUBA` | HPE Aruba Networking (AOS-CX VSX/VSF, AOS-8/10 & Wi-Fi 7, Central, AirWave, ClearPass 6.12) | `data/aruba.js` | 4 | 12 | 14 |
 | 4 | `palo-alto` | `PAN-OS` | Palo Alto Networks (7-Day PAN-OS Bootcamp, SP3, App-ID/Decryption, NAT, IPsec, HA, Panorama/SCM) | `data/paloalto.js` | 4 | 8 | 15 |
@@ -101,7 +92,7 @@ f:\Learning_Network_Engineer\
         └── extreme-pl.js       # Polish overlay for 'extreme'
 ```
 
-### Required `<script defer>` Load Order (`index.html`)
+### Baseline `<script defer>` Load Order (`index.html`)
 
 Because HTML `<script defer>` preserves document order and executes before `DOMContentLoaded`:
 1. All 9 base `data/*.js` files load first (`roadmap.js`, `core.js`, `cisco.js`, `aruba.js`, `paloalto.js`, `fortinet.js`, `juniper.js`, `arista.js`, `extreme.js`).
@@ -181,7 +172,6 @@ Stop-Process -Id <PID> -Force
    - Reads initial preferences (`theme`, `lang`, `completed`, `bookmarks`, `drillStatus`, `lastTopicRoute`, `sidebarOpen`) from `localStorage` with `try/catch` protection.
 2. **XSS-Safe Formatting & Sanitization**:
    - `escapeHtml(value)` — Neutralizes `&`, `<`, `>`, `"`, `'`.
-   - `formatRichText(value)` — Calls `escapeHtml` first, then converts `` `code` `` → `<code class="inline-code">...</code>` and `**bold**` → `<strong>...</strong>`.
    - `sanitizeUrl(url)` — Permits only `http:`, `https:`, and `#` links; neutralizes invalid/dangerous schemes.
 3. **Localization Engine**:
    - `t(key, vars)` — Looks up UI strings in `window.LEARNING_I18N.ui[state.lang]`, falling back to `ui.en`.
@@ -190,7 +180,7 @@ Stop-Process -Id <PID> -Force
 4. **Indexing & Search (`buildSearchFields`, `renderSearchResultsView`)**:
    - When indexing each topic, `buildSearchFields()` aggregates English + Ukrainian + Polish titles, tags, overviews, concepts, architecture, CLI titles/code, troubleshooting symptoms/causes, and Q&As so search works across all 3 languages regardless of which language is currently selected.
 5. **View Renderers**:
-   - `renderHomeView()` — Progress hero card + 8-module grid cards.
+   - `renderHomeView()` — Progress hero card + registry-driven domain cards.
    - `renderVendorHierarchyView()` → `renderVendorOverview()` → `renderCategoryView()` → `renderSubcategoryView()` → `renderTopicDeepDive()`.
    - `renderRoadmapView()` — 4-Phase, 12-Week interactive checklist synced with `state.completed`.
    - `renderDrillView()` — Active-recall flashcard deck filtered by vendor, difficulty, and status (`smart`, `all`, `review`).
@@ -372,7 +362,7 @@ window.LEARNING_I18N.uk.vendors['vendor-id'] = {
 ### Hash Routes
 | Hash | View |
 | --- | --- |
-| `#/home` (or empty) | Home dashboard with progress summary and 8 vendor/domain cards |
+| `#/home` (or empty) | Home dashboard with progress summary and registered domain cards |
 | `#/roadmap` | Interactive 12-week, 4-phase study tracker |
 | `#/drill` | Interview Drill flashcard deck |
 | `#/vendor/<vendorId>` | Vendor overview + Category tiles + Left navigation tree |
@@ -385,7 +375,7 @@ window.LEARNING_I18N.uk.vendors['vendor-id'] = {
 | --- | --- | --- |
 | `sne_hub_theme` | `'dark' \| 'light' \| 'system'` | Active UI theme |
 | `sne_hub_lang` | `'en' \| 'uk' \| 'pl'` | Active UI & content language |
-| `sne_hub_completed` | JSON array of `topicKey` (`vendor/cat/sub/topic`) | Completed topic tracking (synced with Roadmap checkboxes) |
+| `sne_hub_completed` | JSON array of `topicKey` (`vendorId::topicId`) | Completed topic tracking (synced with Roadmap checkboxes) |
 | `sne_hub_bookmarks` | JSON array of `topicKey` | Starred/bookmarked topics |
 | `sne_hub_drill` | JSON object (`{ [qaKey]: 'gotIt' \| 'reviewAgain' }`) | Interview Drill recall tracking |
 | `sne_hub_last_topic` | Hash route string | Resume button target on Home view |
@@ -405,9 +395,15 @@ window.LEARNING_I18N.uk.vendors['vendor-id'] = {
 3. Optionally reference `{ vendorId, categoryId, subcategoryId, topicId, label, estHours }` in `data/roadmap.js` (plus `itemLabels` in `data/i18n/roadmap-uk.js` and `roadmap-pl.js`).
 4. If adding a brand-new vendor or i18n file, include its `<script defer src="...">` tag in `index.html` before `app.js` and add its ID to `VENDOR_ORDER` in `app.js`.
 
-### Full Integrity Validation Script (Run After Any Edit)
+### Validation
 
-Run this Node.js verification script from `f:\Learning_Network_Engineer` to check JS syntax across all 29 files, verify roadmap link resolution, and confirm 100% `uk`/`pl` i18n coverage:
+Run **node validate.cjs**, **node browser-test.cjs** and **node python-test.cjs**. Set PYTHON to your Python 3.11+ executable if python3 is unavailable. The Python suite executes the local offline examples, so review new snippets before running. The Chrome suite uses temporary profiles, local file and loopback HTTP.
+
+The current load order is defined in index.html. Load data/cases.js before all data/expand-*.js files. Keep the first case ID in each category stable because it forms the category URL. Append questions to preserve saved drill indices. Register new references in reference-review.json only after review.
+
+### Historical base-module check
+
+The following older check covers only the original modules. It excludes the separate incident extensions.
 
 ```powershell
 node -e "
@@ -458,8 +454,9 @@ if (err) process.exit(1);
 
 ## Academy extension (2026-12-15)
 
-Open index.html and select Academy. The inventory above describes the vendor registry. Academy exercises are separate and do not inflate topic counts.
+Open index.html and select Academy. The linked inventory describes the vendor registry. Academy exercises are separate and do not inflate topic counts.
 
+- #/academy/cases filters the integrated incident labs by domain, keyword, whiteboard prompt and completion. Choose Principal in Interview Drill for architecture rehearsal. The English override uses sne_drill_english. Academy progress and notes use sne_academy_v1.
 - #/academy/role opens 100 English predictions across 14 days. For a one-week sprint pair days 1 and 8 through 7 and 14. A mock samples up to five matching cards without replacement. Each answer gets 90 seconds before automatic reveal. Ratings are manual. Scores 0 through 3 schedule review after 0, 1, 3 or 7 days. Weak scores below 2 stay immediately available.
 - #/academy/pan extends the existing bootcamp with a 30-day practice sequence.
 - #/academy/weeks provides 12 lab assignments including two capstones. The hours are planning budgets, not measured durations.
@@ -467,3 +464,11 @@ Open index.html and select Academy. The inventory above describes the vendor reg
 - English practice content is shared across languages. Only the Academy navigation and topic note labels currently have Polish and Ukrainian variants.
 
 Run node validate.cjs from the repository root for schema and inventory checks. Run node browser-test.cjs with Chrome installed (set CHROME to override its Windows path). The smoke test copies page assets into temporary storage and uses isolated browser profiles. Neither tool is required for studying. Keep role, day and week order stable because v1 practice records use positional indices.
+
+## Practice library and exercise files
+
+- Open Academy → Incident & design labs to filter by domain, completion or whiteboard exercise. Each weekly assignment includes related lessons, an assessment and a mock. The 30-day PAN practice track has two related lessons per day.
+- Academy → Mock interviews has 20 timed panels. Each starts with a three-minute briefing and includes four two-minute incident rounds. Use the visible self-assessment criteria. Academy → Diagnostic quiz scores a random ten or all forty questions against explicit keys. History is local to the browser.
+- Search includes the Academy role deck, panels and study sequences. The home page retains six recent routes in sne_recent_routes. The English drill preference is independent of the UI language.
+- Download examples directly from the lesson. [Linux isolated links](labs/linux/README.md) and [FRRouting dual-AS lab](labs/frr/README.md) have separate setup instructions. Device actions, shell fragments and cloud CLI examples require an authorized disposable environment. Expected output is illustrative unless a test is explicitly recorded.
+- New curriculum categories are searchable in English, Polish and Ukrainian. English lesson bodies remain available through fallback. See [the review inventory](INVENTORY.md) for precise coverage.

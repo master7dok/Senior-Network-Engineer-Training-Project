@@ -59,6 +59,7 @@
     route: parseHash(window.location.hash),
 
     drill: {
+      english: loadString('sne_drill_english','false') === 'true',
       vendorId: 'all',
       difficulty: 'all',
       mode: 'smart', // 'smart' | 'all' | 'review'
@@ -516,7 +517,7 @@
       const lVendor = getLocalizedVendor(entry.vendor);
       const lCat = getLocalizedCategory(entry.vendor.id, entry.category);
       const lSub = getLocalizedSubcategory(entry.vendor.id, entry.subcategory);
-      const lTopic = getLocalizedTopic(entry.vendor.id, entry.topic);
+      const lTopic = getLocalizedTopic(entry.vendor.id, entry.topic, state.drill.english ? 'en' : state.lang);
 
       lTopic.interviewQA.forEach((qa, idx) => {
         if (!qa || !qa.q) return;
@@ -581,6 +582,8 @@
       studyTime: String(t.studyTime || '1h'),
       tags: Array.isArray(t.tags) ? t.tags.map(String) : [],
       overview: String(t.overview || ''),
+      designBrief: t.designBrief || '',
+      expected: t.expected || '',
       keyConcepts: Array.isArray(t.keyConcepts) ? t.keyConcepts : [],
       architectureDetails: Array.isArray(t.architectureDetails) ? t.architectureDetails : [],
       cliConfigs: Array.isArray(t.cliConfigs) ? t.cliConfigs : [],
@@ -619,7 +622,6 @@
     const langsToIndex = ['en', 'uk', 'pl'];
 
     for (const langCode of langsToIndex) {
-      if (langCode !== 'en' && !getOverlayForLang(langCode)) continue;
       const lv = getLocalizedVendor(vendor, langCode);
       const lc = getLocalizedCategory(vendor.id, category, langCode);
       const ls = getLocalizedSubcategory(vendor.id, subcategory, langCode);
@@ -627,6 +629,7 @@
 
       fields.push({ fieldKey: 'title', lang: langCode, text: lt.title });
       fields.push({ fieldKey: 'vendor', lang: langCode, text: `${lv.name} ${lv.shortCode} ${lc.name} ${ls.name}` });
+      if (langCode !== 'en' && !getOverlayForLang(langCode)?.vendors?.[vendor.id]?.topics?.[topic.id]) continue;
       if (langCode === 'en') {
         fields.push({ fieldKey: 'tags', lang: langCode, text: lt.tags.join(', ') });
       }
@@ -673,6 +676,8 @@
           text: lt.interviewQA.map(qa => `${qa.q || ''} ${qa.a || ''}`).join(' ')
         });
       }
+      if (lt.labExercise) fields.push({fieldKey:'tshoot',lang:langCode,
+        text:[lt.labExercise.title,...(lt.labExercise.objectives||[]),...(lt.labExercise.steps||[])].join(' ')});
     }
 
     return fields;
@@ -739,7 +744,7 @@
     });
 
     if (parts[0] === 'roadmap') return { view: 'roadmap' };
-    if (parts[0] === 'academy') return { view: 'academy', track: parts[1] };
+    if (parts[0] === 'academy') return { view: 'academy', track: parts[1], item: parts[2] };
     if (parts[0] === 'drill') return { view: 'drill' };
     if (parts[0] === 'vendor' && parts[1]) {
       return {
@@ -1111,6 +1116,8 @@
            <p>${escapeHtml(t('noDomainsLoaded'))}</p>
          </div>`;
 
+    const recent = loadJson('sne_recent_routes', []);
+    const recentEntries = Array.isArray(recent) ? recent.map(route=>state.topicEntries.find(e=>e.route===route)).filter(Boolean).slice(0,6) : [];
     dom.main.innerHTML = `
       <section class="hero-panel" aria-label="Study progress overview">
         <div class="hero-accent"></div>
@@ -1156,6 +1163,8 @@
         <span class="section-count">${escapeHtml(t('homeDomainsLoaded', { visible: visibleVendors.length, total: state.vendors.length }))}</span>
       </div>
 
+      ${recentEntries.length && state.activeFilter === 'all' ? `<details class="academy"><summary>${{en:'Recently viewed',pl:'Ostatnio przeglądane',uk:'Нещодавно переглянуті'}[state.lang]}</summary>
+        ${recentEntries.map(e=>`<p><a href="${escapeHtml(e.route)}">${escapeHtml(getLocalizedTopic(e.vendor.id,e.topic).title)}</a></p>`).join('')}</details>` : ''}
       <section class="cards-grid" aria-label="Vendor and domain cards">
         ${cardsHtml}
       </section>
@@ -1510,6 +1519,8 @@
   }
 
   function renderTopicDeepDive(entry) {
+    const recent = loadJson('sne_recent_routes', []);
+    saveJson('sne_recent_routes', [entry.route,...(Array.isArray(recent)?recent:[]).filter(r=>r!==entry.route)].slice(0,6));
     const { vendor, category, subcategory, key } = entry;
     const lv = getLocalizedVendor(vendor);
     const lc = getLocalizedCategory(vendor.id, category);
@@ -1579,6 +1590,8 @@
       tocLinks.push({ id: 'sec-cli', label: t('tocCli', { count: topic.cliConfigs.length }) });
       sectionsHtml.push(`
         <section id="sec-cli">
+          ${['qos-netem','linux-vxlan','linux-vlan-parent'].includes(topic.id) ? '<p><a class="btn" href="labs/linux/README.md" download>Linux lab guide</a> <a class="btn" href="labs/linux/link.sh" download>link.sh</a></p>' : ''}
+          ${topic.id.startsWith('frr-') && !topic.id.includes('ospf') ? '<p><a class="btn" href="labs/frr/README.md" download>FRR lab guide</a> <a class="btn" href="labs/frr/r1.conf" download>R1.conf</a> <a class="btn" href="labs/frr/r2.conf" download>R2.conf</a></p>' : ''}
           <h2 class="topic-section-title"><span>${escapeHtml(t('secCli'))}</span></h2>
           <div class="cli-stack">
             ${topic.cliConfigs
@@ -1590,9 +1603,11 @@
                     <strong>${escapeHtml(cfg.title || t('configTitleFallback', { n: idx + 1 }))}</strong>
                     ${cfg.platform ? `<span class="cli-platform">${escapeHtml(cfg.platform)}</span>` : ''}
                   </div>
+                  ${cfg.file ? `<a class="btn" href="data:text/plain;charset=utf-8,${encodeURIComponent(cfg.code)}" download="${escapeHtml(cfg.file)}">${{en:'Download',pl:'Pobierz',uk:'Завантажити'}[state.lang]}</a>` : ''}
                   <button type="button" class="copy-btn" data-copy-index="${idx}">${escapeHtml(t('copy'))}</button>
                 </div>
                 <pre class="cli-pre"><code>${escapeHtml(cfg.code || '')}</code></pre>
+                ${topic.expected && idx === 1 ? `<div class="cli-block-header">${{en:'Expected evidence · simulated',pl:'Oczekiwany wynik · symulacja',uk:'Очікуваний результат · симуляція'}[state.lang]}</div><pre class="cli-pre">${escapeHtml(topic.expected)}</pre>` : ''}
               </div>`
               )
               .join('')}
@@ -1890,8 +1905,19 @@
   // --------------------------------------------------------------------------
   // 14. SEARCH RESULTS VIEW
   // --------------------------------------------------------------------------
-  function renderSearchResultsView(matches) {
+  function renderSearchResultsView(matches,limit=80) {
     const q = state.searchQuery.trim();
+    const extras=[];
+    if(q && state.activeFilter==='all'){
+      const find=(track,index,title,body)=>{
+        if((title+' '+body).toLowerCase().includes(q.toLowerCase()))extras.push(
+          `<a class="search-result-card" href="#/academy/${track}/${index}"><strong>${highlightMatches(title,q)}</strong><p>${highlightMatches(extractSnippet(body,q.toLowerCase()),q)}</p></a>`)
+      }
+      window.ROLE_DECK.forEach(([g,p,a],i)=>find('role',i,g,p+' '+a))
+      window.PAN_PATH.forEach((r,i)=>find('pan',i,r.title,[r.lesson,r.task,r.check].join(' ')))
+      window.WEEKS.forEach((r,i)=>find('weeks',i,r.title,[r.lesson,r.task,r.check].join(' ')))
+      window.INTERVIEW_PANELS.forEach(p=>find('panels',p.id,p.title,p.brief+' '+p.answer))
+    }
     const filterTitleMap = {
       all: t('searchFilterAll'),
       vendors: t('searchFilterVendors'),
@@ -1904,7 +1930,7 @@
       ? t('searchForHeading', { query: q })
       : filterTitleMap[state.activeFilter] || t('searchFilterAll');
 
-    if (!matches.length) {
+    if (!matches.length && !extras.length) {
       dom.main.innerHTML = `
         <div class="section-header">
           <h1 class="section-title">${escapeHtml(heading)}</h1>
@@ -1925,7 +1951,7 @@
     }
 
     const cardsHtml = matches
-      .slice(0, 80)
+      .slice(0, limit)
       .map(({ entry, matchLabel, snippetRaw }) => {
         const isDone = state.completed.has(entry.key);
         const isBookmarked = state.bookmarks.has(entry.key);
@@ -1951,7 +1977,7 @@
       })
       .join('');
 
-    const countText = `${t('searchFound', { count: matches.length })}${matches.length > 80 ? t('searchShowingTop') : ''}`;
+    const countText = t('searchFound', { count: matches.length });
 
     dom.main.innerHTML = `
       <div class="section-header">
@@ -1959,8 +1985,15 @@
         <div class="section-line"></div>
         <span class="section-count">${escapeHtml(countText)}</span>
       </div>
+      ${extras.length?`<details class="academy" ${matches.length?'':'open'}><summary>${escapeHtml(document.getElementById('academy-nav').textContent)} · ${extras.length}</summary>${extras.join('')}</details>`:''}
       <div class="search-results-list">${cardsHtml}</div>
+      ${matches.length>limit?`<button id="more-results" class="btn">${{en:'Show more',pl:'Pokaż więcej',uk:'Показати ще'}[state.lang]} · ${limit}/${matches.length}</button>`:''}
     `;
+    const more=document.getElementById('more-results');
+    if(more)more.onclick=()=>{
+      renderSearchResultsView(matches,limit+80);
+      dom.main.querySelectorAll('.search-results-list a')[limit]?.focus();
+    };
   }
 
   function resetSearchAndFilters() {
@@ -2213,6 +2246,7 @@
           </select>
 
           <button type="button" class="btn" id="drill-shuffle-btn">${escapeHtml(t('drillShuffle'))}</button>
+          <label><input id="drill-english" type="checkbox" ${state.drill.english?'checked':''}> ${{en:'English questions and answers',pl:'Pytania i odpowiedzi po angielsku',uk:'Запитання та відповіді англійською'}[state.lang]}</label>
         </div>
 
         <div class="drill-counters">
@@ -2285,6 +2319,15 @@
     const vendorSel = document.getElementById('drill-vendor');
     const diffSel = document.getElementById('drill-difficulty');
     const modeSel = document.getElementById('drill-mode');
+    document.getElementById('drill-english').onchange = e => {
+      state.drill.english = e.target.checked;
+      saveString('sne_drill_english',state.drill.english);
+      buildQAPool();
+      const byId = new Map(state.qaPool.map(q=>[q.qaKey,q]));
+      state.drill.queue = state.drill.queue.map(q=>byId.get(q.qaKey));
+      renderDrillView();
+      document.getElementById('drill-english').focus();
+    };
 
     if (vendorSel) {
       vendorSel.addEventListener('change', () => {

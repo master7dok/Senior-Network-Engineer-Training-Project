@@ -1,0 +1,2 @@
+labs/linux/*.sh text eol=lf
+labs/frr/*.conf text eol=lf

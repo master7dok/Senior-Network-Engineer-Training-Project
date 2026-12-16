@@ -1,0 +1,36 @@
+// Run only local, reviewed Python exercises. No device or account access.
+require('./validate.cjs')
+const assert=require('node:assert/strict')
+const {execFileSync}=require('node:child_process')
+const vendor=LEARNING_HUB.vendors.find(v=>v.id==='automation')
+const cases=vendor.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics))
+const tests=cases.filter(t=>t.tags[0].startsWith('Python 3.11+'))
+assert(tests.length>=22)
+for(const topic of tests){
+ const actual=execFileSync(process.env.PYTHON||'python3',['-I','-c',topic.cliConfigs[0].code],{encoding:'utf8',timeout:5000})
+ assert.equal(actual.trim().replaceAll('\r',''),topic.expected,topic.id)
+ console.log('PASS',topic.id)
+}
+const topics=LEARNING_HUB.vendors.flatMap(v=>v.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics)))
+for(const [id,index,output] of [
+ ['fg-api-vdom',0,'HOLD'],
+ ['pan-api-job-proof',0,'RECONCILE\nRECONCILE\nHOLD\nTEST'],
+ ['nios-wapi-page',0,"['192.0.2.0/24', '198.51.100.0/24']"],
+ ['aos10-bucket-map',1,'01:02:04 7\n01:02:07 4']
+]){
+ const code=topics.find(t=>t.id===id).cliConfigs[index].code
+ const actual=execFileSync(process.env.PYTHON||'python3',['-I','-c',code],{encoding:'utf8',timeout:5000})
+ assert.equal(actual.trim().replaceAll('\r',''),output,id)
+ console.log('PASS',id)
+}
+for(const [id,output,status] of [
+ ['netbox-page-integrity','Hold reconciliation',1],
+ ['netbox-scope-filters','11,13',0],
+ ['zia-pac-decision','DIRECT\nPROXY edge-a.example.test:8080; PROXY edge-b.example.test:8080',0]
+]){
+ const code=topics.find(t=>t.id===id).cliConfigs[0].code
+ const actual=require('node:child_process').spawnSync(process.execPath,['-e',code],{encoding:'utf8',timeout:5000})
+ assert.equal(actual.status,status,id)
+ assert.equal(actual.stdout.trim().replaceAll('\r',''),output,id)
+ console.log('PASS',id)
+}

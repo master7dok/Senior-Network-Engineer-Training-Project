@@ -1,0 +1,53 @@
+// Usage: node inventory.cjs. Counts source records, not rendered screenshots.
+require('./validate.cjs')
+const fs=require('node:fs'), assert=require('node:assert/strict')
+const target={'core-engineering':60,cisco:60,aruba:40,'palo-alto':60,fortinet:40,juniper:35,arista:30,extreme:25,cloud:30,automation:30,services:40}
+const manifest=JSON.parse(fs.readFileSync('reference-review.json','utf8'))
+const unique=a=>new Set(a).size
+const report=['# Curriculum inventory • 2026-12-15','',
+'Before and after counts use the 17469d4 checkout and the additive curriculum modules. Each cell shows baseline → current. Design counts separately tagged whiteboard briefs in design.js. Older architecture explanations are excluded from that count. Labs include worksheets and simulations. Blocks include verification commands, GUI instructions, configuration, code and fixtures. They are not all executable CLI examples.','',
+'|Domain|Topics|Interview Q&A|Blocks|Troubleshooting|Labs|Design|PL / UK topic overlays|Remaining topics|',
+'|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+const all=[]
+const totals=Array.from({length:6},()=>[0,0])
+const gap=[]
+let translations=0
+for(const v of LEARNING_HUB.vendors){
+ const ts=v.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics))
+ const old=ts.filter(t=>!t.reviewDate)
+ const measures=[t=>1,t=>t.interviewQA.length,t=>t.cliConfigs.length,t=>t.troubleshooting.length,t=>+!!t.labExercise,t=>+!!t.designBrief]
+ const cells=measures.map((f,i)=>[old,ts].map((list,j)=>{
+  const n=list.reduce((sum,t)=>sum+f(t),0)
+  totals[i][j]+=n
+  return n
+ }).join(' → '))
+ const overlays=['pl','uk'].map(lang=>ts.filter(t=>LEARNING_I18N[lang].vendors[v.id]?.topics?.[t.id]?.title).length)
+ translations+=overlays[0]
+ const missing=Math.max(0,target[v.id]-ts.length)
+ gap.push(missing)
+ report.push('|'+[v.name,...cells,overlays.join(' / '),missing].join('|')+'|')
+ all.push(...ts)
+}
+assert.equal(totals[0][0],106)
+report.push('|Total|'+totals.map(pair=>pair.join(' → ')).join('|')+'|'+translations+' / '+translations+'|'+gap.reduce((a,b)=>a+b,0)+'|')
+const added=all.filter(t=>t.reviewDate)
+const questions=all.flatMap(t=>t.interviewQA.map(x=>x.q)).concat(ROLE_DECK.map(x=>x[1]),INTERVIEW_PANELS.map(p=>p.brief),DIAGNOSTICS.map(r=>r[1]))
+assert.equal(unique(questions.map(q=>q.toLowerCase().trim())),questions.length)
+report.push('', 'The diagnostic quiz contributes '+DIAGNOSTICS.length+' additional multiple-choice questions with explanations.')
+const refs=[...new Set(added.flatMap(t=>t.references.map(r=>r.url.split('#')[0])))].sort()
+const groups={}
+for(const url of refs){
+ const state=manifest[url]||'Pending review'
+ ;(groups[state]??=[]).push(url)
+}
+const commands=/^(?:ip (?:link set|route add|prefix-list)|sysctl -w|interface |router (?:bgp|ospf)|route-map |spanning-tree |set (?:interfaces|protocols|policy-options|firewall|services)|enable jumbo-frame|monitor session|sflow destination|config system |aws ec2 (?:create|enable)|gcloud (?:dns|compute) .*create|az network route-table route create|vsx$|arp access-list|track \d)/mi
+const configs=added.filter(t=>commands.test(t.cliConfigs[0].code))
+report.push('','The Academy role deck adds '+ROLE_DECK.length+' predicted prompts and the timed interviews add '+INTERVIEW_PANELS.length+' opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks '+unique(questions.map(q=>q.toLowerCase().trim()))+' of '+questions.length+' prompts have distinct normalized text. Semantic overlap is possible. The '+PAN_PATH.length+' PAN assignments and '+WEEKS.length+' weekly exercises are tracked separately.',
+ '', 'A conservative command-pattern check finds '+configs.length+' new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. Every new case also has a verification block. A like-for-like executable CLI count is unavailable for legacy mixed blocks.',
+ '', 'Matched topic IDs: '+configs.map(t=>t.id).join(', ')+'.',
+ '', '## Reference coverage', '', 'Distinct new topic reference URLs after removing section anchors: '+refs.length+'. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.')
+for(const [state,urls] of Object.entries(groups)){
+ report.push('','### '+state+' ('+urls.length+')','',...urls.map(u=>'- <'+u+'>'))
+}
+fs.writeFileSync('INVENTORY.md',report.join('\n')+'\n')
+console.log(report.slice(5,18).join('\n'), Object.entries(groups).map(([k,v])=>[k,v.length]))

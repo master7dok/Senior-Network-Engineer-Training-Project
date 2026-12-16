@@ -1,4 +1,4 @@
-window.renderAcademy = function(main,state,esc,keys) {
+window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()) {
   const key='sne_academy_v1'
   let records={}
   try { records=JSON.parse(localStorage.getItem(key)) || {} } catch {}
@@ -7,6 +7,9 @@ window.renderAcademy = function(main,state,esc,keys) {
     catch { main.querySelector('#notice').textContent='Storage unavailable. Export before leaving.' }
   }
   const tracks={
+    cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],
+    panels:['Mock interviews','Rozmowy próbne','Пробні співбесіди'],
+    quiz:['Diagnostic quiz','Test diagnostyczny','Діагностичний тест'],
     role:['Aristocrat · Kraków','Aristocrat · Kraków','Aristocrat · Краків'],
     pan:['PAN-OS practice','Ćwiczenia PAN-OS','Практика PAN-OS'],
     weeks:['Weekly labs','Laboratoria tygodniowe','Щотижневі лабораторії'],
@@ -25,6 +28,27 @@ window.renderAcademy = function(main,state,esc,keys) {
   work.oninput=e=>{
     const id=e.target.dataset.note
     if(id){records[id]=e.target.value;save()}
+  }
+  if(track==='cases'){
+    const rows=state.topicEntries.filter(e=>e.topic.expected)
+    work.innerHTML=`<label>Domain <select id="domain"><option value="">All</option>${state.vendors.map(v=>`<option value="${esc(v.id)}">${esc(v.name)}</option>`).join('')}</select></label>
+      <label><input type="checkbox" id="design"> Whiteboard only</label>
+      <label><input type="checkbox" id="open-only"> Unfinished</label>
+      <input type="search" id="case-search" placeholder="Find a symptom" aria-label="Find a symptom">
+      <div id="results"></div>`
+    function list(){
+      const query=$('#case-search').value.trim().toLowerCase()
+      const found=rows.filter(e=>(!$('#domain').value||$('#domain').value===e.vendor.id)
+        &&(!$('#design').checked||e.topic.designBrief)
+        &&(!$('#open-only').checked||!state.completed.has(e.key))
+        &&e.searchFields.some(f=>f.text.toLowerCase().includes(query)))
+      $('#results').innerHTML=`<p role="status">${found.length} / ${rows.length}</p>`+found.map(e=>
+        `<article><small>${esc(e.vendor.name)} · ${esc(e.topic.studyTime)} ${state.completed.has(e.key)?'✓':''}</small>
+        <h3><a href="${esc(e.route)}">${esc(e.topic.title)}</a></h3>${esc($('#design').checked?e.topic.designBrief:e.topic.troubleshooting[0].symptom)}</article>`).join('')
+    }
+    work.oninput=list
+    list()
+    return
   }
   if(track==='career'){
     work.innerHTML=`<article><h2>Readiness by skill</h2>Self-rated at 2 or higher / available prompts
@@ -74,13 +98,27 @@ window.renderAcademy = function(main,state,esc,keys) {
         }
         updates[key]={...d.records,...records}
         updates[keys.drill]={...d.drill,...state.drillStatus}
-        for(const [k,v] of Object.entries(updates))localStorage.setItem(k,JSON.stringify(v))
-        location.reload()
+        const saved=new Map(Object.keys(updates).map(k=>[k,localStorage.getItem(k)]))
+        const changed=[]
+        try {
+          for(const [k,v] of Object.entries(updates)){
+            localStorage.setItem(k,JSON.stringify(v))
+            changed.push(k)
+          }
+        }catch(error){
+          for(const k of changed.reverse()){
+            if(saved.get(k)===null)localStorage.removeItem(k)
+            else localStorage.setItem(k,saved.get(k))
+          }
+          throw error
+        }
+        reload()
       }catch{$('#notice').textContent='Import failed. Check file version, content and storage space.'}
     }
     return
   }
   function valid(id,v){
+    if(id.startsWith('panel:'))return typeof v==='string' && window.INTERVIEW_PANELS.some(p=>Array.from({length:5},(_,i)=>'panel:'+p.id+':'+i).includes(id))
     if(id.startsWith('topic:'))return state.topicByKey.has(id.slice(6))&&typeof v==='string'
     if(/^(career|notes?\d+|pan\d+|weeks\d+)$/.test(id))return typeof v==='string'
     if(/^done(pan|weeks)\d+$/.test(id))return typeof v==='boolean'
@@ -88,15 +126,138 @@ window.renderAcademy = function(main,state,esc,keys) {
     if(id==='history')return Array.isArray(v)&&v.every(x=>typeof x==='string')
     return /^q\d+$/.test(id)&&[0,1,2,3].includes(v?.score)&&Number.isFinite(v.due)
   }
+  if(track==='quiz'){
+    const bank=window.DIAGNOSTICS
+    const shuffle=items=>{
+      for(let i=items.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1))
+        ;[items[i],items[j]]=[items[j],items[i]]
+      }
+      return items
+    }
+    work.innerHTML=`<p>One point per correct choice. Each answer includes a worked explanation. Completed attempts appear in exam history.</p>
+      <button id="sample">Random 10</button> <button id="complete">All ${bank.length}</button>
+      <div id="question"></div><details><summary>Exam history</summary><p id="history"></p></details>`
+    const previous=()=>$('#history').textContent=(records.history||[]).join('\n')||'No completed attempts.'
+    previous()
+    function run(count){
+      const rows=shuffle([...bank]).slice(0,count)
+      const wrong=[]
+      let n=0
+      const question=$('#question')
+      function advance(){
+        if(n===rows.length){
+          const result='Diagnostic quiz · '+(n-wrong.length)+'/'+n
+          question.innerHTML=`<article><h2 tabindex="-1">${result}</h2>${wrong.map(e=>`<p><a href="${esc(e.route)}">${esc(e.topic.title)}</a></p>`).join('')}</article>`
+          records.history=[new Date().toLocaleString()+' · '+result,...(records.history||[])]
+          save()
+          previous()
+          $('#question h2').focus()
+          return
+        }
+        const [id,prompt,answer,b,c,reason]=rows[n]
+        const entry=state.topicEntries.find(e=>e.topic.id===id)
+        const options=shuffle([answer,b,c])
+        question.innerHTML=`<article><small>${n+1}/${count} · ${esc(entry.vendor.name)}</small>
+          <h2 tabindex="-1">${esc(prompt)}</h2>
+          ${options.map((label,i)=>`<p><button data-option="${i}">${esc(label)}</button></p>`).join('')}
+          <div id="feedback" aria-live="polite"></div></article>`
+        $('#question h2').focus()
+        question.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+          const ok=options[button.dataset.option]===answer
+          if(!ok)wrong.push(entry)
+          question.querySelectorAll('button').forEach(el=>el.disabled=true)
+          $('#feedback').innerHTML=`<h3 tabindex="-1">${ok?'Correct':'Review'} · ${esc(answer)}</h3><p>${esc(reason)}</p><button id="next-choice">${n+1===count?'Show score':'Next question'}</button>`
+          $('#feedback h3').focus()
+          $('#next-choice').onclick=()=>{n++;advance()}
+        })
+      }
+      advance()
+    }
+    $('#sample').onclick=()=>run(10)
+    $('#complete').onclick=()=>run(bank.length)
+    return
+  }
+  if(track==='panels'){
+    const panels=window.INTERVIEW_PANELS
+    work.innerHTML=`<p>Five rounds in English · 3 minutes to brief the panel, then 2 minutes per incident. Answers are self-rated. Changing tracks ends the current session.</p>
+      <select aria-label="Interview" id="panel">${panels.map(p=>`<option value="${p.id}">${esc(p.title)}</option>`).join('')}</select>
+      <button id="begin">Begin interview</button><div id="round"></div><details><summary>Exam history</summary><p id="history"></p></details>`
+    const history=()=>$('#history').textContent=(records.history||[]).join('\n')||'No completed interviews.'
+    history()
+    if(panels.some(p=>p.id===state.route.item))$('#panel').value=state.route.item
+    let timer
+    window.academyStop=()=>clearInterval(timer)
+    $('#begin').onclick=()=>{
+      const panel=panels.find(p=>p.id===$('#panel').value)
+      const topics=panel.topics.map(id=>state.topicEntries.find(e=>e.topic.id===id))
+      const tasks=[[panel.brief,panel.answer],...topics.map(({topic:t})=>{
+        const issue=t.troubleshooting[0]
+        return [t.architectureDetails[0]+'\n\n'+issue.symptom+'\n\nExplain your next test, expected evidence and recovery decision.',
+          [issue.causes[0],t.cliConfigs[1].code,t.expected,t.labExercise.steps.at(-1)].join('\n\n')]
+      })]
+      $('#panel').disabled=true
+      $('#begin').hidden=true
+      let n=0
+      const scores=[]
+      function next(){
+        clearInterval(timer)
+        const round=$('#round')
+        if(n===tasks.length){
+          const result=panel.title+' · '+scores.reduce((a,b)=>a+b,0)+'/15 · '+scores.join(' / ')
+          records.history=[new Date().toLocaleString()+' · '+result,...(records.history||[])]
+          save()
+          history()
+          round.innerHTML=`<article><h2 tabindex="-1">${esc(result)}</h2>Review the four cases${topics.map((e,i)=>`<p>${scores[i+1]}/3 · <a href="${esc(e.route)}">${esc(e.topic.title)}</a></p>`).join('')}</article>`
+          $('#panel').disabled=false
+          $('#begin').hidden=false
+          $('#round h2').focus()
+          return
+        }
+        round.innerHTML=`<article><h2 tabindex="-1">Round ${n+1} / 5</h2><p>${esc(tasks[n][0])}</p>
+          <strong id="remaining"></strong>${note('panel:'+panel.id+':'+n)}
+          <button id="compare">Compare answer</button><div id="guide" hidden>
+          <p>${esc(tasks[n][1])}</p><p>One point each for a defensible decision, specific evidence and a safe recovery plan.</p>
+          ${[0,1,2,3].map(i=>`<button data-mark="${i}">${i} / 3</button>`).join('')}</div></article>`
+        $('#round h2').focus()
+        const end=Date.now()+(n?120000:180000)
+        function reveal(){
+          clearInterval(timer)
+          $('#compare').hidden=true
+          $('#guide').hidden=false
+          $('[data-mark]').focus()
+        }
+        const tick=()=>{
+          const remaining=Math.max(0,Math.ceil((end-Date.now())/1000))
+          $('#remaining').textContent=remaining+' s'
+          if(!remaining)reveal()
+        }
+        $('#compare').onclick=reveal
+        round.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{
+          scores.push(+b.dataset.mark)
+          n++
+          next()
+        })
+        timer=setInterval(tick,250)
+        tick()
+      }
+      next()
+    }
+    return
+  }
   if(track!=='role'){
     const pan=track==='pan', rows=pan?window.PAN_PATH:window.WEEKS
+    const byId=new Map(state.topicEntries.map(e=>[e.topic.id,e]))
+    const links=row=>row.readings.map(id=>byId.get(id)).map(e=>`<li><a href="${esc(e.route)}">${esc(e.topic.title)}</a> · ${esc(e.topic.studyTime)}</li>`).join('')
     const readings=state.topicEntries.filter(e=>e.vendor.id==='palo-alto')
     work.innerHTML=`<p>${pan?'Days 1–7 · intensive bootcamp. Continue through day '+rows.length+' for advanced practice. Pair with the Palo Alto vendor lessons.':'Hours per week <select aria-label="Hours per week" id="hours">'+[8,16,24].map(h=>`<option ${h===(records.hours||16)?'selected':''}>${h}</option>`).join('')+'</select> <span id="budget"></span>'}</p>
     <p>Use isolated, authorized labs only. Snapshot first and restore after testing. Examples have not been tested on vendor appliances.</p>
     ${pan?`<details><summary>Companion lessons · ${readings.length}</summary>${readings.map(e=>`<p><a href="${esc(e.route)}">${esc(e.topic.title)}</a></p>`).join('')}</details>`:''}
     <p id="count"></p>${rows.map((r,i)=>`<details><summary>${pan?'Day':'Week'} ${i+1} · ${esc(r.title)}</summary>
       <p>${esc(r.lesson)}</p><a href="${esc(r.source)}">Reference ↗</a>
+      <h3>Related cases</h3><ol>${links(r)}</ol>
       <h3>Practice</h3><p>${esc(r.task)}</p>
+      ${pan?'':`<h3>Weekly assessment</h3><p>${esc(r.deliverable)}</p><a href="#/academy/panels/${esc(r.panel)}">Open mock · ${esc(window.INTERVIEW_PANELS.find(p=>p.id===r.panel).title)}</a>`}
       <details><summary>Acceptance criteria</summary><p>${esc(r.check)}</p></details>
       ${note(track+i)}<label><input type="checkbox" data-done="done${track+i}" ${records['done'+track+i]?'checked':''}> Verified</label></details>`).join('')}`
     function refresh(){
@@ -112,6 +273,13 @@ window.renderAcademy = function(main,state,esc,keys) {
       save();refresh()
     }
     refresh()
+    if(/^\d+$/.test(state.route.item)){
+      const group=work.querySelectorAll(':scope > details')[Number(state.route.item)+(pan?1:0)]
+      if(group){
+        group.open=true
+        requestAnimationFrame(()=>group.querySelector('summary').focus())
+      }
+    }
     return
   }
   work.innerHTML=`<p>${deck.length} predicted questions based on the role brief. No confirmed employer questions. Practise aloud in English.</p>
@@ -180,4 +348,8 @@ window.renderAcademy = function(main,state,esc,keys) {
   $('#mock').onclick=()=>start(true)
   $('#group').onchange=$('#find').oninput=()=>start(false)
   start(false)
+  if(/^\d+$/.test(state.route.item)&&deck[Number(state.route.item)]){
+    index=Number(state.route.item)
+    show()
+  }
 }
