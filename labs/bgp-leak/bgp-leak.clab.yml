@@ -1,0 +1,51 @@
+{
+  "name": "academy-bgp-leak",
+  "topology": {
+    "nodes": {
+      "r1": {
+        "kind": "frr",
+        "image": "quay.io/frrouting/frr:10.7.1",
+        "startup-config": "r1.conf",
+        "daemons": ["bgpd"],
+        "labels": {"academy.exercise": "bgp-leak-v1"}
+      },
+      "r2": {
+        "kind": "frr",
+        "image": "quay.io/frrouting/frr:10.7.1",
+        "startup-config": "r2.conf",
+        "daemons": ["bgpd"],
+        "labels": {"academy.exercise": "bgp-leak-v1"}
+      },
+      "r3": {
+        "kind": "frr",
+        "image": "quay.io/frrouting/frr:10.7.1",
+        "startup-config": "r3.conf",
+        "daemons": ["bgpd"],
+        "labels": {"academy.exercise": "bgp-leak-v1"}
+      }
+    },
+    "links": [
+      {
+        "type": "veth",
+        "endpoints": [
+          {"node": "r1", "interface": "eth1"},
+          {"node": "r2", "interface": "eth1"}
+        ]
+      },
+      {
+        "type": "veth",
+        "endpoints": [
+          {"node": "r2", "interface": "eth2"},
+          {"node": "r3", "interface": "eth1"}
+        ]
+      },
+      {
+        "type": "veth",
+        "endpoints": [
+          {"node": "r1", "interface": "eth2"},
+          {"node": "r3", "interface": "eth2"}
+        ]
+      }
+    ]
+  }
+}

@@ -117,7 +117,7 @@ for(const [rows,n] of [[PAN_PATH,30],[WEEKS,12]]){
   assert.equal(new URL(r.source).protocol,'https:')
  }
 }
-assert.equal((window.PHASE_CASES||[]).length,44,'PHASE_CASES expected 44')
+assert.equal((window.PHASE_CASES||[]).length,48,'PHASE_CASES expected 48')
 for(const c of window.PHASE_CASES){
  assert([...ids].some(k=>k.endsWith('/'+c.topic)),'Missing PHASE_CASES topic '+c.topic)
  for(const field of ['title','impact','topology','symptoms','config','output','flow','hypotheses','workflow','cause','fix','rollback','validate','prevent','questions','platform','risk','status'])checkText(c[field],c.topic)

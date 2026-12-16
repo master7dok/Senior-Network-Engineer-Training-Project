@@ -5,22 +5,22 @@ Generated with `node fortinet-test.cjs --report`. The comparison point is 6fac74
 |Measure|Checkpoint|Current|
 |---|---:|---:|
 |categories|6|23|
-|subcategories|8|25|
-|topics|22|96|
-|questions|41|315|
-|incidents|22|112|
-|blocks|37|304|
-|withConfigStanza|6|27|
-|exercises|22|96|
+|subcategories|8|26|
+|topics|22|98|
+|questions|41|321|
+|incidents|22|116|
+|blocks|37|308|
+|withConfigStanza|6|29|
+|exercises|22|98|
 |applianceExtensions|0|52|
 |designs|2|25|
 |panels|0|5|
-|minutes|1980|4780|
-|cardHours|51|80|
-|urls|19|108|
-|http200|19|108|
-|pl|7|96|
-|uk|7|96|
+|minutes|1980|4786.5|
+|cardHours|51|86|
+|urls|19|111|
+|http200|19|111|
+|pl|7|98|
+|uk|7|98|
 
 Blocks include GUI workflows, synthetic inputs and verification plans. withConfigStanza counts blocks with a line starting with config. The hours card rounds the core study times. Exercises include simulations and architecture work. Optional appliance extensions add 60–120 minutes each. Six Python fixtures have automated run evidence. No appliances were used.
 
@@ -53,7 +53,9 @@ Each row has passed static validation. Browser checks run separately. Source tit
 |---|---|---|---|---|
 |fortios-spu-np7-offload|FortiOS 7.4/7.6 Architecture & SPU/NP7 Hardware Offloading|1 HTTP 200|No execution claim|validate lab and release|
 |fortios-policy-inspection-ztna|Firewall Policies, Flow vs Proxy Inspection, SSL & ZTNA|2 HTTP 200|No execution claim|validate lab and release|
+|forti-ot-iec62443-nis2|FortiGate OT / IEC 62443 / NIS2 Zero-Trust Segmentation, Virtual Patching & Audit|2 HTTP 200|No execution claim|validate lab and release|
 |fortinet-sdwan-advpn2|Fortinet SD-WAN (SLA Probes, Rules) & ADVPN 2.0 Dynamic Shortcuts|1 HTTP 200|No execution claim|validate lab and release|
+|forti-advpn2-loopback|FortiOS 7.4/7.6 ADVPN 2.0 on Loopback & BGP-per-Overlay Design, NP7 Offload & Licensing Caveats|2 HTTP 200|No execution claim|validate lab and release|
 |ipsec-remote-access-fortios76|IPsec Site-to-Site & Remote Access (FortiOS 7.6 SSL-VPN Deprecation)|2 HTTP 200|No execution claim|validate lab and release|
 |fortinet-fgcp-ha|FGCP High Availability: A/P, A/A, Election, Session Pickup & Split-Brain|1 HTTP 200|No execution claim|validate lab and release|
 |fortimanager-fortianalyzer|Centralized Management: FortiManager ADOMs & FortiAnalyzer|2 HTTP 200|No execution claim|validate lab and release|

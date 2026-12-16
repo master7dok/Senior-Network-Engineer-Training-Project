@@ -41,3 +41,11 @@ for(const [id,output,status] of [
  assert.equal(actual.stdout.trim().replaceAll('\r',''),output,id)
  console.log('PASS',id)
 }
+for(const labTest of [
+ 'labs/bgp-leak/test_bgp_leak.py',
+ 'labs/netdevops/test_netdevops.py',
+ 'labs/pcaps/test_pcaps.py'
+]){
+ execFileSync(process.env.PYTHON||'python3',[require('node:path').join(__dirname,labTest)],{cwd:__dirname,encoding:'utf8',timeout:15000})
+ console.log('PASS',labTest)
+}

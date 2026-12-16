@@ -1,0 +1,32 @@
+# Intended network policy for dc-east-01 CI/CD gate
+version: 1
+change_ticket: CHG-2026-0412
+netconf_confirmed_timeout_sec: 120
+
+bgp_policy:
+  enforce_ebgp_policy: true
+  max_prefixes: 500
+  required_sessions:
+    spine-01:
+      - leaf-01:65101
+      - leaf-02:65102
+    leaf-01:
+      - spine-01:65100
+    leaf-02:
+      - spine-01:65100
+
+vlan_policy:
+  allowed_vlans:
+    - 100
+    - 200
+    - 300
+  required_vlans:
+    spine-01:
+      - 100
+    leaf-01:
+      - 100
+      - 200
+    leaf-02:
+      - 100
+      - 200
+      - 300

@@ -1,52 +1,33 @@
 # AI Session Handoff (`AI_HANDOFF.md`)
 
 - **Current Git Branch:** `main` (`origin/main`)
-- **Published Checkpoint #1:** `9ccc845` (Validated Phase 3 + Cisco ENCOR audit & governance checkpoint)
-- **Active Release Candidate:** Localization (`100% UK / PL`), Cross-Vendor Glossary, Prerequisites/Related-Topic Navigation & European Career Gap Analysis
-- **Active Environment:** Antigravity / Gemini (Complementary Localization, Learning Experience & Release Phase)
+- **Published Checkpoints:** `9ccc845` (Phase 3 Audit + ENCOR) → `380fca5` (100% EN/UK/PL Localization + Glossary + Career Gap Analysis) → **Current Release Candidate (Phase 3 100% Completion)**
+- **Active Environment:** Antigravity / Gemini 4 Hydrogen + `/swarm` completion (`cisco-pan-builder`, `aruba-forti-builder`, `labs-builder`, `career-integrator`)
 - **Local Recovery Backup:** `pre-antigravity-audit.tar` (gitignored)
 
-## 1. Content & Fixes Completed Across Both Passes
+## 1. Content & Features Completed in Final Phase 3 Wave
 
-### Pass 1 (`9ccc845` — Independent Audit & Phase 3 Wiring)
-- Wired all 5 previously unwired Phase 3 modules (`data/phase-fortinet.js`, `data/phase-cross.js`, `data/phase-identity.js`, `data/phase-fabric.js`, `data/phase-roles.js`) into `index.html`, `app.js` (`#sec-phase-incidents` collapsed investigations + explicit lab classification badges), `career.js` (`#engineering-role-tracks`), `validate.cjs`, and `browser-test.cjs`.
-- Verified `44/44` `PHASE_CASES` URLs (`HTTP < 400`) and checked platform hardware/software claims against vendor docs (`TECHNICAL_REVIEW.md`, `technical-verification.json`).
-- Mapped all `60` original HTML lessons across `8` modules in `ENCOR_COVERAGE.md` (`57 complete`, `3 partial`, `0 missing`).
-- Created persistent governance (`AGENTS.md`, `AI_HANDOFF.md`).
+- **16 Deep Vendor Engineering Topics (`519 → 535` total topics, 100% EN/UK/PL):**
+  - **Cisco (`73 → 79`, [data/phase3-cisco-deep.js](file:///f:/Learning_Network_Engineer/data/phase3-cisco-deep.js)):** `cisco-trustsec-sxp-sgacl`, `cisco-catcenter-assurance`, `cisco-c9800-ha-rrm`, `cisco-ipv6-fhs`, `cisco-aci-multipod-l3out`, `cisco-sdwan-appqoe-zbfw`.
+  - **Palo Alto (`60 → 64`, [data/phase3-pan-deep.js](file:///f:/Learning_Network_Engineer/data/phase3-pan-deep.js)):** `pan-scm-prisma-access`, `pan-gp-hip-saml`, `pan-dp-resource-exhaustion`, `pan-expedition-hw-refresh`.
+  - **HPE Aruba (`40 → 44`, [data/phase3-aruba-deep.js](file:///f:/Learning_Network_Engineer/data/phase3-aruba-deep.js)):** `aruba-central-groups-templates`, `aruba-clearpass-ha-onguard`, `aruba-cisco-migration-playbook`, `aruba-aos10-gw-cluster`.
+  - **Fortinet (`96 → 98`, [data/phase3-fortinet-deep.js](file:///f:/Learning_Network_Engineer/data/phase3-fortinet-deep.js)):** `forti-advpn2-loopback`, `forti-ot-iec62443-nis2` (plus `FT_PATHS[2]`, `FT_INTERVIEWS`, and `fortinet-links.txt` HTTP 200 verification).
+  - **Full `uk` & `pl` Overlays:** [data/i18n/phase3-cisco-pan-i18n.js](file:///f:/Learning_Network_Engineer/data/i18n/phase3-cisco-pan-i18n.js) and [data/i18n/phase3-aruba-forti-i18n.js](file:///f:/Learning_Network_Engineer/data/i18n/phase3-aruba-forti-i18n.js) (`gaps: 0` across all `535` topics).
+- **Cross-Vendor Production Incidents (`44 → 48` `PHASE_CASES`):**
+  - Appended `4` incidents to `data/phase-cross.js`: Optical Polarity Tx/Rx Swap (`smf-vs-mmf-dispersion`), DHCP Scope Exhaustion (`c9300-dhcp-boundary`), Asymmetric Cloud NVA Return-Path (`azure-nva-asymmetry`), and Multi-Vendor BFD-over-LAG Interop (`iosxe-bgp-ospf-bfd-nsf`).
+- **3 New Downloadable Executable Lab Packages (`labs/bgp-leak/`, `labs/netdevops/`, `labs/pcaps/`):**
+  - `labs/bgp-leak/` (`bgp-leak.clab.yml`, 3 FRR configs, `README.md`, `test_bgp_leak.py` 5/5 PASS).
+  - `labs/netdevops/` (`inventory.json`, `intended_policy.yml`, `validate_change.py`, `README.md`, `test_netdevops.py` 5/5 PASS).
+  - `labs/pcaps/` (`generate_pcaps.py`, `ipsec_pmtud_blackhole.pcap`, `lacp_mismatch.pcap`, `bgp_notification_cease.pcap`, `README.md`, `test_pcaps.py` 3/3 PASS).
+  - Download buttons wired into `app.js` (`#sec-cli`) and unit tests integrated into `python-test.cjs`.
+- **Personalized Competency-Based Career Readiness Matrix (`career.js` + `academy.js`):**
+  - Interactive `14 domains × 5 dimensions` (`Theoretical`, `Configuration`, `Troubleshooting`, `Architecture`, `Production Proof`) matrix (`#competency-readiness-matrix`), persisted in `localStorage.sne_academy_v1` (`competency_matrix`) and validated in `academy.js` JSON export/import + `browser-test.cjs`.
 
-### Pass 2 (Current — 100% Localization, UX & Career Readiness)
-- **Zero-Gap Ukrainian (`uk`) & Polish (`pl`) Localization (`774 → 0` translation gaps across all 519 topics / 11 domains):**
-  - `data/i18n/phase2-cisco-i18n.js` (44 topics)
-  - `data/i18n/phase2-pan-i18n.js` (45 topics)
-  - `data/i18n/phase2-aruba-i18n.js` (26 topics)
-  - `data/i18n/phase2-core-i18n.js` (33 topics)
-  - `data/i18n/phase2-fortinet-a-i18n.js` (33 topics), `phase2-fortinet-b-i18n.js` (27 topics), `phase2-fortinet-c-i18n.js` (27 topics)
-  - `data/i18n/phase2-cloud-i18n.js` + `phase2-cloud-pl2-i18n.js` (30 topics)
-  - `data/i18n/phase2-auto-i18n.js` (30 topics)
-  - `data/i18n/phase2-services-i18n.js` (33 topics)
-  - `data/i18n/phase2-dc-edge-i18n.js` (20 Juniper + 20 Arista topics)
-  - `data/i18n/phase2-extreme-i18n.js` (19 Extreme topics)
-- **Learning Experience Improvements:**
-  - Created `data/glossary.js` (`30` trilingual EN/UK/PL cross-vendor senior engineering terms with vendor equivalents and deep-dive links) integrated into `#/academy/library/glossary` (`library.js`).
-  - Added automatic **Prerequisites & Related Topics** section (`#sec-related` in `app.js`) linking sequential prerequisites, `PAN_PATH`/`WEEKS` paired modules, cross-vendor equivalents, and matched glossary terms on topic pages.
-  - Extended `browser-test.cjs` with assertions for `#/academy/library/glossary` and `#sec-related`.
-- **European Career Gap Analysis:** Created `CAREER_GAP_ANALYSIS.md` ranking top skill/lab gaps for Senior Network Engineer & Security Architect interviews in Poland/EU.
+## 2. Current Verified Inventory
 
-## 2. Current Curriculum & Translation Coverage
+- **Domains / Topics:** `11` domains, `123` categories, `170` subcategories, **`535 / 535`** topics localized in EN, UK, and PL (`gaps: 0`, `missing: 0`).
+- **Content Totals:** `1,117` CLI/config blocks, `1,186` topic interview Q&As, `535` labs/exercises, `600` troubleshooting playbooks, `77` design briefs, `48` `PHASE_CASES`, `8` `ENGINEERING_ROLES`, `86/86` roadmap items, `30` cross-vendor glossary terms (`data/glossary.js`).
 
-- **Domains / Topics:** `11` domains, `123` categories, `164` subcategories, **`519 / 519`** topics translated in both `uk` and `pl` (`gaps: 0`, `missing: 0`).
-- **Content Depth:** `1,085` CLI/config blocks (kept canonical in English), `1,138` topic interview Q&As, `519` classified exercises, `568` troubleshooting playbooks, `77` design briefs, `44` `PHASE_CASES`, `8` `ENGINEERING_ROLES`, `86/86` roadmap items.
-- **Note on Phase 3 Card Text (`window.PHASE_CASES`, `window.ENGINEERING_ROLES`):** Those deep production incident extensions render on parent topic pages (`#sec-phase-incidents`) and `#/academy/career` using canonical English incident evidence alongside fully localized topic guides.
+## 3. Environmental Limitations
 
-## 3. Environmental Limitations / Non-Executed Hardware Checks
-
-- Live licensed appliances (Cisco Catalyst/NX-OS/ISE, PAN-OS, FortiOS, Aruba AOS-CX/ClearPass, Juniper, Arista, Extreme) are unavailable on this Windows workstation.
-- Containerlab + Docker FRR (`labs/ospf-mtu/mtu.clab.yml`) and Linux namespace `labs/linux/link.sh` require a Linux VM with Docker/Containerlab.
-- Local Wireshark GUI filtering on `labs/phase3/*.pcap` was not executed visually.
-
-## 4. Exact Next Tasks (Recommended for Next Cortex Session)
-
-1. **Executable Containerlab + Downloadable PCAP Bundle (`labs/containerlab/` + `labs/pcaps/`):** Build 3 reproducible FRR/Linux Containerlab topologies (`bgp-ebgp-community-leak`, `ospf-area-redistribution-loop`, `ipsec-pmtud-mss`) with sanitized downloadable `.pcap` files and Python verification tests.
-2. **End-to-End NetDevOps GitOps Lab (`labs/netdevops/`):** Wire NetBox SoT schema validation + `NETCONF confirmed-commit` + drift-check into the existing automation track.
-3. **SASE / Strata Cloud Manager & ADVPN 2.0 + NIS2/IEC 62443 + Dual-Stack IPv6 Migration Playbooks:** Address top gaps identified in `CAREER_GAP_ANALYSIS.md`.
-4. **Antigravity Follow-Up:** Independently validate any new Cortex labs/topics, update `technical-verification.json`, translate new additions into `uk`/`pl` to preserve `gaps: 0`, run the 5-command suite, and release to GitHub.
+- Live hardware/licensed appliances (Cisco Catalyst/NX-OS/ISE, PAN-OS, FortiOS, Aruba AOS-CX/ClearPass, Juniper, Arista, Extreme) are unavailable on this Windows workstation; Containerlab FRR deployment (`labs/ospf-mtu/mtu.clab.yml`, `labs/bgp-leak/bgp-leak.clab.yml`) and `labs/linux/link.sh` require a Linux VM with Docker + Containerlab.

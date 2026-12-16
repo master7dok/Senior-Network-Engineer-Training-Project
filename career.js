@@ -1,5 +1,66 @@
 // Role priorities use the existing self-assessment records, never inferred experience.
+const COMPETENCY_DOMAINS=[
+ 'Enterprise Networking',
+ 'Routing & Switching',
+ 'Firewall Engineering',
+ 'Palo Alto',
+ 'Fortinet',
+ 'Aruba',
+ 'Network Security',
+ 'Cloud Networking',
+ 'Data Center Networking',
+ 'Automation',
+ 'Industrial Networking',
+ 'Technical Leadership',
+ 'Architecture Design',
+ 'English Technical Communication'
+]
+const COMPETENCY_DIMENSIONS=[
+ 'Theoretical',
+ 'Configuration',
+ 'Troubleshooting',
+ 'Architecture',
+ 'Production Proof'
+]
+let activeCompetencyRecords=null
+if(typeof document!=='undefined'&&!window.__sneCompetencyBound){
+ window.__sneCompetencyBound=true
+ document.addEventListener('change',e=>{
+  const box=e.target
+  if(!box||box.type!=='checkbox'||!box.closest('#competency-readiness-matrix'))return
+  const domain=box.dataset.domain
+  const dim=box.dataset.dim
+  if(!COMPETENCY_DOMAINS.includes(domain)||!COMPETENCY_DIMENSIONS.includes(dim))return
+  let stored={}
+  try{stored=JSON.parse(localStorage.getItem('sne_academy_v1'))||{}}catch{}
+  if(!stored||typeof stored!=='object'||Array.isArray(stored))stored={}
+  const matrix=(stored.competency_matrix&&typeof stored.competency_matrix==='object'&&!Array.isArray(stored.competency_matrix))?stored.competency_matrix:{}
+  const row=(matrix[domain]&&typeof matrix[domain]==='object'&&!Array.isArray(matrix[domain]))?matrix[domain]:{}
+  if(box.checked)row[dim]=true
+  else delete row[dim]
+  if(Object.keys(row).length)matrix[domain]=row
+  else delete matrix[domain]
+  stored.competency_matrix=matrix
+  if(activeCompetencyRecords&&typeof activeCompetencyRecords==='object'){
+   activeCompetencyRecords.competency_matrix=matrix
+  }
+  try{localStorage.setItem('sne_academy_v1',JSON.stringify(stored))}catch{}
+  const root=box.closest('#competency-readiness-matrix')
+  if(!root)return
+  const tr=box.closest('tr')
+  if(tr){
+   const rowChecked=tr.querySelectorAll('input[type="checkbox"]:checked').length
+   const scoreCell=tr.querySelector('.comp-row-score')
+   if(scoreCell)scoreCell.textContent=rowChecked+'/'+COMPETENCY_DIMENSIONS.length
+  }
+  const total=COMPETENCY_DOMAINS.length*COMPETENCY_DIMENSIONS.length
+  const checked=root.querySelectorAll('input[type="checkbox"]:checked').length
+  const summary=root.querySelector('#competency-summary')
+  if(summary)summary.textContent='Verified: '+checked+' / '+total+' ('+Math.round((checked/total)*100)+'%)'
+ })
+}
 window.renderCareerPaths=(state,records,esc)=>{
+ activeCompetencyRecords=records
  const paths=[
  ['Senior Network Engineer',['Campus resilience','Wireless migration','OSPF','Dark fiber','Incident response'],'Optional depth · DC fabrics and private cloud.','Prepare a staged campus migration. Draw the L2 boundary and routing handoff. Demonstrate a failed uplink, measured application recovery and a tested way back.'],
  ['Network Security Engineer',['PAN-OS policy','Firewall operations','Aruba access','Incident response','Automation'],'Optional depth · cloud security and identity proxies.','Submit a sanitized policy review with original and translated tuples, a permitted flow, a rejected flow, inspection evidence and a rollback decision.'],
@@ -17,9 +78,27 @@ window.renderCareerPaths=(state,records,esc)=>{
   ${priority===undefined?'<p>All priority prompts rated 2 or above. Defend the design under a new failure.</p>':'<p>Practice next · <a href="#/academy/role/'+priority+'">'+esc(deck[priority][1])+'</a></p>'}
   </details>`
  }).join('')
+ const savedMatrix=(records&&typeof records.competency_matrix==='object'&&records.competency_matrix!==null&&!Array.isArray(records.competency_matrix))?records.competency_matrix:{}
+ let verifiedTotal=0
+ const matrixRows=COMPETENCY_DOMAINS.map(domain=>{
+  const row=(savedMatrix[domain]&&typeof savedMatrix[domain]==='object'&&!Array.isArray(savedMatrix[domain]))?savedMatrix[domain]:{}
+  let rowCount=0
+  const cells=COMPETENCY_DIMENSIONS.map(dim=>{
+   const checked=Boolean(row[dim])
+   if(checked){rowCount++;verifiedTotal++}
+   return `<td style="min-width:auto;padding:.45rem;text-align:center"><input type="checkbox" data-domain="${esc(domain)}" data-dim="${esc(dim)}" aria-label="${esc(domain)} · ${esc(dim)}" ${checked?'checked':''}></td>`
+  }).join('')
+  return `<tr><th scope="row" style="min-width:11rem;padding:.45rem">${esc(domain)}</th>${cells}<td class="comp-row-score" style="min-width:auto;padding:.45rem;text-align:center">${rowCount}/${COMPETENCY_DIMENSIONS.length}</td></tr>`
+ }).join('')
+ const totalCells=COMPETENCY_DOMAINS.length*COMPETENCY_DIMENSIONS.length
+ const competencySection=`<article id="competency-readiness-matrix"><h2>Competency Readiness Matrix</h2>
+ <p>Track verified competence across 14 domains and 5 dimensions. <strong>Marking topics complete never auto-awards competence</strong> — check a dimension only when you can demonstrate it independently.</p>
+ <p id="competency-summary" role="status">Verified: ${verifiedTotal} / ${totalCells} (${Math.round((verifiedTotal/totalCells)*100)}%)</p>
+ <div style="overflow-x:auto"><table><thead><tr><th style="min-width:11rem;padding:.45rem">Domain</th>${COMPETENCY_DIMENSIONS.map(d=>`<th style="min-width:auto;padding:.45rem;text-align:center">${esc(d)}</th>`).join('')}<th style="min-width:auto;padding:.45rem;text-align:center">Score</th></tr></thead><tbody>${matrixRows}</tbody></table></div></article>`
  return `<article><h2>Role-specific readiness</h2>
  <p>Each ratio counts practice prompts you rated at least 2/3. A score reflects your self-assessment. Use the portfolio test to check it against evidence. The same skill can matter for several roles.</p>
  ${summary}</article>
+ ${competencySection}
  ${(window.ENGINEERING_ROLES && window.ENGINEERING_ROLES.length) ? `<article id="engineering-role-tracks"><h2>Role-Based Senior &amp; Principal Interview Tracks (${window.ENGINEERING_ROLES.length})</h2>
  <p>Structured oral rehearsal scenarios across eight senior infrastructure, security, automation, and architecture tracks. Attempt your 30-second executive summary before revealing the model response and scoring rubric.</p>
  ${window.ENGINEERING_ROLES.map(r => `<details><summary>${esc(r.name)} · ${esc((r.groups || []).join(' · '))}</summary>

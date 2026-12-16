@@ -1,0 +1,45 @@
+{
+  "site": {
+    "name": "dc-east-01",
+    "region": "us-east",
+    "status": "active"
+  },
+  "vlans": [
+    {"id": 100, "name": "MGMT", "status": "active"},
+    {"id": 200, "name": "PROD_APP", "status": "active"},
+    {"id": 300, "name": "STORAGE", "status": "active"}
+  ],
+  "devices": [
+    {
+      "hostname": "spine-01",
+      "role": "spine",
+      "mgmt_ip": "10.0.0.10/24",
+      "asn": 65100,
+      "interfaces": [
+        {"name": "Ethernet1", "ip": "172.16.0.0/31", "peer": "leaf-01"},
+        {"name": "Ethernet2", "ip": "172.16.0.2/31", "peer": "leaf-02"}
+      ],
+      "vlans": [100]
+    },
+    {
+      "hostname": "leaf-01",
+      "role": "leaf",
+      "mgmt_ip": "10.0.0.11/24",
+      "asn": 65101,
+      "interfaces": [
+        {"name": "Ethernet1", "ip": "172.16.0.1/31", "peer": "spine-01"}
+      ],
+      "vlans": [100, 200]
+    },
+    {
+      "hostname": "leaf-02",
+      "role": "leaf",
+      "mgmt_ip": "10.0.0.12/24",
+      "asn": 65102,
+      "interfaces": [
+        {"name": "Ethernet1", "ip": "172.16.0.3/31", "peer": "spine-01"}
+      ],
+      "vlans": [100, 200, 300]
+    }
+  ]
+}

@@ -164,6 +164,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     if(/^(career|notes?\d+|pan\d+|weeks\d+)$/.test(id))return typeof v==='string'
     if(/^done(pan|weeks)\d+$/.test(id))return typeof v==='boolean'
     if(id==='hours')return [8,16,24].includes(v)
+    if(id==='competency_matrix')return Boolean(v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(r=>r&&typeof r==='object'&&!Array.isArray(r)&&Object.values(r).every(x=>typeof x==='boolean')))
     if(id==='history')return Array.isArray(v)&&v.every(x=>typeof x==='string')
     return /^q\d+$/.test(id)&&[0,1,2,3].includes(v?.score)&&Number.isFinite(v.due)
   }

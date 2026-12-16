@@ -3,7 +3,7 @@ require('./validate.cjs')
 const fs=require('node:fs'), assert=require('node:assert/strict')
 const target={'core-engineering':60,cisco:60,aruba:40,'palo-alto':60,fortinet:80,juniper:35,arista:30,extreme:25,cloud:30,automation:30,services:40}
 const manifest={...require('./reference-review.json'),...require('./resume-references.json')}
-const encor=new Set(['cisco-cef-cam-tcam-paths','cisco-enterprise-arch-intervlan','cisco-iosxe-qos-mqc','cisco-eigrp-dual-wide-metrics','cisco-pbr-fhrp-nsf-sso'])
+const encor=new Set(['cisco-cef-cam-tcam-paths','cisco-enterprise-arch-intervlan','cisco-iosxe-qos-mqc','cisco-eigrp-dual-wide-metrics','cisco-pbr-fhrp-nsf-sso','cisco-trustsec-sxp-sgacl','cisco-catcenter-assurance','cisco-c9800-ha-rrm','cisco-ipv6-fhs','cisco-aci-multipod-l3out','cisco-sdwan-appqoe-zbfw','pan-scm-prisma-access','pan-gp-hip-saml','pan-dp-resource-exhaustion','pan-expedition-hw-refresh','aruba-central-groups-templates','aruba-clearpass-ha-onguard','aruba-cisco-migration-playbook','aruba-aos10-gw-cluster','forti-advpn2-loopback','forti-ot-iec62443-nis2'])
 const extension=t=>Boolean(t.reviewDate)||encor.has(t.id)
 const unique=a=>new Set(a).size
 const accessible=new Set(fs.readFileSync('fortinet-links.txt','utf8').trim().split(/\r?\n/).filter(l=>l.startsWith('200 ')).map(l=>l.split(' ')[1]))

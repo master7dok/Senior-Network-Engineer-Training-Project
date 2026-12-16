@@ -2,7 +2,7 @@
 
 An offline-first, zero-build, multi-vendor interactive learning portal, 12-week study planner, and interview drill application for **Senior & Principal Network Engineers**.
 
-Open `index.html` directly or use a static HTTP server. All **519 topics across all 11 domains** include complete **English (`en`), Ukrainian (`uk`), and Polish (`pl`)** overlays (`gaps: 0`), a trilingual Cross-Vendor Technical Glossary (`#/academy/library/glossary`), and automatic Prerequisites & Related-Topic cross-links. CLI commands, configuration blocks, and protocol acronyms remain strictly canonical in English.
+Open `index.html` directly or use a static HTTP server. All **535 topics across all 11 domains** include complete **English (`en`), Ukrainian (`uk`), and Polish (`pl`)** overlays (`gaps: 0`), a trilingual Cross-Vendor Technical Glossary (`#/academy/library/glossary`), automatic Prerequisites & Related-Topic cross-links, and an interactive `14 × 5` Competency Readiness Matrix. CLI commands, configuration blocks, and protocol acronyms remain strictly canonical in English.
 
 ---
 
@@ -39,8 +39,8 @@ See [INVENTORY.md](INVENTORY.md) for before-and-after counts, translation gaps a
 
 ### Current Expanded Registry Totals (including Academy & Phase 3 Extensions)
 
-- **11 Vendor / Domain Modules** (`8` base/expanded domains + `cloud`, `services`, `automation`): **123 categories**, **164 subcategories**, **519 deep-dive topics** (`111` base/ENCOR topics + `408` incident/expansion topics), **1,085 mixed command, procedure and fixture blocks**, **1,138 topic interview Q&As**, **519 exercises** (classified as Executable, Virtual Appliance, Hardware-Dependent, Simulated, or Architecture Worksheet), **568 troubleshooting playbooks**, and **77 design briefs**.
-- **Phase 3 Incident & Role Extensions**: **44** deep cross-vendor production incident extensions (`window.PHASE_CASES` across Cisco, PAN-OS, Aruba, Fortinet, Cross-Vendor, Identity, and Fabric) + **8** structured role-based senior/principal interview tracks (`window.ENGINEERING_ROLES`).
+- **11 Vendor / Domain Modules** (`8` base/expanded domains + `cloud`, `services`, `automation`): **123 categories**, **170 subcategories**, **535 deep-dive topics** (`111` base/ENCOR topics + `424` incident/expansion/Phase 3 topics), **1,117 mixed command, procedure and fixture blocks**, **1,186 topic interview Q&As**, **535 exercises** (classified as Executable, Virtual Appliance, Hardware-Dependent, Simulated, or Architecture Worksheet), **600 troubleshooting playbooks**, and **77 design briefs**.
+- **Phase 3 Incident, Lab & Role Extensions**: **48** deep cross-vendor production incident extensions (`window.PHASE_CASES`), **8** structured role-based senior/principal interview tracks (`window.ENGINEERING_ROLES`), an interactive `14 × 5` Competency Readiness Matrix (`#competency-readiness-matrix`), and **6** downloadable lab packages (`labs/linux/`, `labs/frr/`, `labs/ospf-mtu/`, `labs/phase3/`, `labs/bgp-leak/`, `labs/netdevops/`, `labs/pcaps/`).
 - **12-Week Study Roadmap (`data/roadmap.js`)**: **86** mapped study items across 4 phases and 12 weeks (including all 5 Principal Cisco ENCOR topics in Weeks 2–4), with 100% EN/UK/PL parity.
 - **Academy Practice Extensions**: **100** role-deck prompts (`ROLE_DECK`), **30** PAN-OS practice days (`PAN_PATH`), **12** weekly assignments (`WEEKS`), **31** five-round timed interview panels (`INTERVIEW_PANELS`), and **40** scored diagnostic quiz questions (`DIAGNOSTICS`).
 - **Governance, Audit & Career Docs**: See `AGENTS.md`, `AI_HANDOFF.md`, `TECHNICAL_REVIEW.md`, `ENCOR_COVERAGE.md`, `CAREER_GAP_ANALYSIS.md`, and `technical-verification.json`.
@@ -479,8 +479,8 @@ Run node validate.cjs from the repository root for schema and inventory checks. 
 - Academy → Mock interviews has 31 timed panels. Each starts with a three-minute briefing and includes four two-minute incident rounds. Use the visible self-assessment criteria. Academy → Diagnostic quiz scores a random ten or all forty questions against explicit keys. History is local to the browser.
 - Search includes the Academy role deck, panels and study sequences. The home page retains six recent routes in sne_recent_routes. The English drill preference is independent of the UI language.
 - Download examples directly from the lesson. [Linux isolated links](labs/linux/README.md) and [FRRouting dual-AS lab](labs/frr/README.md) have separate setup instructions. Device actions, shell fragments and cloud CLI examples require an authorized disposable environment. Expected output is illustrative unless a test is explicitly recorded.
-- New curriculum categories and all `519 / 519` topic lessons are localized in English, Polish (`pl`), and Ukrainian (`uk`), with CLI blocks preserved in English. See [the review inventory](INVENTORY.md) for verified counts (`gaps: 0`).
+- New curriculum categories and all `535 / 535` topic lessons are localized in English, Polish (`pl`), and Ukrainian (`uk`), with CLI blocks preserved in English. See [the review inventory](INVENTORY.md) for verified counts (`gaps: 0`).
 - Open `#/academy/library/glossary` for the 30-term Cross-Vendor Technical Glossary (EN/UK/PL) and use the **Prerequisites & Related Topics** section (`#sec-related`) on any topic page to jump between prerequisites, paired modules, and cross-vendor equivalents.
 
 - Open [Evidence reviews](index.html#/academy/evidence) to score six decisions, save handoff notes and revisit the linked incidents. Each of the five Cisco ENCOR lessons in weeks 2–4 includes a simulated trace. Explain your decision before expanding the answer.
-- All 519 topic overlays are active in both Polish (`pl`) and Ukrainian (`uk`) (`gaps: 0`). Canonical CLI commands retain their original English syntax.
+- All 535 topic overlays are active in both Polish (`pl`) and Ukrainian (`uk`) (`gaps: 0`). Canonical CLI commands retain their original English syntax.

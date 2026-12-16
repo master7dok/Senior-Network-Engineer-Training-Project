@@ -5,40 +5,40 @@ Before and after counts use the 17469d4 checkout and the additive curriculum mod
 |Domain|Topics|Interview Q&A|Blocks|Troubleshooting|Labs|Design|PL / UK topic overlays|Remaining topics|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 |Core & Cross-Vendor Engineering|27 → 60|36 → 103|43 → 109|28 → 61|27 → 60|0 → 1|60 / 60|0|
-|Cisco Systems|17 → 73|24 → 137|21 → 129|28 → 89|17 → 73|0 → 18|73 / 73|0|
-|HPE Aruba Networking|14 → 40|28 → 83|21 → 73|23 → 49|14 → 40|0 → 3|40 / 40|0|
-|Palo Alto Networks|15 → 60|27 → 117|16 → 106|16 → 61|15 → 60|0 → 5|60 / 60|0|
-|Fortinet|7 → 96|9 → 315|7 → 304|7 → 112|7 → 96|0 → 25|96 / 96|0|
+|Cisco Systems|17 → 79|24 → 155|21 → 141|28 → 101|17 → 79|0 → 18|79 / 79|0|
+|HPE Aruba Networking|14 → 44|28 → 95|21 → 81|23 → 57|14 → 44|0 → 3|44 / 44|0|
+|Palo Alto Networks|15 → 64|27 → 129|16 → 114|16 → 69|15 → 64|0 → 5|64 / 64|0|
+|Fortinet|7 → 98|9 → 321|7 → 308|7 → 116|7 → 98|0 → 25|98 / 98|0|
 |Juniper Networks|10 → 35|18 → 70|14 → 64|13 → 38|10 → 35|0 → 4|35 / 35|0|
 |Arista Networks|10 → 30|13 → 55|10 → 50|11 → 31|10 → 30|0 → 3|30 / 30|0|
 |Extreme Networks|6 → 25|11 → 51|6 → 44|8 → 27|6 → 25|0 → 3|25 / 25|0|
 |Cloud Networking|0 → 30|0 → 63|0 → 64|0 → 30|0 → 30|0 → 6|30 / 30|0|
 |Application and Security Services|0 → 40|0 → 82|0 → 82|0 → 40|0 → 40|0 → 7|40 / 40|0|
 |Network Automation|0 → 30|0 → 62|0 → 60|0 → 30|0 → 30|0 → 2|30 / 30|0|
-|Total|106 → 519|166 → 1138|138 → 1085|134 → 568|106 → 519|0 → 77|519 / 519|0|
+|Total|106 → 535|166 → 1186|138 → 1117|134 → 600|106 → 535|0 → 77|535 / 535|0|
 
 ## Procedure labels
 
 Display hints from command-context.js are pattern matches across all blocks. Each block has one primary hint. Mixed procedures can contain additional commands. These counts do not measure verified command syntax or production safety.
 
-- config · 160
-- capture · 16
-- inspect · 198
-- mixed · 660
+- config · 168
+- capture · 17
+- inspect · 209
+- mixed · 672
 - disruptive · 5
 - file · 46
 
 The diagnostic quiz contributes 40 additional multiple-choice questions with explanations.
 
-The Academy role deck adds 100 predicted prompts and the timed interviews add 31 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 1309 of 1309 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
+The Academy role deck adds 100 predicted prompts and the timed interviews add 31 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 1357 of 1357 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
 
-A conservative command-pattern check finds 74 new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. The incident modules pair exercises with verification. The 5 ENCOR trace exercises and 6 scored evidence reviews are counted separately from embedded interview questions. A like-for-like executable CLI count is unavailable for legacy mixed blocks.
+A conservative command-pattern check finds 81 new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. The incident modules pair exercises with verification. The 5 ENCOR trace exercises and 6 scored evidence reviews are counted separately from embedded interview questions. A like-for-like executable CLI count is unavailable for legacy mixed blocks.
 
-Matched topic IDs: ipv6-ptb, ra-forwarding, ecmp-hash-skew, frr-ebgp-policy, frr-aggregate, frr-next-hop, frr-community, frr-ospf-stub, frr-ospf-drain, linux-source-policy, linux-vrf-isolation, linux-vlan-parent, linux-bridge-vlan, linux-vxlan, linux-bond, linux-blackhole, linux-rpf, linux-mtu-route, cisco-enterprise-arch-intervlan, cisco-iosxe-qos-mqc, cisco-pbr-fhrp-nsf-sso, c9300-lacp-rehearsal, c9300-edge-boundary, c9300-dhcp-boundary, c9300-dai-static-cell, c9300-mst-boundary, c9300-root-contract, c9300-loopguard-evidence, ios-hsrp-tracking, c9300-ospf-passive, c9300-ospf-maintenance, cat-udld, cat-ipsg, cat-poe, xe-isis-level, nxos-msite, cat-ra-trust, cat-ssm-source, cat-vrf-handoff, cat-bgp-export, cx6200-ap-trunk, cx6200-lldp-audit, cx-vsx-downlink, cx-vsx-peer-health, cx-checkpoint, cx-relay-scope, cx-lacp-partner, fg-fgcp-udp, ft-trial, ft-admin, ft-relay, ft-clock, ftw-zones, jn-isis-net, jn-ldp-path, jn-filter-range, jn-passive-edge, jn-rpm-source, jn-count-terms, jn-31-underlay, jn-re-sync, eos-minlinks, eos-mirror-direction, eos-sflow-bias, eos-root-boundary, eos-bgp-route-budget, eos-preboot, eos-default-contract, exos-jumbo-path, aws-nat-return, aws-tgw-separation, azure-nva-asymmetry, gcp-tagged-route, gcp-dns-shadow.
+Matched topic IDs: ipv6-ptb, ra-forwarding, ecmp-hash-skew, frr-ebgp-policy, frr-aggregate, frr-next-hop, frr-community, frr-ospf-stub, frr-ospf-drain, linux-source-policy, linux-vrf-isolation, linux-vlan-parent, linux-bridge-vlan, linux-vxlan, linux-bond, linux-blackhole, linux-rpf, linux-mtu-route, cisco-ipv6-fhs, cisco-enterprise-arch-intervlan, cisco-iosxe-qos-mqc, cisco-c9800-ha-rrm, cisco-aci-multipod-l3out, cisco-pbr-fhrp-nsf-sso, cisco-trustsec-sxp-sgacl, c9300-lacp-rehearsal, c9300-edge-boundary, c9300-dhcp-boundary, c9300-dai-static-cell, c9300-mst-boundary, c9300-root-contract, c9300-loopguard-evidence, ios-hsrp-tracking, c9300-ospf-passive, c9300-ospf-maintenance, cat-udld, cat-ipsg, cat-poe, xe-isis-level, nxos-msite, cat-ra-trust, cat-ssm-source, cat-vrf-handoff, cat-bgp-export, aruba-cisco-migration-playbook, aruba-central-groups-templates, cx6200-ap-trunk, cx6200-lldp-audit, cx-vsx-downlink, cx-vsx-peer-health, cx-checkpoint, cx-relay-scope, cx-lacp-partner, forti-ot-iec62443-nis2, fg-fgcp-udp, ft-trial, ft-admin, ft-relay, ft-clock, ftw-zones, jn-isis-net, jn-ldp-path, jn-filter-range, jn-passive-edge, jn-rpm-source, jn-count-terms, jn-31-underlay, jn-re-sync, eos-minlinks, eos-mirror-direction, eos-sflow-bias, eos-root-boundary, eos-bgp-route-budget, eos-preboot, eos-default-contract, exos-jumbo-path, aws-nat-return, aws-tgw-separation, azure-nva-asymmetry, gcp-tagged-route, gcp-dns-shadow.
 
 ## Reference coverage
 
-Distinct new topic reference URLs after removing section anchors: 395. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
+Distinct new topic reference URLs after removing section anchors: 425. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
 
 ### Opened primary source (239)
 
@@ -282,6 +282,45 @@ Distinct new topic reference URLs after removing section anchors: 395. Review st
 - <https://www.rfc-editor.org/rfc/rfc8040.html>
 - <https://www.rfc-editor.org/rfc/rfc8201>
 
+### Pending review (36)
+
+- <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/HTML/security/Content/Chp_Port_Acc/dur.htm>
+- <https://arubanetworking.hpe.com/techdocs/ClearPass/6.12/PolicyManager/Content/CPPM_UserGuide/Admin/Cluster_HighAvailability.htm>
+- <https://arubanetworking.hpe.com/techdocs/ClearPass/6.12/PolicyManager/Content/CPPM_UserGuide/Enforce/Enf_Dur.htm>
+- <https://arubanetworking.hpe.com/techdocs/ClearPass/6.12/PolicyManager/Content/CPPM_UserGuide/OnGuard/OnGuard_Overview.htm>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/aos10x/aos10x-overview/aos10-arch.htm>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/aos10x/aos10x-overview/aos10-bridgemode.htm>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/nms/groups/managing-groups.htm>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/switches/aos-cx/cfg-template/cfg-switches-template.htm>
+- <https://docs.paloaltonetworks.com/expedition>
+- <https://docs.paloaltonetworks.com/globalprotect/10-1/globalprotect-admin/authentication/set-up-external-authentication/set-up-saml-authentication>
+- <https://docs.paloaltonetworks.com/globalprotect/10-1/globalprotect-admin/host-information/configure-hip-based-policy-enforcement>
+- <https://docs.paloaltonetworks.com/ngfw/administration/zone-protection-and-dos-protection/zone-defense/packet-buffer-protection>
+- <https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-cli-quick-start/use-the-cli/monitor-system-resources>
+- <https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-upgrade>
+- <https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-overview>
+- <https://docs.paloaltonetworks.com/strata-cloud-manager>
+- <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html>
+- <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9400-series-switches/nb-06-cat9400-architecture-cte-en.html>
+- <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9600-series-switches/nb-06-cat9600-architecture-cte-en.html>
+- <https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737855.html>
+- <https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-management/catalyst-center/pnp-solution-guide/b_cisco_catalyst_center_pnp_solution_guide.html>
+- <https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-management/catalyst-center/user-guide/release-2-3-7/b_cisco_catalyst_center_user_guide_2_3_7_x.html>
+- <https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/l3-configuration/cisco-apic-layer-3-networking-configuration-guide-60x.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe/appqoe.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/zone-based-firewall.html>
+- <https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_34/b_ISE_admin_34_trustsec.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr.pdf>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/mpls/b_1712_mpls_9300_cg.pdf>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_ipv6_first_hop_security.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_cisco_trustsec.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ipv6_first_hop_security.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/sec/b_26x_sec_9300_cg/configuring_control_plane_policing/r_monitoring_copp.html>
+- <https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-15/config-guide/b_wl_17_15_cg/high-availability.html>
+- <https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-15/config-guide/b_wl_17_15_cg/software-upgrade.html>
+- <https://www.rfc-editor.org/info/rfc8212/>
+- <https://www.rfc-editor.org/rfc/rfc4607.html>
+
 ### Indexed excerpt only (20)
 
 - <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/PDF/cli_6200.pdf>
@@ -305,7 +344,7 @@ Distinct new topic reference URLs after removing section anchors: 395. Review st
 - <https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf>
 - <https://www.juniper.net/documentation/en_US/day-one-books/MPLS_UR.pdf>
 
-### HTTP 200 during Fortinet review (87)
+### HTTP 200 during Fortinet review (90)
 
 - <https://community.fortinet.com/fortianalyzer-6/technical-tip-api-calls-to-search-logs-from-analytics-database-logview-in-fortianalyzer-188625>
 - <https://community.fortinet.com/fortigate-3/ip-packet-fragmentation-over-ipsec-tunnel-interface-explained-140303>
@@ -331,7 +370,9 @@ Distinct new topic reference URLs after removing section anchors: 395. Review st
 - <https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/597696/vdom-overview>
 - <https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/604285/phase-2-configuration>
 - <https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/63913/check-ha-sync-status>
+- <https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/954635/virtual-wire-pair>
 - <https://docs.fortinet.com/document/fortigate/7.4.0/new-features/838871/operational-technology-security-service-7-4-1>
+- <https://docs.fortinet.com/document/fortigate/7.4.0/sd-wan-architecture-for-enterprise/181301/introduction>
 - <https://docs.fortinet.com/document/fortigate/7.4.10/administration-guide/637049/advpn-2-0-edge-discovery-and-path-management>
 - <https://docs.fortinet.com/document/fortigate/7.4.2/administration-guide/342836>
 - <https://docs.fortinet.com/document/fortigate/7.4.2/administration-guide/668583/fgsp>
@@ -342,6 +383,7 @@ Distinct new topic reference URLs after removing section anchors: 395. Review st
 - <https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/152469/checking-cpu-and-memory-resources>
 - <https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/25967/equal-cost-multi-path>
 - <https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/363127/local-in-policy>
+- <https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/519904/advpn-2-0>
 - <https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/656084/firewall-policy>
 - <https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/84878>
 - <https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/900885>
@@ -433,18 +475,6 @@ Distinct new topic reference URLs after removing section anchors: 395. Review st
 - <https://www.arista.com/en/um-eos/eos-port-channels-and-lacp>
 - <https://www.arista.com/en/um-eos/eos-quality-of-service>
 - <https://www.arista.com/en/um-eos/eos-transceiver-performance-monitoring?searchword=eos+9+1+overview>
-
-### Pending review (9)
-
-- <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html>
-- <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9400-series-switches/nb-06-cat9400-architecture-cte-en.html>
-- <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9600-series-switches/nb-06-cat9600-architecture-cte-en.html>
-- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr.pdf>
-- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/mpls/b_1712_mpls_9300_cg.pdf>
-- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_ipv6_first_hop_security.html>
-- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/sec/b_26x_sec_9300_cg/configuring_control_plane_policing/r_monitoring_copp.html>
-- <https://www.rfc-editor.org/info/rfc8212/>
-- <https://www.rfc-editor.org/rfc/rfc4607.html>
 
 ### HTTP 200 during Cisco ENCOR review (10)
 

@@ -124,3 +124,7 @@
 200 https://docs.fortinet.com/document/fortigate/7.6.4/cli-reference/314783845/config-system-zone
 200 https://docs.fortinet.com/document/fortigate/7.6.0/best-practices/133704/registration
 200 https://docs.fortinet.com/document/fortigate/7.6.7/fortios-release-notes/760203/introduction-and-supported-models
+
+200 https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/519904/advpn-2-0
+200 https://docs.fortinet.com/document/fortigate/7.4.0/sd-wan-architecture-for-enterprise/181301/introduction
+200 https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/954635/virtual-wire-pair
