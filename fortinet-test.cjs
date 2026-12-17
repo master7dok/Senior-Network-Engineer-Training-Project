@@ -9,7 +9,11 @@ for(const [,f] of read('index.html').matchAll(/script defer src="(data\/[^"]+)"/
 const routes=env=>Array.from(env.LEARNING_HUB.vendors).flatMap(v=>v.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics.map(t=>[v.id,c.id,s.id,t.id].join('/')))))
 const current=new Set(routes(global))
 for(const path of routes(prior))assert(current.has(path),path)
+for(const pv of prior.LEARNING_HUB.vendors){
+ assert(LEARNING_HUB.vendors.some(cv=>cv.id===pv.id),'missing baseline vendor '+pv.id)
+}
 function vendorStats(env,v){
+ if(!v) return {topics:0,questions:0,faults:0,blocks:0,exercises:0,designs:0,pl:0,uk:0}
  const ts=Array.from(v.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics)))
  const blocks=ts.flatMap(t=>t.cliConfigs)
  const sum=f=>ts.reduce((n,t)=>n+f(t),0)
@@ -33,11 +37,13 @@ for(const v of LEARNING_HUB.vendors){
    return baseline[key]+' → '+stats[key]
  })
  comparison.push('|'+[v.name,...pairs].join('|')+'|')
- const map=new Map(v.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics.map(t=>[t.id,t]))))
- for(const t of old.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics))){
-   const now=map.get(t.id)
-   assert(now.cliConfigs.length>=t.cliConfigs.length,t.id)
-   assert.deepEqual(now.interviewQA.slice(0,t.interviewQA.length).map(q=>q.q),Array.from(t.interviewQA,q=>q.q),t.id)
+ if(old){
+  const map=new Map(v.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics.map(t=>[t.id,t]))))
+  for(const t of old.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics))){
+    const now=map.get(t.id)
+    assert(now.cliConfigs.length>=t.cliConfigs.length,t.id)
+    assert.deepEqual(now.interviewQA.slice(0,t.interviewQA.length).map(q=>q.q),Array.from(t.interviewQA,q=>q.q),t.id)
+  }
  }
 }
 comparison.push('|Total|'+totals.map(p=>p.join(' → ')).join('|')+'|','',

@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "collected_at_utc": "2026-12-17T08:00:00Z",
+    "collector": "offline-lldp-discovery",
+    "synthetic_data": true
+  },
+  "devices": [
+    {
+      "hostname": "pl-waw-core-svl-01",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "platform": "C9500-48Y4C",
+      "serial": "SYN-SVL-9500-A",
+      "virtual_chassis": "vc-waw-core-svl",
+      "vc_position": 1,
+      "deployment_mode": "svl",
+      "interfaces": [
+        {
+          "name": "HundredGigE1/0/1",
+          "type": "100gbase-x-qsfp28"
+        },
+        {
+          "name": "HundredGigE1/0/2",
+          "type": "100gbase-x-qsfp28"
+        }
+      ],
+      "lldp_neighbors": [
+        {
+          "local_interface": "HundredGigE1/0/1",
+          "remote_device": "pl-waw-acc-sw-01-m1",
+          "remote_interface": "TwentyFiveGigE1/1/1"
+        },
+        {
+          "local_interface": "HundredGigE1/0/2",
+          "remote_device": "pl-waw-aruba-agg-01",
+          "remote_interface": "1/1/50"
+        }
+      ]
+    },
+    {
+      "hostname": "pl-waw-core-svl-02",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "platform": "C9500-48Y4C",
+      "serial": "SYN-SVL-9500-A",
+      "virtual_chassis": "vc-waw-core-svl",
+      "vc_position": 2,
+      "deployment_mode": "svl",
+      "interfaces": [
+        {
+          "name": "HundredGigE1/0/3",
+          "type": "100gbase-x-qsfp28"
+        }
+      ],
+      "lldp_neighbors": [
+        {
+          "local_interface": "HundredGigE1/0/3",
+          "remote_device": "de-ber-fw-01",
+          "remote_interface": "ethernet1/4"
+        }
+      ]
+    },
+    {
+      "hostname": "pl-waw-acc-sw-01-m1",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "platform": "C9300-48P",
+      "serial": "SYN-STK-9300-B",
+      "virtual_chassis": "vc-waw-acc-01",
+      "vc_position": 1,
+      "deployment_mode": "stack",
+      "interfaces": [
+        {
+          "name": "TwentyFiveGigE1/1/1",
+          "type": "25gbase-x-sfp28"
+        }
+      ],
+      "lldp_neighbors": [
+        {
+          "local_interface": "TwentyFiveGigE1/1/1",
+          "remote_device": "pl-waw-core-svl-01",
+          "remote_interface": "HundredGigE1/0/1"
+        }
+      ]
+    },
+    {
+      "hostname": "pl-waw-acc-sw-01-m2",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "platform": "C9300-48P",
+      "serial": "SYN-STK-9300-B",
+      "virtual_chassis": "vc-waw-acc-01",
+      "vc_position": 2,
+      "deployment_mode": "stack",
+      "interfaces": [],
+      "lldp_neighbors": []
+    },
+    {
+      "hostname": "pl-waw-aruba-agg-01",
+      "site": "pl-waw-dc1",
+      "vendor": "aruba_aoscx",
+      "platform": "JL627A-8325-48Y8C",
+      "serial": "SYN-CX83-4001",
+      "virtual_chassis": "vsx-waw-agg",
+      "vc_position": 1,
+      "deployment_mode": "vsx",
+      "interfaces": [
+        {
+          "name": "1/1/50",
+          "type": "100gbase-x-qsfp28"
+        },
+        {
+          "name": "1/1/51",
+          "type": "25gbase-x-sfp28"
+        }
+      ],
+      "lldp_neighbors": [
+        {
+          "local_interface": "1/1/50",
+          "remote_device": "pl-waw-core-svl-01",
+          "remote_interface": "HundredGigE1/0/2"
+        },
+        {
+          "local_interface": "1/1/51",
+          "remote_device": "fra-fg-fw-01",
+          "remote_interface": "port5"
+        }
+      ]
+    },
+    {
+      "hostname": "de-ber-fw-01",
+      "site": "de-ber-branch",
+      "vendor": "pan_os",
+      "platform": "PA-3420",
+      "serial": "SYN-PAN-DUP-9901",
+      "virtual_chassis": null,
+      "vc_position": null,
+      "deployment_mode": "standalone",
+      "interfaces": [
+        {
+          "name": "ethernet1/4",
+          "type": "100gbase-x-qsfp28"
+        }
+      ],
+      "lldp_neighbors": [
+        {
+          "local_interface": "ethernet1/4",
+          "remote_device": "pl-waw-core-svl-02",
+          "remote_interface": "HundredGigE1/0/3"
+        }
+      ]
+    },
+    {
+      "hostname": "pl-waw-lab-fw-09",
+      "site": "pl-waw-dc1",
+      "vendor": "pan_os",
+      "platform": "PA-3420",
+      "serial": "SYN-PAN-DUP-9901",
+      "virtual_chassis": null,
+      "vc_position": null,
+      "deployment_mode": "standalone",
+      "interfaces": [],
+      "lldp_neighbors": []
+    },
+    {
+      "hostname": "fra-fg-fw-01",
+      "site": "de-fra-edge1",
+      "vendor": "fortios",
+      "platform": "FG-200F",
+      "serial": "SYN-FG200-8801",
+      "virtual_chassis": null,
+      "vc_position": null,
+      "deployment_mode": "standalone",
+      "interfaces": [
+        {
+          "name": "port5",
+          "type": "25gbase-x-sfp28"
+        }
+      ],
+      "lldp_neighbors": [
+        {
+          "local_interface": "port5",
+          "remote_device": "pl-waw-aruba-agg-01",
+          "remote_interface": "1/1/51"
+        }
+      ]
+    }
+  ]
+}

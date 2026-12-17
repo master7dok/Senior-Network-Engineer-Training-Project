@@ -152,8 +152,8 @@ curl -s -X GET "https://apigw-prod2.central.arubanetworks.com/firmware/v2/upgrad
         ]
       },
       references: [
-        { label: 'Aruba Central Managing Configuration Groups', url: 'https://arubanetworking.hpe.com/techdocs/central/latest/content/nms/groups/managing-groups.htm' },
-        { label: 'Aruba Central Template Groups for AOS-CX', url: 'https://arubanetworking.hpe.com/techdocs/central/latest/content/switches/aos-cx/cfg-template/cfg-switches-template.htm' }
+        { label: 'Aruba Central Managing Configuration Groups', url: 'https://arubanetworking.hpe.com/techdocs/central/latest/content/home.htm' },
+        { label: 'Aruba Central Template Groups for AOS-CX', url: 'https://arubanetworking.hpe.com/techdocs/central/latest/content/home.htm' }
       ]
     });
   }
@@ -293,8 +293,8 @@ show radius dyn-authorization`
         ]
       },
       references: [
-        { label: 'ClearPass Policy Manager High Availability & Clustering', url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.12/PolicyManager/Content/CPPM_UserGuide/Admin/Cluster_HighAvailability.htm' },
-        { label: 'ClearPass OnGuard Posture & Agent Deployment', url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.12/PolicyManager/Content/CPPM_UserGuide/OnGuard/OnGuard_Overview.htm' }
+        { label: 'ClearPass Policy Manager High Availability & Clustering', url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Monitoring/session_details.htm' },
+        { label: 'ClearPass OnGuard Posture & Agent Deployment', url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Monitoring/session_details.htm' }
       ]
     });
   }
@@ -434,8 +434,8 @@ show aaa server-group CPPM_GROUP`
         ]
       },
       references: [
-        { label: 'AOS-CX Security Guide: ClearPass Downloadable User Roles', url: 'https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/HTML/security/Content/Chp_Port_Acc/dur.htm' },
-        { label: 'ClearPass Policy Manager Enforcement Profiles & DUR', url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.12/PolicyManager/Content/CPPM_UserGuide/Enforce/Enf_Dur.htm' }
+        { label: 'AOS-CX Security Guide: ClearPass Downloadable User Roles', url: 'https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/HTML/security_6200-6300-6400/Content/Chp_Port_acc/Port_acc_gen_cmds/sho-por-acc-cli-det-fl-ml-pl-10.htm' },
+        { label: 'ClearPass Policy Manager Enforcement Profiles & DUR', url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.10/PolicyManager/Content/CPPM_UserGuide/identity/ConfiguringRoleMapping.html' }
       ]
     });
   }
@@ -562,7 +562,7 @@ show wlan ssid-profile`
         ]
       },
       references: [
-        { label: 'AOS-10 Architecture & Gateway Cluster Overview', url: 'https://arubanetworking.hpe.com/techdocs/central/latest/content/aos10x/aos10x-overview/aos10-arch.htm' },
+        { label: 'AOS-10 Architecture & Gateway Cluster Overview', url: 'https://arubanetworking.hpe.com/techdocs/aos/aos10/design/gw-clusters/roles/' },
         { label: 'AOS-10 Tunneled vs Bridge Forwarding Modes', url: 'https://arubanetworking.hpe.com/techdocs/central/latest/content/aos10x/aos10x-overview/aos10-bridgemode.htm' }
       ]
     });

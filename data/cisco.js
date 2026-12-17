@@ -15,27 +15,27 @@ window.LEARNING_HUB.vendors.push({
   officialDocs: [
     {
       label: 'Cisco Catalyst 9000 IOS XE 17.15.x Release Notes',
-      url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9000/software/release/17-15/release_notes/ol-17-15-cat9k.html'
+      url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/release_notes/ol-17-12-9300/upgrading_the_switch_software.html'
     },
     {
       label: 'Cisco Nexus 9000 NX-OS 10.4(x) VXLAN Configuration Guide',
-      url: 'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/104x/vxlan/configuration/guide/b-cisco-nexus-9000-nx-os-vxlan-configuration-guide-104x.html'
+      url: 'https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-103x/m_configuring_multisite_93x.html'
     },
     {
       label: 'Cisco ISE 3.4 Administrator Guide',
-      url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_34.html'
+      url: 'https://www.cisco.com/c/en/us/support/security/identity-services-engine/products-installation-and-configuration-guides-list.html'
     },
     {
       label: 'Cisco Catalyst Center 2.3.7.x SD-Access User Guide',
-      url: 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-management/catalyst-center/user-guide/release-2-3-7/b_cisco_catalyst_center_user_guide_2_3_7_x/b_cisco_catalyst_center_user_guide_2_3_7_x_chapter_01100.html'
+      url: 'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html'
     },
     {
       label: 'Cisco Catalyst SD-WAN Policies Configuration Guide (IOS XE 17)',
-      url: 'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-set/overview.html'
+      url: 'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/application-aware-routing.html'
     },
     {
       label: 'Cisco Catalyst 9000 IOS XE 17.15.x Programmability & Telemetry Guide',
-      url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9000/software/release/17-15/configuration_guide/programmability/b_1715_programmability_cg_c9k.html'
+      url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/netconf_protocol.html'
     }
   ],
   categories: [
@@ -316,7 +316,7 @@ show install rollback`
               references: [
                 {
                   label: 'Cisco Catalyst 9000 IOS XE 17.15.x Release Notes (Install, ISSU & xFSU)',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9000/software/release/17-15/release_notes/ol-17-15-cat9k.html'
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/release_notes/ol-17-12-9300/upgrading_the_switch_software.html'
                 }
               ]
             }
@@ -699,7 +699,7 @@ show access-session interface GigabitEthernet1/0/5 details`
               references: [
                 {
                   label: 'Cisco Catalyst Center 2.3.7.x: Provision SD-Access LISP Fabric Network',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-management/catalyst-center/user-guide/release-2-3-7/b_cisco_catalyst_center_user_guide_2_3_7_x/b_cisco_catalyst_center_user_guide_2_3_7_x_chapter_01100.html'
+                  url: 'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html'
                 }
               ]
             }
@@ -1290,7 +1290,7 @@ show cfs peers`
               references: [
                 {
                   label: 'Cisco Nexus 9000 NX-OS Interfaces Configuration Guide, Release 10.4(x) — vPC',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/104x/interfaces/configuration/guide/b-cisco-nexus-9000-nx-os-interfaces-configuration-guide-104x/m-configuring-vpcs.html'
+                  url: 'https://www.cisco.com/c/en/us/support/switches/nexus-9000-series-switches/products-installation-and-configuration-guides-list.html'
                 }
               ]
             },
@@ -1375,7 +1375,7 @@ show vpc | include Graceful|Consistency`
               references: [
                 {
                   label: 'Cisco Nexus 9000 NX-OS Interfaces Guide 10.4(x) — vPC Consistency Checks',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/104x/interfaces/configuration/guide/b-cisco-nexus-9000-nx-os-interfaces-configuration-guide-104x/m-configuring-vpcs.html'
+                  url: 'https://www.cisco.com/c/en/us/support/switches/nexus-9000-series-switches/products-installation-and-configuration-guides-list.html'
                 }
               ]
             }
@@ -1568,7 +1568,7 @@ show ip arp suppression-cache detail`
               references: [
                 {
                   label: 'Cisco Nexus 9000 NX-OS VXLAN Configuration Guide, Release 10.4(x)',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/104x/vxlan/configuration/guide/b-cisco-nexus-9000-nx-os-vxlan-configuration-guide-104x.html'
+                  url: 'https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-103x/m_configuring_multisite_93x.html'
                 }
               ]
             },
@@ -1670,7 +1670,7 @@ show bgp l2vpn evpn route-type 5`
               references: [
                 {
                   label: 'Nexus 9000 NX-OS 10.4(x) VXLAN Guide — Configuring vPC Multi-Homing & Fabric Peering',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/104x/vxlan/configuration/guide/b-cisco-nexus-9000-nx-os-vxlan-configuration-guide-104x.html'
+                  url: 'https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-103x/m_configuring_multisite_93x.html'
                 }
               ]
             }
@@ -1824,7 +1824,7 @@ router bgp 65100
               references: [
                 {
                   label: 'Cisco IOS XE 17 IP Routing: BGP Configuration Guide',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/xe-17/irg-xe-17-book.html'
+                  url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/xe-17/irg-xe-17-book/configuring-a-basic-bgp-network.html'
                 }
               ]
             }
@@ -1944,7 +1944,7 @@ show sdwan running-config`
               references: [
                 {
                   label: 'Cisco Catalyst SD-WAN Onboarding & Control Components Compatibility (20.15)',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release-notes/rcm-20-15.html'
+                  url: 'https://www.cisco.com/c/en/us/support/routers/sd-wan/products-installation-and-configuration-guides-list.html'
                 }
               ]
             },
@@ -2052,7 +2052,7 @@ show platform hardware qfp active feature sdwan datapath statistics`
               references: [
                 {
                   label: 'Cisco Catalyst SD-WAN Policies Configuration Guide (IOS XE 17)',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-set/overview.html'
+                  url: 'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/application-aware-routing.html'
                 }
               ]
             }
@@ -2514,7 +2514,7 @@ show dot1x all summary`
               references: [
                 {
                   label: 'Cisco ISE 3.4 Administrator Guide — TEAP & Network Access',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_34.html'
+                  url: 'https://www.cisco.com/c/en/us/support/security/identity-services-engine/products-installation-and-configuration-guides-list.html'
                 }
               ]
             },
@@ -2619,7 +2619,7 @@ show aaa dynamic-author statistics`
               references: [
                 {
                   label: 'Cisco ISE 3.4 Administrator Guide — Profiling, dACLs & TrustSec',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_34.html'
+                  url: 'https://www.cisco.com/c/en/us/support/security/identity-services-engine/products-installation-and-configuration-guides-list.html'
                 }
               ]
             }
@@ -2747,7 +2747,7 @@ line vty 0 15
               references: [
                 {
                   label: 'Cisco ISE 3.4 Administrator Guide — Device Administration (TACACS+)',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_34.html'
+                  url: 'https://www.cisco.com/c/en/us/support/security/identity-services-engine/products-installation-and-configuration-guides-list.html'
                 }
               ]
             }
@@ -2880,7 +2880,7 @@ show gnxi state`
               references: [
                 {
                   label: 'Cisco Catalyst 9000 IOS XE 17.15 Model-Driven Telemetry & gNMI Guide',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9000/software/release/17-15/configuration_guide/programmability/b_1715_programmability_cg_c9k/model_driven_telemetry.html'
+                  url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/netconf_protocol.html'
                 }
               ]
             }
@@ -2992,7 +2992,7 @@ no debug platform condition all`
               references: [
                 {
                   label: 'Cisco Catalyst 9000 IOS XE 17.15 Network Management — Embedded Packet Capture',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9000/software/release/17-15/configuration_guide/nmgmt/b_1715_nmgmt_9000_cg/configuring_packet_capture.html'
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/nmgmt/b_1712_nmgmt_9300_cg/configuring_packet_capture.html'
                 }
               ]
             }

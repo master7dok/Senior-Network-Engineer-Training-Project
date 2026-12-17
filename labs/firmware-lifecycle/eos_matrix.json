@@ -1,0 +1,157 @@
+{
+  "metadata": {
+    "matrix_id": "net-eos-psirt-2026.12",
+    "reference_date": "2026-12-17",
+    "description": "Synthetic vendor firmware lifecycle, EoS/EoL dates, PSIRT CVEs, flash requirements, and deterministic verification/rollback commands.",
+    "synthetic_data": true
+  },
+  "tracks": [
+    {
+      "vendor": "cisco_iosxe",
+      "platform": "C9500-48Y4C",
+      "current_version": "17.9.4a",
+      "target_version": "17.12.4",
+      "eos_date": "2026-08-31",
+      "eol_date": "2028-08-31",
+      "required_flash_mb": 2200,
+      "psirts": [
+        {
+          "cve": "CVE-2026-0101-SYN",
+          "severity": "HIGH",
+          "cvss": 8.1,
+          "summary": "Synthetic IOS-XE RESTCONF/WEBUI privilege validation defect."
+        }
+      ],
+      "stop_gate_commands": [
+        "show install summary",
+        "show switch virtual",
+        "show bgp all summary"
+      ],
+      "rollback_commands": [
+        "install rollback to committed",
+        "configure replace flash:pre-upgrade-backup.cfg force"
+      ]
+    },
+    {
+      "vendor": "cisco_iosxe",
+      "platform": "C9300-48P",
+      "current_version": "17.3.5",
+      "target_version": "17.12.4",
+      "eos_date": "2025-04-30",
+      "eol_date": "2027-04-30",
+      "required_flash_mb": 1800,
+      "psirts": [
+        {
+          "cve": "CVE-2026-0102-SYN",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "summary": "Synthetic IOS-XE legacy HTTP server unauthenticated RCE advisory."
+        }
+      ],
+      "stop_gate_commands": [
+        "show install summary",
+        "show switch detail",
+        "show spanning-tree summary"
+      ],
+      "rollback_commands": [
+        "install rollback to committed",
+        "install remove inactive"
+      ]
+    },
+    {
+      "vendor": "cisco_iosxe",
+      "platform": "C9300-24T",
+      "current_version": "17.12.4",
+      "target_version": "17.12.4",
+      "eos_date": "2028-12-31",
+      "eol_date": "2030-12-31",
+      "required_flash_mb": 1800,
+      "psirts": [],
+      "stop_gate_commands": [
+        "show install summary"
+      ],
+      "rollback_commands": [
+        "install rollback to committed"
+      ]
+    },
+    {
+      "vendor": "aruba_aoscx",
+      "platform": "JL627A-8325-48Y8C",
+      "current_version": "10.10.1090",
+      "target_version": "10.13.1040",
+      "eos_date": "2026-10-31",
+      "eol_date": "2028-10-31",
+      "required_flash_mb": 1400,
+      "psirts": [
+        {
+          "cve": "CVE-2026-0201-SYN",
+          "severity": "HIGH",
+          "cvss": 7.8,
+          "summary": "Synthetic AOS-CX VSX ISL keepalive buffer handling advisory."
+        }
+      ],
+      "stop_gate_commands": [
+        "show vsx status",
+        "show vsx brief",
+        "show lacp aggregates"
+      ],
+      "rollback_commands": [
+        "boot system secondary",
+        "checkpoint rollback pre-upgrade"
+      ]
+    },
+    {
+      "vendor": "pan_os",
+      "platform": "PA-3420",
+      "current_version": "10.2.7",
+      "target_version": "11.1.4-h7",
+      "eos_date": "2026-02-28",
+      "eol_date": "2028-02-28",
+      "required_flash_mb": 4500,
+      "psirts": [
+        {
+          "cve": "CVE-2026-0301-SYN",
+          "severity": "CRITICAL",
+          "cvss": 9.4,
+          "summary": "Synthetic PAN-OS GlobalProtect gateway session handling vulnerability."
+        }
+      ],
+      "stop_gate_commands": [
+        "show high-availability all",
+        "show high-availability state-synchronization",
+        "show routing protocol bgp peer"
+      ],
+      "rollback_commands": [
+        "request system software install version 10.2.7",
+        "load config version pre-upgrade-snap"
+      ]
+    },
+    {
+      "vendor": "fortios",
+      "platform": "FG-200F",
+      "current_version": "7.2.8",
+      "target_version": "7.4.5",
+      "eos_date": "2026-09-30",
+      "eol_date": "2028-09-30",
+      "required_flash_mb": 1200,
+      "psirts": [
+        {
+          "cve": "CVE-2026-0401-SYN",
+          "severity": "CRITICAL",
+          "cvss": 9.6,
+          "summary": "Synthetic FortiOS SSL-VPN heap overflow advisory."
+        }
+      ],
+      "stop_gate_commands": [
+        "get system ha status",
+        "diagnose sys ha checksum cluster",
+        "get router info bgp summary"
+      ],
+      "rollback_commands": [
+        "execute set-next-reboot-partition secondary",
+        "execute reboot",
+        "execute restore config flash pre-upgrade.conf"
+      ]
+    }
+  ]
+}

@@ -28,7 +28,7 @@ window.LEARNING_HUB.vendors.push({
     },
     {
       label: 'Arista Validated Designs (AVD) & PyAVD Docs',
-      url: 'https://avd.arista.com/'
+      url: 'https://avd.arista.com/5.0/index.html'
     },
     {
       label: 'Arista Data Center & EVPN Solutions',
@@ -870,7 +870,7 @@ show management api http-commands
                 ]
               },
               references: [
-                { label: 'Arista AVD & PyAVD Official Documentation', url: 'https://avd.arista.com/' },
+                { label: 'Arista AVD & PyAVD Official Documentation', url: 'https://avd.arista.com/5.0/index.html' },
                 { label: 'Arista EOS eAPI Guide', url: 'https://www.arista.com/en/um-eos/eos-eapi' }
               ]
             }

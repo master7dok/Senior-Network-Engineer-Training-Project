@@ -16,7 +16,7 @@ window.LEARNING_HUB.vendors.push({
   officialDocs: [
     {
       label: 'Junos OS Documentation Portal',
-      url: 'https://www.juniper.net/documentation/product/us/en/junosos'
+      url: 'https://www.juniper.net/documentation/us/en/software/junos/routing-policy/index.html'
     },
     {
       label: 'Junos OS EVPN-VXLAN User Guide',
@@ -189,7 +189,7 @@ set interfaces lo0 unit 0 family inet filter input PROTECT-RE`
                 ]
               },
               references: [
-                { label: 'Junos CLI User Guide — Configuration Modes & Commit Confirmed', url: 'https://www.juniper.net/documentation/us/en/software/junos/cli-user/index.html' }
+                { label: 'Junos CLI User Guide — Configuration Modes & Commit Confirmed', url: 'https://www.juniper.net/documentation/us/en/software/junos/netconf/index.html' }
               ]
             },
             {
@@ -371,7 +371,7 @@ set virtual-chassis member 3 role line-card serial-number AB5566778899
                 ]
               },
               references: [
-                { label: 'Juniper EVPN Multihoming (ESI-LAG) Documentation', url: 'https://www.juniper.net/documentation/us/en/software/junos/evpn-vxlan/topics/concept/evpn-vxlan-multihoming-overview.html' }
+                { label: 'Juniper EVPN Multihoming (ESI-LAG) Documentation', url: 'https://www.juniper.net/documentation/us/en/software/junos/evpn/index.html' }
               ]
             }
           ]
@@ -491,7 +491,7 @@ set routing-instances TENANT-A-L3 protocols evpn ip-prefix-routes vni 50000`
               },
               references: [
                 { label: 'Mist Campus Fabric Core-Distribution ERB Guide', url: 'https://www.mist.com/documentation/campus-fabric-core-distribution-erb-architecture-guide/' },
-                { label: 'Junos OS MAC-VRF Overview', url: 'https://www.juniper.net/documentation/us/en/software/junos/evpn-vxlan/topics/concept/mac-vrf-overview.html' }
+                { label: 'Junos OS MAC-VRF Overview', url: 'https://www.juniper.net/documentation/us/en/software/junos/evpn/index.html' }
               ]
             }
           ]
@@ -706,7 +706,7 @@ set policy-options policy-statement IMPORT-FROM-CORP term DENY then reject`
                 ]
               },
               references: [
-                { label: 'Junos OS Routing Instances & Route Leaking Guide', url: 'https://www.juniper.net/documentation/us/en/software/junos/routing-instances/index.html' }
+                { label: 'Junos OS Routing Instances & Route Leaking Guide', url: 'https://www.juniper.net/documentation/us/en/software/junos/routing-policy/index.html' }
               ]
             }
           ]
@@ -823,7 +823,7 @@ set security nat source rule-set SNAT-OUT rule TRUST-TO-INET then source-nat int
                 ]
               },
               references: [
-                { label: 'SRX Security Policies & NAT Order of Operations', url: 'https://www.juniper.net/documentation/us/en/software/junos/security-policies/topics/concept/security-policy-nat-processing-order.html' }
+                { label: 'SRX Security Policies & NAT Order of Operations', url: 'https://www.juniper.net/documentation/us/en/software/junos/security-policies/index.html' }
               ]
             },
             {
@@ -955,7 +955,7 @@ set security flow tcp-mss ipsec-vpn mss 1350`
                 ]
               },
               references: [
-                { label: 'SRX Chassis Cluster User Guide', url: 'https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster/index.html' },
+                { label: 'SRX Chassis Cluster User Guide', url: 'https://www.juniper.net/documentation/us/en/software/junos/high-availability/index.html' },
                 { label: 'SRX IPsec VPN Configuration Guide', url: 'https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/index.html' }
               ]
             }

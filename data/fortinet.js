@@ -201,7 +201,8 @@ end`
                 ]
               },
               references: [
-                { label: 'FortiOS 7.6 Security Profiles & ZTNA Guide', url: 'https://docs.fortinet.com/product/fortigate/7.6' }
+                { label: 'FortiOS 7.6.3 Deep SSL Inspection Guide', url: 'https://docs.fortinet.com/document/fortigate/7.6.3/administration-guide/122078/deep-inspection' },
+                { label: 'FortiOS 7.6.4 Security Profiles Guide', url: 'https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/680955/security-profiles' }
               ]
             }
           ]
@@ -346,7 +347,7 @@ end
               tags: ['IPsec', 'IKEv2', 'Dial-Up VPN', 'SSL-VPN Removal', 'FortiOS 7.6', 'ZTNA'],
               overview: 'Master Route-Based IKEv2 Site-to-Site IPsec VPNs and Remote Access Dial-Up IPsec—including the critical 2026–2027 industry shift in **FortiOS 7.6.3+** where Fortinet permanently removed SSL-VPN tunnel mode in favor of IPsec VPN (including TCP port 443 encapsulation) and ZTNA.',
               keyConcepts: [
-                { term: 'FortiOS 7.6.3 SSL-VPN Tunnel Mode Removal', detail: 'Starting in FortiOS 7.6.3 (following removal on 2GB models in 7.6.1), **SSL-VPN tunnel mode is completely removed** from GUI and CLI and is NOT auto-migrated on upgrade. Web mode was renamed **Agentless VPN**.' },
+                { term: 'FortiOS 7.6.0 (2GB Models) vs 7.6.3 SSL-VPN Removal', detail: 'In **FortiOS 7.6.0**, BOTH SSL-VPN tunnel mode and web mode were removed on FortiGate models with **2 GB RAM or less** (e.g., 40F/60F/61F variants). In **FortiOS 7.6.3**, Fortinet globally removed **SSL-VPN tunnel mode across all FortiGate models** regardless of memory (web mode was renamed **Agentless VPN** where hardware/RAM supports it). Existing SSL-VPN tunnel configs and policies are NOT migrated on upgrade.' },
                 { term: 'IPsec over TCP/443 (FortiOS 7.6.3)', detail: 'In 7.6.3 use set transport tcp in Phase 1 and check set ike-tcp-port 443 under config system settings. Check for GUI listener conflicts and verify client support.' },
                 { term: 'Route-Based IPsec (`vpn ipsec phase1-interface`)', detail: 'Creates a virtual tunnel interface (`wan1-to-hq`) routed via static routes, OSPF, BGP, or SD-WAN rules, supporting `0.0.0.0/0` Phase 2 selectors.' },
                 { term: 'DPD (Dead Peer Detection)', detail: '`on-idle` or `on-demand` probes detect unresponsive peers quickly and tear down stale SAs so backup routes/SD-WAN take over.' }
@@ -443,7 +444,8 @@ end`
                 ]
               },
               references: [
-                { label: 'FortiOS 7.6.3 SSL VPN Tunnel Mode Removal Release Notes', url: 'https://docs.fortinet.com/product/fortigate/7.6' }
+                { label: 'FortiOS 7.6.3 SSL VPN Tunnel Mode Removed Release Notes', url: 'https://docs.fortinet.com/document/fortigate/7.6.3/fortios-release-notes/173430/ssl-vpn-tunnel-mode-no-longer-supported' },
+                { label: 'FortiOS 7.4.1 IPsec Diagnose Commands', url: 'https://docs.fortinet.com/document/fortigate/7.4.1/administration-guide/044240/ipsec-related-diagnose-commands' }
               ]
             }
           ]
@@ -541,7 +543,8 @@ execute ha manage 1 <admin_user>   # Jump to Secondary CLI from Primary`
                 ]
               },
               references: [
-                { label: 'FortiOS 7.6 High Availability (FGCP) Guide', url: 'https://docs.fortinet.com/product/fortigate/7.6' }
+                { label: 'FortiOS 7.6.4 HA Primary Unit Selection Criteria', url: 'https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/996846/ha-primary-unit-selection-criteria' },
+                { label: 'FortiOS 7.4.10 Session Pickup Guide', url: 'https://docs.fortinet.com/document/fortigate/7.4.10/administration-guide/955521/session-pickup' }
               ]
             }
           ]
@@ -614,8 +617,8 @@ execute log fortianalyzer test-connectivity`
                 ]
               },
               references: [
-                { label: 'FortiManager 7.6 Administration Guide', url: 'https://docs.fortinet.com/product/fortimanager/7.6' },
-                { label: 'FortiAnalyzer 7.6 Administration Guide', url: 'https://docs.fortinet.com/product/fortianalyzer/7.6' }
+                { label: 'FortiManager 7.6.6 Configuration Status & Revisions', url: 'https://docs.fortinet.com/document/fortimanager/7.6.6/administration-guide/804314/viewing-configuration-status' },
+                { label: 'FortiAnalyzer 7.4.5 Authorizing Devices & Logs', url: 'https://docs.fortinet.com/document/fortianalyzer/7.4.5/administration-guide/885/authorizing-devices' }
               ]
             },
             {
@@ -705,7 +708,8 @@ diagnose debug enable`
                 ]
               },
               references: [
-                { label: 'FortiOS 7.6 CLI Troubleshooting Reference', url: 'https://docs.fortinet.com/product/fortigate/7.6' }
+                { label: 'FortiOS 7.6.0 CPU & Memory Resource Diagnostics', url: 'https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/152469/checking-cpu-and-memory-resources' },
+                { label: 'FortiOS 7.6.3 Conserve Mode & Recovery Guide', url: 'https://docs.fortinet.com/document/fortigate/7.6.3/administration-guide/194558/conserve-mode' }
               ]
             }
           ]

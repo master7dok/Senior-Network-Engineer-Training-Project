@@ -110,6 +110,16 @@ window.renderCareerPaths=(state,records,esc)=>{
  <p><strong>Panel Follow-Ups:</strong> ${esc(r.followup)}</p>
  <p><strong>Scoring Criteria:</strong></p><ul>${(r.criteria || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
  </details></details>`).join('')}</article>` : ''}
+ ${(window.ENGLISH_LEADERSHIP_PHRASEBOOK && window.ENGLISH_LEADERSHIP_PHRASEBOOK.length) ? `<article id="english-leadership-phrasebook"><h2>Professional English &amp; Technical Leadership Communication (${window.ENGLISH_LEADERSHIP_PHRASEBOOK.length})</h2>
+ <p>Practical phrasing across three registers (Concise B1–B2, Senior Engineering, Management-Facing) for incident bridges, Change Advisory Board pushes, TAC escalations, rollbacks, and offer discussions.</p>
+ ${window.ENGLISH_LEADERSHIP_PHRASEBOOK.map(item => `<details><summary>${esc(item.title)}</summary>
+ <p><em>Context:</em> ${esc(item.context)}</p>
+ <p><strong>Concise (B1–B2):</strong> ${esc(item.simpleB1B2)}</p>
+ <p><strong>Senior Engineering:</strong> ${esc(item.seniorEngineering)}</p>
+ <p><strong>Management-Facing:</strong> ${esc(item.managementFacing)}</p>
+ ${Array.isArray(item.keyTerms) && item.keyTerms.length ? `<p><strong>Key Terms:</strong> ${esc(item.keyTerms.join(', '))}</p>` : ''}
+ ${Array.isArray(item.avoidPhrases) && item.avoidPhrases.length ? `<p><strong>Avoid:</strong> ${esc(item.avoidPhrases.join(' | '))}</p>` : ''}
+ </details>`).join('')}</article>` : ''}
  <article><h2>Certification decisions · reviewed 16 December 2026</h2>
  <p>Pick a role first. Check the linked vendor page for exam language, regional availability, prerequisites and retirement before paying. An exam code alone does not establish a credential.</p>
  <details><summary>Security and firewall operations</summary>

@@ -1703,16 +1703,16 @@
   // PALO ALTO 4: pan-expedition-hw-refresh
   // ===========================================================================
   reg('uk', 'palo-alto', 'pan-expedition-hw-refresh', {
-    title: 'Міграція PAN-OS Expedition та відкат при оновленні апаратної платформи',
-    overview: 'Міграція застарілих міжмережевих екранів (Cisco ASA/FTD, Check Point, FortiGate) через Palo Alto Expedition — або заміна застарілого обладнання PA-3200/5200 на PA-3400/5400 — вимагає суворої дедуплікації об’єктів, переприв’язки інтерфейсів/зон, планування переходу на App-ID та плану фізичного/логічного відкату, що зберігає активні сесії й доступ до керування.',
+    title: 'Міграція PAN-OS (після Expedition EOL), Policy Optimizer та відкат при заміні обладнання',
+    overview: 'Інструмент Palo Alto Expedition (1.x/2.x) досяг End of Life (EOL) у січні 2025 року. Сучасні міграції 2026–2027 зі старих міжмережевих екранів (Cisco ASA/FTD, Check Point, FortiGate) або заміна обладнання PA-3200/5200 на PA-3400/5400 поєднують структурований XML/API або Strata Cloud Manager, нативний Policy Optimizer для переходу на App-ID, узгодження Master Key і детермінований відкат.',
     keyConcepts: [
       {
-        term: 'Робочий процес інструмента міграції Expedition',
-        detail: 'Імпортує конфігурації сторонніх вендорів (ASA, Check Point, FortiGate, Junos), нормалізує об’єкти/NAT/маршрути, зіставляє старі порти з PAN-OS App-ID (Rule Enrichment) та експортує чистий XML PAN-OS або базу Panorama.'
+        term: 'Інструментарій міграції після Expedition EOL (січень 2025)',
+        detail: 'Expedition 1.x/2.x знято з підтримки TAC у січні 2025 року. Натомість використовують валідовану нормалізацію об’єктів через XML/API (або Strata Cloud Manager CLARA для хмарних політик / Professional Services) у поєднанні з нативним PAN-OS/Panorama Policy Optimizer.'
       },
       {
         term: 'Перехід від портових правил до App-ID',
-        detail: 'Мігровані правила починаються як портові/сервісні (`application: any`, `service: TCP/443`). Ніколи не перемикайте сотні правил на суворий `application-default` у ніч переходу без попереднього аналізу журналів у Expedition/Policy Optimizer.'
+        detail: 'Мігровані правила починаються як портові/сервісні (`application: any`, `service: TCP/443`). Ніколи не перемикайте сотні правил на суворий `application-default` у ніч переходу без попереднього аналізу журналів у Policy Optimizer.'
       },
       {
         term: 'Відповідність інтерфейсів і Master Key при заміні обладнання',
@@ -1728,8 +1728,8 @@
       }
     ],
     architectureDetails: [
-      'Гігієна Expedition: перед експортом XML з Expedition усуньте всі "Invalid/Unused Objects", об’єднайте дублікати адресних об’єктів і перевірте порядок правил NAT — адже старі вендори (наприклад, ASA object NAT проти twice-NAT) оцінюють NAT інакше, ніж перше співпадіння в політиці NAT PAN-OS.',
-      'Оновлення обладнання через Panorama проти автономного Device State: якщо керується Panorama, створіть новий Template Stack для нової моделі (наприклад, `PA-5410`), клонуйте Device Group і попередньо підготуйте нові фаєрволи на стенді. Якщо автономно — експортуйте `Device State` (містить локальні сертифікати/ключі + робочу конфігурацію), відредагуйте прив’язки інтерфейсів/HA в XML або Expedition та імпортуйте.',
+      'Гігієна конфігурації перед імпортом: перед завантаженням XML або Device State у Panorama/PAN-OS видаліть невикористані/затінені об’єкти, об’єднайте дублікати та перевірте порядок правил NAT — адже старі вендори (наприклад, ASA object NAT проти twice-NAT) оцінюють NAT інакше, ніж перше співпадіння в політиці NAT PAN-OS.',
+      'Оновлення обладнання через Panorama проти автономного Device State: якщо керується Panorama, створіть новий Template Stack для нової моделі (наприклад, `PA-5410`), клонуйте Device Group і попередньо підготуйте нові фаєрволи на стенді. Якщо автономно — експортуйте `Device State` (містить локальні сертифікати/ключі + робочу конфігурацію), переприв’яжіть інтерфейси/HA у XML та імпортуйте.',
       'Пастка Master Key: якщо новий фаєрвол має інший Master Key, ніж початковий, зашифровані паролі (IPsec PSK, BGP MD5, секрети RADIUS, приватні ключі) не розшифруються після імпорту XML. Завжди узгоджуйте Master Key або вводьте секрети повторно до переходу.',
       'Передумова та попередження про ризик: ніколи не виводьте з експлуатації та не стирайте старий фаєрвол під час вікна переходу, і ніколи не виконуйте одночасний мажорний стрибок версії PAN-OS + заміну обладнання без стендової перевірки `commit validate` на цільовому пристрої.',
       'Детермінований відкат: 1) вимкніть порти площини даних на новому фаєрволі (або вимкніть його port-channel на комутаторі); 2) знову увімкніть порти старого фаєрволу на комутаторі; 3) очистьте таблиці ARP/MAC на суміжних комутаторах ядра (`clear arp`, `clear mac address-table`) та перевірте збіжність BGP/IPsec.'
@@ -1740,14 +1740,14 @@
     ],
     troubleshooting: [
       {
-        symptom: 'Commit завершується помилкою на новому PA-3400/5400 після імпорту Device State або XML з Expedition',
+        symptom: 'Commit завершується помилкою на новому PA-3400/5400 після імпорту Device State або мігрованого XML',
         causes: [
           'На цільовому фаєрволі встановлено старішу версію контенту Apps & Threats, ніж у вихідній конфігурації, що викликає помилки `unknown application`.',
           'Невідповідність імен інтерфейсів (наприклад, `ethernet1/21` на старому шасі проти 16-портового нового шасі) або Master Key.'
         ],
         resolution: [
           'Завантажте та встановіть найновіше динамічне оновлення Apps & Threats на новому фаєрволі через MGT перед імпортом конфігурації.',
-          'Переприв’яжіть посилання на інтерфейси в Expedition/XML і запустіть `commit validate` на тестовому стенді до вікна обслуговування.'
+          'Переприв’яжіть посилання на інтерфейси в XML і запустіть `commit validate` на тестовому стенді до вікна обслуговування.'
         ]
       },
       {
@@ -1764,8 +1764,8 @@
     ],
     interviewQA: [
       {
-        q: 'Чому в Expedition спочатку варто залишати мігровані правила портовими, а не примусово вмикати суворий App-ID у ніч переходу?',
-        a: 'Старі фаєрволи не розрізняють підзастосунки (наприклад, `ssl` проти `web-browsing` чи `ms-office365`). Примусове увімкнення `application-default` до спостереження реальних журналів трафіку ризикує зламати нестандартні порти або недокументовані корпоративні програми під час переходу. Мігруйте спочатку на основі портів, зберіть логи та переходьте до App-ID через Policy Optimizer пізніше.'
+        q: 'Чому в ніч переходу варто залишати мігровані правила портовими перед увімкненням App-ID (і чому Expedition більше не рекомендований)?',
+        a: 'Старі фаєрволи не розрізняють підзастосунки (наприклад, `ssl` проти `web-browsing` чи `ms-office365`), тому сліпе увімкнення `application-default` ламає нестандартні сервіси. До того ж Palo Alto Expedition досяг End of Life у січні 2025 року. Спершу перенесіть чисті портові правила, зберіть логи та виконайте перехід на App-ID нативно через PAN-OS/Panorama Policy Optimizer.'
       },
       {
         q: 'Що відбудеться, якщо імпортувати XML-конфігурацію PAN-OS на новий фаєрвол з іншим Master Key?',
@@ -1792,16 +1792,16 @@
   });
 
   reg('pl', 'palo-alto', 'pan-expedition-hw-refresh', {
-    title: 'Migracja PAN-OS Expedition i wycofanie przy wymianie sprzętu',
-    overview: 'Migracja starszych zapór (Cisco ASA/FTD, Check Point, FortiGate) za pomocą Palo Alto Expedition — lub wymiana starzejącego się sprzętu PA-3200/5200 na PA-3400/5400 — wymaga ścisłej deduplikacji obiektów, przemapowania interfejsów/stref, zaplanowania przejścia na App-ID oraz planu fizycznego/logicznego wycofania zmian chroniącego aktywne sesje i dostęp zarządzający.',
+    title: 'Migracja PAN-OS (po Expedition EOL), Policy Optimizer i wycofanie przy wymianie sprzętu',
+    overview: 'Narzędzie Palo Alto Expedition (1.x/2.x) osiągnęło End of Life (EOL) w styczniu 2025 roku. Współczesne migracje 2026–2027 ze starszych zapór (Cisco ASA/FTD, Check Point, FortiGate) oraz wymiana sprzętu (PA-3200/5200 na PA-3400/5400) wykorzystują uporządkowany import XML/API lub Strata Cloud Manager, natywny Policy Optimizer do konwersji App-ID, spójność Master Key i deterministyczne wycofanie zmian.',
     keyConcepts: [
       {
-        term: 'Proces narzędzia migracyjnego Expedition',
-        detail: 'Importuje konfiguracje innych dostawców (ASA, Check Point, FortiGate, Junos), normalizuje obiekty/NAT/trasy, mapuje starsze porty na PAN-OS App-ID (Rule Enrichment) i eksportuje czysty plik XML PAN-OS lub bazę Panoramy.'
+        term: 'Narzędzia migracyjne po Expedition EOL (styczeń 2025)',
+        detail: 'Expedition 1.x/2.x nie są wspierane przez TAC od stycznia 2025 roku. Obecnie stosuje się zweryfikowaną normalizację obiektów przez XML/API (lub Strata Cloud Manager CLARA dla chmurowych zapór / Professional Services) w połączeniu z natywnym PAN-OS/Panorama Policy Optimizer.'
       },
       {
         term: 'Przejście z reguł portowych na App-ID',
-        detail: 'Migrowane reguły zaczynają jako oparte na portach/usługach (`application: any`, `service: TCP/443`). Nigdy nie przełączaj setek reguł na ścisłe `application-default` w noc przełączenia bez uprzedniej analizy logów w Expedition/Policy Optimizer.'
+        detail: 'Migrowane reguły zaczynają jako oparte na portach/usługach (`application: any`, `service: TCP/443`). Nigdy nie przełączaj setek reguł na ścisłe `application-default` w noc przełączenia bez uprzedniej analizy logów w Policy Optimizer.'
       },
       {
         term: 'Zgodność interfejsów i Master Key przy wymianie sprzętu',
@@ -1817,8 +1817,8 @@
       }
     ],
     architectureDetails: [
-      'Higiena Expedition: przed eksportem XML z Expedition rozwiąż wszystkie "Invalid/Unused Objects", scal duplikaty obiektów adresowych i zweryfikuj kolejność reguł NAT — ponieważ starsi dostawcy (np. ASA object NAT vs twice-NAT) ewaluują NAT inaczej niż polityka pierwszego dopasowania NAT w PAN-OS.',
-      'Wymiana sprzętu przez Panoramę vs samodzielny Device State: przy zarządzaniu z Panoramy utwórz nowy Template Stack dla nowego modelu (np. `PA-5410`), sklonuj Device Group i wstępnie przygotuj nowe zapory na stanowisku testowym. W trybie samodzielnym wyeksportuj `Device State` (zawiera lokalne certyfikaty/klucze + bieżącą konfigurację), zmień mapowania interfejsów/HA w XML lub Expedition i zaimportuj.',
+      'Higiena konfiguracji przed importem: przed załadowaniem XML lub Device State do Panoramy/PAN-OS usuń nieużywane/zasłonięte obiekty, scal duplikaty grup adresowych i zweryfikuj kolejność reguł NAT — starsi dostawcy (np. ASA object NAT vs twice-NAT) ewaluują NAT inaczej niż polityka pierwszego dopasowania NAT w PAN-OS.',
+      'Wymiana sprzętu przez Panoramę vs samodzielny Device State: przy zarządzaniu z Panoramy utwórz nowy Template Stack dla nowego modelu (np. `PA-5410`), sklonuj Device Group i wstępnie przygotuj nowe zapory na stanowisku testowym. W trybie samodzielnym wyeksportuj `Device State` (zawiera lokalne certyfikaty/klucze + bieżącą konfigurację), przemapuj interfejsy/HA w XML i zaimportuj.',
       'Pułapka Master Key: jeśli zapora zastępcza ma inny Master Key niż zapora źródłowa, zaszyfrowane hasła (IPsec PSK, BGP MD5, sekrety RADIUS, klucze prywatne) nie odszyfrują się po imporcie XML. Zawsze wyrównaj Master Key lub wprowadź sekrety ponownie przed przełączeniem.',
       'Warunek wstępny i ostrzeżenie o ryzyku: nigdy nie wycofuj z eksploatacji ani nie czyść starej zapory w trakcie okna przełączenia i nigdy nie wykonuj jednoczesnego dużego skoku wersji PAN-OS + wymiany sprzętu bez przetestowania `commit validate` na sprzęcie docelowym.',
       'Deterministyczne wycofanie: 1) wyłącz porty płaszczyzny danych na nowej zaporze (lub wyłącz jej port-channel na przełączniku); 2) ponownie włącz porty starej zapory na przełączniku; 3) wyczyść tablice ARP/MAC na sąsiednich przełącznikach rdzeniowych (`clear arp`, `clear mac address-table`) i zweryfikuj zbieżność BGP/IPsec.'
@@ -1829,14 +1829,14 @@
     ],
     troubleshooting: [
       {
-        symptom: 'Commit zawodzi na nowym PA-3400/5400 po imporcie Device State lub XML z Expedition',
+        symptom: 'Commit zawodzi na nowym PA-3400/5400 po imporcie Device State lub zmigrowanego XML',
         causes: [
           'Zapora docelowa ma starszą wersję treści Apps & Threats niż konfiguracja źródłowa, co powoduje błędy `unknown application`.',
           'Niezgodność nazw interfejsów (np. `ethernet1/21` na starym urządzeniu vs 16-portowe nowe urządzenie) lub niezgodność Master Key.'
         ],
         resolution: [
           'Pobierz i zainstaluj najnowszą aktualizację dynamiczną Apps & Threats na zaporze zastępczej przez MGT przed importem konfiguracji.',
-          'Przemapuj odwołania do interfejsów w Expedition/XML i uruchom `commit validate` na stanowisku testowym przed oknem serwisowym.'
+          'Przemapuj odwołania do interfejsów w XML i uruchom `commit validate` na stanowisku testowym przed oknem serwisowym.'
         ]
       },
       {
@@ -1853,8 +1853,8 @@
     ],
     interviewQA: [
       {
-        q: 'Dlaczego w Expedition należy początkowo utrzymać migrowane reguły jako portowe zamiast wymuszać ścisłe App-ID w noc przełączenia?',
-        a: 'Starsze zapory nie rozróżniają podaplikacji (np. `ssl` vs `web-browsing` czy `ms-office365`). Wymuszenie ścisłego `application-default` przed obserwacją rzeczywistych logów ruchu grozi zablokowaniem niestandardowych portów lub nieudokumentowanych aplikacji firmowych podczas przełączenia. Migruj najpierw portowo, zbierz logi i przejdź na App-ID przez Policy Optimizer później.'
+        q: 'Dlaczego w noc przełączenia należy utrzymać migrowane reguły jako portowe przed włączeniem ścisłego App-ID (i dlaczego Expedition nie jest już zalecane)?',
+        a: 'Starsze zapory nie rozróżniają podaplikacji (np. `ssl` vs `web-browsing` czy `ms-office365`), więc ślepe włączenie `application-default` zablokuje niestandardowe usługi. Ponadto Palo Alto Expedition osiągnęło EOL w styczniu 2025 roku. Najpierw przenieś czyste reguły portowe, zbierz logi i wykonaj migrację do App-ID natywnie przez PAN-OS/Panorama Policy Optimizer.'
       },
       {
         q: 'Co się stanie, jeśli zaimportujesz konfigurację XML PAN-OS na nową zaporę z innym Master Key?',

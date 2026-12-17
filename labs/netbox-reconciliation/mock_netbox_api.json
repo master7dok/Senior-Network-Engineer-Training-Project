@@ -1,0 +1,153 @@
+{
+  "metadata": {
+    "description": "Synthetic NetBox DCIM API dataset with devices, interfaces, and cables for offline paginated reconciliation.",
+    "synthetic_data": true,
+    "netbox_version": "4.1-simulated"
+  },
+  "devices": [
+    {
+      "id": 101,
+      "name": "pl-waw-core-svl-01",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "device_type": "C9500-48Y4C",
+      "serial": "SYN-SVL-9500-A",
+      "virtual_chassis": "vc-waw-core-svl",
+      "vc_position": 1,
+      "deployment_mode": "svl"
+    },
+    {
+      "id": 102,
+      "name": "pl-waw-core-svl-02",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "device_type": "C9500-48Y4C",
+      "serial": "SYN-SVL-9500-A",
+      "virtual_chassis": "vc-waw-core-svl",
+      "vc_position": 2,
+      "deployment_mode": "svl"
+    },
+    {
+      "id": 103,
+      "name": "pl-waw-acc-sw-01-m1",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "device_type": "C9300-48P",
+      "serial": "SYN-STK-9300-B",
+      "virtual_chassis": "vc-waw-acc-01",
+      "vc_position": 1,
+      "deployment_mode": "stack"
+    },
+    {
+      "id": 104,
+      "name": "pl-waw-acc-sw-01-m2",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "device_type": "C9300-48P",
+      "serial": "SYN-STK-9300-B",
+      "virtual_chassis": "vc-waw-acc-01",
+      "vc_position": 2,
+      "deployment_mode": "stack"
+    },
+    {
+      "id": 105,
+      "name": "pl-waw-aruba-agg-01",
+      "site": "pl-waw-dc1",
+      "vendor": "aruba_aoscx",
+      "device_type": "JL627A-8325-48Y8C",
+      "serial": "SYN-CX83-4001",
+      "virtual_chassis": "vsx-waw-agg",
+      "vc_position": 1,
+      "deployment_mode": "vsx"
+    },
+    {
+      "id": 106,
+      "name": "de-ber-fw-01",
+      "site": "de-ber-branch",
+      "vendor": "pan_os",
+      "device_type": "PA-3420",
+      "serial": "SYN-PAN-DUP-9901",
+      "virtual_chassis": null,
+      "vc_position": null,
+      "deployment_mode": "standalone"
+    },
+    {
+      "id": 107,
+      "name": "pl-waw-lab-fw-09",
+      "site": "pl-waw-dc1",
+      "vendor": "pan_os",
+      "device_type": "PA-3420",
+      "serial": "SYN-PAN-DUP-9901",
+      "virtual_chassis": null,
+      "vc_position": null,
+      "deployment_mode": "standalone"
+    },
+    {
+      "id": 108,
+      "name": "fra-fg-fw-01",
+      "site": "de-fra-edge1",
+      "vendor": "fortios",
+      "device_type": "FG-200F",
+      "serial": "SYN-FG200-8801",
+      "virtual_chassis": null,
+      "vc_position": null,
+      "deployment_mode": "standalone"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": 1001,
+      "device": "pl-waw-core-svl-01",
+      "name": "HundredGigE1/0/1",
+      "type": "100gbase-x-qsfp28"
+    },
+    {
+      "id": 1002,
+      "device": "pl-waw-core-svl-01",
+      "name": "HundredGigE1/0/2",
+      "type": "100gbase-x-qsfp28"
+    },
+    {
+      "id": 1003,
+      "device": "pl-waw-core-svl-02",
+      "name": "HundredGigE1/0/3",
+      "type": "100gbase-x-qsfp28"
+    },
+    {
+      "id": 1004,
+      "device": "pl-waw-acc-sw-01-m1",
+      "name": "TwentyFiveGigE1/1/1",
+      "type": "25gbase-x-sfp28"
+    },
+    {
+      "id": 1005,
+      "device": "pl-waw-aruba-agg-01",
+      "name": "1/1/49",
+      "type": "100gbase-x-qsfp28"
+    },
+    {
+      "id": 1006,
+      "device": "pl-waw-aruba-agg-01",
+      "name": "1/1/50",
+      "type": "100gbase-x-qsfp28"
+    }
+  ],
+  "cables": [
+    {
+      "id": 5001,
+      "a_device": "pl-waw-core-svl-01",
+      "a_interface": "HundredGigE1/0/1",
+      "b_device": "pl-waw-acc-sw-01-m1",
+      "b_interface": "TwentyFiveGigE1/1/1",
+      "label": "CAB-WAW-001"
+    },
+    {
+      "id": 5002,
+      "a_device": "pl-waw-core-svl-01",
+      "a_interface": "HundredGigE1/0/2",
+      "b_device": "pl-waw-aruba-agg-01",
+      "b_interface": "1/1/49",
+      "label": "CAB-WAW-002-STALE"
+    }
+  ]
+}

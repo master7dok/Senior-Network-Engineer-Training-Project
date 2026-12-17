@@ -1104,26 +1104,26 @@ window.LEARNING_I18N.pl.vendors['core-engineering'] = {
     },
     'wireshark-tcp-tls-diagnostics': {
       title: 'Głęboka analiza pakietów w Wireshark: retransmisje TCP, Zero Window, TLS i filtry',
-      overview: 'Gdy właściciele aplikacji obwiniają sieć („wszystko muli”), pakiety nigdy nie kłamią. Inżynier Senior w kilka minut za pomocą Wireshark/tcpdump bezspornie rozdziela sieciową utratę pakietów (Dup ACK / Retransmissions), przeciążenie buforów serwera (TCP Zero Window), czarne dziury MTU (PMTUD) oraz błędy certyfikatów/szyfrów TLS.',
+      overview: 'Gdy właściciele aplikacji obwiniają sieć („wszystko muli”), analiza pakietów dostarcza obiektywnych dowodów — pod warunkiem właściwego punktu przechwytywania i kontekstu. Inżynier Senior za pomocą Wireshark/tcpdump oraz liczników interfejsów oddziela straty pakietów w sieci (Dup ACK / Retransmissions), wysycenie bufora odbiorcy (`TCP Zero Window`), czarne dziury MTU/MSS, opóźnienia TLS i wąskie gardła aplikacji, pamiętając o ograniczeniach pojedynczego punktu zrzutu (SYN proxy, load balancery full-proxy, asymetria tras i dryf zegarów).',
       keyConcepts: [
         { term: 'Filtry przechwytywania (BPF) vs Filtry wyświetlania', detail: 'Filtry BPF (`tcpdump`/`dumpcap`, np. `host 10.1.1.5 and port 443`) działają w jądrze PRZED zapisem na dysk — niezbędne na łączach 10G/100G, by nie gubić ramek! Filtry wyświetlania (`ip.addr == ... && tcp.analysis.flags`) działają w GUI Wireshark.' },
         { term: 'TCP Retransmission vs Fast Retransmit (Dup ACK)', detail: '3+ duplikaty ACK (`tcp.analysis.duplicate_ack`) i natychmiastowy Fast Retransmit wskazują na pojedynczą stratę pakietu w locie przy przechodzeniu kolejnych pakietów. Retransmisja RTO (cisza 200 ms–1+ s) oznacza ciężkie przeciążenie, tail-drop lub flap łącza.' },
-        { term: 'TCP Zero Window i Window Full (wina nie po stronie sieci!)', detail: '`TCP Zero Window` (`tcp.analysis.zero_window`) oznacza, że bufor odbiorczy gniazda po stronie serwera/klienta jest pełny, bo aplikacja nie nadąża z odczytem danych — to dowód wąskiego gardła hosta/CPU, a nie sieci!' },
+        { term: 'TCP Zero Window i Window Full (odróżnij endpoint od proxy)', detail: '`TCP Zero Window` (`tcp.analysis.zero_window`) oznacza, że bufor odbiorczy TCP osiągnął 0 bajtów z powodu zbyt wolnego odczytu danych przez proces aplikacji. Zawsze sprawdź jednak, czy nadawcą Zero Window jest docelowy serwer backendowy, czy pośredni firewall/load balancer typu full-proxy oczekujący na wolniejsze połączenie z serwerem.' },
         { term: 'Czarna dziura PMTUD i MSS Clamping', detail: 'Gdy pakiety 1500B z DF=1 trafiają w tunel IPsec/VXLAN/GRE o MTU 1400B, a firewall wycina ICMP Type 3 Code 4 (Fragmentation Needed), krótkie TCP SYN/ACK przechodzą, lecz przesył większych danych zawiesza się na stałe!' },
         { term: 'Inspekcja uzgodnienia TLS 1.2 vs TLS 1.3', detail: 'TLS 1.3 kończy handshake w 1-RTT i szyfruje nawet certyfikat serwera! Analizuj jawne pole `ClientHello` SNI (`tls.handshake.extensions_server_name`), ALPN (`h2`), obsługiwane wersje i krytyczne komunikaty `tls.alert_message.desc`.' }
       ],
       architectureDetails: [
-        'Rozdzielanie RTT sieci od czasu aplikacji: Różnica czasu między `SYN` a `SYN-ACK` to rzeczywisty RTT sieci, natomiast czas między żądaniem HTTP/SQL a pierwszą odpowiedzią serwera to opóźnienie aplikacji (Server Processing Delay).',
-        'Praktyka SPAN / ERSPAN / EPC: Na szybkich łączach używaj CLI `dumpcap` z buforem kołowym (ring buffer), aby graficzny Wireshark nie zawiesił się z braku pamięci RAM.'
+        'Ograniczenia zrzutu jednopunktowego vs dwupunktowego: delta między `SYN` i `SYN-ACK` w jednym punkcie mierzy RTT wyłącznie od miejsca przechwytywania do odpowiadającego stosu TCP i z powrotem — obecność SYN proxy, IPS lub full-proxy LB kończy handshake lokalnie w <2 ms mimo 150 ms opóźnienia na dalszym łączu WAN; z kolei po stronie samego serwera `SYN`→`SYN-ACK` pokazuje niemal wyłącznie czas jądra (~0 ms), więc na serwerze bada się `SYN-ACK`→`ACK`. Czas żądanie→odpowiedź zawiera także wywołania baz danych i ewentualne retransmisje. Do precyzyjnej izolacji użyj zsynchronizowanych przez NTP/PTP zrzutów po stronie klienta i serwera.',
+        'Praktyka SPAN / ERSPAN / EPC: lokalny port SPAN może gubić ramki przy przeciążeniu i zmieniać profil mikroszoków; na szybkich łączach używaj CLI `dumpcap` z buforem kołowym zamiast graficznego Wireshark.'
       ],
       cliTitles: ['Niezbędnik przechwytywania tcpdump oraz filtrów wyświetlania Wireshark'],
       comparisonTable: {
         title: 'Sygnatura w Wireshark -> Diagnoza (sieć vs endpoint)',
         headers: ['Objaw w Wireshark', 'Domena przyczyny', 'Znaczenie techniczne'],
         rows: [
-          ['Wysoka delta `SYN` -> `SYN-ACK` (>100 ms)', 'Sieć / WAN', 'Opóźnienie propagacji trasy, routing asymetryczny lub przeciążenie WAN'],
-          ['`Dup ACK` ×3 -> `Fast Retransmit`', 'Sieć / Interfejs', 'Utrata pakietu w drodze (mikroskok tail-drop, błędy CRC, policer)'],
-          ['`TCP Zero Window` od serwera', 'Serwer / Aplikacja', 'Wątek aplikacji zawieszony lub CPU/dysk nasycone; sieć dostarczyła dane szybciej'],
+          ['Delta `SYN` -> `SYN-ACK` (>100 ms po stronie klienta bez SYN proxy)', 'Sieć / Ścieżka odpowiedzi', 'Łączne opóźnienie propagacji w przód i powrotu lub kolejkowanie WAN (pojedynczy zrzut nie rozdziela kierunków)'],
+          ['`Dup ACK` ×3 -> `Fast Retransmit`', 'Sieć / Interfejs', 'Utrata segmentu w locie (mikroskok tail-drop, błędy CRC, policer); porównaj punkty przechwytywania'],
+          ['`TCP Zero Window` z serwera / LB', 'Stos odbiorcy / Aplikacja (lub Proxy)', 'Bufor odbiorczy pełny przez wolny odczyt aplikacji (CPU/dysk/DB); sprawdź czy to backend czy full-proxy LB'],
           ['`SYN` działa, duży transfer TLS/HTTP stoi', 'Path MTU / Tunel', 'Przerośnięte ramki DF=1 gubione na IPsec/GRE/VXLAN bez ICMP Frag Needed'],
           ['Natychmiastowy `TCP RST` po `SYN` lub `ClientHello`', 'Firewall / System hosta', 'Port zamknięty na serwerze lub NGFW/IPS aktywnie zrywa blokowaną sesję']
         ]
@@ -1143,7 +1143,7 @@ window.LEARNING_I18N.pl.vendors['core-engineering'] = {
       interviewQA: [
         {
           q: 'W zrzucie pakietów widzisz częste komunikaty `TCP Zero Window`, a po chwili `TCP Window Update`. Czy sieć gubi pakiety?',
-          a: 'Nie — to całkowicie oczyszcza sieć! `TCP Zero Window` wysyła stos TCP odbiorcy, gdy jego bufor odbiorczy spada do 0 bajtów, ponieważ lokalna aplikacja nie nadąża (CPU/dysk/blokada bazy danych) z odbieraniem danych z gniazda. Po zwolnieniu bufora host wysyła `TCP Window Update`, wznawiając transmisję.'
+          a: '`TCP Zero Window` jest wysyłany bezpośrednio przez stos odbiorcy, gdy jego bufor odbiorczy spada do 0 bajtów z powodu wolnego odczytu przez aplikację (CPU/dysk/blokada DB) — oznacza to, że segmenty faktycznie dotarły. Nie należy jednak wykluczać problemów sieciowych z jednego punktu zrzutu: potwierdź, czy nadawcą jest rzeczywisty serwer backendowy, czy pośredni firewall/load balancer full-proxy z zatorami po drugiej stronie, oraz sprawdź brak równoległych retransmisji.'
         }
       ],
       labExercise: {

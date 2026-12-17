@@ -10,13 +10,13 @@ window.LEARNING_HUB.vendors.push({
   versionFocus: 'PAN-OS 11.2 · PAN-OS 12.1 · Panorama · Strata Cloud Manager (2026–2027)',
   estimatedHours: 42,
   officialDocs: [
-    { label: 'Palo Alto Networks TechDocs Portal', url: 'https://docs.paloaltonetworks.com/' },
-    { label: 'PAN-OS 11.2 Networking: NAT Configuration Guide', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-networking-admin/nat' },
-    { label: 'PAN-OS 11.2 IPsec Site-to-Site VPN Configuration', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-networking-admin/site-to-site-vpns/set-up-a-site-to-site-vpn' },
-    { label: 'PAN-OS 11.2 Active/Passive HA Configuration', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-admin/high-availability/set-up-activepassive-ha' },
+    { label: 'Palo Alto Networks TechDocs Portal', url: 'https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClVHCA0' },
+    { label: 'PAN-OS 11.2 Networking: NAT Configuration Guide', url: 'https://docs.paloaltonetworks.com/ngfw/networking/nat/nat-policy-rules' },
+    { label: 'PAN-OS 11.2 IPsec Site-to-Site VPN Configuration', url: 'https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/troubleshooting' },
+    { label: 'PAN-OS 11.2 Active/Passive HA Configuration', url: 'https://docs.paloaltonetworks.com/ngfw/administration/high-availability/set-up-activepassive-ha' },
     { label: 'VM-Series Evaluation & Deployment Guide', url: 'https://docs.paloaltonetworks.com/vm-series' },
     { label: 'Strata Cloud Manager Documentation', url: 'https://docs.paloaltonetworks.com/strata-cloud-manager' },
-    { label: 'PAN-OS 12.1 Administrator Documentation', url: 'https://docs.paloaltonetworks.com/pan-os/12-1' }
+    { label: 'PAN-OS 12.1 Administrator Documentation', url: 'https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade' }
   ],
   categories: [
     {
@@ -135,7 +135,7 @@ tftp export configuration from running-config.xml to 10.250.1.50`
               },
               references: [
                 { label: 'VM-Series Evaluation & Deployment Guide', url: 'https://docs.paloaltonetworks.com/vm-series' },
-                { label: 'PAN-OS 11.2 Getting Started & Interfaces', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-networking-admin/configure-interfaces' }
+                { label: 'PAN-OS 11.2 Getting Started & Interfaces', url: 'https://docs.paloaltonetworks.com/ngfw/networking/networking' }
               ]
             },
             {
@@ -221,7 +221,7 @@ commit`
                 ]
               },
               references: [
-                { label: 'PAN-OS 11.2 Security Policy Overview', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-admin/policy/security-policy' }
+                { label: 'PAN-OS 11.2 Security Policy Overview', url: 'https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/security-policy' }
               ]
             }
           ]
@@ -312,7 +312,7 @@ commit`
                 ]
               },
               references: [
-                { label: 'PAN-OS 11.2 NAT Configuration Guide', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-networking-admin/nat' }
+                { label: 'PAN-OS 11.2 NAT Configuration Guide', url: 'https://docs.paloaltonetworks.com/ngfw/networking/nat/nat-policy-rules' }
               ]
             },
             {
@@ -397,7 +397,7 @@ test vpn ipsec-sa tunnel TUN-BRANCH1`
                 ]
               },
               references: [
-                { label: 'PAN-OS 11.2 IPsec Site-to-Site VPN Configuration', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-networking-admin/site-to-site-vpns/set-up-a-site-to-site-vpn' },
+                { label: 'PAN-OS 11.2 IPsec Site-to-Site VPN Configuration', url: 'https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/troubleshooting' },
                 { label: 'GlobalProtect Administrator Guide', url: 'https://docs.paloaltonetworks.com/globalprotect' }
               ]
             },
@@ -477,7 +477,7 @@ request high-availability state suspend   # Trigger graceful failover on Active`
                 ]
               },
               references: [
-                { label: 'PAN-OS 11.2 Active/Passive HA Configuration', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-admin/high-availability/set-up-activepassive-ha' }
+                { label: 'PAN-OS 11.2 Active/Passive HA Configuration', url: 'https://docs.paloaltonetworks.com/ngfw/administration/high-availability/set-up-activepassive-ha' }
               ]
             }
           ]
@@ -561,7 +561,7 @@ show jobs all`
               },
               references: [
                 { label: 'Strata Cloud Manager Documentation', url: 'https://docs.paloaltonetworks.com/strata-cloud-manager' },
-                { label: 'Panorama Administrator Guide 11.2', url: 'https://docs.paloaltonetworks.com/panorama/11-2/panorama-admin' }
+                { label: 'Panorama Administrator Guide 11.2', url: 'https://docs.paloaltonetworks.com/panorama/getting-started/panorama-overview' }
               ]
             },
             {
@@ -637,7 +637,7 @@ view-pcap filter-pcap drop.pcap`
                 ]
               },
               references: [
-                { label: 'Palo Alto Networks Packet Capture & Dataplane Diagnostics', url: 'https://docs.paloaltonetworks.com/' }
+                { label: 'Palo Alto Networks Packet Capture & Dataplane Diagnostics', url: 'https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClVHCA0' }
               ]
             }
           ]
@@ -726,7 +726,7 @@ test security-policy-match from UNTRUST to DMZ source 198.51.100.50 destination 
                 ]
               },
               references: [
-                { label: 'PAN-OS Packet Flow Sequence (Official TechDocs)', url: 'https://docs.paloaltonetworks.com/' }
+                { label: 'PAN-OS Packet Flow Sequence (Official TechDocs)', url: 'https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClVHCA0' }
               ]
             },
             {
@@ -799,7 +799,7 @@ request content upgrade check`
                 ]
               },
               references: [
-                { label: 'PAN-OS 11.2 App-ID & User-ID Documentation', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-admin/user-id' }
+                { label: 'PAN-OS 11.2 App-ID & User-ID Documentation', url: 'https://docs.paloaltonetworks.com/ngfw/administration/user-id' }
               ]
             }
           ]
@@ -898,7 +898,7 @@ debug dataplane show ssl-decrypt memory`
                 ]
               },
               references: [
-                { label: 'PAN-OS 11.2 Decryption Guide', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-admin/decryption' }
+                { label: 'PAN-OS 11.2 Decryption Guide', url: 'https://docs.paloaltonetworks.com/network-security/decryption/administration/decryption-overview' }
               ]
             }
           ]
@@ -984,7 +984,7 @@ show routing bfd active-profile`
                 ]
               },
               references: [
-                { label: 'PAN-OS 11.2 Virtual Routers & Dynamic Routing', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-networking-admin' }
+                { label: 'PAN-OS 11.2 Virtual Routers & Dynamic Routing', url: 'https://docs.paloaltonetworks.com/ngfw/networking/networking' }
               ]
             }
           ]
@@ -1053,7 +1053,7 @@ commit`
                 ]
               },
               references: [
-                { label: 'PAN-OS 11.2 NAT Policy & U-Turn NAT Guide', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-networking-admin/nat' }
+                { label: 'PAN-OS 11.2 NAT Policy & U-Turn NAT Guide', url: 'https://docs.paloaltonetworks.com/ngfw/networking/nat/nat-policy-rules' }
               ]
             },
             {
@@ -1126,7 +1126,7 @@ less mp-log ha_agent.log`
                 ]
               },
               references: [
-                { label: 'PAN-OS 11.2 High Availability Reference', url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-admin/high-availability' }
+                { label: 'PAN-OS 11.2 High Availability Reference', url: 'https://docs.paloaltonetworks.com/ngfw/administration/high-availability' }
               ]
             }
           ]
@@ -1212,7 +1212,7 @@ show counter global filter severity drop delta yes`
                 ]
               },
               references: [
-                { label: 'PAN-OS CLI Troubleshooting Reference', url: 'https://docs.paloaltonetworks.com/' }
+                { label: 'PAN-OS CLI Troubleshooting Reference', url: 'https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClVHCA0' }
               ]
             },
             {
@@ -1309,7 +1309,7 @@ show panorama-status`
                 ]
               },
               references: [
-                { label: 'Palo Alto Networks TechDocs Portal', url: 'https://docs.paloaltonetworks.com/' }
+                { label: 'Palo Alto Networks TechDocs Portal', url: 'https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClVHCA0' }
               ]
             }
           ]

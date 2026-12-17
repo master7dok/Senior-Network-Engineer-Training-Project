@@ -1,0 +1,244 @@
+{
+  "metadata": {
+    "collected_at_utc": "2026-12-17T07:45:00Z",
+    "collector": "offline-gitops-snapshot-fixture",
+    "synthetic_data": true
+  },
+  "snapshots": [
+    {
+      "hostname": "waw-core-rtr-01",
+      "collection_status": "ok",
+      "config": {
+        "ntp": {
+          "servers": [
+            "192.0.2.10",
+            "192.0.2.11"
+          ],
+          "auth_enabled": true,
+          "timezone": "UTC"
+        },
+        "syslog": {
+          "servers": [
+            "192.0.2.50",
+            "192.0.2.51"
+          ],
+          "severity": "informational",
+          "facility": "local6"
+        },
+        "aaa": {
+          "auth_order": [
+            "tacacs_plus",
+            "local"
+          ],
+          "tacacs_servers": [
+            "192.0.2.40",
+            "192.0.2.41"
+          ],
+          "accounting_enabled": true
+        },
+        "acl": {
+          "policy_name": "VTY-MGMT-IN-V4",
+          "permitted_subnets": [
+            "192.0.2.0/24",
+            "198.51.100.0/28"
+          ],
+          "implicit_deny_log": true
+        },
+        "bgp": {
+          "local_asn": 65101,
+          "export_filter": "RM-CORE-EXPORT-V1",
+          "export_prefixes": [
+            "198.51.100.0/24",
+            "203.0.113.0/24"
+          ]
+        }
+      }
+    },
+    {
+      "hostname": "waw-agg-sw-01",
+      "collection_status": "ok",
+      "config": {
+        "ntp": {
+          "servers": [
+            "192.0.2.10"
+          ],
+          "auth_enabled": true,
+          "timezone": "CET"
+        },
+        "syslog": {
+          "servers": [
+            "192.0.2.50"
+          ],
+          "severity": "warning",
+          "facility": "local6"
+        },
+        "aaa": {
+          "auth_order": [
+            "tacacs_plus",
+            "local"
+          ],
+          "tacacs_servers": [
+            "192.0.2.40",
+            "192.0.2.41"
+          ],
+          "accounting_enabled": true
+        },
+        "acl": {
+          "policy_name": "MGMT-SSH-REST-IN",
+          "permitted_subnets": [
+            "192.0.2.0/24"
+          ],
+          "implicit_deny_log": true
+        },
+        "bgp": {
+          "local_asn": 65102,
+          "export_filter": "PL-AGG-EXPORT-V1",
+          "export_prefixes": [
+            "198.51.100.64/26"
+          ]
+        }
+      }
+    },
+    {
+      "hostname": "waw-fw-01",
+      "collection_status": "ok",
+      "config": {
+        "ntp": {
+          "servers": [
+            "192.0.2.10",
+            "192.0.2.11"
+          ],
+          "auth_enabled": true,
+          "timezone": "UTC"
+        },
+        "syslog": {
+          "servers": [
+            "192.0.2.50",
+            "192.0.2.51"
+          ],
+          "severity": "informational",
+          "facility": "local6"
+        },
+        "aaa": {
+          "auth_order": [
+            "local"
+          ],
+          "tacacs_servers": [
+            "192.0.2.40"
+          ],
+          "accounting_enabled": false
+        },
+        "acl": {
+          "policy_name": "MGMT-PERMITTED-IPS",
+          "permitted_subnets": [
+            "192.0.2.0/24",
+            "198.51.100.16/28",
+            "0.0.0.0/0"
+          ],
+          "implicit_deny_log": false
+        },
+        "bgp": {
+          "local_asn": 65110,
+          "export_filter": "EXP-DC1-WAN-V2",
+          "export_prefixes": [
+            "203.0.113.0/25"
+          ]
+        }
+      }
+    },
+    {
+      "hostname": "fra-edge-rtr-01",
+      "collection_status": "ok",
+      "config": {
+        "ntp": {
+          "servers": [
+            "192.0.2.10",
+            "192.0.2.11"
+          ],
+          "auth_enabled": true,
+          "timezone": "UTC"
+        },
+        "syslog": {
+          "servers": [
+            "192.0.2.50",
+            "192.0.2.51"
+          ],
+          "severity": "informational",
+          "facility": "local7"
+        },
+        "aaa": {
+          "auth_order": [
+            "tacacs_plus",
+            "local"
+          ],
+          "tacacs_servers": [
+            "192.0.2.40",
+            "192.0.2.41"
+          ],
+          "accounting_enabled": true
+        },
+        "acl": {
+          "policy_name": "INFRA-EDGE-ACL-IN",
+          "permitted_subnets": [
+            "192.0.2.0/24"
+          ],
+          "implicit_deny_log": true
+        },
+        "bgp": {
+          "local_asn": 65299,
+          "export_filter": "RM-UNFILTERED-TEMP",
+          "export_prefixes": [
+            "203.0.113.128/25",
+            "10.0.0.0/8"
+          ]
+        }
+      }
+    },
+    {
+      "hostname": "fra-fw-01",
+      "collection_status": "ok",
+      "config": {
+        "ntp": {
+          "servers": [
+            "192.0.2.10",
+            "192.0.2.11"
+          ],
+          "auth_enabled": false,
+          "timezone": "UTC"
+        },
+        "syslog": {
+          "servers": [
+            "192.0.2.50",
+            "192.0.2.51"
+          ],
+          "severity": "informational",
+          "facility": "local6"
+        },
+        "aaa": {
+          "auth_order": [
+            "tacacs_plus",
+            "local"
+          ],
+          "tacacs_servers": [
+            "192.0.2.40"
+          ],
+          "accounting_enabled": true
+        },
+        "acl": {
+          "policy_name": "LOCAL-IN-TRUSTHOSTS",
+          "permitted_subnets": [
+            "192.0.2.0/24"
+          ],
+          "implicit_deny_log": true
+        },
+        "bgp": {
+          "local_asn": 65210,
+          "export_filter": "NONE",
+          "export_prefixes": [
+            "203.0.113.192/26"
+          ]
+        }
+      }
+    }
+  ]
+}

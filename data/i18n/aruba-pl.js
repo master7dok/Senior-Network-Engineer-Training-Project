@@ -365,7 +365,7 @@ window.LEARNING_I18N.pl.vendors['aruba'] = {
     },
 
     'central-airwave-aos8-aos10': {
-      title: 'Aruba Central vs AirWave vs Mobility Controller (AOS-8 MCR/MC vs AOS-10)',
+      title: 'Aruba Central, AirWave i Mobility Controller (AOS-8 MCR/MC vs AOS-10)',
       overview: 'Rozróżnienie płaszczyzn zarządzania (management), sterowania (control) i danych (data) pomiędzy AOS-8 a AOS-10 to najważniejsze pytanie na rozmowach rekrutacyjnych Senior Aruba Wireless Engineer. AOS-8 opiera się na lokalnej hierarchii control plane w Mobility Conductor (MCR) i Mobility Controllers (MC), monitorowanej opcjonalnie przez AirWave. AOS-10 całkowicie usuwa Mobility Conductor, przenosi control plane na same punkty dostępowe (AP), a HPE Aruba Networking Central pełni rolę chmurowej płaszczyzny zarządzania z bramami Gateways działającymi wyłącznie jako opcjonalne kotwice data/policy plane (w tym obsługa Wi-Fi 7 serii AP-700 w AOS-10.7+).',
       keyConcepts: [
         {

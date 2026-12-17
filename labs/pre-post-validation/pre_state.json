@@ -1,0 +1,140 @@
+{
+  "change_id": "CHG-2026-1217-CORE-OPTIC",
+  "captured_at_utc": "2026-12-17T01:00:00Z",
+  "phase": "pre_change",
+  "synthetic_data": true,
+  "devices": [
+    {
+      "hostname": "dc1-core-sw-01",
+      "vendor": "cisco_iosxe",
+      "platform": "C9500-48Y4C",
+      "mgmt_ip": "192.0.2.11",
+      "bgp": {
+        "established_peers": 6
+      },
+      "ospf": {
+        "full_neighbors": 8
+      },
+      "lacp_bundles": [
+        {
+          "bundle_name": "Port-channel10",
+          "configured_members": 4,
+          "bundled_members": 4
+        },
+        {
+          "bundle_name": "Port-channel20",
+          "configured_members": 2,
+          "bundled_members": 2
+        }
+      ],
+      "optics": [
+        {
+          "interface": "TwentyFiveGigE1/0/1",
+          "rx_dbm": -4.2,
+          "tx_dbm": -1.8
+        },
+        {
+          "interface": "TenGigabitEthernet1/0/12",
+          "rx_dbm": -6.5,
+          "tx_dbm": -2.1
+        }
+      ],
+      "stp_instances": [
+        {
+          "instance_id": "VLAN0100",
+          "root_bridge_id": "4096.0050.56ab.0100"
+        },
+        {
+          "instance_id": "VLAN0200",
+          "root_bridge_id": "4096.0050.56ab.0100"
+        }
+      ]
+    },
+    {
+      "hostname": "dc1-dist-sw-02",
+      "vendor": "aruba_aoscx",
+      "platform": "JL627A-8325-48Y8C",
+      "mgmt_ip": "192.0.2.12",
+      "bgp": {
+        "established_peers": 4
+      },
+      "ospf": {
+        "full_neighbors": 6
+      },
+      "lacp_bundles": [
+        {
+          "bundle_name": "lag10",
+          "configured_members": 4,
+          "bundled_members": 4
+        }
+      ],
+      "optics": [
+        {
+          "interface": "1/1/49",
+          "rx_dbm": -5.1,
+          "tx_dbm": -2.0
+        }
+      ],
+      "stp_instances": [
+        {
+          "instance_id": "MSTP-0",
+          "root_bridge_id": "4096.7010.6fcc.0001"
+        }
+      ]
+    },
+    {
+      "hostname": "dc1-edge-fw-01",
+      "vendor": "pan_os",
+      "platform": "PA-5410",
+      "mgmt_ip": "198.51.100.11",
+      "bgp": {
+        "established_peers": 8
+      },
+      "ospf": {
+        "full_neighbors": 2
+      },
+      "lacp_bundles": [
+        {
+          "bundle_name": "ae1",
+          "configured_members": 2,
+          "bundled_members": 2
+        }
+      ],
+      "optics": [
+        {
+          "interface": "ethernet1/1",
+          "rx_dbm": -7.8,
+          "tx_dbm": -2.4
+        }
+      ],
+      "stp_instances": []
+    },
+    {
+      "hostname": "dc1-wan-fw-02",
+      "vendor": "fortios",
+      "platform": "FG-600F",
+      "mgmt_ip": "198.51.100.12",
+      "bgp": {
+        "established_peers": 4
+      },
+      "ospf": {
+        "full_neighbors": 4
+      },
+      "lacp_bundles": [
+        {
+          "bundle_name": "wan-lag1",
+          "configured_members": 2,
+          "bundled_members": 2
+        }
+      ],
+      "optics": [
+        {
+          "interface": "x1",
+          "rx_dbm": -4.9,
+          "tx_dbm": -1.9
+        }
+      ],
+      "stp_instances": []
+    }
+  ]
+}

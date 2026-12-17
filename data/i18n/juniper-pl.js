@@ -203,7 +203,7 @@ window.LEARNING_I18N.pl.vendors['juniper'] = {
       }
     },
     'junos-vc-vs-esilag': {
-      title: 'EX/QFX Virtual Chassis vs. EVPN ESI-LAG (All-Active Multihoming)',
+      title: 'Architektura EX/QFX Virtual Chassis a EVPN ESI-LAG (All-Active Multihoming)',
       overview: 'Przełączniki kampusowe Juniper EX4100/EX4400 powszechnie wykorzystują Virtual Chassis (VC) do utrzymania jednego control plane w szafach IDF, natomiast nowoczesne Data Center (QFX5120/QFX5130) i rdzenie kampusowe (EX4650/EX9200) zastępują własnościowy MC-LAG oraz duże stacki przez standardowy EVPN ESI-LAG (RFC 7432), oferując niezależny od dostawcy multihoming Active-Active z odseparowanymi control plane.',
       keyConcepts: [
         {

@@ -17,8 +17,8 @@ Generated with `node fortinet-test.cjs --report`. The comparison point is 6fac74
 |panels|0|5|
 |minutes|1980|4786.5|
 |cardHours|51|86|
-|urls|19|111|
-|http200|19|111|
+|urls|19|110|
+|http200|19|110|
 |pl|7|98|
 |uk|7|98|
 
@@ -52,14 +52,14 @@ Each row has passed static validation. Browser checks run separately. Source tit
 |Topic ID|Lesson|Source access|Run evidence|Remaining work|
 |---|---|---|---|---|
 |fortios-spu-np7-offload|FortiOS 7.4/7.6 Architecture & SPU/NP7 Hardware Offloading|1 HTTP 200|No execution claim|validate lab and release|
-|fortios-policy-inspection-ztna|Firewall Policies, Flow vs Proxy Inspection, SSL & ZTNA|2 HTTP 200|No execution claim|validate lab and release|
+|fortios-policy-inspection-ztna|Firewall Policies, Flow vs Proxy Inspection, SSL & ZTNA|3 HTTP 200|No execution claim|validate lab and release|
 |forti-ot-iec62443-nis2|FortiGate OT / IEC 62443 / NIS2 Zero-Trust Segmentation, Virtual Patching & Audit|2 HTTP 200|No execution claim|validate lab and release|
 |fortinet-sdwan-advpn2|Fortinet SD-WAN (SLA Probes, Rules) & ADVPN 2.0 Dynamic Shortcuts|1 HTTP 200|No execution claim|validate lab and release|
 |forti-advpn2-loopback|FortiOS 7.4/7.6 ADVPN 2.0 on Loopback & BGP-per-Overlay Design, NP7 Offload & Licensing Caveats|2 HTTP 200|No execution claim|validate lab and release|
-|ipsec-remote-access-fortios76|IPsec Site-to-Site & Remote Access (FortiOS 7.6 SSL-VPN Deprecation)|2 HTTP 200|No execution claim|validate lab and release|
-|fortinet-fgcp-ha|FGCP High Availability: A/P, A/A, Election, Session Pickup & Split-Brain|1 HTTP 200|No execution claim|validate lab and release|
+|ipsec-remote-access-fortios76|IPsec Site-to-Site & Remote Access (FortiOS 7.6 SSL-VPN Deprecation)|3 HTTP 200|No execution claim|validate lab and release|
+|fortinet-fgcp-ha|FGCP High Availability: A/P, A/A, Election, Session Pickup & Split-Brain|2 HTTP 200|No execution claim|validate lab and release|
 |fortimanager-fortianalyzer|Centralized Management: FortiManager ADOMs & FortiAnalyzer|2 HTTP 200|No execution claim|validate lab and release|
-|fortigate-cli-troubleshooting|FortiGate CLI Troubleshooting & Senior Interview Playbook|1 HTTP 200|No execution claim|validate lab and release|
+|fortigate-cli-troubleshooting|FortiGate CLI Troubleshooting & Senior Interview Playbook|2 HTTP 200|No execution claim|validate lab and release|
 |forti-central-snat|Central SNAT and source identity|1 HTTP 200|No execution claim|validate lab and release|
 |forti-vip-publish|VIP port forwarding and server return paths|1 HTTP 200|No execution claim|validate lab and release|
 |forti-vdom-path|Inter-VDOM service handoff|1 HTTP 200|No execution claim|validate lab and release|

@@ -1,0 +1,170 @@
+{
+  "metadata": {
+    "description": "Synthetic enterprise fleet across Catalyst 9300/9500 SVL, Aruba AOS-CX VSX, PAN-OS HA, and FortiGate HA.",
+    "synthetic_data": true
+  },
+  "devices": [
+    {
+      "hostname": "waw-c9500-svl-01",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "platform": "C9500-48Y4C",
+      "current_version": "17.9.4a",
+      "flash_free_mb": 5400,
+      "redundancy_group": "svl-waw-core",
+      "redundancy_mode": "svl",
+      "ha_role": "active",
+      "peer_hostname": "waw-c9500-svl-02",
+      "ha_state": {
+        "config_sync": "in-sync",
+        "peer_link_up": true,
+        "split_brain": false
+      }
+    },
+    {
+      "hostname": "waw-c9500-svl-02",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "platform": "C9500-48Y4C",
+      "current_version": "17.9.4a",
+      "flash_free_mb": 5250,
+      "redundancy_group": "svl-waw-core",
+      "redundancy_mode": "svl",
+      "ha_role": "standby",
+      "peer_hostname": "waw-c9500-svl-01",
+      "ha_state": {
+        "config_sync": "in-sync",
+        "peer_link_up": true,
+        "split_brain": false
+      }
+    },
+    {
+      "hostname": "waw-c9300-acc-01",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "platform": "C9300-48P",
+      "current_version": "17.3.5",
+      "flash_free_mb": 950,
+      "redundancy_group": null,
+      "redundancy_mode": "standalone",
+      "ha_role": "standalone",
+      "peer_hostname": null,
+      "ha_state": null
+    },
+    {
+      "hostname": "de-ber-c9300-01",
+      "site": "de-ber-branch",
+      "vendor": "cisco_iosxe",
+      "platform": "C9300-24T",
+      "current_version": "17.12.4",
+      "flash_free_mb": 4200,
+      "redundancy_group": null,
+      "redundancy_mode": "standalone",
+      "ha_role": "standalone",
+      "peer_hostname": null,
+      "ha_state": null
+    },
+    {
+      "hostname": "waw-aruba-vsx-01",
+      "site": "pl-waw-dc1",
+      "vendor": "aruba_aoscx",
+      "platform": "JL627A-8325-48Y8C",
+      "current_version": "10.10.1090",
+      "flash_free_mb": 4800,
+      "redundancy_group": "vsx-waw-agg",
+      "redundancy_mode": "vsx",
+      "ha_role": "primary",
+      "peer_hostname": "waw-aruba-vsx-02",
+      "ha_state": {
+        "config_sync": "in-sync",
+        "peer_link_up": true,
+        "split_brain": false
+      }
+    },
+    {
+      "hostname": "waw-aruba-vsx-02",
+      "site": "pl-waw-dc1",
+      "vendor": "aruba_aoscx",
+      "platform": "JL627A-8325-48Y8C",
+      "current_version": "10.10.1090",
+      "flash_free_mb": 4750,
+      "redundancy_group": "vsx-waw-agg",
+      "redundancy_mode": "vsx",
+      "ha_role": "secondary",
+      "peer_hostname": "waw-aruba-vsx-01",
+      "ha_state": {
+        "config_sync": "in-sync",
+        "peer_link_up": true,
+        "split_brain": false
+      }
+    },
+    {
+      "hostname": "fra-pan-fw-01",
+      "site": "de-fra-edge1",
+      "vendor": "pan_os",
+      "platform": "PA-3420",
+      "current_version": "10.2.7",
+      "flash_free_mb": 12000,
+      "redundancy_group": "ha-fra-pan",
+      "redundancy_mode": "ha_active_passive",
+      "ha_role": "active",
+      "peer_hostname": "fra-pan-fw-02",
+      "ha_state": {
+        "config_sync": "in-sync",
+        "peer_link_up": true,
+        "split_brain": false
+      }
+    },
+    {
+      "hostname": "fra-pan-fw-02",
+      "site": "de-fra-edge1",
+      "vendor": "pan_os",
+      "platform": "PA-3420",
+      "current_version": "10.2.7",
+      "flash_free_mb": 12000,
+      "redundancy_group": "ha-fra-pan",
+      "redundancy_mode": "ha_active_passive",
+      "ha_role": "passive",
+      "peer_hostname": "fra-pan-fw-01",
+      "ha_state": {
+        "config_sync": "in-sync",
+        "peer_link_up": true,
+        "split_brain": false
+      }
+    },
+    {
+      "hostname": "fra-fg-fw-01",
+      "site": "de-fra-edge1",
+      "vendor": "fortios",
+      "platform": "FG-200F",
+      "current_version": "7.2.8",
+      "flash_free_mb": 3100,
+      "redundancy_group": "ha-fra-fg",
+      "redundancy_mode": "fgcp_ha",
+      "ha_role": "primary",
+      "peer_hostname": "fra-fg-fw-02",
+      "ha_state": {
+        "config_sync": "out-of-sync",
+        "peer_link_up": true,
+        "split_brain": false
+      }
+    },
+    {
+      "hostname": "fra-fg-fw-02",
+      "site": "de-fra-edge1",
+      "vendor": "fortios",
+      "platform": "FG-200F",
+      "current_version": "7.2.8",
+      "flash_free_mb": 3100,
+      "redundancy_group": "ha-fra-fg",
+      "redundancy_mode": "fgcp_ha",
+      "ha_role": "secondary",
+      "peer_hostname": "fra-fg-fw-01",
+      "ha_state": {
+        "config_sync": "out-of-sync",
+        "peer_link_up": true,
+        "split_brain": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "metadata": {
+    "snapshot_utc": "2026-12-17T08:00:00Z",
+    "window": "24h",
+    "synthetic_data": true
+  },
+  "sites": [
+    {
+      "site_id": "pl-waw-hq",
+      "region": "EMEA",
+      "primary_vendor": "cisco_iosxe",
+      "telemetry": {
+        "packet_drop_pct": 0.01,
+        "cpu_pct": 38.0,
+        "memory_pct": 52.0,
+        "tls_cert_days_remaining": 190,
+        "bgp_flaps_24h": 0,
+        "error_budget_burn_rate": 0.6
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": true,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "pl-krk-campus",
+      "region": "EMEA",
+      "primary_vendor": "aruba_aoscx",
+      "telemetry": {
+        "packet_drop_pct": 0.03,
+        "cpu_pct": 44.0,
+        "memory_pct": 58.0,
+        "tls_cert_days_remaining": 145,
+        "bgp_flaps_24h": 0,
+        "error_budget_burn_rate": 0.8
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": true,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "de-fra-dc1",
+      "region": "EMEA",
+      "primary_vendor": "pan_os",
+      "telemetry": {
+        "packet_drop_pct": 0.02,
+        "cpu_pct": 49.0,
+        "memory_pct": 61.0,
+        "tls_cert_days_remaining": 120,
+        "bgp_flaps_24h": 1,
+        "error_budget_burn_rate": 0.9
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": true,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "de-ber-branch",
+      "region": "EMEA",
+      "primary_vendor": "fortios",
+      "telemetry": {
+        "packet_drop_pct": 0.45,
+        "cpu_pct": 81.0,
+        "memory_pct": 76.0,
+        "tls_cert_days_remaining": -2,
+        "bgp_flaps_24h": 12,
+        "error_budget_burn_rate": 7.4
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": false,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": false,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "uk-lon-edge",
+      "region": "EMEA",
+      "primary_vendor": "cisco_iosxe",
+      "telemetry": {
+        "packet_drop_pct": 0.04,
+        "cpu_pct": 51.0,
+        "memory_pct": 64.0,
+        "tls_cert_days_remaining": 240,
+        "bgp_flaps_24h": 0,
+        "error_budget_burn_rate": 0.7
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": true,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "fr-par-sales",
+      "region": "EMEA",
+      "primary_vendor": "aruba_aoscx",
+      "telemetry": {
+        "packet_drop_pct": 0.32,
+        "cpu_pct": 78.0,
+        "memory_pct": 71.0,
+        "tls_cert_days_remaining": 28,
+        "bgp_flaps_24h": 4,
+        "error_budget_burn_rate": 2.6
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": false,
+        "CIS-4.1": true,
+        "CIS-5.1": true,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "nl-ams-dc2",
+      "region": "EMEA",
+      "primary_vendor": "pan_os",
+      "telemetry": {
+        "packet_drop_pct": 0.01,
+        "cpu_pct": 42.0,
+        "memory_pct": 55.0,
+        "tls_cert_days_remaining": 175,
+        "bgp_flaps_24h": 0,
+        "error_budget_burn_rate": 0.5
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": true,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "es-mad-branch",
+      "region": "EMEA",
+      "primary_vendor": "fortios",
+      "telemetry": {
+        "packet_drop_pct": 0.08,
+        "cpu_pct": 57.0,
+        "memory_pct": 63.0,
+        "tls_cert_days_remaining": 95,
+        "bgp_flaps_24h": 1,
+        "error_budget_burn_rate": 1.1
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": true,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "it-mil-hub",
+      "region": "EMEA",
+      "primary_vendor": "cisco_iosxe",
+      "telemetry": {
+        "packet_drop_pct": 1.85,
+        "cpu_pct": 95.0,
+        "memory_pct": 93.0,
+        "tls_cert_days_remaining": 10,
+        "bgp_flaps_24h": 6,
+        "error_budget_burn_rate": 8.2
+      },
+      "controls": {
+        "CIS-1.1": false,
+        "CIS-2.1": true,
+        "CIS-3.1": false,
+        "CIS-4.1": false,
+        "CIS-5.1": true,
+        "CIS-6.1": false
+      }
+    },
+    {
+      "site_id": "se-sto-rnd",
+      "region": "EMEA",
+      "primary_vendor": "aruba_aoscx",
+      "telemetry": {
+        "packet_drop_pct": 0.02,
+        "cpu_pct": 33.0,
+        "memory_pct": 47.0,
+        "tls_cert_days_remaining": 210,
+        "bgp_flaps_24h": 0,
+        "error_budget_burn_rate": 0.4
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": true,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "us-nyc-hub",
+      "region": "AMER",
+      "primary_vendor": "pan_os",
+      "telemetry": {
+        "packet_drop_pct": 0.05,
+        "cpu_pct": 62.0,
+        "memory_pct": 69.0,
+        "tls_cert_days_remaining": 115,
+        "bgp_flaps_24h": 1,
+        "error_budget_burn_rate": 1.2
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": true,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "us-sjc-cloud",
+      "region": "AMER",
+      "primary_vendor": "cisco_iosxe",
+      "telemetry": {
+        "packet_drop_pct": 0.25,
+        "cpu_pct": 71.0,
+        "memory_pct": 83.0,
+        "tls_cert_days_remaining": 36,
+        "bgp_flaps_24h": 2,
+        "error_budget_burn_rate": 2.3
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": false,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "sg-sin-hub",
+      "region": "APAC",
+      "primary_vendor": "fortios",
+      "telemetry": {
+        "packet_drop_pct": 0.03,
+        "cpu_pct": 46.0,
+        "memory_pct": 59.0,
+        "tls_cert_days_remaining": 165,
+        "bgp_flaps_24h": 0,
+        "error_budget_burn_rate": 0.7
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": true,
+        "CIS-6.1": true
+      }
+    },
+    {
+      "site_id": "jp-tyo-branch",
+      "region": "APAC",
+      "primary_vendor": "aruba_aoscx",
+      "telemetry": {
+        "packet_drop_pct": 0.01,
+        "cpu_pct": 39.0,
+        "memory_pct": 51.0,
+        "tls_cert_days_remaining": 182,
+        "bgp_flaps_24h": 0,
+        "error_budget_burn_rate": 0.5
+      },
+      "controls": {
+        "CIS-1.1": true,
+        "CIS-2.1": true,
+        "CIS-3.1": true,
+        "CIS-4.1": true,
+        "CIS-5.1": true,
+        "CIS-6.1": true
+      }
+    }
+  ]
+}

@@ -16,7 +16,7 @@ window.LEARNING_HUB.vendors.push({
   officialDocs: [
     {
       label: 'Extreme Networks Documentation Portal',
-      url: 'https://documentation.extremenetworks.com/'
+      url: 'https://www.extremenetworks.com/support/documentation/switch-engine-32-7-1'
     },
     {
       label: 'Extreme Switch Engine (formerly EXOS) Documentation',
@@ -129,7 +129,7 @@ show boot config flags`
                 ]
               },
               references: [
-                { label: 'Extreme Universal Switching & Dual-Persona Overview', url: 'https://documentation.extremenetworks.com/' }
+                { label: 'Extreme Universal Switching & Dual-Persona Overview', url: 'https://www.extremenetworks.com/support/documentation/switch-engine-32-7-1' }
               ]
             }
           ]
@@ -677,7 +677,7 @@ show virtual-service status`
               },
               references: [
                 { label: 'ExtremeCloud IQ (XIQ) Administration & CoPilot Guide', url: 'https://www.extremenetworks.com/support/documentation/extremecloud-iq' },
-                { label: 'ExtremeCloud Universal ZTNA Documentation Portal', url: 'https://documentation.extremenetworks.com/' }
+                { label: 'ExtremeCloud Universal ZTNA Documentation Portal', url: 'https://www.extremenetworks.com/support/documentation/switch-engine-32-7-1' }
               ]
             }
           ]

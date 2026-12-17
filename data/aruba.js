@@ -16,15 +16,15 @@ window.LEARNING_HUB.vendors.push({
     },
     {
       label: 'AOS-CX 10.15 Switch Software Documentation',
-      url: 'https://www.arubanetworks.com/techdocs/AOS-CX/'
+      url: 'https://www.arubanetworks.com/techdocs/AOS-CX/10.13/PDF/vsx.pdf'
     },
     {
       label: 'AOS-10 Wireless & Gateway Documentation',
-      url: 'https://arubanetworking.hpe.com/techdocs/AOS-10/'
+      url: 'https://arubanetworking.hpe.com/techdocs/aos/aos10/design/forwarding/'
     },
     {
       label: 'ClearPass Policy Manager 6.12 Documentation',
-      url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/'
+      url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Monitoring/session_details.htm'
     },
     {
       label: 'ArubaOS 8.x & Mobility Conductor Portal',
@@ -197,7 +197,7 @@ curl -k -b cookies.txt -X POST "https://10.10.1.10/rest/v10.15/logout"`
               references: [
                 {
                   label: 'AOS-CX 10.15 Fundamentals & Checkpoints Guide',
-                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/'
+                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/10.13/PDF/vsx.pdf'
                 },
                 {
                   label: 'Aruba Network Analytics Engine (NAE) & REST API Docs',
@@ -431,11 +431,11 @@ show vsf link`
               references: [
                 {
                   label: 'AOS-CX 10.15 Virtual Switching Extension (VSX) Guide',
-                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/'
+                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/10.13/PDF/vsx.pdf'
                 },
                 {
                   label: 'AOS-CX 10.15 VSF Stacking Guide',
-                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/'
+                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/10.13/PDF/vsx.pdf'
                 }
               ]
             }
@@ -615,11 +615,11 @@ show aaa authentication port-access interface all client-status`
               references: [
                 {
                   label: 'AOS-CX 10.15 Dynamic Segmentation (UBT) Guide',
-                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/'
+                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/10.13/PDF/vsx.pdf'
                 },
                 {
                   label: 'AOS-CX 10.15 Layer 2 Bridging & STP Guide',
-                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/'
+                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/10.13/PDF/vsx.pdf'
                 }
               ]
             }
@@ -773,7 +773,7 @@ show user-table`
               references: [
                 {
                   label: 'AOS-10 Architecture & Central Deployment Guide',
-                  url: 'https://arubanetworking.hpe.com/techdocs/AOS-10/'
+                  url: 'https://arubanetworking.hpe.com/techdocs/aos/aos10/design/forwarding/'
                 },
                 {
                   label: 'AOS-8 Mobility Conductor Fundamentals',
@@ -955,7 +955,7 @@ wlan edca-parameters-profile station CORP-EDCA-STA
                 },
                 {
                   label: 'AOS-10 6 GHz LPI & AFC Design Documentation',
-                  url: 'https://arubanetworking.hpe.com/techdocs/AOS-10/'
+                  url: 'https://arubanetworking.hpe.com/techdocs/aos/aos10/design/forwarding/'
                 }
               ]
             }
@@ -1327,7 +1327,7 @@ show ap debug client-table       ! Check client RSSI, SNR, TX/RX MCS rates`
               references: [
                 {
                   label: 'AOS-8 to AOS-10 Migration Best Practices Guide',
-                  url: 'https://arubanetworking.hpe.com/techdocs/AOS-10/'
+                  url: 'https://arubanetworking.hpe.com/techdocs/aos/aos10/design/forwarding/'
                 }
               ]
             }
@@ -1457,7 +1457,7 @@ show aaa authentication port-access interface all client-status`
               references: [
                 {
                   label: 'ClearPass 6.12 User Guide — Services & Enforcement',
-                  url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/'
+                  url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Monitoring/session_details.htm'
                 }
               ]
             },
@@ -1551,7 +1551,7 @@ show aaa authentication port-access interface all client-status`
               references: [
                 {
                   label: 'ClearPass 6.12 Endpoint Profiling & OnGuard Guide',
-                  url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/'
+                  url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Monitoring/session_details.htm'
                 }
               ]
             }
@@ -1676,7 +1676,7 @@ show radius dyn-authorization`
               references: [
                 {
                   label: 'ClearPass 6.12 RadSec & EAP-TLS Deployment Guide',
-                  url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/'
+                  url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Monitoring/session_details.htm'
                 }
               ]
             },
@@ -1780,7 +1780,7 @@ user-role guest-logon
               references: [
                 {
                   label: 'ClearPass Guest 6.12 & TACACS+ Deployment Guides',
-                  url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/'
+                  url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Monitoring/session_details.htm'
                 }
               ]
             }
@@ -1882,7 +1882,7 @@ user-role guest-logon
               references: [
                 {
                   label: 'ClearPass Multi-Vendor Wired Policy Integration TechNote',
-                  url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/'
+                  url: 'https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Monitoring/session_details.htm'
                 }
               ]
             }

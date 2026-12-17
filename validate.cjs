@@ -123,9 +123,29 @@ for(const c of window.PHASE_CASES){
  for(const field of ['title','impact','topology','symptoms','config','output','flow','hypotheses','workflow','cause','fix','rollback','validate','prevent','questions','platform','risk','status'])checkText(c[field],c.topic)
  assert.equal(new URL(c.source).protocol,'https:',c.topic)
 }
-assert.equal((window.ENGINEERING_ROLES||[]).length,8,'ENGINEERING_ROLES expected 8')
+assert.equal((window.ENGINEERING_ROLES||[]).length,9,'ENGINEERING_ROLES expected 9')
 for(const r of window.ENGINEERING_ROLES){
  for(const field of ['name','question','short','expanded','example','followup'])checkText(r[field],r.name)
  assert(Array.isArray(r.groups)&&r.groups.length&&Array.isArray(r.criteria)&&r.criteria.length,r.name)
 }
-console.log({role:ROLE_DECK.length,pan:PAN_PATH.length,weeks:WEEKS.length,phaseCases:PHASE_CASES.length,engineeringRoles:ENGINEERING_ROLES.length})
+assert.equal((window.TSHOOT_SIM_SCENARIOS||[]).length,15,'TSHOOT_SIM_SCENARIOS expected 15')
+for(const sc of window.TSHOOT_SIM_SCENARIOS){
+ for(const lang of ['uk','pl']){
+  const tr=LEARNING_I18N[lang]?.tshootSim?.[sc.id]
+  assert(tr&&tr.title&&tr.stage1?.ticketSummary,'Missing '+lang+' tshootSim for '+sc.id)
+  for(const p of sc.stage2Probes)assert(tr.stage2Probes?.[p.id]?.label&&tr.stage2Probes?.[p.id]?.analysis,lang+' probe '+sc.id+'/'+p.id)
+  for(const h of sc.stage3Hypotheses)assert(tr.stage3Hypotheses?.[h.id]?.label&&tr.stage3Hypotheses?.[h.id]?.feedback,lang+' hyp '+sc.id+'/'+h.id)
+  for(const a of sc.stage4Remediation.actions)assert(tr.stage4Remediation?.actions?.[a.id]?.label&&tr.stage4Remediation?.actions?.[a.id]?.feedback,lang+' act '+sc.id+'/'+a.id)
+  if(lang==='pl')assert(!/[\u0400-\u04FF]/.test(JSON.stringify(tr)),'Cyrillic in pl tshootSim '+sc.id)
+ }
+}
+assert.equal((window.PAN_ADVANCED_EXERCISES||[]).length,15,'PAN_ADVANCED_EXERCISES expected 15')
+for(const [idx,m] of window.PAN_ADVANCED_EXERCISES.entries()){
+ assert(ids.has('palo-alto/'+m.targetTopicId),'Missing PAN_ADVANCED_EXERCISES topic '+m.targetTopicId)
+ for(const lang of ['uk','pl'])assert(LEARNING_I18N[lang]?.panAdvancedExercises?.[idx]?.title,'Missing '+lang+' panAdvancedExercises['+idx+']')
+}
+assert.equal((window.ARCHITECTURE_ASSIGNMENTS||[]).length,3,'ARCHITECTURE_ASSIGNMENTS expected 3')
+assert.equal((window.MIGRATION_PROJECTS||[]).length,3,'MIGRATION_PROJECTS expected 3')
+assert.equal((window.CONFIG_REVIEWS||[]).length,5,'CONFIG_REVIEWS expected 5')
+assert.equal((window.ENGLISH_LEADERSHIP_PHRASEBOOK||[]).length,6,'ENGLISH_LEADERSHIP_PHRASEBOOK expected 6')
+console.log({role:ROLE_DECK.length,pan:PAN_PATH.length,panAdv:PAN_ADVANCED_EXERCISES.length,weeks:WEEKS.length,phaseCases:PHASE_CASES.length,engineeringRoles:ENGINEERING_ROLES.length,tshootSims:TSHOOT_SIM_SCENARIOS.length,archAssign:ARCHITECTURE_ASSIGNMENTS.length,migProj:MIGRATION_PROJECTS.length,cfgRev:CONFIG_REVIEWS.length,phrasebook:ENGLISH_LEADERSHIP_PHRASEBOOK.length})

@@ -8,9 +8,11 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   }
   const tracks={
     evidence:['Evidence challenges','Analiza dowodów','Аналіз даних'],
+    tshoot:['Troubleshooting simulator','Symulator diagnostyki','Симулятор діагностики'],
     library:['Practice library','Biblioteka ćwiczeń','Бібліотека вправ'],
     fortinet:['Fortinet engineering','Inżynieria Fortinet','Інженерія Fortinet'],
     cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],
+    projects:['Architecture & Migrations','Architektura i migracje','Архітектура та міграції'],
     panels:['Mock interviews','Rozmowy próbne','Пробні співбесіди'],
     quiz:['Diagnostic quiz','Test diagnostyczny','Діагностичний тест'],
     role:['Aristocrat · Kraków','Aristocrat · Kraków','Aristocrat · Краків'],
@@ -67,8 +69,72 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     showEvidence()
     return
   }
+  if(track==='tshoot'&&typeof window.renderTshootSim==='function')return window.renderTshootSim(work,state,esc)
   if(track==='library')return window.renderLibrary(work,state,esc)
   if(track==='fortinet')return window.fortinetStudy(work,state,esc,note)
+  if(track==='projects'){
+    const projI18n=(window.LEARNING_I18N&&window.LEARNING_I18N[state.lang]&&window.LEARNING_I18N[state.lang].academyProjects)||{}
+    const sec=projI18n.sections||{}
+    const archList=window.ARCHITECTURE_ASSIGNMENTS||[]
+    const migList=window.MIGRATION_PROJECTS||[]
+    const cfgList=window.CONFIG_REVIEWS||[]
+    const archHtml=archList.map((a,i)=>{
+      const ov=(projI18n.architectureAssignments&&projI18n.architectureAssignments[a.id])||{}
+      return `<details><summary>${i+1}. ${esc(ov.title||a.title)} · <small>${esc(ov.roleFocus||a.roleFocus)}</small></summary>
+        <p><strong>Business Drivers:</strong> ${esc(ov.businessDrivers||a.businessDrivers)}</p>
+        <h4>Requirements</h4><ul>${(a.requirements||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <h4>Constraints</h4><ul>${(a.constraints||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <h4>Deliverables</h4><ul>${(a.deliverables||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <h4>Grading Rubric</h4><ul>${(a.gradingRubric||[]).map(g=>`<li><strong>${esc(g.criterion)} (${esc(g.weight)}):</strong> ${esc(g.expectation)}</li>`).join('')}</ul>
+        ${note('proj:'+a.id)}
+        <details><summary>Reference Solution &amp; Validation Checklist (Simulated)</summary>
+          <p>${esc(a.referenceSolution.hldSummary)}</p>
+          <ul>${(a.referenceSolution.addressingMatrix||[]).map(m=>`<li><code>${esc(m)}</code></li>`).join('')}</ul>
+          <pre class="cli-pre" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${esc(a.referenceSolution.validationChecklist)}</code></pre>
+        </details></details>`
+    }).join('')
+    const migHtml=migList.map((m,i)=>{
+      const ov=(projI18n.migrationProjects&&projI18n.migrationProjects[m.id])||{}
+      return `<details><summary>${i+1}. ${esc(ov.title||m.title)} (${esc(m.sourcePlatform)} → ${esc(m.targetPlatform)})</summary>
+        <p><strong>Scope &amp; Risk:</strong> ${esc(ov.scopeAndRisk||m.scopeAndRisk)}</p>
+        ${(m.waves||[]).map(w=>`<h4>${esc(w.wave)}</h4><ul>${(w.actions||[]).map(act=>`<li>${esc(act)}</li>`).join('')}</ul>`).join('')}
+        ${m.verificationGates?`<h4>Verification Gates</h4><ul>${m.verificationGates.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}
+        ${m.rollbackPlan?`<p><strong>Deterministic Rollback:</strong> ${esc(m.rollbackPlan)}</p>`:''}
+        ${m.commonFailureTraps?`<h4>Common Failure Traps</h4><ul>${m.commonFailureTraps.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+        ${note('proj:'+m.id)}</details>`
+    }).join('')
+    const cfgHtml=cfgList.map((c,i)=>{
+      const ov=(projI18n.configReviews&&projI18n.configReviews[c.id])||{}
+      return `<details><summary>${i+1}. ${esc(ov.title||c.title)} · <small>${esc(c.vendorPlatform)} (${c.hiddenDefectsCount} defects)</small></summary>
+        <p><strong>Context:</strong> ${esc(ov.businessContext||c.businessContext)}</p>
+        <pre class="cli-pre" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${esc(c.flawedConfig)}</code></pre>
+        ${note('proj:'+c.id)}
+        <details><summary>Reveal Defects (${c.hiddenDefectsCount}) &amp; Corrected Baseline</summary>
+          <ul>${(c.defectsAnalysis||[]).map(d=>`<li><strong>${esc(d.defect)}:</strong> ${esc(d.impact)}</li>`).join('')}</ul>
+          <h4>Corrected Configuration</h4>
+          <pre class="cli-pre" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${esc(c.correctedConfig)}</code></pre>
+          <h4>Rollback</h4>
+          <pre class="cli-pre" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${esc(c.rollbackCommand)}</code></pre>
+        </details></details>`
+    }).join('')
+    const pyLabs=[
+      ['labs/config-drift-gitops/','Config Drift & GitOps','drift_checker.py','intended_baseline.json'],
+      ['labs/pre-post-validation/','Pre/Post Maintenance Validator','validator.py','pre_state.json'],
+      ['labs/netbox-reconciliation/','NetBox API Reconciliation','reconcile_netbox.py','mock_netbox_api.json'],
+      ['labs/firmware-lifecycle/','Enterprise Firmware Lifecycle','firmware_planner.py','fleet_inventory.json'],
+      ['labs/health-compliance-reporting/','Health & Compliance Reporter','health_compliance.py','telemetry_feed.json']
+    ]
+    work.innerHTML=`<section id="academy-arch-assignments"><article><h2>${esc(sec.architecture||'Enterprise Architecture Assignments (3)')}</h2>
+      <p>${esc(sec.architectureHint||'Design HLD/LLD blueprints, failure domains, and IPAM summarization before expanding the reference checklist.')}</p>${archHtml}</article></section>
+      <section id="academy-migration-projects"><article><h2>${esc(sec.migrations||'Multi-Wave Migration Projects (3)')}</h2>
+      <p>${esc(sec.migrationsHint||'Execute phased migrations with zero-guess cutover gates and deterministic rollback deadlines.')}</p>${migHtml}</article></section>
+      <section id="academy-config-reviews"><article><h2>${esc(sec.configReviews||'Advanced Flawed Configuration Reviews (5)')}</h2>
+      <p>${esc(sec.configReviewsHint||'Identify every hidden production defect in the proposed config before revealing corrections and rollbacks.')}</p>${cfgHtml}</article></section>
+      <section id="academy-python-projects"><article><h2>Offline Python Automation Suites (${pyLabs.length})</h2>
+      <p>Downloadable Python 3.11+ stdlib-only projects with synthetic fixtures and unit tests:</p>
+      <p>${pyLabs.map(([dir,lbl,py,js])=>`<a class="btn" href="${dir}README.md" download>${esc(lbl)} (README)</a> <a class="btn" href="${dir}${py}" download>${esc(py)}</a> <a class="btn" href="${dir}${js}" download>${esc(js)}</a>`).join(' ')}</p></article></section>`
+    return
+  }
   if(track==='cases'){
     const rows=state.topicEntries.filter(e=>e.topic.expected)
     work.innerHTML=`<label>Domain <select id="domain"><option value="">All</option>${state.vendors.map(v=>`<option value="${esc(v.id)}">${esc(v.name)}</option>`).join('')}</select></label>
@@ -161,6 +227,8 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     if(id.startsWith('field:'))return typeof v==='string'&&FIELD_REVIEWS.some(row=>'field:'+row[0]===id)
     if(id.startsWith('panel:'))return typeof v==='string' && window.INTERVIEW_PANELS.some(p=>Array.from({length:5},(_,i)=>'panel:'+p.id+':'+i).includes(id))
     if(id.startsWith('topic:'))return state.topicByKey.has(id.slice(6))&&typeof v==='string'
+    if(id.startsWith('proj:'))return typeof v==='string'&&[...(window.ARCHITECTURE_ASSIGNMENTS||[]),...(window.MIGRATION_PROJECTS||[]),...(window.CONFIG_REVIEWS||[])].some(x=>'proj:'+x.id===id)
+    if(id.startsWith('panadv:'))return typeof v==='string'&&(window.PAN_ADVANCED_EXERCISES||[]).some(x=>'panadv:'+x.id===id)
     if(/^(career|notes?\d+|pan\d+|weeks\d+)$/.test(id))return typeof v==='string'
     if(/^done(pan|weeks)\d+$/.test(id))return typeof v==='boolean'
     if(id==='hours')return [8,16,24].includes(v)
@@ -301,7 +369,22 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
       <h3>Practice</h3><p>${esc(r.task)}</p>
       ${pan?'':`<h3>Weekly assessment</h3><p>${esc(r.deliverable)}</p><a href="#/academy/panels/${esc(r.panel)}">Open mock · ${esc(window.INTERVIEW_PANELS.find(p=>p.id===r.panel).title)}</a>`}
       <details><summary>Acceptance criteria</summary><p>${esc(r.check)}</p></details>
-      ${note(track+i)}<label><input type="checkbox" data-done="done${track+i}" ${records['done'+track+i]?'checked':''}> Verified</label></details>`).join('')}`
+      ${note(track+i)}<label><input type="checkbox" data-done="done${track+i}" ${records['done'+track+i]?'checked':''}> Verified</label></details>`).join('')}${pan && Array.isArray(window.PAN_ADVANCED_EXERCISES) ? `<section id="pan-advanced-missions"><article><h2>PAN-OS Extended Missions (31–45)</h2><p>Interconnected enterprise labs pairing with the 15 advanced Palo Alto lessons. Use isolated labs only.</p>${(()=>{
+        const panAdvOv=(window.LEARNING_I18N&&window.LEARNING_I18N[state.lang]&&window.LEARNING_I18N[state.lang].panAdvancedExercises)||[]
+        return window.PAN_ADVANCED_EXERCISES.map((m,mi)=>{
+          const ov=panAdvOv[mi]||{}
+          const linked=byId.get(m.targetTopicId)
+          return `<details><summary>${esc(ov.title||m.title)} · <small>${esc(m.prerequisiteDays)}</small></summary>
+            <p><strong>Scenario:</strong> ${esc(ov.businessScenario||m.businessScenario)}</p>
+            <p><strong>Topology:</strong> ${esc(ov.topology||m.topology)}</p>
+            ${linked?`<p><strong>Target Lesson:</strong> <a href="${esc(linked.route)}">${esc(linked.topic.title)}</a></p>`:''}
+            <ol>${(ov.guiAndCliSteps||m.guiAndCliSteps||[]).map(st=>`<li>${esc(st)}</li>`).join('')}</ol>
+            <pre class="cli-pre" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${esc((m.verificationCmds||[]).join('\n'))}</code></pre>
+            <p><strong>Expected (Simulated):</strong> ${esc(ov.expectedSimulated||m.expectedSimulated)}</p>
+            <p><strong>Rollback Gate:</strong> ${esc(ov.rollbackGate||m.rollbackGate)}</p>
+            ${note('panadv:'+m.id)}</details>`
+        }).join('')
+      })()}</article></section>` : ''}`
     function refresh(){
       $('#count').textContent=rows.filter((_,i)=>records['done'+track+i]).length+' / '+rows.length+' verified'
       if(!pan){

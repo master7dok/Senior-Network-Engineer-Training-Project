@@ -1,0 +1,348 @@
+{
+  "metadata": {
+    "baseline_id": "gitops-net-baseline-2026.12",
+    "description": "Synthetic GitOps intended configuration baseline across Cisco IOS-XE, Aruba AOS-CX, Palo Alto PAN-OS, and Fortinet FortiOS.",
+    "synthetic_data": true,
+    "schema_version": "1.0"
+  },
+  "global_policy": {
+    "ntp": {
+      "servers": [
+        "192.0.2.10",
+        "192.0.2.11"
+      ],
+      "auth_enabled": true,
+      "timezone": "UTC"
+    },
+    "syslog": {
+      "servers": [
+        "192.0.2.50",
+        "192.0.2.51"
+      ],
+      "severity": "informational",
+      "facility": "local6"
+    },
+    "aaa": {
+      "auth_order": [
+        "tacacs_plus",
+        "local"
+      ],
+      "tacacs_servers": [
+        "192.0.2.40",
+        "192.0.2.41"
+      ],
+      "accounting_enabled": true
+    }
+  },
+  "devices": [
+    {
+      "hostname": "waw-core-rtr-01",
+      "site": "pl-waw-dc1",
+      "vendor": "cisco_iosxe",
+      "platform": "C8500-12X4QC",
+      "os_version": "17.12.4",
+      "mgmt_ip": "192.0.2.101",
+      "intended": {
+        "ntp": {
+          "servers": [
+            "192.0.2.10",
+            "192.0.2.11"
+          ],
+          "auth_enabled": true,
+          "timezone": "UTC"
+        },
+        "syslog": {
+          "servers": [
+            "192.0.2.50",
+            "192.0.2.51"
+          ],
+          "severity": "informational",
+          "facility": "local6"
+        },
+        "aaa": {
+          "auth_order": [
+            "tacacs_plus",
+            "local"
+          ],
+          "tacacs_servers": [
+            "192.0.2.40",
+            "192.0.2.41"
+          ],
+          "accounting_enabled": true
+        },
+        "acl": {
+          "policy_name": "VTY-MGMT-IN-V4",
+          "permitted_subnets": [
+            "192.0.2.0/24",
+            "198.51.100.0/28"
+          ],
+          "implicit_deny_log": true
+        },
+        "bgp": {
+          "local_asn": 65101,
+          "export_filter": "RM-CORE-EXPORT-V1",
+          "export_prefixes": [
+            "198.51.100.0/24",
+            "203.0.113.0/24"
+          ]
+        }
+      }
+    },
+    {
+      "hostname": "waw-agg-sw-01",
+      "site": "pl-waw-dc1",
+      "vendor": "aruba_aoscx",
+      "platform": "JL627A-8325-48Y8C",
+      "os_version": "10.13.1040",
+      "mgmt_ip": "192.0.2.102",
+      "intended": {
+        "ntp": {
+          "servers": [
+            "192.0.2.10",
+            "192.0.2.11"
+          ],
+          "auth_enabled": true,
+          "timezone": "UTC"
+        },
+        "syslog": {
+          "servers": [
+            "192.0.2.50",
+            "192.0.2.51"
+          ],
+          "severity": "informational",
+          "facility": "local6"
+        },
+        "aaa": {
+          "auth_order": [
+            "tacacs_plus",
+            "local"
+          ],
+          "tacacs_servers": [
+            "192.0.2.40",
+            "192.0.2.41"
+          ],
+          "accounting_enabled": true
+        },
+        "acl": {
+          "policy_name": "MGMT-SSH-REST-IN",
+          "permitted_subnets": [
+            "192.0.2.0/24"
+          ],
+          "implicit_deny_log": true
+        },
+        "bgp": {
+          "local_asn": 65102,
+          "export_filter": "PL-AGG-EXPORT-V1",
+          "export_prefixes": [
+            "198.51.100.64/26"
+          ]
+        }
+      }
+    },
+    {
+      "hostname": "waw-fw-01",
+      "site": "pl-waw-dc1",
+      "vendor": "pan_os",
+      "platform": "PA-3420",
+      "os_version": "11.1.4-h7",
+      "mgmt_ip": "192.0.2.103",
+      "intended": {
+        "ntp": {
+          "servers": [
+            "192.0.2.10",
+            "192.0.2.11"
+          ],
+          "auth_enabled": true,
+          "timezone": "UTC"
+        },
+        "syslog": {
+          "servers": [
+            "192.0.2.50",
+            "192.0.2.51"
+          ],
+          "severity": "informational",
+          "facility": "local6"
+        },
+        "aaa": {
+          "auth_order": [
+            "tacacs_plus",
+            "local"
+          ],
+          "tacacs_servers": [
+            "192.0.2.40",
+            "192.0.2.41"
+          ],
+          "accounting_enabled": true
+        },
+        "acl": {
+          "policy_name": "MGMT-PERMITTED-IPS",
+          "permitted_subnets": [
+            "192.0.2.0/24",
+            "198.51.100.16/28"
+          ],
+          "implicit_deny_log": true
+        },
+        "bgp": {
+          "local_asn": 65110,
+          "export_filter": "EXP-DC1-WAN-V2",
+          "export_prefixes": [
+            "203.0.113.0/25"
+          ]
+        }
+      }
+    },
+    {
+      "hostname": "fra-edge-rtr-01",
+      "site": "de-fra-edge1",
+      "vendor": "cisco_iosxe",
+      "platform": "C8300-1N1S-6T",
+      "os_version": "17.12.4",
+      "mgmt_ip": "198.51.100.101",
+      "intended": {
+        "ntp": {
+          "servers": [
+            "192.0.2.10",
+            "192.0.2.11"
+          ],
+          "auth_enabled": true,
+          "timezone": "UTC"
+        },
+        "syslog": {
+          "servers": [
+            "192.0.2.50",
+            "192.0.2.51"
+          ],
+          "severity": "informational",
+          "facility": "local6"
+        },
+        "aaa": {
+          "auth_order": [
+            "tacacs_plus",
+            "local"
+          ],
+          "tacacs_servers": [
+            "192.0.2.40",
+            "192.0.2.41"
+          ],
+          "accounting_enabled": true
+        },
+        "acl": {
+          "policy_name": "INFRA-EDGE-ACL-IN",
+          "permitted_subnets": [
+            "192.0.2.0/24"
+          ],
+          "implicit_deny_log": true
+        },
+        "bgp": {
+          "local_asn": 65201,
+          "export_filter": "RM-FRA-TRANSIT-OUT",
+          "export_prefixes": [
+            "203.0.113.128/25"
+          ]
+        }
+      }
+    },
+    {
+      "hostname": "fra-fw-01",
+      "site": "de-fra-edge1",
+      "vendor": "fortios",
+      "platform": "FG-200F",
+      "os_version": "7.4.5",
+      "mgmt_ip": "198.51.100.102",
+      "intended": {
+        "ntp": {
+          "servers": [
+            "192.0.2.10",
+            "192.0.2.11"
+          ],
+          "auth_enabled": true,
+          "timezone": "UTC"
+        },
+        "syslog": {
+          "servers": [
+            "192.0.2.50",
+            "192.0.2.51"
+          ],
+          "severity": "informational",
+          "facility": "local6"
+        },
+        "aaa": {
+          "auth_order": [
+            "tacacs_plus",
+            "local"
+          ],
+          "tacacs_servers": [
+            "192.0.2.40",
+            "192.0.2.41"
+          ],
+          "accounting_enabled": true
+        },
+        "acl": {
+          "policy_name": "LOCAL-IN-TRUSTHOSTS",
+          "permitted_subnets": [
+            "192.0.2.0/24"
+          ],
+          "implicit_deny_log": true
+        },
+        "bgp": {
+          "local_asn": 65210,
+          "export_filter": "RM-FG-ADV-ONLY",
+          "export_prefixes": [
+            "203.0.113.192/26"
+          ]
+        }
+      }
+    },
+    {
+      "hostname": "fra-oob-sw-01",
+      "site": "de-fra-edge1",
+      "vendor": "aruba_aoscx",
+      "platform": "JL661A-6300M-48G",
+      "os_version": "10.13.1040",
+      "mgmt_ip": "198.51.100.103",
+      "intended": {
+        "ntp": {
+          "servers": [
+            "192.0.2.10",
+            "192.0.2.11"
+          ],
+          "auth_enabled": true,
+          "timezone": "UTC"
+        },
+        "syslog": {
+          "servers": [
+            "192.0.2.50",
+            "192.0.2.51"
+          ],
+          "severity": "informational",
+          "facility": "local6"
+        },
+        "aaa": {
+          "auth_order": [
+            "tacacs_plus",
+            "local"
+          ],
+          "tacacs_servers": [
+            "192.0.2.40",
+            "192.0.2.41"
+          ],
+          "accounting_enabled": true
+        },
+        "acl": {
+          "policy_name": "OOB-MGMT-ACL",
+          "permitted_subnets": [
+            "192.0.2.0/24"
+          ],
+          "implicit_deny_log": true
+        },
+        "bgp": {
+          "local_asn": 65202,
+          "export_filter": "PL-OOB-STUB",
+          "export_prefixes": [
+            "198.51.100.96/28"
+          ]
+        }
+      }
+    }
+  ]
+}

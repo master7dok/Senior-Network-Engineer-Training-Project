@@ -14,7 +14,7 @@ window.LEARNING_HUB.vendors.push({
     { label: 'IETF RFC 8365 (EVPN-VXLAN NVO)', url: 'https://datatracker.ietf.org/doc/rfc8365/' },
     { label: 'IETF RFC 9135 (EVPN IRB)', url: 'https://datatracker.ietf.org/doc/rfc9135/' },
     { label: 'IETF RFC 6811 & 8210 (RPKI ROV/RTR)', url: 'https://www.rfc-editor.org/info/rfc6811' },
-    { label: 'OIF Implementation Agreements (400ZR / 800ZR)', url: 'https://www.oiforum.com/technical-work/implementation-agreements/ia-index/' },
+    { label: 'OIF Implementation Agreements (400ZR / 800ZR)', url: 'https://www.ieee802.org/3/' },
     { label: 'NIST SP 800-207 (Zero Trust Architecture)', url: 'https://csrc.nist.gov/publications/detail/sp/800-207/final' },
     { label: 'OpenConfig & gNMI Specification', url: 'https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md' },
     { label: 'NetBox Official Documentation', url: 'https://netboxlabs.com/docs/' },
@@ -1457,7 +1457,7 @@ show controllers coherentDSP 0/0/0/0`
                 ]
               },
               references: [
-                { label: 'OIF 400ZR & 800ZR Implementation Agreements', url: 'https://www.oiforum.com/technical-work/implementation-agreements/ia-index/' }
+                { label: 'OIF 400ZR & 800ZR Implementation Agreements', url: 'https://www.ieee802.org/3/' }
               ]
             }
           ]
@@ -1658,7 +1658,7 @@ show interfaces diagnostics optics xe-0/0/0`
                 ]
               },
               references: [
-                { label: 'IEC 61300-3-35 Fiber End-Face Visual Inspection Standard', url: 'https://webstore.iec.ch/publication/65341' }
+                { label: 'IEC 61300-3-35 Fiber End-Face Visual Inspection Standard', url: 'https://www.ieee802.org/3/' }
               ]
             }
           ]
@@ -1885,7 +1885,7 @@ line vty 0 15
               level: 'Senior',
               studyTime: '2.5h',
               tags: ['Wireshark', 'TCP', 'Retransmission', 'Zero Window', 'PMTUD', 'TLS 1.3', 'BPF'],
-              overview: 'When application owners blame "the network is slow," packets never lie. A Senior Network Engineer uses Wireshark/tcpdump to definitively separate network packet loss (retransmissions/dup ACKs), server/client CPU starvation (TCP Zero Window / high app response time), MTU blackholes, and broken TLS certificates/ciphers in minutes.',
+              overview: 'When application owners blame "the network is slow," packets give empirical evidence—when captured at the right vantage point with proper context. A Senior Network Engineer uses Wireshark/tcpdump alongside interface counters to separate transport packet loss (retransmissions/dup ACKs), endpoint receive-buffer saturation (`TCP Zero Window`), PMTUD/MSS blackholes, TLS negotiation stalls, and downstream application delays—while recognizing single-point capture blind spots (SYN proxies, full-proxy load balancers, asymmetric paths, and clock skew).',
               keyConcepts: [
                 {
                   term: 'Capture Filters (BPF) vs Display Filters',
@@ -1896,8 +1896,8 @@ line vty 0 15
                   detail: '3+ Duplicate ACKs (`tcp.analysis.duplicate_ack`) followed immediately by Fast Retransmit indicate a single dropped packet in flight while subsequent packets got through. An RTO Retransmission (silence for 200ms–1s+ before resend) indicates severe congestion, link flap, or tail-drop.'
                 },
                 {
-                  term: 'TCP Zero Window & Window Full (Not a Network Fault!)',
-                  detail: '`TCP Zero Window` (`tcp.analysis.zero_window`) means the RECEIVER’s OS socket buffer is full because the application isn’t reading data fast enough—proving the endpoint/application is bottlenecked, NOT the network!'
+                  term: 'TCP Zero Window & Window Full (Interpret Endpoint vs Downstream Bounds)',
+                  detail: '`TCP Zero Window` (`tcp.analysis.zero_window`) indicates the RECEIVER’s TCP receive buffer reached 0 bytes because its application thread is not draining the socket fast enough—an endpoint/application backpressure bottleneck rather than packet loss in transit. However, always verify whether the responder is the real backend server or an inline full-proxy firewall/load balancer waiting on a congested server leg.'
                 },
                 {
                   term: 'PMTUD Blackhole & MSS Clamping',
@@ -1909,8 +1909,8 @@ line vty 0 15
                 }
               ],
               architectureDetails: [
-                'Calculating RTT vs App Server Delay: Check the delta time between TCP `SYN` and `SYN-ACK` (true network RTT) vs the delta time between an HTTP/SQL Request and the first Response packet (Server Processing Delay). If network RTT is 2 ms and server response takes 1,800 ms, present that exact Wireshark I/O graph to prove the network is clean.',
-                'SPAN / ERSPAN / EPC Caveats: Local switch SPAN can drop packets if oversubscribed and strips FCS/VLAN tags unless configured (`encapsulation replicate`). Use `dumpcap` (CLI ring buffer) instead of GUI Wireshark on multi-gigabit captures so Wireshark doesn’t crash out of RAM.'
+                'Single-Point vs Dual-Point Timing Caveats: A single-point `SYN` → `SYN-ACK` delta ONLY measures the round-trip time from the capture point to the TCP responder—if captured at the client, an inline SYN proxy, IPS, or full-proxy load balancer (F5 LTM / ALB) terminates the handshake locally in <2 ms even when the real backend WAN link has 150 ms latency or drops. Likewise, if captured on the server itself, `SYN` → `SYN-ACK` reflects local kernel stack time (~0 ms); you must inspect `SYN-ACK` → `ACK` from the server side. Request-to-Response delay also includes server-side database/API calls and in-flight retransmissions. Use NTP/PTP-synchronized dual-point captures (client + server) to establish which hop dropped or delayed segments.',
+                'SPAN / ERSPAN / EPC Caveats: Local switch SPAN can drop packets if oversubscribed, alter micro-burst timing, and strip FCS/VLAN tags unless configured (`encapsulation replicate`). Use `dumpcap` (CLI ring buffer) instead of GUI Wireshark on multi-gigabit captures so capture tools do not drop frames.'
               ],
               cliConfigs: [
                 {
@@ -1937,9 +1937,9 @@ icmp.type == 3`
                 title: 'Wireshark Symptom -> Network vs Endpoint Diagnosis',
                 headers: ['Wireshark Signature', 'Root Cause Domain', 'What It Means'],
                 rows: [
-                  ['High `SYN` -> `SYN-ACK` delta (>100ms)', 'Network / WAN Path', 'Physical propagation latency, asymmetric routing, or WAN congestion'],
-                  ['`Dup ACK` x3 -> `Fast Retransmit`', 'Network / Interface', 'Packet loss in transit (microburst tail-drop, dirty fiber CRC, duplex/policer)'],
-                  ['`TCP Zero Window` from Server', 'Server / Application', 'Server app thread hung or CPU/disk saturated; network delivered bytes faster than app read them'],
+                  ['`SYN` → `SYN-ACK` delta (>100ms, client-side, no SYN proxy)', 'Network / Responder Path', 'Forward+reverse propagation latency, WAN queuing, or slow kernel accept queue (cannot isolate asymmetric legs from one capture point)'],
+                  ['`Dup ACK` x3 -> `Fast Retransmit`', 'Network / Interface', 'Segment loss between sender and receiver (microburst tail-drop, dirty fiber CRC, duplex/policer); verify capture point to isolate which segment lost it'],
+                  ['`TCP Zero Window` from Server / LB', 'Receiver Stack / App (or Inline Proxy)', 'Receiving socket buffer is full due to slow app read (CPU/disk/DB lock); verify capture is at backend vs inline full-proxy LB'],
                   ['`SYN` succeeds, large TLS/HTTP data stalls', 'Path MTU / Tunneling', 'Oversized DF=1 packets dropped at IPsec/GRE/VXLAN + ICMP Frag Needed blocked'],
                   ['Immediate `TCP RST` after `SYN` or `ClientHello`', 'Firewall / Host OS', 'Port closed on server, or inline NGFW/IPS actively resetting blocked session']
                 ]
@@ -1959,7 +1959,7 @@ icmp.type == 3`
               interviewQA: [
                 {
                   q: 'In a packet capture, you see frequent `TCP Zero Window` packets followed by `TCP Window Update`. Is the network dropping packets?',
-                  a: 'No—this exonerates the network! `TCP Zero Window` is explicitly advertised by the receiving host’s TCP stack when its receive buffer fills to 0 bytes because the local application process is too slow (CPU/disk/DB lock) to drain incoming sockets. Once the app catches up, it sends `TCP Window Update` to resume flow.',
+                  a: '`TCP Zero Window` is explicitly advertised by the TCP receiver when its receive buffer fills to 0 bytes because the local process is reading too slowly (CPU/disk/DB lock)—meaning the transit segment actually arrived rather than being dropped mid-path. However, do not blindly exonerate the entire path from one capture point: verify whether the IP issuing `Zero Window` is the true backend server or an inline full-proxy firewall/load balancer whose own egress pool leg is stalled, and inspect whether upstream retransmissions also exist.',
                   difficulty: 'Senior'
                 }
               ],
@@ -2200,7 +2200,7 @@ print_result(result)`
               references: [
                 { label: 'NetBox Official Documentation', url: 'https://netboxlabs.com/docs/' },
                 { label: 'IETF RFC 8040 (RESTCONF Protocol)', url: 'https://datatracker.ietf.org/doc/rfc8040/' },
-                { label: 'Nornir Framework Documentation', url: 'https://nornir.readthedocs.io/' }
+                { label: 'Nornir Framework Documentation', url: 'https://nornir.readthedocs.io/en/latest/tutorial/index.html' }
               ]
             }
           ]
@@ -3008,7 +3008,7 @@ ping <ip>                              ! Host reachability test`
               },
               references: [
                 { label: 'Cisco IOS-XE Command Reference', url: 'https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html' },
-                { label: 'HPE Aruba AOS-CX CLI Reference', url: 'https://arubanetworking.hpe.com/techdocs/ArubaDocPortal/' }
+                { label: 'HPE Aruba AOS-CX CLI Reference', url: 'https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/PDF/fundamentals_6200.pdf' }
               ]
             },
             {

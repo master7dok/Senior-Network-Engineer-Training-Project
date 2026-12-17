@@ -2,3 +2,6 @@
 Cisco Enterprise Network Core Technologies Course/
 node_modules/
 .DS_Store
+__pycache__/
+*.pyc
+Senior_Network_Engineer_Knowledge_Base_EN.md

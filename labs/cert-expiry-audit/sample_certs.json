@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "description": "Synthetic enterprise X.509 certificate metadata across PAN-OS GlobalProtect, Cisco ISE EAP-TLS, Aruba ClearPass RADIUS/HTTPS, and Panorama management.",
+    "synthetic_data": true
+  },
+  "reference_date": "2026-12-17T00:00:00Z",
+  "thresholds": {
+    "critical_days": 14,
+    "warning_days": 45,
+    "min_rsa_bits": 2048,
+    "min_ecdsa_bits": 256
+  },
+  "certificates": [
+    {
+      "cert_id": "CERT-ISE-001",
+      "common_name": "ise-psn-01.corp.example.test",
+      "san": [
+        "ise-psn-01.corp.example.test",
+        "nac-eu.corp.example.test"
+      ],
+      "platform": "Cisco ISE 3.3",
+      "service_role": "EAP-TLS / 802.1X Server Authentication",
+      "device_host": "pl-krk-ise-psn01",
+      "issuer": "CN=Enterprise Issuing CA G2, O=Example Corp",
+      "not_before": "2025-12-12T00:00:00Z",
+      "not_after": "2026-12-12T00:00:00Z",
+      "signature_algorithm": "sha256WithRSAEncryption",
+      "key_algorithm": "RSA",
+      "key_size_bits": 2048,
+      "eku": [
+        "serverAuth"
+      ],
+      "serial_hex": "4A:11:9C:01:00:01",
+      "notes": "Expired 5 days prior to reference date; causes immediate EAP-TLS failures for supplicants validating expiry."
+    },
+    {
+      "cert_id": "CERT-PAN-GP-001",
+      "common_name": "gp-eu.example.test",
+      "san": [
+        "gp-eu.example.test"
+      ],
+      "platform": "PAN-OS 11.1",
+      "service_role": "GlobalProtect Portal & Gateway SSL/TLS",
+      "device_host": "pl-krk-fw-ha01",
+      "issuer": "CN=Public TLS CA R3, O=TrustProvider Example",
+      "not_before": "2025-12-24T00:00:00Z",
+      "not_after": "2026-12-24T00:00:00Z",
+      "signature_algorithm": "sha256WithRSAEncryption",
+      "key_algorithm": "RSA",
+      "key_size_bits": 2048,
+      "eku": [
+        "serverAuth"
+      ],
+      "serial_hex": "7B:22:18:09:00:02",
+      "notes": "Expires in 7 days (<14d CRITICAL threshold); requires immediate renewal and HA commit sync."
+    },
+    {
+      "cert_id": "CERT-PAN-MGT-001",
+      "common_name": "panorama-01.mgmt.example.test",
+      "san": [
+        "panorama-01.mgmt.example.test"
+      ],
+      "platform": "Panorama 11.1",
+      "service_role": "Panorama Device Authentication & Web UI",
+      "device_host": "eu-panorama-01",
+      "issuer": "CN=Enterprise Issuing CA G2, O=Example Corp",
+      "not_before": "2026-01-11T00:00:00Z",
+      "not_after": "2027-01-11T00:00:00Z",
+      "signature_algorithm": "sha256WithRSAEncryption",
+      "key_algorithm": "RSA",
+      "key_size_bits": 2048,
+      "eku": [
+        "serverAuth",
+        "clientAuth"
+      ],
+      "serial_hex": "31:90:AF:44:00:03",
+      "notes": "Expires in 25 days (<45d WARNING threshold); schedule Panorama and managed firewall trust refresh."
+    },
+    {
+      "cert_id": "CERT-ISE-002",
+      "common_name": "ise-psn-02.corp.example.test",
+      "san": [
+        "ise-psn-02.corp.example.test",
+        "nac-eu.corp.example.test"
+      ],
+      "platform": "Cisco ISE 3.3",
+      "service_role": "EAP-TLS / pxGrid Node Certificate",
+      "device_host": "de-ber-ise-psn02",
+      "issuer": "CN=Enterprise Issuing CA G2, O=Example Corp",
+      "not_before": "2026-01-16T00:00:00Z",
+      "not_after": "2027-01-16T00:00:00Z",
+      "signature_algorithm": "sha256WithRSAEncryption",
+      "key_algorithm": "RSA",
+      "key_size_bits": 4096,
+      "eku": [
+        "serverAuth",
+        "clientAuth"
+      ],
+      "serial_hex": "4A:11:9C:01:00:04",
+      "notes": "Expires in 30 days (<45d WARNING threshold); renew before holiday change freeze."
+    },
+    {
+      "cert_id": "CERT-CPPM-RAD-001",
+      "common_name": "cppm-rad-eu.corp.example.test",
+      "san": [
+        "cppm-rad-eu.corp.example.test"
+      ],
+      "platform": "Aruba ClearPass 6.11",
+      "service_role": "RADIUS / RadSec & EAP-TLS Server",
+      "device_host": "pl-krk-cppm-01",
+      "issuer": "CN=Legacy Internal CA G1, O=Example Corp",
+      "not_before": "2025-04-16T00:00:00Z",
+      "not_after": "2027-04-16T00:00:00Z",
+      "signature_algorithm": "sha1WithRSAEncryption",
+      "key_algorithm": "RSA",
+      "key_size_bits": 1024,
+      "eku": [
+        "serverAuth"
+      ],
+      "serial_hex": "09:EE:41:12:00:05",
+      "notes": "Legacy SHA-1 signature and RSA-1024 key rejected by modern Windows/macOS/Linux TLS 1.2+ supplicants."
+    },
+    {
+      "cert_id": "CERT-PAN-LC-001",
+      "common_name": "logcollector-01.mgmt.example.test",
+      "san": [
+        "logcollector-01.mgmt.example.test"
+      ],
+      "platform": "Panorama 11.1",
+      "service_role": "Dedicated Log Collector Mutual TLS",
+      "device_host": "eu-logcol-01",
+      "issuer": "CN=Legacy Internal CA G1, O=Example Corp",
+      "not_before": "2025-03-22T00:00:00Z",
+      "not_after": "2027-03-22T00:00:00Z",
+      "signature_algorithm": "sha1WithRSAEncryption",
+      "key_algorithm": "RSA",
+      "key_size_bits": 2048,
+      "eku": [
+        "serverAuth",
+        "clientAuth"
+      ],
+      "serial_hex": "09:EE:41:12:00:06",
+      "notes": "Valid RSA-2048 key size, but signed with deprecated SHA-1 algorithm (WEAK_CRYPTO)."
+    },
+    {
+      "cert_id": "CERT-CPPM-HTTPS-001",
+      "common_name": "cppm-portal.corp.example.test",
+      "san": [
+        "cppm-portal.corp.example.test"
+      ],
+      "platform": "Aruba ClearPass 6.11",
+      "service_role": "HTTPS Admin UI & Guest Captive Portal",
+      "device_host": "pl-krk-cppm-02",
+      "issuer": "CN=Enterprise Issuing CA G2, O=Example Corp",
+      "not_before": "2026-06-15T00:00:00Z",
+      "not_after": "2027-06-15T00:00:00Z",
+      "signature_algorithm": "sha256WithRSAEncryption",
+      "key_algorithm": "RSA",
+      "key_size_bits": 2048,
+      "eku": [
+        "serverAuth"
+      ],
+      "serial_hex": "5C:88:30:7A:00:07",
+      "notes": "Healthy certificate (180 days remaining, SHA-256, RSA-2048)."
+    },
+    {
+      "cert_id": "CERT-PAN-GP-002",
+      "common_name": "gp-us.example.test",
+      "san": [
+        "gp-us.example.test"
+      ],
+      "platform": "PAN-OS 11.1",
+      "service_role": "GlobalProtect Gateway US-East",
+      "device_host": "us-iad-fw-ha01",
+      "issuer": "CN=Public TLS ECDSA CA, O=TrustProvider Example",
+      "not_before": "2026-07-15T00:00:00Z",
+      "not_after": "2027-07-15T00:00:00Z",
+      "signature_algorithm": "ecdsa-with-SHA256",
+      "key_algorithm": "ECDSA",
+      "key_size_bits": 256,
+      "eku": [
+        "serverAuth"
+      ],
+      "serial_hex": "8D:14:77:B2:00:08",
+      "notes": "Healthy certificate (210 days remaining, ECDSA P-256, SHA-256)."
+    }
+  ]
+}

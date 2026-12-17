@@ -44,7 +44,14 @@ for(const [id,output,status] of [
 for(const labTest of [
  'labs/bgp-leak/test_bgp_leak.py',
  'labs/netdevops/test_netdevops.py',
- 'labs/pcaps/test_pcaps.py'
+ 'labs/pcaps/test_pcaps.py',
+ 'labs/inventory-compliance/test_compliance.py',
+ 'labs/cert-expiry-audit/test_cert_audit.py',
+ 'labs/config-drift-gitops/test_drift_gitops.py',
+ 'labs/pre-post-validation/test_validation.py',
+ 'labs/netbox-reconciliation/test_reconciliation.py',
+ 'labs/firmware-lifecycle/test_firmware_lifecycle.py',
+ 'labs/health-compliance-reporting/test_health_compliance.py'
 ]){
  execFileSync(process.env.PYTHON||'python3',[require('node:path').join(__dirname,labTest)],{cwd:__dirname,encoding:'utf8',timeout:15000})
  console.log('PASS',labTest)

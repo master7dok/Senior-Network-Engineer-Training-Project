@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "policy_id": "cis-nis2-netops-2026.12",
+    "description": "Synthetic CIS Network Benchmark and EU NIS2 Article 21 compliance baseline plus SRE telemetry SLO thresholds.",
+    "synthetic_data": true
+  },
+  "fleet_gate": {
+    "min_compliance_pct": 85.0,
+    "max_critical_sites": 0
+  },
+  "telemetry_thresholds": {
+    "packet_drop_pct": {
+      "warn": 0.2,
+      "critical": 1.0
+    },
+    "cpu_pct": {
+      "warn": 75.0,
+      "critical": 90.0
+    },
+    "memory_pct": {
+      "warn": 80.0,
+      "critical": 92.0
+    },
+    "tls_cert_days_remaining": {
+      "warn_lt": 45,
+      "critical_lt": 14
+    },
+    "bgp_flaps_24h": {
+      "warn": 3,
+      "critical": 10
+    },
+    "error_budget_burn_rate": {
+      "warn": 2.0,
+      "critical": 6.0
+    }
+  },
+  "baseline_controls": [
+    {
+      "control_id": "CIS-1.1",
+      "nis2_ref": "NIS2-Art21-IAM-MFA",
+      "severity": "CRITICAL",
+      "title": "Enforce TACACS+/RADIUS centralized auth with MFA for privileged CLI/GUI",
+      "remediation": "Enable centralized AAA + MFA and restrict local fallback to emergency break-glass."
+    },
+    {
+      "control_id": "CIS-2.1",
+      "nis2_ref": "NIS2-Art21-CRYPTO-TLS",
+      "severity": "CRITICAL",
+      "title": "Disable Telnet/SSHv1/TLS<1.2 across management and VPN portals",
+      "remediation": "Enforce SSHv2 and TLS 1.2+/1.3 cipher profiles on VTY and HTTPS portals."
+    },
+    {
+      "control_id": "CIS-3.1",
+      "nis2_ref": "NIS2-Art21-LOG-SIEM",
+      "severity": "HIGH",
+      "title": "Stream immutable syslog/telemetry to dual SIEM collectors (90-day retention)",
+      "remediation": "Configure redundant TLS/UDP syslog targets and verify log ingestion counters."
+    },
+    {
+      "control_id": "CIS-4.1",
+      "nis2_ref": "NIS2-Art21-MGMT-SEG",
+      "severity": "CRITICAL",
+      "title": "Isolate management plane in dedicated VRF with strict jump-host ACL",
+      "remediation": "Bind SSH/NETCONF/REST management interfaces to OOB/mgmt VRF and trusted-host ACL."
+    },
+    {
+      "control_id": "CIS-5.1",
+      "nis2_ref": "NIS2-Art21-BCP-BACKUP",
+      "severity": "HIGH",
+      "title": "Verified automated config archive within last 24h and tested OOB console",
+      "remediation": "Restore Oxidized/RANCID/GitOps backup job and test OOB serial reachability."
+    },
+    {
+      "control_id": "CIS-6.1",
+      "nis2_ref": "NIS2-Art21-VULN-SLA",
+      "severity": "CRITICAL",
+      "title": "Zero unpatched CRITICAL PSIRT CVEs past 14-day remediation SLA",
+      "remediation": "Schedule HA-safe firmware wave upgrade via firmware_planner.py."
+    }
+  ]
+}

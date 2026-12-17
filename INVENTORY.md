@@ -4,41 +4,42 @@ Before and after counts use the 17469d4 checkout and the additive curriculum mod
 
 |Domain|Topics|Interview Q&A|Blocks|Troubleshooting|Labs|Design|PL / UK topic overlays|Remaining topics|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-|Core & Cross-Vendor Engineering|27 → 60|36 → 103|43 → 109|28 → 61|27 → 60|0 → 1|60 / 60|0|
-|Cisco Systems|17 → 79|24 → 155|21 → 141|28 → 101|17 → 79|0 → 18|79 / 79|0|
-|HPE Aruba Networking|14 → 44|28 → 95|21 → 81|23 → 57|14 → 44|0 → 3|44 / 44|0|
-|Palo Alto Networks|15 → 64|27 → 129|16 → 114|16 → 69|15 → 64|0 → 5|64 / 64|0|
+|Core & Cross-Vendor Engineering|27 → 70|36 → 138|43 → 129|28 → 81|27 → 70|0 → 11|70 / 70|0|
+|Cisco Systems|17 → 87|24 → 173|21 → 157|28 → 117|17 → 87|0 → 26|87 / 87|0|
+|HPE Aruba Networking|14 → 54|28 → 117|21 → 101|23 → 77|14 → 54|0 → 13|54 / 54|0|
+|Palo Alto Networks|15 → 83|27 → 186|16 → 152|16 → 107|15 → 83|0 → 24|83 / 83|0|
 |Fortinet|7 → 98|9 → 321|7 → 308|7 → 116|7 → 98|0 → 25|98 / 98|0|
 |Juniper Networks|10 → 35|18 → 70|14 → 64|13 → 38|10 → 35|0 → 4|35 / 35|0|
 |Arista Networks|10 → 30|13 → 55|10 → 50|11 → 31|10 → 30|0 → 3|30 / 30|0|
 |Extreme Networks|6 → 25|11 → 51|6 → 44|8 → 27|6 → 25|0 → 3|25 / 25|0|
-|Cloud Networking|0 → 30|0 → 63|0 → 64|0 → 30|0 → 30|0 → 6|30 / 30|0|
-|Application and Security Services|0 → 40|0 → 82|0 → 82|0 → 40|0 → 40|0 → 7|40 / 40|0|
-|Network Automation|0 → 30|0 → 62|0 → 60|0 → 30|0 → 30|0 → 2|30 / 30|0|
-|Total|106 → 535|166 → 1186|138 → 1117|134 → 600|106 → 535|0 → 77|535 / 535|0|
+|Cloud Networking|0 → 45|0 → 98|0 → 94|0 → 60|0 → 45|0 → 21|45 / 45|0|
+|Application and Security Services|0 → 48|0 → 98|0 → 98|0 → 56|0 → 48|0 → 15|48 / 48|0|
+|Network Automation|0 → 42|0 → 110|0 → 84|0 → 54|0 → 42|0 → 14|42 / 42|0|
+|Kubernetes, Cilium & Network SRE|0 → 10|0 → 36|0 → 20|0 → 20|0 → 10|0 → 10|10 / 10|50|
+|Total|106 → 627|166 → 1453|138 → 1301|134 → 784|106 → 627|0 → 169|627 / 627|50|
 
 ## Procedure labels
 
 Display hints from command-context.js are pattern matches across all blocks. Each block has one primary hint. Mixed procedures can contain additional commands. These counts do not measure verified command syntax or production safety.
 
-- config · 168
-- capture · 17
-- inspect · 209
-- mixed · 672
-- disruptive · 5
+- config · 216
+- capture · 24
+- inspect · 229
+- mixed · 779
+- disruptive · 7
 - file · 46
 
 The diagnostic quiz contributes 40 additional multiple-choice questions with explanations.
 
-The Academy role deck adds 100 predicted prompts and the timed interviews add 31 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 1357 of 1357 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
+The Academy role deck adds 100 predicted prompts and the timed interviews add 31 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 1624 of 1624 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
 
-A conservative command-pattern check finds 81 new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. The incident modules pair exercises with verification. The 5 ENCOR trace exercises and 6 scored evidence reviews are counted separately from embedded interview questions. A like-for-like executable CLI count is unavailable for legacy mixed blocks.
+A conservative command-pattern check finds 103 new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. The incident modules pair exercises with verification. The 5 ENCOR trace exercises and 6 scored evidence reviews are counted separately from embedded interview questions. A like-for-like executable CLI count is unavailable for legacy mixed blocks.
 
-Matched topic IDs: ipv6-ptb, ra-forwarding, ecmp-hash-skew, frr-ebgp-policy, frr-aggregate, frr-next-hop, frr-community, frr-ospf-stub, frr-ospf-drain, linux-source-policy, linux-vrf-isolation, linux-vlan-parent, linux-bridge-vlan, linux-vxlan, linux-bond, linux-blackhole, linux-rpf, linux-mtu-route, cisco-ipv6-fhs, cisco-enterprise-arch-intervlan, cisco-iosxe-qos-mqc, cisco-c9800-ha-rrm, cisco-aci-multipod-l3out, cisco-pbr-fhrp-nsf-sso, cisco-trustsec-sxp-sgacl, c9300-lacp-rehearsal, c9300-edge-boundary, c9300-dhcp-boundary, c9300-dai-static-cell, c9300-mst-boundary, c9300-root-contract, c9300-loopguard-evidence, ios-hsrp-tracking, c9300-ospf-passive, c9300-ospf-maintenance, cat-udld, cat-ipsg, cat-poe, xe-isis-level, nxos-msite, cat-ra-trust, cat-ssm-source, cat-vrf-handoff, cat-bgp-export, aruba-cisco-migration-playbook, aruba-central-groups-templates, cx6200-ap-trunk, cx6200-lldp-audit, cx-vsx-downlink, cx-vsx-peer-health, cx-checkpoint, cx-relay-scope, cx-lacp-partner, forti-ot-iec62443-nis2, fg-fgcp-udp, ft-trial, ft-admin, ft-relay, ft-clock, ftw-zones, jn-isis-net, jn-ldp-path, jn-filter-range, jn-passive-edge, jn-rpm-source, jn-count-terms, jn-31-underlay, jn-re-sync, eos-minlinks, eos-mirror-direction, eos-sflow-bias, eos-root-boundary, eos-bgp-route-budget, eos-preboot, eos-default-contract, exos-jumbo-path, aws-nat-return, aws-tgw-separation, azure-nva-asymmetry, gcp-tagged-route, gcp-dns-shadow.
+Matched topic IDs: core-ospfv3-ipv6-design, ipv6-ptb, ra-forwarding, ecmp-hash-skew, frr-ebgp-policy, frr-aggregate, frr-next-hop, frr-community, frr-ospf-stub, frr-ospf-drain, linux-source-policy, linux-vrf-isolation, linux-vlan-parent, linux-bridge-vlan, linux-vxlan, linux-bond, linux-blackhole, linux-rpf, linux-mtu-route, core-ipv6-nat64-464xlat, core-arch-campus-campus2dc, core-arch-enterprise-wan-hybrid, core-arch-dns-dhcp-ipam-ddi, cisco-c9500-c9600-svl-dad, cisco-ipv6-fhs, cisco-enterprise-arch-intervlan, cisco-iosxe-qos-mqc, cisco-c9800-ha-rrm, cisco-iosxe-evpn-campus-bgp, cisco-aci-multipod-l3out, cisco-bgp-rpki-addpath-graceful, cisco-ospf-lsa-throttling-lfa, cisco-pbr-fhrp-nsf-sso, cisco-ise-coa-mab-iot-profiling, cisco-trustsec-sxp-sgacl, c9300-lacp-rehearsal, c9300-edge-boundary, c9300-dhcp-boundary, c9300-dai-static-cell, c9300-mst-boundary, c9300-root-contract, c9300-loopguard-evidence, ios-hsrp-tracking, c9300-ospf-passive, c9300-ospf-maintenance, cat-udld, cat-ipsg, cat-poe, xe-isis-level, nxos-msite, cat-ra-trust, cat-ssm-source, cat-vrf-handoff, cat-bgp-export, aruba-cx-vsx-upgrade-splitbrain, aruba-cx-evpn-vxlan-campus, aruba-clearpass-ubt-dynamic-seg, aruba-cisco-migration-playbook, aruba-central-groups-templates, aruba-central-hierarchy-multi-edit, cx6200-ap-trunk, cx6200-lldp-audit, cx-vsx-downlink, cx-vsx-peer-health, cx-checkpoint, cx-relay-scope, cx-lacp-partner, forti-ot-iec62443-nis2, fg-fgcp-udp, ft-trial, ft-admin, ft-relay, ft-clock, ftw-zones, jn-isis-net, jn-ldp-path, jn-filter-range, jn-passive-edge, jn-rpm-source, jn-count-terms, jn-31-underlay, jn-re-sync, eos-minlinks, eos-mirror-direction, eos-sflow-bias, eos-root-boundary, eos-bgp-route-budget, eos-preboot, eos-default-contract, exos-jumbo-path, aws-nat-return, aws-tgw-separation, azure-nva-asymmetry, gcp-tagged-route, gcp-dns-shadow, cloud-aws-tgw-gwlb-inspection, cloud-multicloud-hybrid-dns, cloud-aws-vpc-cidr-ipam, cloud-aws-igw-natgw-privatelink, cloud-aws-tgw-rt-propagation, cloud-azure-vnet-udr-effective, cloud-finops-flowlogs-observability, svc-zscaler-zia-gre-ipsec.
 
 ## Reference coverage
 
-Distinct new topic reference URLs after removing section anchors: 425. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
+Distinct new topic reference URLs after removing section anchors: 633. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
 
 ### Opened primary source (239)
 
@@ -282,44 +283,252 @@ Distinct new topic reference URLs after removing section anchors: 425. Review st
 - <https://www.rfc-editor.org/rfc/rfc8040.html>
 - <https://www.rfc-editor.org/rfc/rfc8201>
 
-### Pending review (36)
+### Pending review (244)
 
-- <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/HTML/security/Content/Chp_Port_Acc/dur.htm>
-- <https://arubanetworking.hpe.com/techdocs/ClearPass/6.12/PolicyManager/Content/CPPM_UserGuide/Admin/Cluster_HighAvailability.htm>
-- <https://arubanetworking.hpe.com/techdocs/ClearPass/6.12/PolicyManager/Content/CPPM_UserGuide/Enforce/Enf_Dur.htm>
-- <https://arubanetworking.hpe.com/techdocs/ClearPass/6.12/PolicyManager/Content/CPPM_UserGuide/OnGuard/OnGuard_Overview.htm>
-- <https://arubanetworking.hpe.com/techdocs/central/latest/content/aos10x/aos10x-overview/aos10-arch.htm>
+- <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/HTML/vsx/Content/home.htm>
+- <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/PDF/security_6200-6300-6400.pdf>
+- <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/PDF/vsf.pdf>
+- <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/PDF/vsx.pdf>
+- <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/PDF/vxlan.pdf>
+- <https://arubanetworking.hpe.com/techdocs/AOS-CX/10.14/PDF/vsx.pdf>
+- <https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/CPPM_UserGuide/Auth/AuthMethod_eap-tls.htm>
+- <https://arubanetworking.hpe.com/techdocs/aos/aos10/design/ap-only/>
+- <https://arubanetworking.hpe.com/techdocs/aos/aos10/design/roles/bridge-fwd/>
+- <https://arubanetworking.hpe.com/techdocs/aos/aos10/design/roles/ubt/>
+- <https://arubanetworking.hpe.com/techdocs/aos/aos10/services/roaming/>
 - <https://arubanetworking.hpe.com/techdocs/central/latest/content/aos10x/aos10x-overview/aos10-bridgemode.htm>
-- <https://arubanetworking.hpe.com/techdocs/central/latest/content/nms/groups/managing-groups.htm>
-- <https://arubanetworking.hpe.com/techdocs/central/latest/content/switches/aos-cx/cfg-template/cfg-switches-template.htm>
-- <https://docs.paloaltonetworks.com/expedition>
-- <https://docs.paloaltonetworks.com/globalprotect/10-1/globalprotect-admin/authentication/set-up-external-authentication/set-up-saml-authentication>
-- <https://docs.paloaltonetworks.com/globalprotect/10-1/globalprotect-admin/host-information/configure-hip-based-policy-enforcement>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/aos10x/aos10x-overview/architecture-overview-aos10.htm>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/home.htm>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/nms/aos-cx/cfg/conf-cx-ubt.htm>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/nms/aos-cx/cfg/conf-cx-ui-groups.htm>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/nms/aos-cx/cfg/conf-cx-using-multiedit.htm>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/nms/aos-cx/get-started/prov-tmplt-cx.htm>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/nms/aos-cx/sw-stk-cx/sw-stk-cx-ui.htm>
+- <https://arubanetworking.hpe.com/techdocs/central/latest/content/nms/maintenance/firmware.htm>
+- <https://arubanetworking.hpe.com/techdocs/sdwan/docs/orch/configuration/overlays/>
+- <https://arubanetworking.hpe.com/techdocs/sdwan/docs/orch/configuration/overlays/bios/>
+- <https://arubanetworking.hpe.com/techdocs/sdwan/docs/orch/configuration/overlays/interface-labels/>
+- <https://batfish.readthedocs.io/en/latest/>
+- <https://carlmontanari.github.io/scrapli/>
+- <https://datatracker.ietf.org/doc/html/rfc6960>
+- <https://datatracker.ietf.org/doc/html/rfc7432>
+- <https://datatracker.ietf.org/doc/rfc3031/>
+- <https://datatracker.ietf.org/doc/rfc4594/>
+- <https://datatracker.ietf.org/doc/rfc4786/>
+- <https://datatracker.ietf.org/doc/rfc7432/>
+- <https://datatracker.ietf.org/doc/rfc8325/>
+- <https://datatracker.ietf.org/doc/rfc8415/>
+- <https://developer.hashicorp.com/terraform/language/modules/develop/refactoring>
+- <https://developer.hashicorp.com/terraform/language/state>
+- <https://developer.hashicorp.com/vault/docs/auth/jwt>
+- <https://developer.hashicorp.com/vault/docs/secrets/kv>
+- <https://docs.ansible.com/ansible/latest/collections/arista/eos/index.html>
+- <https://docs.ansible.com/ansible/latest/collections/cisco/ios/index.html>
+- <https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html>
+- <https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html>
+- <https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html>
+- <https://docs.aws.amazon.com/directconnect/latest/UserGuide/routing-and-bgp.html>
+- <https://docs.aws.amazon.com/directconnect/latest/UserGuide/security-macsec.html>
+- <https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html>
+- <https://docs.aws.amazon.com/network-firewall/latest/developerguide/suricata-rule-evaluation-order.html>
+- <https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-configurations.html>
+- <https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html>
+- <https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-policies-network-function-groups.html>
+- <https://docs.aws.amazon.com/network-manager/latest/cloudwan/what-is-cloudwan.html>
+- <https://docs.aws.amazon.com/vpc/latest/ipam/what-is-ipam.html>
+- <https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html>
+- <https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html>
+- <https://docs.aws.amazon.com/vpc/latest/tgw/tgw-sharing.html>
+- <https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html>
+- <https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html>
+- <https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html>
+- <https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html>
+- <https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html>
+- <https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane/>
+- <https://docs.cilium.io/en/stable/network/clustermesh/>
+- <https://docs.cilium.io/en/stable/network/clustermesh/services/>
+- <https://docs.cilium.io/en/stable/network/ebpf/intro/>
+- <https://docs.cilium.io/en/stable/observability/hubble/>
+- <https://docs.cilium.io/en/stable/security/policy/>
+- <https://docs.frrouting.org/en/latest/ospf6d.html>
+- <https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment>
+- <https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-hashicorp-vault>
+- <https://docs.gitlab.com/ee/ci/yaml/>
+- <https://docs.paloaltonetworks.com/advanced-threat-prevention/administration/configure-threat-prevention/configure-inline-cloud-analysis>
+- <https://docs.paloaltonetworks.com/advanced-wildfire>
+- <https://docs.paloaltonetworks.com/dns-security/getting-started/about-dns-security>
+- <https://docs.paloaltonetworks.com/globalprotect>
+- <https://docs.paloaltonetworks.com/globalprotect/10-1/globalprotect-admin/globalprotect-gateways/split-tunnel-traffic-on-globalprotect-gateways>
+- <https://docs.paloaltonetworks.com/identity/cloud-identity-engine/cloud-identity-engine-overview>
+- <https://docs.paloaltonetworks.com/network-security/decryption/administration/decryption-overview>
+- <https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-tunnel-monitoring>
+- <https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-and-dynamic-routing>
+- <https://docs.paloaltonetworks.com/ngfw/administration/app-id/app-id-overview>
+- <https://docs.paloaltonetworks.com/ngfw/administration/authentication/configure-saml-authentication>
+- <https://docs.paloaltonetworks.com/ngfw/administration/certificate-management>
+- <https://docs.paloaltonetworks.com/ngfw/administration/certificate-management/certificate-revocation/online-certificate-status-protocol-ocsp>
+- <https://docs.paloaltonetworks.com/ngfw/administration/certifications/access-the-maintenance-recovery-tool-mrt>
+- <https://docs.paloaltonetworks.com/ngfw/administration/high-availability>
+- <https://docs.paloaltonetworks.com/ngfw/administration/high-availability/set-up-activeactive-ha>
+- <https://docs.paloaltonetworks.com/ngfw/administration/high-availability/set-up-activepassive-ha>
+- <https://docs.paloaltonetworks.com/ngfw/administration/monitoring>
+- <https://docs.paloaltonetworks.com/ngfw/administration/monitoring/configure-log-forwarding>
+- <https://docs.paloaltonetworks.com/ngfw/administration/user-id>
+- <https://docs.paloaltonetworks.com/ngfw/administration/zone-protection-and-dos-protection/zone-defense/dos-protection-profiles-and-policy-rules/dos-protection-profiles>
 - <https://docs.paloaltonetworks.com/ngfw/administration/zone-protection-and-dos-protection/zone-defense/packet-buffer-protection>
-- <https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-cli-quick-start/use-the-cli/monitor-system-resources>
-- <https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-upgrade>
+- <https://docs.paloaltonetworks.com/ngfw/administration/zone-protection-and-dos-protection/zone-defense/zone-protection-profiles>
+- <https://docs.paloaltonetworks.com/ngfw/help/10-1/objects/objects-dynamic-user-groups>
+- <https://docs.paloaltonetworks.com/ngfw/networking/advanced-routing/configure-a-logical-router>
+- <https://docs.paloaltonetworks.com/ngfw/networking/configure-virtual-routers>
+- <https://docs.paloaltonetworks.com/ngfw/networking/nat/destination-nat>
+- <https://docs.paloaltonetworks.com/ngfw/networking/nat/source-nat>
+- <https://docs.paloaltonetworks.com/ngfw/networking/networking>
+- <https://docs.paloaltonetworks.com/ngfw/pan-os-cli-quick-start/get-started-with-the-cli>
+- <https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/decryption/decryption-concepts/ssl-forward-proxy>
+- <https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/decryption/decryption-concepts/ssl-inbound-inspection>
+- <https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/firewall-administration/manage-configuration-backups/revert-firewall-configuration-changes>
+- <https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/firewall-administration/manage-configuration-backups/save-and-export-firewall-configurations>
+- <https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/application-override-policy>
+- <https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/policy-based-forwarding>
+- <https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade>
+- <https://docs.paloaltonetworks.com/panorama/administration/configure-administrative-access-to-panorama/configure-an-admin-role-profile>
+- <https://docs.paloaltonetworks.com/panorama/administration/troubleshooting/replace-an-rma-firewall/restore-the-firewall-configuration-after-replacement>
+- <https://docs.paloaltonetworks.com/panorama/getting-started/panorama-overview>
+- <https://docs.paloaltonetworks.com/panorama/getting-started/panorama-overview/centrally-manage-firewall-configuration-and-updates-with-panorama/device-groups>
+- <https://docs.paloaltonetworks.com/panorama/getting-started/panorama-overview/centrally-manage-firewall-configuration-and-updates-with-panorama/templates-and-template-stacks>
 - <https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-overview>
 - <https://docs.paloaltonetworks.com/strata-cloud-manager>
+- <https://docs.python.org/3/library/asyncio.html>
+- <https://docs.tigera.io/calico/latest/networking/configuring/bgp>
+- <https://docs.tigera.io/calico/latest/networking/configuring/mtu>
+- <https://docs.tigera.io/calico/latest/networking/configuring/vxlan-ipip>
+- <https://docs.tigera.io/calico/latest/networking/determine-best-networking>
+- <https://gateway-api.sigs.k8s.io/>
+- <https://gateway-api.sigs.k8s.io/guides/tls/>
+- <https://gateway-api.sigs.k8s.io/guides/traffic-splitting/>
+- <https://github.com/google/textfsm/wiki>
+- <https://github.com/k8snetworkplumbingwg/multus-cni>
+- <https://github.com/k8snetworkplumbingwg/sriov-network-device-plugin>
+- <https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md>
+- <https://gnmic.openconfig.net/>
+- <https://jinja.palletsprojects.com/en/stable/>
+- <https://kea.readthedocs.io/en/latest/arm/dhcp4-srv.html>
+- <https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClIzCAK>
+- <https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClVHCA0>
+- <https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000CluPCAS>
+- <https://kubernetes-sigs.github.io/external-dns/latest/>
+- <https://kubernetes.io/docs/concepts/cluster-administration/networking/>
+- <https://kubernetes.io/docs/concepts/services-networking/gateway/>
+- <https://kubernetes.io/docs/concepts/services-networking/network-policies/>
+- <https://kubernetes.io/docs/reference/networking/virtual-ips/>
+- <https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/>
+- <https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/nva-ha>
+- <https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/>
+- <https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview>
+- <https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-virtual-network-gateways>
+- <https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-macsec>
+- <https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction>
+- <https://learn.microsoft.com/en-us/azure/expressroute/expressroute-routing>
+- <https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-floating-ip>
+- <https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-outbound-connections>
+- <https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-standard-diagnostics>
+- <https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview>
+- <https://learn.microsoft.com/en-us/azure/network-watcher/traffic-analytics>
+- <https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview>
+- <https://learn.microsoft.com/en-us/azure/route-server/overview>
+- <https://learn.microsoft.com/en-us/azure/virtual-network/diagnose-network-routing-problem>
+- <https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview>
+- <https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing>
+- <https://learn.microsoft.com/en-us/azure/virtual-wan/how-to-routing-policies>
+- <https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about>
+- <https://napalm.readthedocs.io/en/latest/>
+- <https://netboxlabs.com/docs/netbox/en/stable/features/context-data/>
+- <https://netboxlabs.com/docs/netbox/en/stable/integrations/graphql-api/>
+- <https://netboxlabs.com/docs/netbox/en/stable/integrations/webhooks/>
+- <https://nornir.readthedocs.io/en/latest/>
+- <https://opentofu.org/docs/language/state/>
+- <https://pan.dev/ansible/docs/panos/>
+- <https://prometheus.io/docs/prometheus/latest/querying/basics/>
+- <https://pubhub.devnetcloud.com/media/genie-docs/docs/userguide/index.html>
+- <https://pubhub.devnetcloud.com/media/pyats/docs/overview/index.html>
+- <https://pybatfish.readthedocs.io/en/latest/>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_ScalablePlatforms_AdminGuide/CP_R82_ScalablePlatforms_AdminGuide.pdf>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_VSX_AdminGuide/CP_R82_VSX_AdminGuide.pdf>
+- <https://sre.google/sre-book/handling-overload/>
+- <https://sre.google/sre-book/monitoring-distributed-systems/>
+- <https://sre.google/sre-book/postmortem-culture/>
+- <https://sre.google/sre-book/release-engineering/>
+- <https://sre.google/sre-book/service-level-objectives/>
+- <https://sre.google/sre-book/testing-reliability/>
+- <https://sre.google/workbook/canarying-releases/>
+- <https://sre.google/workbook/implementing-slos/>
+- <https://suzieq.readthedocs.io/en/latest/>
+- <https://techdocs.f5.com/en-us/bigip-15-1-0/big-ip-dns-load-balancing/about-wide-ips.html>
+- <https://techdocs.f5.com/en-us/bigip-15-1-0/big-ip-local-traffic-management-getting-started-with-policies-and-profiles/about-oneconnect-profiles.html>
+- <https://techdocs.f5.com/en-us/bigip-17-1-0/big-ip-dns-implementations/introducing-big-ip-dns.html>
+- <https://techdocs.f5.com/en-us/bigip-17-1-0/big-ip-ltm-profiles-reference/ssl-profiles.html>
+- <https://tetragon.io/docs/>
+- <https://tetragon.io/docs/concepts/tracing-policy/>
+- <https://ttp.readthedocs.io/en/latest/>
+- <https://www.cisa.gov/resources-tools/resources/ics-recommended-practices>
 - <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html>
 - <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9400-series-switches/nb-06-cat9400-architecture-cte-en.html>
 - <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9600-series-switches/nb-06-cat9600-architecture-cte-en.html>
 - <https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737855.html>
-- <https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-management/catalyst-center/pnp-solution-guide/b_cisco_catalyst_center_pnp_solution_guide.html>
-- <https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-management/catalyst-center/user-guide/release-2-3-7/b_cisco_catalyst_center_user_guide_2_3_7_x.html>
+- <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/216231-upgrade-guide-for-cisco-catalyst-9000-sw.html>
+- <https://www.cisco.com/c/en/us/support/routers/sd-wan/products-installation-and-configuration-guides-list.html>
+- <https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/2-3-7/user_guide/b_cisco_dna_center_ug_2_3_7.html>
 - <https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/l3-configuration/cisco-apic-layer-3-networking-configuration-guide-60x.html>
-- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe/appqoe.html>
-- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/zone-based-firewall.html>
-- <https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_34/b_ISE_admin_34_trustsec.html>
+- <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-17/qos-mqc-xe-17-book.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-bgp-mp-pic-0.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-lfa-frr.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/application-aware-routing.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-book-xe.html>
+- <https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_3_4/b_ISE_admin_asset_visibility.html>
+- <https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_3_4/b_ISE_admin_deployment.html>
+- <https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html>
+- <https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/HA_campus_DG/hacampusdg.html>
 - <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr.pdf>
 - <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/mpls/b_1712_mpls_9300_cg.pdf>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg.html>
 - <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_ipv6_first_hop_security.html>
-- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_cisco_trustsec.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html>
 - <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ipv6_first_hop_security.html>
 - <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/sec/b_26x_sec_9300_cg/configuring_control_plane_policing/r_monitoring_copp.html>
-- <https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-15/config-guide/b_wl_17_15_cg/high-availability.html>
-- <https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-15/config-guide/b_wl_17_15_cg/software-upgrade.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/ha/b_1715_ha_9500_cg/configuring_cisco_stackwise_virtual.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/vxlan/b_1715_bgp_evpn_vxlan_9500_cg/bgp_evpn_vxlan_overview.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/vxlan/b_1715_bgp_evpn_vxlan_9500_cg/configuring_evpn_vxlan_integrated_routing_and_bridging.html>
+- <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-15/configuration_guide/ha/b_1715_ha_9600_cg/configuring_cisco_stackwise_virtual.html>
+- <https://www.dpdk.org/>
+- <https://www.ekahau.com/solutions/6-ghz-and-wi-fi-7-solutions/>
+- <https://www.isa.org/standards/isa-62443-series-of-standards>
+- <https://www.isc.org/bind/>
+- <https://www.rfc-editor.org/info/rfc2018/>
+- <https://www.rfc-editor.org/info/rfc4724/>
+- <https://www.rfc-editor.org/info/rfc5176/>
+- <https://www.rfc-editor.org/info/rfc5286/>
+- <https://www.rfc-editor.org/info/rfc5340/>
+- <https://www.rfc-editor.org/info/rfc5838/>
+- <https://www.rfc-editor.org/info/rfc5880/>
+- <https://www.rfc-editor.org/info/rfc6146/>
+- <https://www.rfc-editor.org/info/rfc6147/>
+- <https://www.rfc-editor.org/info/rfc6781/>
+- <https://www.rfc-editor.org/info/rfc6811/>
+- <https://www.rfc-editor.org/info/rfc6877/>
+- <https://www.rfc-editor.org/info/rfc7323/>
 - <https://www.rfc-editor.org/info/rfc8212/>
+- <https://www.rfc-editor.org/info/rfc8305/>
+- <https://www.rfc-editor.org/info/rfc8365/>
+- <https://www.rfc-editor.org/info/rfc8446/>
+- <https://www.rfc-editor.org/info/rfc9000/>
+- <https://www.rfc-editor.org/info/rfc9114/>
+- <https://www.rfc-editor.org/info/rfc9293/>
+- <https://www.rfc-editor.org/info/rfc9438/>
 - <https://www.rfc-editor.org/rfc/rfc4607.html>
+- <https://www.rfc-editor.org/rfc/rfc6960>
+- <https://www.rfc-editor.org/rfc/rfc8446>
 
 ### Indexed excerpt only (20)
 

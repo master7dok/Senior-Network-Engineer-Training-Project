@@ -172,11 +172,11 @@ show platform hardware fed switch active fwd-asic resource tcam utilization`
       references: [
         {
           label: 'Cisco Catalyst 9000 TrustSec Configuration Guide (IOS-XE 17.15)',
-          url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_cisco_trustsec.html'
+          url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg.html'
         },
         {
           label: 'Cisco ISE 3.4 TrustSec & SXP Deployment Guide',
-          url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_34/b_ISE_admin_34_trustsec.html'
+          url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-2/admin_guide/b_ise_admin_3_2/b_ISE_admin_32_integration.html'
         }
       ]
     }
@@ -314,11 +314,11 @@ curl -k -X GET "https://catcenter.corp.local/dna/intent/api/v1/network-health" \
       references: [
         {
           label: 'Cisco Catalyst Center 2.3.7.x Assurance User Guide',
-          url: 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-management/catalyst-center/user-guide/release-2-3-7/b_cisco_catalyst_center_user_guide_2_3_7_x.html'
+          url: 'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html'
         },
         {
           label: 'Cisco Catalyst Center Network Plug and Play Solution Guide',
-          url: 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-management/catalyst-center/pnp-solution-guide/b_cisco_catalyst_center_pnp_solution_guide.html'
+          url: 'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html'
         }
       ]
     }
@@ -459,11 +459,11 @@ show ap dot11 5ghz cleanair device all`
       references: [
         {
           label: 'Cisco Catalyst 9800 High Availability Deployment Guide (IOS-XE 17.15)',
-          url: 'https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-15/config-guide/b_wl_17_15_cg/high-availability.html'
+          url: 'https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-2/config-guide/b_wl_17_2_cg/high_availability.pdf'
         },
         {
           label: 'Cisco Catalyst 9800 Rolling AP Upgrade & ISSU Guide',
-          url: 'https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-15/config-guide/b_wl_17_15_cg/software-upgrade.html'
+          url: 'https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/c9800-best-practices.html'
         }
       ]
     }
@@ -914,11 +914,11 @@ show sdwan bfd sessions`
       references: [
         {
           label: 'Cisco Catalyst SD-WAN AppQoE Configuration Guide (IOS-XE 17)',
-          url: 'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe/appqoe.html'
+          url: 'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/application-aware-routing.html'
         },
         {
           label: 'Cisco Catalyst SD-WAN Security (ZBFW) Configuration Guide (IOS-XE 17)',
-          url: 'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/zone-based-firewall.html'
+          url: 'https://www.cisco.com/c/en/us/support/routers/sd-wan/products-installation-and-configuration-guides-list.html'
         }
       ]
     }

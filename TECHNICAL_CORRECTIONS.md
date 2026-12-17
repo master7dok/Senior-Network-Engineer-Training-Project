@@ -1,0 +1,39 @@
+# Technical Corrections Log (`TECHNICAL_CORRECTIONS.md`)
+
+**Audit Scope:** Master Development Directive Batch 0 (2026-12-17) across all `535` baseline/Phase 3 topics, roadmap data, Markdown exporter, and `524` reference URLs.
+
+---
+
+## 1. Roadmap Headings Bug (`### undefined`) — Resolved (`5A`)
+
+- **Symptom Observed:** The combined English Markdown export rendered `### undefined` at 4 phase boundaries (one per phase across the 12-week roadmap).
+- **Root Cause Located:** All phase objects in [data/roadmap.js](data/roadmap.js) define `.name` (e.g., `'Phase 1: Core L2/L3 Engineering & Physical Optical Layer'`) and `.weeksRange`—not `.title`. The runtime renderer in [app.js](app.js) (`escapeHtml(phase.name)`) already read `.name` properly, whereas the Markdown exporter (`export-md.cjs`) dereferenced `phase.title`.
+- **Fix Applied:** Updated `export_md.cjs` to render `phase.name || phase.title || phase.id` along with `phase.weeksRange`, completely eliminating `### undefined` headings without altering canonical roadmap schemas.
+
+---
+
+## 2. TCP Performance & Single-Point Capture Overclaims — Resolved (`5B`)
+
+- **Defect Located in [data/core.js](data/core.js) (`wireshark-tcp-tls-diagnostics`), [data/i18n/core-uk.js](data/i18n/core-uk.js), and [data/i18n/core-pl.js](data/i18n/core-pl.js):**
+  - Previously claimed that `"packets never lie"`, that `SYN` → `SYN-ACK` delta shows `"true network RTT"` and `HTTP/SQL Request` → first response proves `"Server Processing Delay"` and `"proves the network is clean"`, and that `TCP Zero Window` unequivocally `"proves the endpoint/application is bottlenecked, NOT the network!"`.
+- **Why Technically Misleading:**
+  1. **Capture Point & Proxy Blind Spots:** A client-side `SYN` → `SYN-ACK` delta measures only up to the first responding TCP stack; inline SYN proxies, IPS, or full-proxy load balancers terminate TCP locally in `<2 ms` while hiding a slow/congested WAN backend leg. Conversely, a server-side capture shows near-zero `SYN` → `SYN-ACK` (local kernel stack time), requiring `SYN-ACK` → `ACK` analysis for client-side RTT.
+  2. **Response Delay Attribution:** Request-to-response time bundles server processing, downstream DB/RPC network dependencies, TLS negotiation, Delayed ACK/Nagle behavior, and in-flight retransmissions.
+  3. **Directionality & Clock Skew:** Single-point dumps cannot separate forward vs reverse path congestion on asymmetric routes; NTP/PTP-synchronized dual-point captures are required.
+- **Fix Applied:** Rewrote the overview, key concept details, comparison table wording, architecture caveats, and Q&A answer across English (`data/core.js`), Ukrainian (`data/i18n/core-uk.js`), and Polish (`data/i18n/core-pl.js`).
+
+---
+
+## 3. Software Lifecycle & Deprecation Corrections (`5E`)
+
+- **Palo Alto Expedition End of Life (EOL):** [data/phase3-pan-deep.js](data/phase3-pan-deep.js) (`pan-expedition-hw-refresh`) and its UK/PL overlays in [data/i18n/phase3-cisco-pan-i18n.js](data/i18n/phase3-cisco-pan-i18n.js) previously presented Expedition as the active primary migration workflow without noting its retirement. Corrected to document that **Expedition (1.x/2.x) reached EOL in January 2025** (`TAC unsupported`) and updated guidance to native **PAN-OS/Panorama Policy Optimizer**, **Strata Cloud Manager / CLARA** for cloud policy translation, and vetted XML/API normalization.
+- **PAN-OS 11.2 vs 12.1 Support Clarity:** Verified against Palo Alto release lifecycle documentation (`PAN-OS 11.2`: released May 2024, Standard Support ends May 2, 2027, Extended Support ends Aug 31, 2027; `PAN-OS 12.1`: released Aug 28, 2025, 4-year support policy through Aug 2029).
+- **FortiOS 7.4 vs 7.6.0 / 7.6.3 SSL-VPN Upgrade Caveat:** Documented verified lifecycle distinction (`FortiOS 7.4` Mature through May 2027; `FortiOS 7.6` Mature/Recommended through Jan 2030): in **FortiOS 7.6.0**, BOTH SSL VPN tunnel mode and web mode were removed on models with `<= 2 GB RAM` (`40F/60F/61F` variants); in **FortiOS 7.6.3**, Fortinet globally removed **SSL VPN tunnel mode across ALL FortiGate models** regardless of memory (renaming web mode to **Agentless VPN** where supported) with zero automatic policy migration, requiring IPsec dial-up (`UDP/4500` or `TCP/443`) or ZTNA migration before upgrade. (Also fixed a wrong residual reference to `7.6.1` -> `7.6.0` for 2GB model removal in `data/fortinet.js` & `uk`/`pl` overlays and upgraded generic `/product/fortigate/7.6` links to exact HTTP-200 guide/release-note URLs.)
+
+---
+
+## 4. Reference URL Audit & Link Replacement (`5D`)
+
+- Executed live HTTP checks across **524 unique reference URLs** spanning all 11 vendor modules:
+  - Fixed **52 broken (`404` / `403`)** URLs and **8 shallow homepage-only** URLs across `core.js`, `cisco.js`, `aruba.js`, `paloalto.js`, `juniper.js`, `arista.js`, `extreme.js`, `phase3-cisco-deep.js`, `phase3-pan-deep.js`, and `phase3-aruba-deep.js`.
+  - Replaced retired PAN-OS `/pan-os/11-2/` / `/expedition` / `/globalprotect/10-1/` subpaths, moved Juniper `/juniper.net/...` broken subpaths, broken Cisco `/17-15/` release-note slugs, and forbidden `/techdocs/AOS-CX/` / `/techdocs/ClearPass/` directory indexes with verified live **HTTP 200** specific technical documentation URLs.

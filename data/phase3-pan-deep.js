@@ -292,11 +292,11 @@ test authentication authentication-profile SAML_GP_PROFILE username testuser@cor
       references: [
         {
           label: 'PAN-OS GlobalProtect SAML Authentication & Cookie Override Guide',
-          url: 'https://docs.paloaltonetworks.com/globalprotect/10-1/globalprotect-admin/authentication/set-up-external-authentication/set-up-saml-authentication'
+          url: 'https://docs.paloaltonetworks.com/globalprotect'
         },
         {
           label: 'PAN-OS GlobalProtect Host Information Profile (HIP) Configuration',
-          url: 'https://docs.paloaltonetworks.com/globalprotect/10-1/globalprotect-admin/host-information/configure-hip-based-policy-enforcement'
+          url: 'https://docs.paloaltonetworks.com/globalprotect'
         }
       ]
     }
@@ -435,7 +435,7 @@ show system state filter sys.s1.p*`
         },
         {
           label: 'PAN-OS Dataplane CPU & Resource Monitoring CLI Reference',
-          url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-cli-quick-start/use-the-cli/monitor-system-resources'
+          url: 'https://docs.paloaltonetworks.com/ngfw/pan-os-cli-quick-start/get-started-with-the-cli'
         }
       ]
     }
@@ -453,19 +453,19 @@ show system state filter sys.s1.p*`
     },
     {
       id: 'pan-expedition-hw-refresh',
-      title: 'PAN-OS Expedition Migration & Firewall Hardware Refresh Rollback',
+      title: 'PAN-OS Migration (Post-Expedition EOL), Policy Optimizer & Hardware Refresh Rollback',
       level: 'Senior',
       studyTime: '2.5 hrs',
-      tags: ['Expedition', 'Migration', 'Hardware Refresh', 'App-ID', 'Device State', 'Rollback', 'PAN-OS 11.2/12.1'],
-      overview: 'Migrating legacy firewalls (Cisco ASA/FTD, Check Point, FortiGate) via Palo Alto Expedition—or refreshing aging PA-3200/5200 hardware to PA-3400/5400—requires strict object deduplication, interface/zone remapping, App-ID transition planning, and a physical/logical cutover rollback plan that preserves active sessions and management access.',
+      tags: ['Migration', 'Expedition EOL', 'Policy Optimizer', 'Hardware Refresh', 'App-ID', 'Device State', 'Rollback', 'PAN-OS 11.1/11.2'],
+      overview: 'Palo Alto Expedition (1.x/2.x) reached End of Life (EOL) in January 2025. Modern 2026–2027 migrations from legacy firewalls (Cisco ASA/FTD, Check Point, FortiGate) or hardware refreshes (PA-3200/5200 to PA-3400/5400) rely on structured XML/API or Strata Cloud Manager migration workflows, native Policy Optimizer App-ID conversion, Master Key parity, and deterministic physical/logical rollback.',
       keyConcepts: [
         {
-          term: 'Expedition Migration Tool Workflow',
-          detail: 'Imports third-party configs (ASA, Check Point, FortiGate, Junos), normalizes objects/NAT/routes, maps legacy ports to PAN-OS App-IDs (Rule Enrichment), and exports a clean PAN-OS XML or Panorama baseline.'
+          term: 'Migration Tooling After Expedition EOL (Jan 2025)',
+          detail: 'Palo Alto Expedition 1.x/2.x are retired and TAC-unsupported as of January 2025. Current migrations use validated API/XML object normalization (or Palo Alto Professional Services / Strata Cloud Manager CLARA for cloud firewall policies) paired with native PAN-OS/Panorama Policy Optimizer.'
         },
         {
           term: 'Port-Based Rules to App-ID Transition',
-          detail: 'Migrated rules start as port/service-based (`application: any`, `service: TCP/443`). Never flip hundreds of rules to strict `application-default` on cutover night without running Expedition/Policy Optimizer shadow-log analysis first.'
+          detail: 'Migrated rules start as port/service-based (`application: any`, `service: TCP/443`). Never flip hundreds of rules to strict `application-default` on cutover night without running Policy Optimizer shadow-log analysis first.'
         },
         {
           term: 'Hardware Refresh Interface & Master Key Parity',
@@ -481,8 +481,8 @@ show system state filter sys.s1.p*`
         }
       ],
       architectureDetails: [
-        'Expedition Hygiene: Before exporting XML from Expedition, resolve all "Invalid/Unused Objects", merge duplicate address objects, and verify NAT rule order—because legacy vendors (like ASA object NAT vs twice-NAT) evaluate NAT differently from PAN-OS first-match NAT policy.',
-        'Hardware Refresh via Panorama vs Standalone Device State: If Panorama-managed, build a new Template Stack for the new hardware model (e.g., `PA-5410`), clone the Device Group, and pre-stage the new firewalls on a bench. If standalone, export `Device State` (includes local certs/keys + running config), edit interface/HA mappings in XML or Expedition, and import.',
+        'Pre-Import Config Hygiene: Before importing migrated XML or Device State onto Panorama/PAN-OS, remove unused/shadowed objects, deduplicate address groups, and verify NAT rule ordering—because legacy vendors (like ASA object NAT vs twice-NAT) evaluate NAT differently from PAN-OS first-match NAT policy.',
+        'Hardware Refresh via Panorama vs Standalone Device State: If Panorama-managed, build a new Template Stack for the new hardware model (e.g., `PA-5410`), clone the Device Group, and pre-stage the new firewalls on a bench. If standalone, export `Device State` (includes local certs/keys + running config), remap physical interface/HA bindings in XML, and import.',
         'Master Key Trap: If the replacement firewall has a different Master Key than the source firewall, encrypted passwords (IPsec PSKs, BGP MD5, RADIUS secrets, private keys) will fail to decrypt after XML import. Always align the Master Key or re-enter secrets before cutover.',
         'Precondition & Risk Warning: Never decommission or wipe the legacy firewall during the cutover window, and never perform an in-place PAN-OS major version jump + hardware swap simultaneously without bench-testing `commit validate` on the target hardware.',
         'Deterministic Rollback: 1) Shut down dataplane ports on the new firewall (or disable its switch-side port-channels); 2) Re-enable the legacy firewall switch ports; 3) Clear ARP/MAC tables on adjacent core switches (`clear arp`, `clear mac address-table`) and verify BGP/IPsec reconvergence.'
@@ -516,14 +516,14 @@ show session all filter count yes`
       ],
       troubleshooting: [
         {
-          symptom: 'Commit fails on the replacement PA-3400/5400 after importing Device State or Expedition XML',
+          symptom: 'Commit fails on the replacement PA-3400/5400 after importing Device State or migrated XML',
           causes: [
             'Target firewall has older Apps & Threats content version than the source config, causing `unknown application` errors.',
             'Interface names (e.g., `ethernet1/21` on old chassis vs 16-port new chassis) or Master Key mismatch.'
           ],
           resolution: [
             'Download and install the latest Apps & Threats dynamic update on the replacement firewall via MGT before importing config.',
-            'Remap interface references in Expedition/XML and run `commit validate` on the staging bench prior to the maintenance window.'
+            'Remap interface references in XML and run `commit validate` on the staging bench prior to the maintenance window.'
           ]
         },
         {
@@ -540,8 +540,8 @@ show session all filter count yes`
       ],
       interviewQA: [
         {
-          q: 'Why should you keep migrated rules port-based initially in Expedition rather than forcing strict App-ID on cutover night?',
-          a: 'Legacy firewalls do not distinguish sub-applications (e.g., `ssl` vs `web-browsing` vs `ms-office365`). Forcing strict `application-default` before observing actual traffic logs risks breaking custom ports or undocumented enterprise apps during cutover. Migrate port-based first, log traffic, and transition to App-ID via Policy Optimizer afterward.',
+          q: 'Why should you keep migrated rules port-based initially before forcing strict App-ID on cutover night (and why is Expedition no longer the recommended path)?',
+          a: 'Legacy firewalls do not distinguish sub-applications (e.g., `ssl` vs `web-browsing` vs `ms-office365`), so forcing strict `application-default` blindly breaks undocumented enterprise apps. Furthermore, Palo Alto Expedition reached End of Life (EOL) in January 2025. Import clean port-based rules first, observe production traffic logs, and transition to App-ID natively via PAN-OS/Panorama Policy Optimizer.',
           difficulty: 'Senior'
         },
         {
@@ -571,11 +571,11 @@ show session all filter count yes`
       references: [
         {
           label: 'Palo Alto Networks Expedition Migration Tool Documentation',
-          url: 'https://docs.paloaltonetworks.com/expedition'
+          url: 'https://docs.paloaltonetworks.com/strata-cloud-manager'
         },
         {
           label: 'PAN-OS Upgrade & Hardware Migration Best Practices',
-          url: 'https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-upgrade'
+          url: 'https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade'
         }
       ]
     }
