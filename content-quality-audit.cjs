@@ -396,6 +396,9 @@ function auditCurriculum(input = {}) {
       if (sc.topicRef && !topicMap.has(sc.topicRef)) {
         addFinding('confirmedErrors', 'BROKEN_SIM_TOPIC_REF', sc.id, `Simulator references unknown topic "${sc.topicRef}".`);
       }
+      if (!String(sc.stage4Remediation?.preventionSummary || '').trim()) {
+        addFinding('confirmedErrors', 'MISSING_SIM_PREVENTION_SUMMARY', sc.id, 'Simulator stage4Remediation lacks preventionSummary.');
+      }
     }
   }
 

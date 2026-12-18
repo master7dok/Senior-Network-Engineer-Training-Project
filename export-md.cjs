@@ -707,7 +707,8 @@ for (const sc of ctx.TSHOOT_SIM_SCENARIOS || []) {
       w(sc.stage4Remediation.verificationOutput);
       w('```');
     }
-    w(`  - **Prevention:** ${sc.stage4Remediation.preventionSummary}`);
+    const prevText = sc.stage4Remediation.preventionSummary || sc.stage4Remediation.riskWarning;
+    if (prevText) w(`  - **Prevention:** ${prevText}`);
   }
   w('');
 }

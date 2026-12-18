@@ -13,9 +13,103 @@
   root.uk.tshootSim ??= {};
   root.pl.tshootSim ??= {};
 
+  const PREVENTION_I18N = {
+    'f5-cmp-irule-session-pinning': {
+      uk: 'Упровадьте лінтер CI/CD для iRules із забороною глобальних `$::` масивів (`table` / `static::`) та налаштуйте алерти на перекіс CPU між потоками TMM (>2x).',
+      pl: 'Wdróż linter CI/CD dla iRules blokujący globalne tablice `$::` (wyłącznie `table` / `static::`) oraz alerty przy asymetrii CPU między wątkami TMM (>2x).'
+    },
+    'f5-http2-grpc-alpn-downgrade': {
+      uk: 'Налаштовуйте клієнтський і серверний профілі `http2` узгоджено з перевіркою ALPN та синтетичними gRPC-пробами (`RST_STREAM`) перед перемиканням у прод.',
+      pl: 'Paruj profile `http2` klienta i serwera z weryfikacją ALPN oraz syntetycznymi sondami gRPC (`RST_STREAM`) przed wdrożeniem produkcyjnym.'
+    },
+    'f5-ecv-monitor-keepalive-halfopen': {
+      uk: 'Обов’язково додавайте заголовок `Host:` і `Connection: close` у кожен HTTP/1.1 ECV-монітор та перевіряйте рядок `send` через `curl` до релізу.',
+      pl: 'Wymagaj jawnego nagłówka `Host:` oraz `Connection: close` w każdym szablonie monitora HTTP/1.1 ECV i waliduj go poleceniem `curl` przed zmianą.'
+    },
+    'cp-securexl-time-object-f2f': {
+      uk: 'Додайте перевірки `mgmt_cli`, які забороняють time-об’єкти й тригери F2F вище високопродуктивних базових правил, і моніторте % прискорення SecureXL.',
+      pl: 'Wymuś walidację `mgmt_cli` zakazującą obiektów czasowych i reguł wymuszających F2F powyżej reguł wysokiego ruchu oraz monitoruj wskaźnik przyspieszenia SecureXL.'
+    },
+    'cp-manual-nat-missing-local-arp': {
+      uk: 'Автоматизуйте звірку Terraform/Ansible, щоб кожна зовнішня IP-адреса Manual Static/Hide NAT у підключеній підмережі мала відповідний запис Proxy ARP (`local.arp`).',
+      pl: 'Zautomatyzuj uzgadnianie Terraform/Ansible tak, aby każdy adres VIP Manual Static/Hide NAT w podsieci posiadał wpis Proxy ARP (`local.arp`).'
+    },
+    'cp-vpn-ts-unacceptable-supernet': {
+      uk: 'Стандартизуйте route-based VTI (`vpnt*`) або явно фіксуйте гранулярні пари підмереж (`One tunnel per subnet pair`) у тунелях зі StrongSwan/PAN-OS/ASA.',
+      pl: 'Standaryzuj interfejsy VTI (`vpnt*`) lub jawnie wymuszaj tryb `One tunnel per subnet pair` podczas integracji VPN ze StrongSwan/PAN-OS/ASA.'
+    },
+    'zscaler-chrome-doh-zpa-nxdomain': {
+      uk: 'Блокуйте публічні canary-домени DoH через GPO/MDM браузера (`DnsOverHttpsMode = off`) і моніторте перехоплення DNS агентом ZCC.',
+      pl: 'Wyłączaj przeglądarkowy DoH polityką GPO/MDM (`DnsOverHttpsMode = off`) dla domen canary i monitoruj statystyki przechwytywania DNS przez ZCC.'
+    },
+    'zscaler-vpn-10064-tunnel2-conflict': {
+      uk: 'Чітко розмежовуйте `100.64.0.0/10` між ZCC і застарілим VPN split-tunnel, дозволяйте ZIA/ZPA `UDP/443` і виключайте конфлікти інспекції QUIC.',
+      pl: 'Rozdzielaj zakres `100.64.0.0/10` między ZCC a starszym VPN split-tunnel, zezwalaj na ruch `UDP/443` do ZIA/ZPA i kontroluj wyjątki QUIC.'
+    },
+    'zscaler-gre-recursive-loop-branch': {
+      uk: 'Прив’язуйте `/32` маршрути до Zscaler ZEN виключно через фізичний WAN next-hop (або окремий VRF) та задавайте `ip tcp adjust-mss 1360` на GRE-тунелях.',
+      pl: 'Kieruj trasy `/32` do węzłów Zscaler ZEN wyłącznie przez fizyczny next-hop WAN (lub wydzielony VRF) i ustaw `ip tcp adjust-mss 1360` na interfejsach GRE.'
+    },
+    'ddi-msdcs-missing-ad-delegation': {
+      uk: 'Додайте чек-ліст переходу DDI з перевіркою делегування NS `_msdcs.<forest>`, записів `_kerberos._tcp` і здоров’я реплікації AD одразу після перемикання.',
+      pl: 'Dodaj bramkę wdrożeniową DDI weryfikującą delegację NS `_msdcs.<forest>`, rekordy SRV `_kerberos._tcp` oraz replikację AD po przełączeniu DNS.'
+    },
+    'ddi-iosxe-option82-giaddr-zero': {
+      uk: 'Вимикайте вставку Option 82 на чистих L2-комутаторах доступу (`no ip dhcp snooping information option`) або уніфікуйте `ip dhcp relay information trust-all`.',
+      pl: 'Wyłączaj Option 82 na przełącznikach czysto dostępowych L2 (`no ip dhcp snooping information option`) lub stosuj spójnie `ip dhcp relay information trust-all`.'
+    },
+    'ddi-anycast-tcp53-ecmp-split': {
+      uk: 'Налаштуйте симетричне хешування ECMP (L3+L4) на всьому ядрі маршрутизації перед Anycast VIP та тестуйте `TCP/53` AXFR/EDNS під навантаженням.',
+      pl: 'Skonfiguruj symetryczne haszowanie ECMP (L3+L4) w rdzeniu sieci przed adresami Anycast VIP oraz testuj połączenia `TCP/53` pod obciążeniem.'
+    },
+    'cf-flexible-ssl-301-redirect-loop': {
+      uk: 'Закріпіть у Terraform режим `Full (Strict)` + Origin CA / mTLS (Authenticated Origin Pulls) та забороніть глобальний `Flexible` SSL.',
+      pl: 'Wymuś w Terraform tryb `Full (Strict)` + certyfikaty Origin CA / mTLS (Authenticated Origin Pulls) i zablokuj globalne wdrożenia trybu `Flexible`.'
+    },
+    'akamai-origin-shield-utm-cache-miss': {
+      uk: 'Видаляйте маркетингові параметри (`utm_*`, `fbclid`, `gclid`) у правилах Cache Key Property Manager та перевіряйте `X-Cache` у стейджингу.',
+      pl: 'Usuwaj parametry marketingowe (`utm_*`, `fbclid`, `gclid`) w regułach Cache Key w Property Manager i weryfikuj współczynnik trafień `X-Cache` przed produkcją.'
+    },
+    'netskope-publisher-green-lan-blocked': {
+      uk: 'Перевіряйте синтетичну доступність TCP/DNS із самої ОС Publisher до цільових сервісів (не лише зелений статус контрольної панелі в хмарі).',
+      pl: 'Weryfikuj syntetyczną łączność TCP/DNS bezpośrednio z systemu operacyjnego Publisher do zasobów docelowych, nie polegając wyłącznie na zielonym statusie w panelu.'
+    },
+    'pki-missing-intermediate-python-ios': {
+      uk: 'Тестуйте повний ланцюжок X.509 (`leaf + intermediate`) клієнтами без AIA (`openssl s_client -verify_return_error` і Python `requests`) у CI/CD.',
+      pl: 'Waliduj kompletny łańcuch X.509 (`leaf + intermediate`) klientami bez obsługi AIA (`openssl s_client -verify_return_error`, Python `requests`) w CI/CD.'
+    },
+    'pki-offline-root-crl-nextupdate-expired': {
+      uk: 'Моніторте термін `NextUpdate` у CRL як Root CA, так і Sub-CA в Prometheus/SIEM із алертами за 60/30 днів та регламентними церемоніями перепідпису.',
+      pl: 'Monitoruj daty `NextUpdate` list CRL dla Root CA i Sub-CA w Prometheus/SIEM z wyprzedzeniem 60/30 dni oraz zaplanowanymi ceremoniami HSM.'
+    },
+    'e2e-aws-tgw-missing-appliance-mode': {
+      uk: 'Закріпіть `ApplianceModeSupport=enable` у базових Terraform-модулях TGW Inspection VPC та перевіряйте міжзонову симетрію під час хаос-тестів.',
+      pl: 'Wymuś `ApplianceModeSupport=enable` w modułach Terraform dla AWS TGW Inspection VPC i testuj symetrię między strefami AZ w testach niezawodności.'
+    },
+    'e2e-f5-onearm-missing-snat-triangle': {
+      uk: 'Стандартизуйте `SNAT Pool` (+ заголовок `X-Forwarded-For`) на всіх одноплечих F5 Virtual Server, якщо бекенди не шлють відповідь через BIG-IP.',
+      pl: 'Standaryzuj użycie pul SNAT (+ nagłówek `X-Forwarded-For`) na jednoramiennych wirtualnych serwerach F5, gdy backendy nie używają BIG-IP jako bramy.'
+    },
+    'e2e-k8s-cilium-local-etp-rpfilter': {
+      uk: 'Фіксуйте `rp_filter=2` (`all=0`) у базових шаблонах вузлів Kubernetes, узгоджуйте `preStop` із часом збіжності BGP ToR і перевіряйте `hubble observe`.',
+      pl: 'Ustaw `rp_filter=2` (`all=0`) w bazowych obrazach węzłów Kubernetes, dopasuj opóźnienia `preStop` do konwergencji BGP ToR i monitoruj `hubble observe`.'
+    }
+  };
+
   const reg = (id, ukObj, plObj) => {
-    root.uk.tshootSim[id] = ukObj;
-    root.pl.tshootSim[id] = plObj;
+    const p = PREVENTION_I18N[id];
+    const injectPrev = (obj, langText) => {
+      if (!obj || !obj.stage4Remediation || !langText) return obj;
+      return {
+        ...obj,
+        stage4Remediation: {
+          ...obj.stage4Remediation,
+          preventionSummary: obj.stage4Remediation.preventionSummary || langText
+        }
+      };
+    };
+    root.uk.tshootSim[id] = injectPrev(ukObj, p && p.uk);
+    root.pl.tshootSim[id] = injectPrev(plObj, p && p.pl);
   };
 
   // 31. f5-cmp-irule-session-pinning

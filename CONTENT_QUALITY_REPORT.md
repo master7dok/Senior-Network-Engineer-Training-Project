@@ -1,6 +1,6 @@
 # Content Quality Audit Report (`CONTENT_QUALITY_REPORT.md`)
 
-- Generated: 2026-12-18T07:33:13.198Z
+- Generated: 2026-12-18T07:36:47.485Z
 - Topics Audited: **807** across **12** domains
 - **Confirmed Errors:** 0
 - **Potential Inconsistencies:** 0
@@ -8,7 +8,7 @@
 - **Missing Information:** 583
 - **Informational Warnings:** 994
 
-- Desktop EN Knowledge Base Export: `7 220 540 bytes`, Missing topics: **0**
+- Desktop EN Knowledge Base Export: `7 219 521 bytes`, Missing topics: **0**
 
 ## Categorized Finding Counts
 

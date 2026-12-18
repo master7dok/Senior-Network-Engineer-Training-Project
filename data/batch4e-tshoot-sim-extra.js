@@ -6,7 +6,36 @@
 
   const scenarios = (window.TSHOOT_SIM_SCENARIOS ??= []);
 
-  const makeScenario = (s) => s;
+  const PREVENTION_SUMMARIES = {
+    'f5-cmp-irule-session-pinning': 'Run CI/CD iRule linting rejecting `$::` global array lookups (`table` / `static::` only) and alert on per-TMM CPU skew > 2x.',
+    'f5-http2-grpc-alpn-downgrade': 'Pair client and server `http2` profiles intentionally with ALPN negotiation checks and synthetic gRPC `RST_STREAM` CI probes before cutover.',
+    'f5-ecv-monitor-keepalive-halfopen': 'Require explicit `Host:` headers and `Connection: close` inside every HTTP/1.1 ECV monitor template and verify with `curl` pre-deployment.',
+    'cp-securexl-time-object-f2f': 'Enforce pre-install checks via `mgmt_cli` prohibiting time-objects or broad F2F triggers above high-pps baseline access rules; alert on SecureXL acceleration rate drops.',
+    'cp-manual-nat-missing-local-arp': 'Automate Terraform/Ansible reconciliation ensuring every Manual Static/Hide NAT IP within connected subnets has a matching `add arp proxy` / `local.arp` entry.',
+    'cp-vpn-ts-unacceptable-supernet': 'Standardize route-based VTI (`vpnt*`) for multi-vendor peers or explicitly match per-subnet `One tunnel per encryption domain` when connecting to StrongSwan/PAN-OS/ASA.',
+    'zscaler-chrome-doh-zpa-nxdomain': 'Block public DoH canary domains via enterprise browser policy/GPO (`DnsOverHttpsMode = off`) and monitor ZCC DNS interception telemetry continuously.',
+    'zscaler-vpn-10064-tunnel2-conflict': 'Reserve `100.64.0.0/10` cleanly between ZCC/ZPA and legacy VPN split-tunnels, permit ZIA/ZPA `UDP/443`, and disable Chrome QUIC interception conflicts.',
+    'zscaler-gre-recursive-loop-branch': 'Pin Zscaler ZEN `/32` endpoints exclusively via physical WAN underlay next-hops (`static` or separate VRF), never via default GRE route, and apply `ip tcp adjust-mss 1360`.',
+    'ddi-msdcs-missing-ad-delegation': 'Add a DDI cutover gate verifying `_msdcs.<forest>` NS delegation, NetBIOS/Kerberos SRV records (`_kerberos._tcp`), and AD replication pre/post DNS switch.',
+    'ddi-iosxe-option82-giaddr-zero': 'Use `no ip dhcp snooping information option` on pure L2 access switches lacking relay agent `giaddr` OR enable `ip dhcp relay information trust-all` consistently in templates.',
+    'ddi-anycast-tcp53-ecmp-split': 'Configure symmetric L3+L4 (`src/dst IP + TCP/UDP port`) ECMP hashing across all core switches/routers serving Anycast DDI VIPs and audit `TCP/53` health probes.',
+    'cf-flexible-ssl-301-redirect-loop': 'Enforce `Full (Strict)` + origin CA/Let’s Encrypt certificates and Authenticated Origin Pulls (mTLS) in Terraform defaults—never allow zone-wide `Flexible` mode.',
+    'akamai-origin-shield-utm-cache-miss': 'Configure explicit marketing-parameter stripping (`utm_*`, `fbclid`, `gclid`) in Property Manager Cache Key rules and verify `X-Cache` hit ratio in staging.',
+    'netskope-publisher-green-lan-blocked': 'Include synthetic TCP/DNS port reachability assertions from Publisher OS interfaces to every NPA target app in post-deploy checks alongside control-plane UI status.',
+    'pki-missing-intermediate-python-ios': 'Test full X.509 chain bundles (`leaf + intermediate Sub-CA`) with non-AIA Python `requests` / `openssl s_client -verify_return_error` in TLS deployment pipelines.',
+    'pki-offline-root-crl-nextupdate-expired': 'Track Offline Root & Sub-CA CRL `NextUpdate` dates in SIEM/Prometheus with 60/30-day tickets and schedule twice-yearly HSM Root signing ceremonies.',
+    'e2e-aws-tgw-missing-appliance-mode': 'Mandate `ApplianceModeSupport=enable` in AWS Terraform/CloudFormation TGW Inspection VPC modules and validate symmetric AZ hashing during chaos drills.',
+    'e2e-f5-onearm-missing-snat-triangle': 'Standardize SNAT Pools (`X-Forwarded-For` HTTP header preservation) on all one-arm ADC Virtual Servers unless backend routing terminates on the load balancer.',
+    'e2e-k8s-cilium-local-etp-rpfilter': 'Set `rp_filter=2` (`all=0`) in golden node cloud-init/DaemonSet baselines, size `preStop` drains beyond ToR BGP `WITHDRAW` convergence, and monitor `hubble observe`.'
+  };
+
+  const makeScenario = (s) => ({
+    ...s,
+    stage4Remediation: {
+      ...s.stage4Remediation,
+      preventionSummary: s.stage4Remediation.preventionSummary || PREVENTION_SUMMARIES[s.id] || s.stage4Remediation.riskWarning
+    }
+  });
 
   const extraBatch4 = [
     // 31. F5 CMP pinning

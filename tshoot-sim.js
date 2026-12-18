@@ -121,7 +121,7 @@ window.renderTshootSim = function (root, state, esc) {
           ? ov.stage4Remediation.preconditions
           : sc.stage4Remediation.preconditions,
         riskWarning: (ov.stage4Remediation && ov.stage4Remediation.riskWarning) || sc.stage4Remediation.riskWarning,
-        preventionSummary: (ov.stage4Remediation && ov.stage4Remediation.preventionSummary) || sc.stage4Remediation.preventionSummary
+        preventionSummary: (ov.stage4Remediation && ov.stage4Remediation.preventionSummary) || sc.stage4Remediation.preventionSummary || (ov.stage4Remediation && ov.stage4Remediation.riskWarning) || sc.stage4Remediation.riskWarning || ''
       }
     };
   };
