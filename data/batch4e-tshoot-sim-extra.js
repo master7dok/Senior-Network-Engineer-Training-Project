@@ -2085,9 +2085,9 @@
         actions: [
           {
             id: 'cil-act-safe',
-            label: 'Set worker OS sysctl **`net.ipv4.conf.*.rp_filter=2`** (`loose` / Cilium-compatible across interfaces), set Service **`externalTrafficPolicy: Local`** so only nodes with Ready Pods announce `/32` VIPs (`preserving client IP!`), and verify `hubble observe` shows zero drops.',
+            label: 'Set worker OS sysctl **`net.ipv4.conf.*.rp_filter=2`** (`loose` / Cilium-compatible across interfaces), set Service **`externalTrafficPolicy: Local`** (so only nodes with Ready Pods announce `/32` VIPs when no upstream SNAT hides caller IPs), add `preStop` drain delay covering ToR BGP `WITHDRAW` convergence, and verify `hubble observe` shows zero drops.',
             isSafe: true,
-            feedback: 'Correct fix: restores asymmetric/eBPF native routing across racks cleanly and preserves real external client IPs end-to-end.'
+            feedback: 'Correct fix: restores asymmetric/eBPF native routing across racks and avoids cross-node K8s SNAT (provided upstream firewalls do not SNAT first and Pod `preStop` outlasts ToR BGP withdrawal convergence).'
           },
           {
             id: 'cil-act-change-asn',

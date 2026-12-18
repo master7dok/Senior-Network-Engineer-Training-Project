@@ -39,9 +39,9 @@ Matched topic IDs: core-ospfv3-ipv6-design, ipv6-ptb, ra-forwarding, ecmp-hash-s
 
 ## Reference coverage
 
-Distinct new topic reference URLs after removing section anchors: 827. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
+Distinct new topic reference URLs after removing section anchors: 837. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
 
-### Pending review (423)
+### Pending review (433)
 
 - <https://anta.arista.com/stable>
 - <https://aristanetworks.github.io/cloudvision-apis/>
@@ -71,7 +71,8 @@ Distinct new topic reference URLs after removing section anchors: 827. Review st
 - <https://avd.arista.com/>
 - <https://avd.arista.com/5.0/index.html>
 - <https://batfish.readthedocs.io/en/latest/>
-- <https://cabforum.org/>
+- <https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/>
+- <https://cabforum.org/working-groups/server/baseline-requirements/requirements/>
 - <https://carlmontanari.github.io/scrapli/>
 - <https://clouddocs.f5.com/products/extensions/f5-appsvcs-extension/latest/>
 - <https://clouddocs.f5.com/products/extensions/f5-declarative-onboarding/latest/>
@@ -124,10 +125,10 @@ Distinct new topic reference URLs after removing section anchors: 827. Review st
 - <https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html>
 - <https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html>
 - <https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html>
-- <https://docs.bluecatnetworks.com/>
-- <https://docs.bluecatnetworks.com/r/en-US/Address-Manager-Administration-Guide/>
+- <https://docs.bluecatnetworks.com/r/en-US/Address-Manager-Administration-Guide/26.1.0>
+- <https://docs.bluecatnetworks.com/r/en-US/Address-Manager-RESTful-v2-API-Guide/26.1.0>
+- <https://docs.bluecatnetworks.com/r/en-US/Failover-Package-Administration-Guide/26.3.1>
 - <https://docs.cilium.io/en/stable/bpf/>
-- <https://docs.cilium.io/en/stable/network/bgp-control-plane/>
 - <https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane/>
 - <https://docs.cilium.io/en/stable/network/clustermesh/>
 - <https://docs.cilium.io/en/stable/network/clustermesh/services/>
@@ -153,15 +154,25 @@ Distinct new topic reference URLs after removing section anchors: 827. Review st
 - <https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment>
 - <https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-hashicorp-vault>
 - <https://docs.gitlab.com/ee/ci/yaml/>
-- <https://docs.infoblox.com/>
-- <https://docs.infoblox.com/space/nios90>
+- <https://docs.infoblox.com/space/BloxOneDDI/186614365/Infoblox+Universal+DDI+Management>
+- <https://docs.infoblox.com/space/nios90/1468498814/Anycast+and+BGP4>
+- <https://docs.infoblox.com/space/nios90/1480950354/WAPI+Detailed>
+- <https://docs.infoblox.com/space/nios90/280268034/Deploying+a+Grid>
+- <https://docs.infoblox.com/space/nios90/280270476/Synchronizing+DHCP+Failover+Relationships>
+- <https://docs.infoblox.com/space/nios90/280272035/DNSSEC>
+- <https://docs.infoblox.com/space/nios90/280274866/Managing+a+Grid>
+- <https://docs.infoblox.com/space/nios90/280401233/Managing+Microsoft+DNS+Services>
+- <https://docs.infoblox.com/space/nios90/280664099/About+Anycast+Addressing+for+DNS>
+- <https://docs.infoblox.com/space/nios90/280758749/Configuring+DHCP+Failover>
+- <https://docs.infoblox.com/space/nios90/280759367/Response+Policy+Zone>
+- <https://docs.infoblox.com/space/nios90/280822323/show+status>
+- <https://docs.infoblox.com/space/nios90/280920695/set+traffic_capture>
 - <https://docs.kernel.org/networking/bridge.html>
 - <https://docs.kernel.org/networking/ipvlan.html>
 - <https://docs.kernel.org/networking/nexthop-group-resilient.html>
 - <https://docs.kernel.org/networking/nf_conntrack-sysctl.html>
 - <https://docs.kernel.org/networking/scaling.html>
 - <https://docs.kernel.org/networking/segmentation-offloads.html>
-- <https://docs.netskope.com/>
 - <https://docs.netskope.com/en/netskope-help/data-security/netskope-dlp/>
 - <https://docs.netskope.com/en/netskope-help/data-security/real-time-protection/>
 - <https://docs.netskope.com/en/netskope-help/netskope-private-access/>
@@ -288,11 +299,10 @@ Distinct new topic reference URLs after removing section anchors: 827. Review st
 - <https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about>
 - <https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dn786443(v=ws.11)>
 - <https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831348(v=ws.11)>
-- <https://learn.microsoft.com/en-us/windows-server/networking/core-network-guide/cncg/server-certs/install-the-online-responder-role-service>
 - <https://learn.microsoft.com/en-us/windows-server/networking/core-network-guide/cncg/server-certs/server-certificate-deployment>
 - <https://letsencrypt.org/2024/12/05/ending-ocsp/>
-- <https://letsencrypt.org/docs/>
 - <https://letsencrypt.org/docs/challenge-types/>
+- <https://letsencrypt.org/docs/ct-logs/>
 - <https://man7.org/linux/man-pages/man8/ethtool.8.html>
 - <https://man7.org/linux/man-pages/man8/ip-netns.8.html>
 - <https://man7.org/linux/man-pages/man8/ip-vrf.8.html>
@@ -307,7 +317,6 @@ Distinct new topic reference URLs after removing section anchors: 827. Review st
 - <https://my.f5.com/manage/s/article/K14800>
 - <https://my.f5.com/manage/s/article/K15072>
 - <https://my.f5.com/manage/s/article/K2167>
-- <https://my.f5.com/manage/s/article/K30211495>
 - <https://my.f5.com/manage/s/article/K7559>
 - <https://my.f5.com/manage/s/article/K84303332>
 - <https://napalm.readthedocs.io/en/latest/>
@@ -321,24 +330,24 @@ Distinct new topic reference URLs after removing section anchors: 827. Review st
 - <https://pubhub.devnetcloud.com/media/genie-docs/docs/userguide/index.html>
 - <https://pubhub.devnetcloud.com/media/pyats/docs/overview/index.html>
 - <https://pybatfish.readthedocs.io/en/latest/>
-- <https://sc1.checkpoint.com/documents/R82/API_cli_ReferenceGuide/EN/CP_R82_API_CLI_ReferenceGuide/index.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fw-ctl-multik.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fw-ctl-zdebug.htm>
 - <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fw-monitor.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fwaccel-stats.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/VPN/vpn-tu.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/mgmt_cli.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_AdminGuide/Content/Topics-GAG/Snapshot-Management.htm>
 - <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/BGP.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_HTTPS_Inspection_AdminGuide/Content/Topics-HTTPS/HTTPS_Inspection_Intro.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_IdentityAwareness_AdminGuide/Content/Topics-IDA/Identity_Awareness_Intro.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Installation_and_Upgrade_Guide/Content/Topics-IUG/Gaia_Snapshots.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL/CoreXL.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/SecureXL/SecureXL.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_IdentityAwareness_AdminGuide/Content/Topics-IDAG/Configuring-Identity-Awareness.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/SecureXL-Commands-and-Debug.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/cpview.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fw-ctl-multik-and-fw6-ctl-multik.htm>
 - <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_ScalablePlatforms_AdminGuide/CP_R82_ScalablePlatforms_AdminGuide.pdf>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/Access-Control-Policy-Layers.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/Anti-Spoofing.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/NAT.htm>
-- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SitetoSiteVPN_AdminGuide/Content/Topics-S2SVPN/Route_Based_VPN.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityGateway_Guide/Content/Topics-FWG/CoreXL.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityGateway_Guide/Content/Topics-FWG/SecureXL.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/Automatic_and_Proxy_ARP.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/Configuring-NAT-Policy.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/HTTPS-Inspection.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/NAT_and_Anti-Spoofing.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/Ordered-Layers-and-Inline-Layers.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SitetoSiteVPN_AdminGuide/Content/Topics-CLIG/VPNSG/vpn-tu-tlist.htm>
+- <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SitetoSiteVPN_AdminGuide/Content/Topics-VPNSG/Route-Based-VPN.htm>
 - <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_VSX_AdminGuide/CP_R82_VSX_AdminGuide.pdf>
 - <https://sre.google/sre-book/handling-overload/>
 - <https://sre.google/sre-book/monitoring-distributed-systems/>
@@ -354,13 +363,14 @@ Distinct new topic reference URLs after removing section anchors: 827. Review st
 - <https://techdocs.akamai.com/bot-manager/docs>
 - <https://techdocs.akamai.com/edge-dns/docs>
 - <https://techdocs.akamai.com/gtm/docs>
-- <https://techdocs.akamai.com/property-mgr/docs>
-- <https://techdocs.akamai.com/property-mgr/docs/sureroute>
+- <https://techdocs.akamai.com/property-mgr/docs/prepare-your-origin-server>
+- <https://techdocs.akamai.com/property-mgr/docs/understand-the-request-flow>
 - <https://techdocs.f5.com/en-us/bigip-15-1-0/big-ip-dns-load-balancing/about-wide-ips.html>
+- <https://techdocs.f5.com/en-us/bigip-15-1-0/big-ip-http2-full-proxy-configuration/http2-full-proxy-configuring.html>
 - <https://techdocs.f5.com/en-us/bigip-15-1-0/big-ip-local-traffic-management-getting-started-with-policies-and-profiles/about-oneconnect-profiles.html>
-- <https://techdocs.f5.com/en-us/bigip-17-1-0/big-ip-asm-implementations.html>
 - <https://techdocs.f5.com/en-us/bigip-17-1-0/big-ip-dns-implementations/introducing-big-ip-dns.html>
 - <https://techdocs.f5.com/en-us/bigip-17-1-0/big-ip-ltm-profiles-reference/ssl-profiles.html>
+- <https://techdocs.f5.com/en-us/bigip-17-5-0/big-ip-asm-implementations/preventing-dos-attacks-on-applications.html>
 - <https://tetragon.io/docs/>
 - <https://tetragon.io/docs/concepts/tracing-policy/>
 - <https://ttp.readthedocs.io/en/latest/>
@@ -390,7 +400,6 @@ Distinct new topic reference URLs after removing section anchors: 827. Review st
 - <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9400-series-switches/nb-06-cat9400-architecture-cte-en.html>
 - <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9600-series-switches/nb-06-cat9600-architecture-cte-en.html>
 - <https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/white-paper-c11-737855.html>
-- <https://www.cisco.com/c/en/us/support/docs/security/identity-services-engine/217830-configure-eap-tls-authentication-with-is.html>
 - <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/216231-upgrade-guide-for-cisco-catalyst-9000-sw.html>
 - <https://www.cisco.com/c/en/us/support/routers/sd-wan/products-installation-and-configuration-guides-list.html>
 - <https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/2-3-7/user_guide/b_cisco_dna_center_ug_2_3_7.html>
@@ -403,6 +412,7 @@ Distinct new topic reference URLs after removing section anchors: 827. Review st
 - <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-ip-lfa-frr.html>
 - <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/application-aware-routing.html>
 - <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-book-xe.html>
+- <https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_secure_wired_access.html>
 - <https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_3_4/b_ISE_admin_asset_visibility.html>
 - <https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_3_4/b_ISE_admin_deployment.html>
 - <https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html>

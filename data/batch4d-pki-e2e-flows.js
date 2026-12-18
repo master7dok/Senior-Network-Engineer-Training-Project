@@ -42,16 +42,26 @@
     }
   };
 
-  const catPKI = { id: 'enterprise-pki-certificates', title: 'Enterprise PKI, Certificate Lifecycle & Enrollment Automation' };
+  const catPKI = {
+    id: 'enterprise-pki-certificates',
+    name: 'Enterprise PKI, Certificate Lifecycle & Enrollment Automation',
+    icon: '🔐',
+    summary: 'Two-Tier Offline Root + Sub-CA, X.509/SAN/EKU forensics, CRL/OCSP deprecation, SCEP/NDES/EST/ACME, 802.1X EAP-TLS, TLS Proxy Sub-CA, 47-day SC-081v3 governance & Sub-CA emergency recovery.'
+  };
   const subPKI = {
     id: 'pki-ca-enrollment-revocation',
-    title: 'Two-Tier CA, X.509/SAN, CRL/OCSP, SCEP/EST/ACME, EAP-TLS & Short-Lived Governance'
+    name: 'Two-Tier CA, X.509/SAN, CRL/OCSP, SCEP/EST/ACME, EAP-TLS & Short-Lived Governance'
   };
 
-  const catE2E = { id: 'e2e-enterprise-packet-flows', title: 'End-to-End Enterprise Packet Flow Scenarios (A–D)' };
+  const catE2E = {
+    id: 'e2e-enterprise-packet-flows',
+    name: 'End-to-End Enterprise Packet Flow Scenarios (A–D)',
+    icon: '🔁',
+    summary: 'Hop-by-hop L2/L3/DNS/NAT/TLS/HA traces across Enterprise Campus, NGFW, SSE/Zscaler, AWS TGW/GWLB, Check Point R82, and Kubernetes Cilium BGP + EVPN.'
+  };
   const subE2E = {
     id: 'e2e-multi-vendor-packet-flows',
-    title: 'Hop-by-Hop L2/L3/DNS/NAT/TLS/HA Traces Across Campus, NGFW, SSE, Cloud & Kubernetes'
+    name: 'Hop-by-Hop L2/L3/DNS/NAT/TLS/HA Traces Across Campus, NGFW, SSE, Cloud & Kubernetes'
   };
 
   // =========================================================================
@@ -430,7 +440,7 @@ openssl ocsp -issuer subca.pem -cert server-leaf.pem -url http://ocsp.corp.examp
     },
     references: [
       { label: 'Let’s Encrypt: Ending OCSP Service & Short-Lived Certs', url: 'https://letsencrypt.org/2024/12/05/ending-ocsp/' },
-      { label: 'Microsoft AD CS CRL & OCSP Architecture', url: 'https://learn.microsoft.com/en-us/windows-server/networking/core-network-guide/cncg/server-certs/install-the-online-responder-role-service' }
+      { label: 'IETF RFC 6960 — X.509 Online Certificate Status Protocol (OCSP)', url: 'https://datatracker.ietf.org/doc/html/rfc6960' }
     ]
   });
 
@@ -668,7 +678,7 @@ curl -sI http://pki.corp.example/pki/Corp-Issuing-SubCA.crl | head -n 5
     },
     references: [
       { label: 'Microsoft KB5014754 Strong Certificate Mapping on AD CS', url: 'https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16' },
-      { label: 'Cisco ISE EAP-TLS Certificate Requirements & Best Practices', url: 'https://www.cisco.com/c/en/us/support/docs/security/identity-services-engine/217830-configure-eap-tls-authentication-with-is.html' }
+      { label: 'Cisco ISE 3.3 Admin Guide — Secure Wired Access & EAP-TLS', url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_secure_wired_access.html' }
     ]
   });
 
@@ -793,36 +803,36 @@ git config --global http.sslCAInfo /etc/ssl/certs/corp-root-bundle.pem`
 
   addTopic(catPKI, subPKI, {
     id: 'svc-pki-short-lived-47day-governance',
-    title: 'Private vs Public PKI Governance, `90 -> 47`-Day Short-Lived Readiness & Ending Manual Cert Outages',
+    title: 'Private vs Public PKI Governance, CA/B Forum `SC-081v3` (`200 -> 100 -> 47`-Day) & Short-Lived Readiness',
     level: 'Principal',
     studyTime: '3h',
     reviewDate: '2026-12-18',
-    tags: ['PKI', 'CLM', '47-Day Certificates', 'Governance', 'Automation', 'ACME'],
-    designBrief: 'Prepare enterprise web and security teams for industry 47-day maximum public TLS lifetimes, separate public vs private PKI scopes cleanly, and replace spreadsheet tracking with automated CLM.',
-    overview: 'Public TLS certificate maximum validity already collapsed from 5 years -> 398 days, and CA/Browser Forum schedules compress public TLS lifetimes further toward **200 -> 100 -> `47 days`** (requiring automated renewal roughly every **30 days**!). Any organization still renewing wildcard/edge TLS certificates manually via ServiceNow tickets and spreadsheets will suffer relentless weekend outages! Building **47-day readiness** requires classifying **Public PKI** (`ACME`-automated everywhere!) separately from **Private Internal PKI** (`AD CS` / `Vault` / `EST` for internal APIs, NAC, mTLS), establishing complete **Certificate Inventory Discovery**, and enforcing zero-downtime automated reload tests.',
+    tags: ['PKI', 'CLM', 'SC-081v3', '47-Day Certificates', 'Governance', 'Automation', 'ACME'],
+    designBrief: 'Prepare enterprise web and security teams for CA/Browser Forum Ballot SC-081v3 (200d -> 100d -> 47d public TLS lifetimes and 10-day domain/IP validation reuse by 2029-03-15), separate public vs private PKI scopes cleanly, and replace manual renewals with automated CLM + live serial checks.',
+    overview: 'Under **CA/Browser Forum Ballot SC-081v3** (Sections `4.2.1` and `6.3.2` of the Baseline Requirements), publicly trusted TLS server certificates shrink on a fixed statutory schedule: **`200 days` (`2026-03-15`) -> `100 days` (`2027-03-15`) -> `47 days` (`2029-03-15`)**, while Domain/IP validation data reuse tightens to **`200d -> 100d -> 10 days`**! Note the strict separation: `SC-081v3` binds **publicly trusted CAs only** (NOT internal Private PKI), while recommended renewal timing (`e.g., ~2/3 lifetime or ACME Renewal Information / ARI`) and short-lived profiles (`e.g., 6-day ACME`) are **operational or CA-specific policies**, not uniform industry mandates. Manual ServiceNow ticket renewals cannot survive 47-day public lifecycles—requiring automated `ACME`/CLM, separate **Private PKI** (`no public Certificate Transparency leakage`), percentage alerting (`< 33%`), and live RAM-vs-disk serial verification.',
     keyConcepts: [
       {
-        term: 'Public TLS Compression Trajectory (`398d -> 200d -> 100d -> 47d`)',
-        detail: 'Manual CSR workflows crumble at 47-day lifetimes (`10–15` days `Domain Control Validation` reuse limits, ~8 renewals/year per FQDN!). Only **100% automated ACME / API CLM** survives without human burnout.'
+        term: 'CA/B Forum Ballot `SC-081v3` Statutory Schedule (`Sections 4.2.1 & 6.3.2`)',
+        detail: 'Exact maximum limits for **publicly trusted TLS server certs**: pre-`2026-03-15`: `398d` validity / `398d` Domain/IP reuse; **`2026-03-15`**: `200d` validity / `200d` Domain/IP reuse; **`2027-03-15`**: `100d` validity / `100d` Domain/IP reuse; **`2029-03-15`**: **`47d` maximum validity** / **`10d` maximum Domain/IP validation reuse**. By 2029, automated HTTP-01/DNS-01 re-validation is required continuously (~8+ cycles/yr) because cached DCV expires in `10` days.'
       },
       {
-        term: 'Public PKI vs Private PKI Scope Separation',
-        detail: 'Use **Public PKI** (`DigiCert`/`Sectigo`/`Let’s Encrypt`) strictly for external internet-facing VIPs, SaaS SAML endpoints, and BYOD portals. Use **Private PKI** for internal microservices (`mTLS`), campus `802.1X`, switches, and non-public `.internal` names—avoiding exposing internal hostnames in public **Certificate Transparency (`CT`) logs**!'
+        term: 'Validity vs Domain Reuse vs OV/EV Identity Reuse vs Renewal Targets',
+        detail: 'Keep four clocks distinct: (1) **Max Certificate Validity** (`BR 6.3.2`, drops `398->200->100->47d`); (2) **Domain/IP Validation Reuse (`DCV`)** (`BR 4.2.1`, drops `398->200->100->10d`); (3) **Subject Identity Validation Reuse (`OV/EV org details`)** (`BR 4.2.1`, remains up to `398d`, separate from DCV); and (4) **Recommended Renewal Interval** (`~2/3 lifetime` / ACME `ARI` RFC 9773)—an operational retry safety buffer or CA policy, **not** an industry-wide mandatory rule.'
       },
       {
-        term: 'Certificate Transparency (`CT`) Reconnaissance Leakage Trap',
-        detail: 'Every public CA certificate MUST be logged into public **CT logs** (`crt.sh`)! Issuing a public wildcard or hostname cert for `payroll-db-dev.corp.example` broadcasts your entire internal topology to attackers instantly—another strict reason internal names stay inside Private PKI!'
+        term: 'Public PKI (`CT` Mandatory) vs Private PKI (`SC-081v3` Exempt)',
+        detail: 'CA/B Forum `SC-081v3` and browser **Certificate Transparency (`CT`)** root programs (`crt.sh`) apply strictly to **publicly trusted Web PKI**. **Private Internal PKI** (`AD CS`, `Vault`, `step-ca`) is NOT governed by `SC-081v3`, avoids leaking `.internal` hostnames into public CT logs, and remains governed by enterprise policy + OS client constraints (e.g., Apple `397/398d` TLS leaf cap) and CA-specific operational baselines.'
       },
       {
-        term: 'Zero-Spreadsheets Discovery + CLM (`Venafi`/`Keyfactor`/Custom Scanner)',
-        detail: 'Track certificates continuously via passive TLS network scanners, cloud APIs (`ACM`, `Key Vault`), and automated expiry collectors checking **both port-443 endpoints AND stored K8s/F5/firewall bundles**, triggering alerts at `<= 30%` lifetime rather than flat `7 days`!'
+        term: 'Zero-Spreadsheets Discovery + Percentage CLM (`< 33%` / `< 15%`)',
+        detail: 'Track certificates continuously via passive TLS network scanners, cloud APIs (`ACM`, `Key Vault`), and CA-specific rate/ARI monitors checking **both TLS sockets in RAM AND stored K8s/F5/firewall bundles**, alerting by **remaining lifetime percentage (`< 33%` warn, `< 15%` crit)** rather than flat `30 days`.'
       }
     ],
     architectureDetails: [
-      'Why `"Flat 30-Day Expiry Alerting"` Breaks on Short-Lived 47-Day or 7-Day Certs: A static `"Alert when <= 30 days left"` rule pages SOC the exact second a 30-day or 10-day short-lived cert is issued! Switch monitoring thresholds to **percentage-of-lifetime (`< 33%` remaining -> warning; `< 15%` -> critical)** so 365-day, 47-day, and 7-day SPIFFE/ACME certs alert proportionally ONLY when automated renewal actually fails!',
-      'Appliances Without Native ACME (`Legacy Firewalls / Appliances`): Front legacy firewalls/appliances behind **automated Load Balancers / Cloud Edge (`F5 AS3`, `Cloudflare`, `AWS ACM`)** or push certs via **Ansible/REST API (`PAN-OS XML`, `F5 iControl`, `FortiOS API`)** triggered by a central ACME runner (`step`/`certbot` -> Vault -> API deploy)!',
-      'Preconditions & Operational Risk Warning: Never cut a production wildcard/LB certificate over to automated renewal without proving the **automated reload hook (`systemctl reload nginx` / `F5 iControl transaction` / `K8s ingress sync`)** updates the live socket in memory—many outages happen when Certbot renewed the file on disk cleanly yet Nginx kept serving the old expired cert in RAM!',
-      'Deterministic Rollback: Store pre-renewal active certificates in versioned vault/backup secrets alongside automated canary verification (`openssl s_client` comparing served serial number == newly issued serial number) immediately after reload.'
+      'Why `"Flat 30-Day Expiry Alerting"` Breaks on `47`-Day or Short-Lived Certs: A static `"Alert when <= 30 days left"` rule pages SOC immediately when short-lived public certs (`e.g., 47d` or `6d–10d` CA short-lived profiles) or SPIFFE `1h` certs renew! Switch monitoring thresholds to **percentage-of-lifetime (`< 33%` remaining -> warning; `< 15%` -> critical)**.',
+      'Domain Validation (`DCV`) Automation & CA-Specific Operational Policies: With `10-day` DCV reuse starting `2029-03-15`, manually approving domain validation emails breaks even **on-demand emergency re-issuance**. Automate `DNS-01` (scoped least-privilege DNS API tokens) or `HTTP-01` challenges alongside **ACME Renewal Information (`ARI`)**—while checking individual CA rate limits and default validity profiles (some CAs offer shorter lifetimes than BR maximums).',
+      'Appliances Without Native ACME (`Legacy Firewalls / Appliances`): Front legacy appliances behind **automated Load Balancers / Cloud Edge (`F5 AS3`, `Cloudflare`, `AWS ACM`)** or push certs via **Ansible/REST API (`PAN-OS XML`, `F5 iControl`, `FortiOS API`)** triggered by a central ACME runner (`step`/`certbot` -> Vault -> API deploy)!',
+      'Preconditions & Operational Risk Warning: Never cut a production wildcard/LB certificate over to automated renewal without proving the **automated reload hook (`systemctl reload nginx` / `F5 iControl transaction` / `K8s ingress sync`)** updates the live socket in memory—many outages happen when Certbot renewed the file on disk cleanly yet Nginx kept serving the old expired cert in RAM! Deterministic Rollback: Keep pre-renewal certificates in versioned vault/backup secrets alongside automated canary `openssl s_client` serial equality checks immediately after reload.'
     ],
     cliConfigs: [
       {
@@ -833,7 +843,7 @@ DISK_SERIAL=$(openssl x509 -in /etc/letsencrypt/live/app.corp.example/cert.pem -
 LIVE_SERIAL=$(openssl s_client -connect 127.0.0.1:443 -servername app.corp.example </dev/null 2>/dev/null | openssl x509 -noout -serial)
 echo "Disk: $DISK_SERIAL | Live RAM: $LIVE_SERIAL"
 
-# 2. Check proportional remaining lifetime percentage (works cleanly for 365d, 47d, and 7d certs!):
+# 2. Check proportional remaining lifetime percentage (works cleanly across 200d, 100d, 47d, and 7d tiers!):
 openssl x509 -in /etc/letsencrypt/live/app.corp.example/cert.pem -noout -dates`
       },
       {
@@ -843,20 +853,20 @@ openssl x509 -in /etc/letsencrypt/live/app.corp.example/cert.pem -noout -dates`
 # curl -s "https://crt.sh/?q=%25.corp.example&output=json" | jq -r '.[].common_name' | sort -u`
       }
     ],
-    expected: 'Simulated evidence: `DISK_SERIAL == LIVE_SERIAL` proves daemon reload pushed the newly renewed certificate into RAM, proportional `< 33%` expiry checks avoid false alarms on 47-day certs, and CT log audit shows zero `.internal` leaks.',
+    expected: 'Simulated evidence: `DISK_SERIAL == LIVE_SERIAL` proves daemon reload pushed the newly renewed certificate into RAM, proportional `< 33%` expiry checks avoid false alarms under `200d`/`100d`/`47d` schedules, and CT log audit shows zero `.internal` leaks.',
     comparisonTable: {
-      title: 'Public PKI vs Private Enterprise PKI Boundaries',
-      headers: ['Attribute', 'Public PKI (`DigiCert`/`Let’s Encrypt`)', 'Private PKI (`AD CS`/`Vault`/`Step-CA`)', 'Architectural Mandate'],
+      title: 'CA/B Forum `SC-081v3` Milestones, Public PKI vs Private PKI & Operational Boundaries',
+      headers: ['Rule / Milestone', 'Max Public TLS Validity (`BR 6.3.2`)', 'Max Domain/IP Reuse (`BR 4.2.1`)', 'OV/EV Identity Reuse / Notes'],
       rows: [
-        ['**Client Trust**', 'Pre-installed in all global browsers & OS', 'Managed corporate endpoints via MDM / GPO', 'Never push private Root CA to unmanaged consumer devices'],
-        ['**Visibility / CT Logs**', '**Mandatory public logging** (`crt.sh`)', '**Private (zero public CT leakage)**', 'Keep internal hostnames strictly off public CAs'],
-        ['**Lifetime Trajectory**', 'Compressing **`200d -> 100d -> 47d`**', 'Policy-driven (`7d–365d` leaf; `1h` SPIFFE)', 'Automate Public PKI via ACME; automate Private via EST/ACME/SCEP'],
-        ['**Alert Threshold**', '**Percentage (`< 33%` / `< 15%`)**', '**Percentage (`< 33%` / `< 15%`)**', 'Avoid static 30-day alerts that spam on 47-day/7-day certs']
+        ['**Pre-`2026-03-15` (Baseline)**', '`398` days', '`398` days', 'Identity reuse `398` days (`OV/EV`); `CT` logging mandatory for public CAs'],
+        ['**`2026-03-15` (Phase 1)**', '**`200` days**', '**`200` days**', 'Identity reuse stays separate (`up to 398d`); renew timing remains guidance (`~2/3` or `ARI`)'],
+        ['**`2027-03-15` (Phase 2)**', '**`100` days**', '**`100` days**', 'Manual spreadsheet/ITSM workflows hit operational breaking point without `ACME`/`CLM`'],
+        ['**`2029-03-15` (Phase 3)**', '**`47` days**', '**`10` days** (`strict DCV`)', 'Cached DCV expires after `10d`; **Internal Private PKI exempt** from `SC-081v3` and public `CT`']
       ]
     },
     troubleshooting: [
       {
-        symptom: 'Monitoring pages `"Cert expires in 2 hours"` even though `/etc/letsencrypt/live/.../cert.pem` shows renewed for 90 days',
+        symptom: 'Monitoring pages `"Cert expires in 2 hours"` even though `/etc/letsencrypt/live/.../cert.pem` shows a newly renewed certificate on disk',
         causes: [
           'Certbot/acme.sh renewed the file on disk cleanly, yet lacked a **`--deploy-hook "systemctl reload nginx"`** (or Apache/HAProxy reload failed silently), leaving the old expired cert pinned in RAM!'
         ],
@@ -870,38 +880,39 @@ openssl x509 -in /etc/letsencrypt/live/app.corp.example/cert.pem -noout -dates`
           'DevOps used public Let’s Encrypt (`DNS-01`) for internal `.corp.example` hosts, logging every internal hostname permanently into public **Certificate Transparency (`CT`)** logs.'
         ],
         resolution: [
-          'Migrate internal-only services onto Private Enterprise ACME (`step-ca` / AD CS / Vault) chained to Private Root CA.'
+          'Migrate internal-only services onto Private Enterprise ACME (`step-ca` / AD CS / Vault) chained to Private Root CA—keeping internal FQDNs outside public CT logs and exempt from `SC-081v3`.'
         ]
       }
     ],
     interviewQA: [
       {
-        q: 'Why does moving toward **47-day public TLS certificates** break traditional `"30-day fixed expiry alert"` monitoring and manual ITSM renewal tickets?',
-        a: 'A 47-day certificate renews roughly every ~30 days (leaving only ~15 days post-renewal inside a fixed 30-day alert threshold and risking non-stop alert spam). Teams must adopt 100% automated renewal (`ACME`/API hooks), percentage-based alerting (`< 33%` left), and post-reload live serial checks.',
+        q: 'What are the exact effective dates and limits in CA/Browser Forum **Ballot `SC-081v3`** for TLS validity vs Domain/IP validation reuse?',
+        a: 'From **`2026-03-15`**: max validity `200d` / Domain-IP reuse `200d`; **`2027-03-15`**: `100d` validity / `100d` reuse; **`2029-03-15`**: **`47d` maximum public TLS validity** and **`10d` maximum Domain/IP validation reuse** (`BR 6.3.2 & 4.2.1`). OV/EV organization identity reuse (`up to 398d`) and recommended renewal intervals (`~2/3` lifetime or `ARI`—operational guidance, not a mandatory rule) stay separate from DCV.',
         difficulty: 'Principal'
       },
       {
-        q: 'How can a certificate file on Linux show a brand-new 2027 expiration date while external users still crash with `ERR_CERT_DATE_INVALID`?',
-        a: 'Because TLS servers load certificates into **memory (RAM)** at startup/reload—if the ACME client lacks a working `--deploy-hook` to reload Nginx/HAProxy/F5 cleanly, the daemon continues serving the old cached cert in RAM until restarted.',
-        difficulty: 'Senior'
+        q: 'Does **Ballot `SC-081v3`** require enterprises to shorten internal Active Directory / `802.1X` private PKI leaf certificates to `47` days?',
+        a: '**No.** `SC-081v3` and browser **Certificate Transparency (`CT`)** policies govern **publicly trusted Web PKI certificates only**. Private internal CAs remain governed by internal risk policy and endpoint OS caps (such as Apple’s `397/398`-day TLS limit), while automating public TLS via ACME.',
+        difficulty: 'Principal'
       },
       {
-        q: 'Why is issuing **Public Let’s Encrypt / Public CA certs** for internal-only infrastructure names considered a security reconnaissance leak?',
-        a: 'Public CAs must publish every certificate to public **Certificate Transparency (CT) logs** (`crt.sh`), exposing internal server naming conventions, staging apps, and shadow infrastructure to anyone globally.',
+        q: 'How can a certificate file on Linux show a freshly renewed expiration date while external users still hit `ERR_CERT_DATE_INVALID`?',
+        a: 'Because TLS servers load certificates into **memory (RAM)** at startup/reload—if the ACME client lacks a working `--deploy-hook` to reload Nginx/HAProxy/F5 cleanly, the daemon continues serving the old cached cert in RAM until reloaded.',
         difficulty: 'Senior'
       }
     ],
     labExercise: {
-      title: 'Lab: RAM-vs-Disk Serial Audit & 47-Day Percentage Alert Rule Design',
-      objectives: ['Detect un-reloaded daemons with `DISK_SERIAL == LIVE_SERIAL` verification.', 'Audit domain CT exposure safely and migrate internal FQDNs to private PKI.'],
+      title: 'Lab: RAM-vs-Disk Serial Audit & `SC-081v3` Percentage Alert Rule Design',
+      objectives: ['Detect un-reloaded daemons with `DISK_SERIAL == LIVE_SERIAL` verification.', 'Audit domain CT exposure and classify public (`SC-081v3`) vs private PKI scopes.'],
       steps: [
         'Write a shell check comparing on-disk PEM serial vs `openssl s_client` socket serial.',
-        'Recalculate monitoring alert thresholds (`Warn < 33%`, `Crit < 15%`) across 365-day, 47-day, and 7-day certificate tiers.'
+        'Recalculate monitoring alert thresholds (`Warn < 33%`, `Crit < 15%`) across `200d`, `100d`, `47d`, and `7d` certificate profiles without relying on static `30d` alerts.'
       ]
     },
     references: [
-      { label: 'CA/Browser Forum Ballot SC-081v3 (47-Day Certificate Schedule)', url: 'https://cabforum.org/' },
-      { label: 'Let’s Encrypt Certificate Transparency & ACME Best Practices', url: 'https://letsencrypt.org/docs/' }
+      { label: 'CA/Browser Forum Ballot SC-081v3 (Schedule of Reducing Validity & Data Reuse)', url: 'https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/' },
+      { label: 'CA/Browser Forum TLS Baseline Requirements (Sections 4.2.1 & 6.3.2)', url: 'https://cabforum.org/working-groups/server/baseline-requirements/requirements/' },
+      { label: 'Let’s Encrypt Certificate Transparency (CT) Logs Reference', url: 'https://letsencrypt.org/docs/ct-logs/' }
     ]
   });
 
@@ -1385,7 +1396,7 @@ fw tab -t connections -s`
     },
     references: [
       { label: 'F5 K13637: Capturing Internal TMM Information with tcpdump (:nnnp)', url: 'https://my.f5.com/manage/s/article/K13637' },
-      { label: 'Check Point R82 SecureXL & Packet Flow Architecture', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/' }
+      { label: 'Check Point R82 Performance Tuning — SecureXL Commands and Debug', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/SecureXL-Commands-and-Debug.htm' }
     ]
   });
 
@@ -1409,7 +1420,7 @@ fw tab -t connections -s`
       },
       {
         term: 'Step 3 (`externalTrafficPolicy: Local` vs `Cluster` & ECMP Health)',
-        detail: 'With **`externalTrafficPolicy: Local`**, ONLY nodes running at least one Ready backend Pod advertise `10.240.80.10/32` to the ToR Leaf—**preserving the real caller IP (`zero kube-proxy SNAT!`)** and preventing blackholes on empty nodes (provided ToR leaves support BGP ECMP + graceful withdrawal when a Pod drains!).'
+        detail: 'With **`externalTrafficPolicy: Local`** (`Cilium 1.16 v2alpha1` / `1.17+ v2`), ONLY nodes running at least one Ready backend Pod advertise `10.240.80.10/32` via GoBGP—skipping cross-node SNAT hops on direct K8s ingress. **Bounded exceptions:** BGP withdrawal (`EndpointSlice -> ToR/Spine FIB`) is never instantaneous (hundreds of ms to seconds; use `preStop` drain sleep), empty nodes drop packets without fallback during convergence, hard node/dataplane crashes blackhole if GR timers outlive link-down (OSS GoBGP lacks BFD), and upstream L4/L7 SNAT proxies (`F5`/NGFW) still mask client IPs unless `PROXY`/`XFF` is configured.'
       },
       {
         term: 'Step 4 (Cilium eBPF Datapath: `XDP`/`tc` + `bpf_sock` + WireGuard/Native MTU)',
@@ -1478,7 +1489,7 @@ ip link show | grep -E "mtu|cilium_host|eth0"`
     interviewQA: [
       {
         q: 'In Scenario D, why does switching the Kubernetes Service from `externalTrafficPolicy: Cluster` to **`Local`** solve both **real client IP logging** AND eliminate extra inter-node hops?',
-        a: 'With `Cluster`, ToR leaves send traffic to *any* worker node, forcing an extra cross-node SNAT (`hiding client IP!`) to reach a node hosting the Pod. With **`Local`**, Cilium BGP advertises `10.240.80.10/32` *strictly from nodes holding a Ready Pod*, delivering packets directly with zero extra node hop and preserving original caller IP.',
+        a: 'With `Cluster`, ToR leaves send traffic to *any* worker node, forcing an extra cross-node SNAT (`hiding client IP!`) to reach a node hosting the Pod. With **`Local`**, Cilium BGP advertises `10.240.80.10/32` only from nodes holding a Ready Pod, avoiding cross-node SNAT on direct traffic—provided upstream firewalls/F5 do not SNAT first, `preStop` drain outlasts ToR BGP `WITHDRAW` convergence, and ECMP/GR timers do not leave stale routes on node crashes.',
         difficulty: 'Principal'
       },
       {
@@ -1501,7 +1512,7 @@ ip link show | grep -E "mtu|cilium_host|eth0"`
       ]
     },
     references: [
-      { label: 'Cilium BGP Control Plane (v2 GA) Documentation', url: 'https://docs.cilium.io/en/stable/network/bgp-control-plane/' },
+      { label: 'Cilium BGP Control Plane (v2 GA) Documentation', url: 'https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane/' },
       { label: 'Arista EOS EVPN-VXLAN Design & Route Types', url: 'https://www.arista.com/en/um-eos/eos-evpn-vxlan' }
     ]
   });

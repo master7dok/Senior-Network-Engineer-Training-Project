@@ -40,16 +40,16 @@
     }
   };
 
-  const catZscaler = { id: 'sase-ztna-zscaler', title: 'Zero Trust SSE & Zscaler (ZIA / ZPA / ZDX)' };
+  const catZscaler = { id: 'sase-ztna-zscaler', name: 'Zero Trust SSE & Zscaler (ZIA / ZPA / ZDX)' };
   const subZscalerAdv = {
     id: 'zscaler-enterprise-sse',
-    title: 'ZCC Tunnel 2.0, SSL/NSS, ZPA Service Edges, ZDX & Cross-Vendor SSE'
+    name: 'ZCC Tunnel 2.0, SSL/NSS, ZPA Service Edges, ZDX & Cross-Vendor SSE'
   };
 
-  const catDDI = { id: 'enterprise-ddi-infoblox', title: 'Enterprise DDI & Infoblox NIOS / Universal DDI' };
+  const catDDI = { id: 'enterprise-ddi-infoblox', name: 'Enterprise DDI & Infoblox NIOS / Universal DDI' };
   const subDDIAdv = {
     id: 'infoblox-enterprise-ddi',
-    title: 'NIOS Grid HA, Anycast BGP, DHCP Failover, DNSSEC/RPZ & WAPI Automation'
+    name: 'NIOS Grid HA, Anycast BGP, DHCP Failover, DNSSEC/RPZ & WAPI Automation'
   };
 
   // =========================================================================
@@ -1061,7 +1061,8 @@ Get-NetAdapter | Where-Object {$_.InterfaceDescription -match "Zscaler|Netskope|
     },
     references: [
       { label: 'Cloudflare One Architecture Overview (Anycast + Zero Trust)', url: 'https://developers.cloudflare.com/cloudflare-one/' },
-      { label: 'Netskope Docs — NewEdge & Inline CASB Architecture', url: 'https://docs.netskope.com/' }
+      { label: 'Netskope NewEdge Security Cloud Architecture & Peering', url: 'https://docs.netskope.com/en/netskope-help/netskope-security-cloud-architecture/newedge/' },
+      { label: 'Netskope Real-time Protection & Inline CASB Policies', url: 'https://docs.netskope.com/en/netskope-help/data-security/real-time-protection/' }
     ]
   });
 
@@ -1098,7 +1099,7 @@ Get-NetAdapter | Where-Object {$_.InterfaceDescription -match "Zscaler|Netskope|
     ],
     architectureDetails: [
       'Why Duplicate VRRP `VRID`s on One VLAN Break Multiple HA Pairs Silently: Every Infoblox HA pair defaults to a specific VRRP Virtual Router ID (`VRID`). Placing two separate NIOS HA pairs (e.g., GM HA + DNS HA member) inside the same L2 VLAN with the SAME `VRID` causes VRRP mastership elections to collide across clusters! Assign unique `VRID` (`1..255`) per HA pair.',
-      'Preconditions & Operational Risk Warning: NEVER execute **`set promote_master`** on a **Grid Master Candidate (GMC)** while the original Primary GM is still reachable on the network—promoting a GMC without first isolating/powering off the dead Primary GM splits the Grid into **two competing Grid Masters (`Split-Brain`)**, requiring full member re-joins (`set membership`)! Always verify `show grid_status` and confirm HQ GM is genuinely unreachable before DR promotion.',
+      'Preconditions & Operational Risk Warning: NEVER execute **`set promote_master`** on a **Grid Master Candidate (GMC)** while the original Primary GM is still reachable on the network—promoting a GMC without first isolating/powering off the dead Primary GM splits the Grid into **two competing Grid Masters (`Split-Brain`)**, requiring full member re-joins (`set membership`)! Always verify `show status` and confirm HQ GM is genuinely unreachable before DR promotion.',
       'Backup & Scheduled `.bak` Off-Grid Storage: Schedule automated daily encrypted **`Grid Backup` (`database.bak`)** pushed over SCP/SFTP to external storage (kept alongside `GM` VIP/LAN configs); never store backups solely on the GM appliance!',
       'Deterministic Rollback: Prior to NIOS Grid upgrades or DR drills, capture a fresh Grid Backup (`database.bak`), verify `show status` + `show db_replication` shows `0` lag across all members, and use NIOS **Test/Rollback Upgrade** stages (`upload` -> `distribute` -> `test` -> `upgrade`) so faulty member behavior can be reverted cleanly before committing.'
     ],
@@ -1108,7 +1109,6 @@ Get-NetAdapter | Where-Object {$_.InterfaceDescription -match "Zscaler|Netskope|
         platform: 'Infoblox NIOS 9.x CLI (Admin Shell — Read-Only Verification)',
         code: `# 1. Inspect Grid Master / Member join status & HA active/passive node state
 show status
-show grid_status
 show hwid
 show version
 
@@ -1193,7 +1193,8 @@ show memory`
       ]
     },
     references: [
-      { label: 'Infoblox NIOS 9.0 Docs — Managing the Grid, HA Pairs & Grid Master Candidates', url: 'https://docs.infoblox.com/space/nios90' }
+      { label: 'Infoblox NIOS 9.0 — Managing a Grid & HA Grid Master Pairs', url: 'https://docs.infoblox.com/space/nios90/280274866/Managing+a+Grid' },
+      { label: 'Infoblox NIOS 9.0 — Deploying a Grid & GMC Promotion', url: 'https://docs.infoblox.com/space/nios90/280268034/Deploying+a+Grid' }
     ]
   });
 
@@ -1320,7 +1321,8 @@ dig @10.255.53.53 chaos txt hostname.bind +short`
       ]
     },
     references: [
-      { label: 'Infoblox NIOS 9.0 Docs — Configuring Anycast DNS with BGP/OSPF', url: 'https://docs.infoblox.com/space/nios90' }
+      { label: 'Infoblox NIOS 9.0 — About Anycast Addressing for DNS', url: 'https://docs.infoblox.com/space/nios90/280664099/About+Anycast+Addressing+for+DNS' },
+      { label: 'Infoblox NIOS 9.0 — Anycast and BGP4 Route Health Injection', url: 'https://docs.infoblox.com/space/nios90/1468498814/Anycast+and+BGP4' }
     ]
   });
 
@@ -1443,7 +1445,8 @@ curl -sk -u api_ro:<vault_token> "https://gm.corp.example/wapi/v2.13/network?net
       ]
     },
     references: [
-      { label: 'Infoblox NIOS 9.0 Docs — DHCP Failover Associations, MCLT & Option 82 Filters', url: 'https://docs.infoblox.com/space/nios90' }
+      { label: 'Infoblox NIOS 9.0 — Configuring DHCP Failover Associations', url: 'https://docs.infoblox.com/space/nios90/280758749/Configuring+DHCP+Failover' },
+      { label: 'Infoblox NIOS 9.0 — Synchronizing DHCP Failover Relationships', url: 'https://docs.infoblox.com/space/nios90/280270476/Synchronizing+DHCP+Failover+Relationships' }
     ]
   });
 
@@ -1565,7 +1568,8 @@ curl -sk -u api_ro:<vault_token> "https://gm.corp.example/wapi/v2.13/zone_rp?_re
       ]
     },
     references: [
-      { label: 'Infoblox NIOS 9.0 Docs — Automated DNSSEC Signing & RPZ Threat Protection', url: 'https://docs.infoblox.com/space/nios90' },
+      { label: 'Infoblox NIOS 9.0 — DNSSEC Zone Signing & Rollover', url: 'https://docs.infoblox.com/space/nios90/280272035/DNSSEC' },
+      { label: 'Infoblox NIOS 9.0 — Response Policy Zones (RPZ)', url: 'https://docs.infoblox.com/space/nios90/280759367/Response+Policy+Zone' },
       { label: 'IETF RFC 9077 / Cloudflare DNSSEC Troubleshooting (EDNS0 & DS)', url: 'https://datatracker.ietf.org/doc/rfc4035/' }
     ]
   });
@@ -1697,7 +1701,7 @@ curl -sk -u api_bot:<vault_token> -H "Content-Type: application/json" -X POST \\
       ]
     },
     references: [
-      { label: 'Infoblox WAPI Documentation — Paging, _return_fields & nextavailableip', url: 'https://docs.infoblox.com/space/nios90' }
+      { label: 'Infoblox NIOS 9.0 — WAPI Detailed Reference & Object Operations', url: 'https://docs.infoblox.com/space/nios90/1480950354/WAPI+Detailed' }
     ]
   });
 
@@ -1817,7 +1821,7 @@ curl -sk -H "Authorization: Token <csp_api_key>" \\
       ]
     },
     references: [
-      { label: 'Infoblox Universal DDI / BloxOne Architecture Documentation', url: 'https://docs.infoblox.com/' }
+      { label: 'Infoblox Universal DDI / BloxOne Management & NIOS-X Architecture', url: 'https://docs.infoblox.com/space/BloxOneDDI/186614365/Infoblox+Universal+DDI+Management' }
     ]
   });
 
@@ -1937,31 +1941,31 @@ show ntp
       ]
     },
     references: [
-      { label: 'Infoblox NIOS 9.0 Docs — Integrating Infoblox DNS with Microsoft Active Directory', url: 'https://docs.infoblox.com/space/nios90' }
+      { label: 'Infoblox NIOS 9.0 — Managing Microsoft DNS Services', url: 'https://docs.infoblox.com/space/nios90/280401233/Managing+Microsoft+DNS+Services' }
     ]
   });
 
   addTopic(catDDI, subDDIAdv, {
     id: 'svc-infoblox-tshoot-dig-grid-sync',
-    title: 'Infoblox Operational Diagnostics Runbook: `show grid_status`, Zone Transfer (`AXFR`/`IXFR`) Failures & Appliance `set capture`',
+    title: 'Infoblox Operational Diagnostics Runbook: `show status`, Zone Transfer (`AXFR`/`IXFR`) Failures & `set traffic_capture`',
     level: 'Senior',
     studyTime: '2h',
     reviewDate: '2026-12-18',
-    tags: ['Infoblox', 'Troubleshooting', 'AXFR', 'IXFR', 'TSIG', 'set capture', 'dig'],
-    designBrief: 'Resolve Infoblox zone transfer failures (Serial mismatch, TSIG skew, Stealth Master ACLs), inspect NIOS packet captures (set capture) directly from Admin CLI, and diagnose named/dhcpd service restarts cleanly.',
-    overview: 'When an internal record updates on the Infoblox Grid Master yet secondary external DNS servers (or F5 GTM / BIND secondaries) continue serving stale answers—or when Grid transfers stall—engineers need an exact CLI triage sequence: comparing **SOA Serial Numbers** across peers (`dig +nsid`), checking **TSIG clock/key alignment**, auditing **Grid Replication Queues**, and running built-in appliance **`set capture`** packet dumps without installing external tools.',
+    tags: ['Infoblox', 'Troubleshooting', 'AXFR', 'IXFR', 'TSIG', 'set traffic_capture', 'dig'],
+    designBrief: 'Resolve Infoblox zone transfer failures (Serial mismatch, TSIG skew, Stealth Master ACLs), inspect NIOS packet captures (set traffic_capture) directly from Admin CLI, and diagnose named/dhcpd service restarts cleanly.',
+    overview: 'When an internal record updates on the Infoblox Grid Master yet secondary external DNS servers (or F5 GTM / BIND secondaries) continue serving stale answers—or when Grid transfers stall—engineers need an exact CLI triage sequence: comparing **SOA Serial Numbers** across peers (`dig +nsid`), checking **TSIG clock/key alignment**, auditing **Grid Replication Queues (`show status` / `show db_replication`)**, and running built-in appliance **`set traffic_capture`** packet dumps without installing external tools.',
     keyConcepts: [
       {
         term: 'SOA Serial Mismatch & `AXFR`/`IXFR` Transfer Blocks (`TCP/53`)',
         detail: 'Secondaries ignore updates if their local **SOA Serial** equals or exceeds the Primary’s (or if `TCP 53` is blocked by an ACL allowing only `UDP 53`!). Test live transfers directly via `dig @<master> corp.example AXFR` from an authorized transfer host.'
       },
       {
-        term: 'Built-In Appliance Packet Capture (`set capture`)',
-        detail: 'NIOS includes native `tcpdump`-backed **`set capture`** (`set capture interface LAN1`, `filter "port 53 or port 67"`), storing a `.pcap` downloadable via Grid Manager or SCP—no Linux root shell required!'
+        term: 'Built-In Appliance Packet Capture (`set traffic_capture`)',
+        detail: 'NIOS includes native `tcpdump`-backed **`set traffic_capture`** (`set traffic_capture on port lan1 duration 120 filter \'port 53 or port 67\'`, verified with `show traffic_capture_status`), compressing a bounded `.cap` (`<= 1 GB`, needs `>= 500 MB` free disk) downloadable via Grid Manager or `set traffic_capture transfer scp`!'
       },
       {
         term: '`DNS Query Logging` Performance Trap on High-QPS Members',
-        detail: 'Enabling verbose DNS query logging (`Log Queries`) across busy 50k+ QPS Infoblox resolvers destroys disk I/O and spikes DNS response latency! Use targeted **`Capture DNS Packets` / temporary `set capture`** or stream asynchronously over **CDC / Syslog (`dnstap`-like telemetry)**.'
+        detail: 'Enabling verbose DNS query logging (`Log Queries`) across busy 50k+ QPS Infoblox resolvers destroys disk I/O and spikes DNS response latency! Use targeted **`Capture DNS Packets` / temporary `set traffic_capture`** or stream asynchronously over **CDC / Syslog (`dnstap`-like telemetry)**.'
       },
       {
         term: 'Grid Member `DNS Restart` vs `Service Rebuild` Safety',
@@ -1970,23 +1974,24 @@ show ntp
     ],
     architectureDetails: [
       'Why **`CNAME` at Zone Apex (`corp.example`)** Silently Breaks `named` Loads: RFC 1034 strictly forbids placing a `CNAME` record at the apex of a zone (`corp.example`) alongside `SOA`/`NS` records—one accidental apex CNAME breaks `named` zone validation across Grid members!',
-      'Preconditions & Operational Risk Warning: Never leave **`set capture` running unbounded** on a production Infoblox appliance (`always set packet/file size limits` and run `set capture off` immediately afterward) and NEVER enable full `DNS Query Logging` on high-QPS resolvers without verifying disk IOPS headroom first!',
+      'Preconditions & Operational Risk Warning: Require `>= 500 MB` free disk before running **`set traffic_capture`**, bound duration explicitly (`duration 120`), run `set traffic_capture off` immediately afterward, and NEVER enable full `DNS Query Logging` on high-QPS resolvers without verifying disk IOPS headroom first!',
       'TSIG Transfer Clock Sensitivity: TSIG-signed `AXFR`/`IXFR` transfers between NIOS and external BIND/F5 DNS fail with `BADTIME` if NTP drifts beyond `300s` (`show ntp`).',
       'Deterministic Rollback: Export failing zone files prior to emergency edits (`WAPI` / CSV backup), clear invalid `CNAME`-at-apex or malformed TXT quotes, and confirm `SOA Serial` increments consistently across ALL secondaries (`dig +short corp.example SOA`).'
     ],
     cliConfigs: [
       {
-        title: 'Infoblox CLI Bounded Packet Capture (`set capture`) & Zone/Service Log Inspection',
-        platform: 'Infoblox NIOS 9.x Admin CLI (Diagnostic — Non-Disruptive)',
-        code: `# 1. Start bounded packet capture on LAN1 for DNS/DHCP troubleshooting (safe!)
-set capture interface LAN1 filter "port 53 or port 67"
+        title: 'Infoblox CLI Bounded Packet Capture (`set traffic_capture`) & Grid Status Inspection',
+        platform: 'Infoblox NIOS 9.x Admin CLI (Diagnostic — Documentation-Verified Syntax)',
+        code: `# 1. Start bounded packet capture on lan1 for DNS/DHCP troubleshooting (safe!)
+set traffic_capture on port lan1 duration 120 filter 'port 53 or port 67'
+show traffic_capture_status
 # Stop capture cleanly after test traffic finishes:
-# set capture off
+# set traffic_capture off
 
-# 2. Check named/dhcpd service logs & Grid replication health
-show log syslog | grep -iE "named|transfer|TSIG|denied|serial|CNAME" | tail -n 30
+# 2. Check Grid/HA membership, named/dhcpd service logs & DB replication health
+show status
 show db_replication
-show grid_status`
+show log syslog | grep -iE "named|transfer|TSIG|denied|serial|CNAME" | tail -n 30`
       },
       {
         title: 'Compare Authoritative vs Secondary SOA Serials & Verify TCP/53 AXFR Path',
@@ -1999,13 +2004,13 @@ dig @10.20.53.10 corp.example SOA +short
 dig @10.10.53.10 corp.example AXFR +tcp`
       }
     ],
-    expected: 'Simulated evidence (Example baseline): `dig SOA` serial numbers match identically across `10.10.53.10` and `10.20.53.10`, `set capture` verifies bidirectional `TCP/53` `IXFR` completion without firewall drops, and `/var/log/syslog` reports `0` `named` load errors.',
+    expected: 'Simulated evidence (Example baseline): `dig SOA` serial numbers match identically across `10.10.53.10` and `10.20.53.10`, `set traffic_capture` verifies bidirectional `TCP/53` `IXFR` completion without firewall drops, and `/var/log/syslog` reports `0` `named` load errors.',
     comparisonTable: {
       title: 'Infoblox Diagnostic Commands & Use Cases',
       headers: ['Tool / Command', 'Where Run', 'What It Isolates', 'Safety Caveat'],
       rows: [
-        ['`show db_replication`', 'NIOS Admin CLI', 'GM <-> Member encrypted DB queue lag', 'Zero impact (Read-Only)'],
-        ['`set capture interface ...`', 'NIOS Admin CLI', 'Live `.pcap` capture of DNS/DHCP/Anycast BGP on LAN1/MGMT', 'Stop promptly (`set capture off`) to protect disk'],
+        ['`show status` & `show db_replication`', 'NIOS Admin CLI', 'Grid Master/Member identity, HA status & DB queue lag', 'Zero impact (Read-Only)'],
+        ['`set traffic_capture on port lan1 ...`', 'NIOS Admin CLI', 'Live `.cap` (`<= 1 GB`) capture of DNS/DHCP/BGP', 'Needs `>= 500 MB` free disk; stop cleanly (`set traffic_capture off`)'],
         ['`dig @<ip> <zone> SOA`', 'Admin Workstation', 'Stale zone serial mismatch across servers', 'Zero impact (Read-Only)'],
         ['`dig @<ip> <zone> AXFR +tcp`', 'Authorized Secondary', 'Blocked `TCP/53`, ACL refusal, or TSIG clock error', 'Returns `Transfer failed` if client IP unauthorized']
       ]
@@ -2038,7 +2043,7 @@ dig @10.10.53.10 corp.example AXFR +tcp`
       },
       {
         q: 'Why is turning on full `DNS Query Logging` permanently on a 60k-QPS Infoblox resolver dangerous?',
-        a: 'Synchronous local disk logging of 60,000+ text log lines per second saturates appliance disk IOPS and `rsyslog` CPU, degrading DNS latency and risking `named` thread stalls. Capture packets temporarily with `set capture` or stream telemetry asynchronously via **CDC / Syslog offload**.',
+        a: 'Synchronous local disk logging of 60,000+ text log lines per second saturates appliance disk IOPS and `rsyslog` CPU, degrading DNS latency and risking `named` thread stalls. Capture packets temporarily with **`set traffic_capture on port lan1 duration 120`** (and stop with `set traffic_capture off`) or stream telemetry asynchronously via **CDC / Syslog offload**.',
         difficulty: 'Principal'
       },
       {
@@ -2050,17 +2055,18 @@ dig @10.10.53.10 corp.example AXFR +tcp`
     labExercise: {
       title: 'Lab: Capture `TCP/53` IXFR Transfer & Fix Stale SOA Serial Refusal',
       objectives: [
-        'Run bounded `set capture` cleanly in NIOS CLI.',
+        'Run bounded `set traffic_capture` cleanly in NIOS CLI.',
         'Diagnose and resolve a `lower SOA serial` refusal on a secondary server.'
       ],
       steps: [
         'Verify SOA serial numbers on Primary and Secondary (`dig SOA +short`).',
-        'Run a bounded `set capture interface LAN1 filter "port 53"` during a zone change (`increment serial` / record add), then turn capture off (`set capture off`).',
+        'Run a bounded `set traffic_capture on port lan1 duration 120 filter \'port 53\'` during a zone change (`increment serial` / record add), then run `set traffic_capture off`.',
         'Confirm `TCP/53` IXFR transfer completion and verify matching SOA serials across both appliances.'
       ]
     },
     references: [
-      { label: 'Infoblox NIOS 9.0 CLI Reference — set capture & Grid Diagnostics', url: 'https://docs.infoblox.com/space/nios90' }
+      { label: 'Infoblox NIOS 9.0 CLI — set traffic_capture Syntax & Limits', url: 'https://docs.infoblox.com/space/nios90/280920695/set+traffic_capture' },
+      { label: 'Infoblox NIOS 9.0 CLI — show status & Configuring Zone Transfers', url: 'https://docs.infoblox.com/space/nios90/280822323/show+status' }
     ]
   });
 })();

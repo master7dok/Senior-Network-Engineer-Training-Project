@@ -40,16 +40,16 @@
     }
   };
 
-  const catF5 = { id: 'adc-load-balancing-f5', title: 'ADC & Global Traffic Management (F5 BIG-IP)' };
+  const catF5 = { id: 'adc-load-balancing-f5', name: 'ADC & Global Traffic Management (F5 BIG-IP)' };
   const subF5Adv = {
     id: 'f5-enterprise-engineering',
-    title: 'F5 TMOS/CMP, DSC HA, ASM/APM, AS3 Automation & Packet Diagnostics'
+    name: 'F5 TMOS/CMP, DSC HA, ASM/APM, AS3 Automation & Packet Diagnostics'
   };
 
-  const catCP = { id: 'enterprise-ngfw-checkpoint', title: 'Check Point R82 & Perimeter Security' };
+  const catCP = { id: 'enterprise-ngfw-checkpoint', name: 'Check Point R82 & Perimeter Security' };
   const subCPAdv = {
     id: 'checkpoint-enterprise-engineering',
-    title: 'Check Point SecureXL, CoreXL, NAT Order, VPN, Gaia Routing & Diagnostics'
+    name: 'Check Point SecureXL, CoreXL, NAT Order, VPN, Gaia Routing & Diagnostics'
   };
 
   // =========================================================================
@@ -440,7 +440,7 @@ tmsh save asm policy /Common/pol_erp_waf xml-file /var/tmp/pol_erp_waf_prechg.xm
     },
     references: [
       { label: 'F5 K14800 — Configuring Attack Signature Staging in BIG-IP ASM/AWAF', url: 'https://my.f5.com/manage/s/article/K14800' },
-      { label: 'F5 TechDocs — BIG-IP Advanced WAF Security Policy & Entity Learning', url: 'https://techdocs.f5.com/en-us/bigip-17-1-0/big-ip-asm-implementations.html' }
+      { label: 'F5 TechDocs 17.5 — BIG-IP ASM / Advanced WAF Attack Mitigation & DoS', url: 'https://techdocs.f5.com/en-us/bigip-17-5-0/big-ip-asm-implementations/preventing-dos-attacks-on-applications.html' }
     ]
   });
 
@@ -974,7 +974,7 @@ tmsh show ltm profile tcp /Common/f5-tcp-lan`
       ]
     },
     references: [
-      { label: 'F5 K30211495 — Overview of the HTTP/2 Profile & gRPC Support', url: 'https://my.f5.com/manage/s/article/K30211495' },
+      { label: 'F5 TechDocs — HTTP/2 Full-Proxy Profile Configuration (ALPN & Streams)', url: 'https://techdocs.f5.com/en-us/bigip-15-1-0/big-ip-http2-full-proxy-configuration/http2-full-proxy-configuring.html' },
       { label: 'F5 K7559 — Overview of TCP Profiles (wan-optimized vs lan-optimized)', url: 'https://my.f5.com/manage/s/article/K7559' }
     ]
   });
@@ -1241,8 +1241,8 @@ fwaccel dbg resetall`
       ]
     },
     references: [
-      { label: 'Check Point R82 Performance Tuning Guide — SecureXL & Packet Flow', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/SecureXL/SecureXL.htm' },
-      { label: 'Check Point R82 CLI Reference — fwaccel stats', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fwaccel-stats.htm' }
+      { label: 'Check Point R82 Security Gateway Guide — SecureXL Architecture', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityGateway_Guide/Content/Topics-FWG/SecureXL.htm' },
+      { label: 'Check Point R82 Performance Tuning — SecureXL Commands and Debug (fwaccel)', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/SecureXL-Commands-and-Debug.htm' }
     ]
   });
 
@@ -1369,8 +1369,8 @@ fw ctl multik dynamic_dispatching get_mode
       ]
     },
     references: [
-      { label: 'Check Point R82 Performance Tuning — CoreXL & Multi-Queue (mq_mconfig)', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL/CoreXL.htm' },
-      { label: 'Check Point R82 CLI Reference — fw ctl multik', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fw-ctl-multik.htm' }
+      { label: 'Check Point R82 Security Gateway Guide — CoreXL Multi-Core Architecture', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityGateway_Guide/Content/Topics-FWG/CoreXL.htm' },
+      { label: 'Check Point R82 Performance Tuning — fw ctl multik', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fw-ctl-multik-and-fw6-ctl-multik.htm' }
     ]
   });
 
@@ -1497,8 +1497,8 @@ dynamic_objects -l
       ]
     },
     references: [
-      { label: 'Check Point R82 Security Management Guide — Access Control Layers (Ordered & Inline)', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/Access-Control-Policy-Layers.htm' },
-      { label: 'Check Point Management API Reference (mgmt_cli)', url: 'https://sc1.checkpoint.com/documents/R82/API_cli_ReferenceGuide/EN/CP_R82_API_CLI_ReferenceGuide/index.htm' }
+      { label: 'Check Point R82 Security Management — Ordered Layers and Inline Layers', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/Ordered-Layers-and-Inline-Layers.htm' },
+      { label: 'Check Point R82 CLI Reference — mgmt_cli', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/mgmt_cli.htm' }
     ]
   });
 
@@ -1622,7 +1622,8 @@ fw ctl pstat`
       ]
     },
     references: [
-      { label: 'Check Point R82 Security Management — NAT Rulebase & Priority Order', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/NAT.htm' },
+      { label: 'Check Point R82 Security Management — Configuring the NAT Policy', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/Configuring-NAT-Policy.htm' },
+      { label: 'Check Point R82 Security Management — Automatic and Proxy ARP', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/Automatic_and_Proxy_ARP.htm' },
       { label: 'Check Point R82 CLI Reference — fw monitor', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fw-monitor.htm' }
     ]
   });
@@ -1748,8 +1749,8 @@ grep -E "TS_UNACCEPTABLE|NO_PROPOSAL_CHOSEN|INVALID_ID" $FWDIR/log/ike.elg | tai
       ]
     },
     references: [
-      { label: 'Check Point R82 Site-to-Site VPN Administration Guide — Communities & VTI', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SitetoSiteVPN_AdminGuide/Content/Topics-S2SVPN/Route_Based_VPN.htm' },
-      { label: 'Check Point R82 CLI Reference — vpn tu & vpn debug', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/VPN/vpn-tu.htm' }
+      { label: 'Check Point R82 Site-to-Site VPN — Route-Based VPN (VTI)', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SitetoSiteVPN_AdminGuide/Content/Topics-VPNSG/Route-Based-VPN.htm' },
+      { label: 'Check Point R82 CLI Reference — vpn tu tlist & Status', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SitetoSiteVPN_AdminGuide/Content/Topics-CLIG/VPNSG/vpn-tu-tlist.htm' }
     ]
   });
 
@@ -1875,7 +1876,7 @@ fw ctl zdebug + drop | grep -iE "spoof|Anti-Spoofing"`
     },
     references: [
       { label: 'Check Point R82 Gaia Advanced Routing Guide — BGP, OSPF & PBR', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/BGP.htm' },
-      { label: 'Check Point R82 Security Management — Topology & Anti-Spoofing', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/Anti-Spoofing.htm' }
+      { label: 'Check Point R82 Security Management — NAT and Anti-Spoofing', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/NAT_and_Anti-Spoofing.htm' }
     ]
   });
 
@@ -2001,8 +2002,8 @@ pdp timeouts
       ]
     },
     references: [
-      { label: 'Check Point R82 Threat Prevention & HTTPS Inspection Guide', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_HTTPS_Inspection_AdminGuide/Content/Topics-HTTPS/HTTPS_Inspection_Intro.htm' },
-      { label: 'Check Point R82 Identity Awareness Administration Guide — PDP/PEP & Identity Collector', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_IdentityAwareness_AdminGuide/Content/Topics-IDA/Identity_Awareness_Intro.htm' }
+      { label: 'Check Point R82 Security Management — HTTPS Inspection', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/HTTPS-Inspection.htm' },
+      { label: 'Check Point R82 Identity Awareness — Configuring Identity Awareness', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_IdentityAwareness_AdminGuide/Content/Topics-IDAG/Configuring-Identity-Awareness.htm' }
     ]
   });
 
@@ -2132,8 +2133,8 @@ cpview -p
       ]
     },
     references: [
-      { label: 'Check Point R82 CLI Reference — fw ctl zdebug', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fw-ctl-zdebug.htm' },
-      { label: 'Check Point R82 Installation & Upgrade Guide — Snapshots & CPUSE', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Installation_and_Upgrade_Guide/Content/Topics-IUG/Gaia_Snapshots.htm' }
+      { label: 'Check Point R82 Performance Tuning — cpview & Diagnostics', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/cpview.htm' },
+      { label: 'Check Point R82 Gaia Admin Guide — Snapshot Management & CPUSE', url: 'https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_AdminGuide/Content/Topics-GAG/Snapshot-Management.htm' }
     ]
   });
 })();

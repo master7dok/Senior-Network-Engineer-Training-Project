@@ -556,8 +556,8 @@
   function normalizeCategory(c) {
     const subs = Array.isArray(c.subcategories) ? c.subcategories : [];
     return {
-      id: String(c.id || slugify(c.name || 'category')),
-      name: String(c.name || 'Category'),
+      id: String(c.id || slugify(c.name || c.title || 'category')),
+      name: String(c.name || c.title || 'Category'),
       icon: String(c.icon || '📂'),
       summary: String(c.summary || ''),
       subcategories: subs.map(s => normalizeSubcategory(s)),
@@ -568,8 +568,8 @@
   function normalizeSubcategory(s) {
     const topics = Array.isArray(s.topics) ? s.topics : [];
     return {
-      id: String(s.id || slugify(s.name || 'subcategory')),
-      name: String(s.name || 'Subcategory'),
+      id: String(s.id || slugify(s.name || s.title || 'subcategory')),
+      name: String(s.name || s.title || 'Subcategory'),
       summary: String(s.summary || ''),
       topics: topics.map(t => normalizeTopic(t))
     };

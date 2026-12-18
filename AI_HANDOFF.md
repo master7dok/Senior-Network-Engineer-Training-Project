@@ -1,15 +1,19 @@
 # AI Session Handoff (`AI_HANDOFF.md`)
 
-- **Current Git Branch:** `main` (`origin/main` left untouched — **NO `git commit` or `git push` executed** per user directive)
-- **Published Base Checkpoint:** `0242f5a` (External non-repo backups: `<EXTERNAL_BACKUP_DIR>/pre-batch3-0242f5a.tar`, `<EXTERNAL_BACKUP_DIR>/pre-batch35-batch4-747.tar`)
-- **Active Environment:** Batch 3 + Batch 3.5 (Technical QA) + Batch 4 (Enterprise Security & Application Delivery) — **Complete & Validated Locally (Pending Review Before Push)**
-- **Companion Summary:** See [HANDOVER.md](HANDOVER.md), [CONTENT_QUALITY_REPORT.md](CONTENT_QUALITY_REPORT.md), and [TECHNICAL_CORRECTIONS.md](TECHNICAL_CORRECTIONS.md).
+- **Current Git Branch:** `main` (Batch 4.5 release checkpoint built atop `bd17a9d`)
+- **Published Base Checkpoints:** `0242f5a` (Batch 2), `bd17a9d` (Batch 3 + 3.5 + 4); external non-repo backup `<EXTERNAL_BACKUP_DIR>/pre-batch45-807.tar` (`23,270,912` bytes)
+- **Active Environment:** Batch 4.5 Independent Quality Corrections & Verified Release Checkpoint — **Validated & Prepared for Publication**
+- **Companion Summary:** See [HANDOVER.md](HANDOVER.md), [CONTENT_QUALITY_REPORT.md](CONTENT_QUALITY_REPORT.md), [TECHNICAL_CORRECTIONS.md](TECHNICAL_CORRECTIONS.md), [TECHNICAL_SAMPLE_REVIEW.md](TECHNICAL_SAMPLE_REVIEW.md), [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md), and [CISCO_EXPERT_BACKLOG.md](CISCO_EXPERT_BACKLOG.md).
 
-## 1. Content & Features Completed Through Batch 3.5 + Batch 4 (`2026-12-18`)
+## 1. Content & Features Completed Through Batch 4.5 (`2026-12-18`)
 
-- **Batch 3.5 Technical QA & Automated Content Auditor ([content-quality-audit.cjs](content-quality-audit.cjs)):**
-  - Remediated Issues A–D across EN, UK, and PL overlays: Cilium BGP Control Plane outbound-only semantics & `v2alpha1` (1.16) vs `v2` (1.17+ GA) + no native OSS BFD; removed Graceful Restart / ISSU absolute zero-drop claims across Core/Cisco/Arista/Junos; added complete DNAT + Proxy-ARP + post-DNAT policy on `junos-srx-nat-source-dest-static`.
-  - Audited `72` stratified domain topics (`6` per domain across all `12` domains), enriched `panos-senior-interview-masterclass` `keyConcepts`, and confirmed **`confirmedErrors: 0, potentialInconsistencies: 0, manualReviewRequired: 0`** in [CONTENT_QUALITY_REPORT.json](CONTENT_QUALITY_REPORT.json).
+- **Batch 4.5 Technical Quality & Honest Scope Accounting:**
+  - Corrected CA/B Forum Ballot `SC-081v3` exact validity & DCV reuse dates (`200d/200d` -> `100d/100d` -> `47d/10d`) in `svc-pki-short-lived-47day-governance` (EN/UK/PL).
+  - Removed remaining Cilium BGP Control Plane `ETP: Local` / instantaneous ToR convergence guarantees in `cn-cilium-bgp-lbipam-tor-integ`, `svc-e2e-flow-k8s-cilium-bgp-evpn-ngfw-core`, and Simulator Scenario 50.
+  - Audited **109** unique Batch 4 references (`SOURCE_VERIFICATION.md` replacement ledger): fixed all `404`s and generic homepage URLs, repaired Infoblox NIOS 9.0 CLI commands (`set traffic_capture` / `show db_replication`), and fixed Batch 4C/4D category & subcategory `.name` metadata so all 5 categories and 10 subcategories render full names in English UI and Desktop exports.
+  - Upgraded [content-quality-audit.cjs](content-quality-audit.cjs) (validating `DUPLICATE_TOPIC_ID`, `INVALID_CIDR` incl. dotted netmasks & Junos flow tuples, `INVALID_VLAN_ID`, `INVALID_ASN_FORMAT`, `INCONSISTENT_IP_ADDRESSING`, `MISSING_CATEGORY_NAME`, `MISSING_LAB_PREREQUISITES`, etc.) and created [content-quality-audit.test.cjs](content-quality-audit.test.cjs) (`20/20` PASS).
+  - Executed **60-topic manual sample review** ([TECHNICAL_SAMPLE_REVIEW.md](TECHNICAL_SAMPLE_REVIEW.md)), fixing `5` version/URL mismatches (`issu-xfsu-upgrades`, `vxlan-evpn-underlay-control-plane`, `aruba-vsx-vs-vsf`, `aws-azure-directconnect-expressroute`, `vr-bgp-ospf-asymmetric`).
+  - Replaced premature 100% completion framing for `services` (`108` topics complete vs `~213` multi-batch target) with [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md), and prepared [CISCO_EXPERT_BACKLOG.md](CISCO_EXPERT_BACKLOG.md) auditing all `87` Cisco topics across 32 enterprise competencies for Batch 5.
 - **Batch 4 Enterprise Security & Application Delivery (`+60` Deep Topics in `services`: `48 → 108`, Total: `747 → 807`):**
   - [data/batch4a-f5-checkpoint.js](data/batch4a-f5-checkpoint.js) + [data/i18n/batch4a-f5-checkpoint-i18n.js](data/i18n/batch4a-f5-checkpoint-i18n.js): **+16 topics** (`8` F5 BIG-IP TMOS/CMP/DSC/AWAF/APM/AS3/HTTP2/tcpdump + `8` Check Point R82 SecureXL/CoreXL/Policy/NAT/Proxy-ARP/VPN/Gaia).
   - [data/batch4b-zscaler-infoblox.js](data/batch4b-zscaler-infoblox.js) + [data/i18n/batch4b-zscaler-infoblox-i18n.js](data/i18n/batch4b-zscaler-infoblox-i18n.js): **+16 topics** (`8` Zscaler ZCC/ZIA/ZPA/ZDX/GRE/SCIM/SSE Comparison + `8` Infoblox NIOS/Anycast/DHCP Failover/DNSSEC/RPZ/WAPI/BloxOne/AD).
@@ -27,4 +31,4 @@
 
 ## 3. Exact Next Continuation Point
 
-- **Next Queue Item:** Perform clean publication review of local Batch 3 + Batch 3.5 + Batch 4 diffs (`git status`) prior to committing/pushing to `origin/main` when explicitly requested by user; execute Linux/Containerlab bundles (`labs/ospf-mtu/mtu.clab.yml`, `labs/bgp-leak/bgp-leak.clab.yml`, `labs/linux/link.sh`) on a Linux VM with Docker + Containerlab.
+- **Next Queue Item:** Begin **Batch 5 (Cisco Enterprise Mastery)** using [CISCO_EXPERT_BACKLOG.md](CISCO_EXPERT_BACKLOG.md) P0/P1 priorities, continue remaining [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md) tracks (~105 topics) in Batch 6+, and execute Linux/Containerlab bundles (`labs/ospf-mtu/mtu.clab.yml`, `labs/bgp-leak/bgp-leak.clab.yml`, `labs/linux/link.sh`) on a Linux VM with Docker + Containerlab.

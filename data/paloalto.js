@@ -984,7 +984,7 @@ show routing bfd active-profile`
                 ]
               },
               references: [
-                { label: 'PAN-OS 11.2 Virtual Routers & Dynamic Routing', url: 'https://docs.paloaltonetworks.com/ngfw/networking/networking' }
+                { label: 'PAN-OS NGFW BGP Dynamic Routing Documentation', url: 'https://docs.paloaltonetworks.com/ngfw/networking/bgp' }
               ]
             }
           ]

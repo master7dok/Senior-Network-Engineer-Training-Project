@@ -178,7 +178,7 @@ w('# Senior Network Engineer Hub — Complete English Knowledge Base, Project St
 w('');
 w(`- **Export Date:** ${new Date().toISOString().slice(0, 10)}`);
 w(`- **Language:** English (Canonical Source; full UI + content overlays also exist in Ukrainian \`uk\` and Polish \`pl\`)`);
-w(`- **Git Branch / Last Commit / Local Status:** \`${gitBranch}\` @ \`${gitHead}\` (Working tree: \`${modCount}\` modified, \`${untrackCount}\` untracked, \`${delCount}\` deleted — Batch 3 validated locally, **NOT** committed or pushed to remote)`);
+w(`- **Git Branch / Last Commit / Local Status:** \`${gitBranch}\` @ \`${gitHead}\` (Working tree: \`${modCount}\` modified, \`${untrackCount}\` untracked, \`${delCount}\` deleted — verified Batch 4.5 release checkpoint state at export time)`);
 w(`- **Vendors / Domains:** ${hub.vendors.length}`);
 w(`- **Total Deep-Dive Topics:** ${totalTopics} (${totalCategories} categories, ${totalSubcategories} subcategories, ${totalQA} topic Q&As / ${uniquePrompts.size} unique normalized prompts across all banks, ${totalBlocks} CLI/config blocks, ${totalTroubleshooting} troubleshooting scenarios, ${totalDesigns} design briefs)`);
 w(`- **Cross-Vendor Production Incidents (\`PHASE_CASES\`):** ${(ctx.PHASE_CASES || []).length}`);
@@ -235,14 +235,14 @@ w('');
 // =========================================================================
 w('## Part 0 — Project Engineering State, Architecture & AI Handoff Brief');
 w('');
-w('This section is generated directly from the live repository source files and runtime registries so any AI assistant or developer reading this single file immediately understands the exact architecture, tested state, unpushed Batch 3 delta, lab suite inventory, and non-destructive continuation constraints.');
+w('This section is generated directly from the live repository source files and runtime registries so any AI assistant or developer reading this single file immediately understands the exact architecture, verified Batch 4.5 checkpoint state, lab suite inventory, honest remaining backlogs (`SERVICES_EXPANSION_BACKLOG.md`, `CISCO_EXPERT_BACKLOG.md`), and non-destructive continuation constraints.');
 w('');
 
 w('### 0.1 Git Checkpoint, Workspace Status & Release Hygiene');
 w('');
 w(`- **Active Branch:** \`${gitBranch}\``);
-w(`- **HEAD Commit (Batch 2 Published Release):** \`${gitHead}\``);
-w('- **Publication Status:** **Batch 3 is complete and locally validated**, left intentionally uncommitted/unpushed in the working tree for independent technical review prior to `git commit` / `git push` (per dual-AI workflow in `AGENTS.md`).');
+w(`- **Current Repository HEAD:** \`${gitHead}\``);
+w('- **Publication & Review Workflow:** Maintained via dual-AI governance (`AGENTS.md`) — commits exclude `*.tar` backups, `Cisco Enterprise Network Core Technologies Course/` (~593 MB offline mirror), `__pycache__/`, temp browser profiles, and credentials.');
 w('- **Excluded Large/Binary Assets (`.gitignore`):** `Cisco Enterprise Network Core Technologies Course/` (~593 MB offline HTML reference mirror), `*.tar` local checkpoint archives (stored outside repo in backup dir), `__pycache__/`, `node_modules/`, temporary browser profiles, and generated `Senior_Network_Engineer_Knowledge_Base_EN.md` exports.');
 w('');
 if (gitLog) {
@@ -267,7 +267,7 @@ w('');
 w('| Layer / Component | Implementation | Key Design Rules & Invariants |');
 w('| --- | --- | --- |');
 w('| **Execution Mode** | 100% static client-side SPA (`index.html`, zero build tools, zero npm runtime deps) | Works identically over `file://` direct open and static loopback HTTP (`python -m http.server 8080 --bind 127.0.0.1`). Zero `fetch()` calls for local data. |');
-w('| **Script Loading** | Sequential `<script defer src="...">` tags in `index.html` (`' + scripts.length + '` data/i18n modules before runtime controllers) | Guarantees deterministic execution order over `file://` without CORS/module issues. All Batch 3 files load before `study-metrics.js` and UI controllers. |');
+w('| **Script Loading** | Sequential `<script defer src="...">` tags in `index.html` (`' + scripts.length + '` data/i18n modules before runtime controllers) | Guarantees deterministic execution order over `file://` without CORS/module issues. All Batch 1–4E files load before `study-metrics.js` and UI controllers. |');
 w('| **Runtime Controllers** | `app.js`, `academy.js`, `career.js`, `tshoot-sim.js`, `library.js`, `styles.css` | `app.js` normalizes `LEARNING_HUB`, builds trilingual search index across EN/UK/PL, handles hash routing (`#/home`, `#/vendor/...`, `#/roadmap`, `#/drill`, `#/academy/...`), theme, and `#sec-cli` / `#sec-related` / `#sec-phase-incidents`. |');
 w('| **Localization (`EN / UK / PL`)** | `window.LEARNING_I18N` (`ui`, `uk`, `pl`) overlaid at render/search time | `cliConfigs[].code` is **never** stored or altered in i18n overlays; protocol names and vendor CLI keywords stay canonical English; `0` Cyrillic characters allowed in `pl`. |');
 w('| **Browser Persistence** | `localStorage` (`sne_hub_theme`, `sne_hub_lang`, `sne_hub_completed`, `sne_hub_bookmarks`, `sne_hub_drill`, `sne_hub_last_topic`, `sne_hub_sidebar_open`, `sne_recent_routes`, `sne_drill_english`, `sne_academy_v1`, `sne_tshoot_sim_v1`) | Protected JSON export/import in `#/academy/career` with quota-failure rollback test coverage (`browser-test.cjs`). Never rename or break existing storage keys or legacy array indices. |');
@@ -301,6 +301,8 @@ w('');
 w('```powershell');
 w('node validate.cjs');
 w('node inventory.cjs');
+w('node content-quality-audit.cjs');
+w('node content-quality-audit.test.cjs');
 w("$env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHON='python3.15'; node python-test.cjs");
 w('python3.15 -B labs/ospf-mtu/test_lab.py');
 w('python3.15 -B labs/phase3/test_packet_lab.py');
@@ -309,26 +311,29 @@ w('node browser-test.cjs');
 w('node export-md.cjs --desktop');
 w('```');
 w('');
-w('**Latest Verified Execution & Documentation Audit Summary (from `LAB_VALIDATION.md`, `SOURCE_VERIFICATION.md`, `TECHNICAL_CORRECTIONS.md`):**');
-w('- `validate.cjs`: verifies all `747` topics, `0` duplicate IDs, `0` duplicate Q&A prompts, `0` EN/UK/PL gaps across all domains, `86` roadmap links, `15` `PAN_ADVANCED_EXERCISES`, `30` EN/UK/PL `TSHOOT_SIM_SCENARIOS`, `8` Arch / `8` Mig / `5` Config Reviews in UK/PL, `40` `PHASE_CASES.slice(8)` UK/PL, `9` `ENGINEERING_ROLES` UK/PL, and `0` Cyrillic characters in `LEARNING_I18N.pl`.');
+w('**Latest Verified Execution & Documentation Audit Summary (from `LAB_VALIDATION.md`, `SOURCE_VERIFICATION.md`, `TECHNICAL_CORRECTIONS.md`, `TECHNICAL_SAMPLE_REVIEW.md`):**');
+w(`- \`validate.cjs\`: verifies all \`${totalTopics}\` topics, \`0\` duplicate IDs, \`0\` duplicate Q&A prompts, \`0\` EN/UK/PL gaps across all \`${hub.vendors.length}\` domains, \`86\` roadmap links, \`${(ctx.PAN_ADVANCED_EXERCISES || []).length}\` \`PAN_ADVANCED_EXERCISES\`, \`${(ctx.TSHOOT_SIM_SCENARIOS || []).length}\` EN/UK/PL \`TSHOOT_SIM_SCENARIOS\`, \`${(ctx.ARCHITECTURE_ASSIGNMENTS || []).length}\` Arch / \`${(ctx.MIGRATION_PROJECTS || []).length}\` Mig / \`${(ctx.CONFIG_REVIEWS || []).length}\` Config Reviews in UK/PL, \`40\` \`PHASE_CASES.slice(8)\` UK/PL, \`${(ctx.ENGINEERING_ROLES || []).length}\` \`ENGINEERING_ROLES\` UK/PL, and \`0\` Cyrillic characters in \`LEARNING_I18N.pl\`.`);
+w(`- \`content-quality-audit.cjs\` + \`content-quality-audit.test.cjs\`: audits all \`${totalTopics}\` topics + Desktop KB parity (\`confirmedErrors: 0\`, \`potentialInconsistencies: 0\`, \`manualReviewRequired: 0\`, \`583\` categorized baseline missing-field notes, \`994\` categorized warnings), backed by \`20/20\` synthetic regression checks covering all 19 defect classes.`);
 w(`- \`python-test.cjs\`: runs **37** inline Python/Node verification fixtures + **${pyUnittestFiles.size}** standalone Python \`unittest\` suites across \`labs/\` (plus standalone \`labs/ospf-mtu/test_lab.py\` 6/6 and \`labs/phase3/test_packet_lab.py\` 5/5). Zero third-party Python pip dependencies required.`);
 w('- `fortinet-test.cjs --report`: confirms `Fortinet` domain expansion from baseline `22 → 113` topics, `351` Q&As, `146` troubleshooting incidents, `338` blocks, `52` appliance extensions, `120 / 120` HTTP `200` docs links (`fortinet-links.txt`), `113/113` UK & PL overlays, and preserved legacy baseline prompts/routes.');
-w('- `browser-test.cjs`: runs **20 isolated Headless Chromium sessions** (`10` hash batches × `390px file://` + `10` × `1440px http://127.0.0.1`) validating search, bookmarks/completion persistence, import quota rollback, EN/UK/PL toggle preserving English CLI, `#/academy/tshoot` (30 sims), `#/academy/projects` (8/8/5 + 30 Python file downloads), `#/academy/career` (9 roles, matrix, phrasebook), `#sec-phase-incidents`, and `0` console errors.');
-w('- **Source Verification Caveats (`SOURCE_VERIFICATION.md`):** `0` HTTP `404`s remain across checked links. In Batch 3 docs (`184` distinct URLs across `batch3-*-mastery.js`), `fortinet` is `120/120` HTTP `200`; `15` `arista.com/en/um-eos/*` URLs return HTTP `406` automated WAF challenges and `2` `documentation.extremenetworks.com/FabricEngine/SW/940/` URLs return HTTP `403` Cloudflare bot challenges (`Requires verification` via standard interactive browser).');
-w('- **Device Execution Honesty (`0` Physical Appliance Claims):** Live Cisco/PAN-OS/FortiOS/Junos/Arista/Extreme/Aruba hardware and Linux kernel namespaces / Containerlab topologies were NOT executed on the Windows workstation.');
+w(`- \`browser-test.cjs\`: runs **20 isolated Headless Chromium sessions** (\`10\` hash batches × \`390px file://\` + \`10\` × \`1440px http://127.0.0.1\`) validating search, bookmarks/completion persistence, import quota rollback, EN/UK/PL toggle preserving English CLI, \`#/academy/tshoot\` (${(ctx.TSHOOT_SIM_SCENARIOS || []).length} sims), \`#/academy/projects\` (8/8/5 + Python file downloads), \`#/academy/career\` (${(ctx.ENGINEERING_ROLES || []).length} roles, matrix, phrasebook), \`#sec-phase-incidents\`, and \`0\` console errors.`);
+w('- **Source Verification & 60-Topic Sample Review Caveats (`SOURCE_VERIFICATION.md`, `TECHNICAL_SAMPLE_REVIEW.md`):** All Batch 4 (`109` URLs) and sample-reviewed links have `0` `404`s; interactive/WAF/login portals (`15+` `arista.com` HTTP `406`, `2` `documentation.extremenetworks.com/FabricEngine/SW/940/` HTTP `403`, Akamai Auth login `302`, `my.f5.com` Aura SPA shells) and physical hardware CLI runs (`Device tested: 0`) remain explicitly marked **`Requires verification`** / **`Simulated`**.');
+w('- **Device Execution Honesty (`0` Physical Appliance Claims):** Live Cisco/PAN-OS/FortiOS/Junos/Arista/Extreme/Aruba/F5/Check Point/DDI hardware and Linux kernel namespaces / Containerlab topologies were NOT executed on the Windows workstation.');
 w('');
 
 w('### 0.5 Continuation Roadmap & Source/Correction Audit Highlights');
 w('');
-w('- **Completed Waves Through Batch 3:**');
+w('- **Completed Waves Through Batch 4.5:**');
 w('  - **Baseline → Phase 3 (`535`):** Cisco ENCOR deep pillars, `48` `PHASE_CASES`, `30`-term Glossary, `labs/bgp-leak/`, `labs/netdevops/`, `labs/pcaps/`, and `14×5` Competency Matrix.');
 w('  - **Batch 0–1 (`535 → 553`):** Resolved `export-md.cjs` roadmap `undefined` phase-heading bug (`phase.name`), removed TCP single-point capture overclaims, documented Palo Alto Expedition Jan 2025 EOL, repaired `55` broken URLs, added 12th domain (`cloud-native`), `5`-scenario `#/academy/tshoot`, `labs/inventory-compliance/`, `labs/cert-expiry-audit/`, Role #9, and Leadership Phrasebook.');
 w('  - **Batch 2 (`553 → 627`):** Added `+74` topics (`palo-alto` +15 & `PAN_ADVANCED_EXERCISES` 31–45, `cloud` +12, `aruba` +8, `cisco` +8, `services` +8, `automation` +12, `cloud-native` +6, `core` +5), expanded simulator to `15` scenarios, launched `#/academy/projects` (`3/3/5`), and delivered 5 stdlib Python labs (`config-drift-gitops`, `pre-post-validation`, `netbox-reconciliation`, `firmware-lifecycle`, `health-compliance-reporting`).');
 w('  - **Batch 3 (`627 → 747`):** Added `+120` topics (`juniper` +30→65, `arista` +30→60, `extreme` +20→45, `cloud-native` +25→35, `fortinet` +15→113), expanded simulator to `30` EN/UK/PL scenarios, expanded `#/academy/projects` to `8/8/5` with nested UK/PL translations, localized all `40` `PHASE_CASES.slice(8)` & `9` `ENGINEERING_ROLES`, and added 5 new Python stdlib labs (`interface-health-analyzer`, `bgp-policy-validator`, `evpn-vxlan-consistency`, `k8s-connectivity-evidence`, `migration-readiness-assessor`).');
-w('- **Queued Next Priorities (`Batch 4+` in `CONTENT_GAPS.md` / `HANDOVER.md`):**');
-w('  1. Commit and push Batch 3 after Antigravity independent code review.');
-w('  2. On a Linux VM with Docker + Containerlab, execute `labs/linux/link.sh`, `labs/frr/`, `labs/ospf-mtu/mtu.clab.yml`, and `labs/bgp-leak/bgp-leak.clab.yml`.');
-w('  3. Continue depth-first expansion toward long-term targets in remaining domains (`cisco`, `palo-alto`, `aruba`, `core-engineering`, `cloud`, `services`, `automation`).');
+w('  - **Batch 3.5 + Batch 4 (`747 → 807`):** Remediated Cilium BGP / Graceful Restart / Junos SRX DNAT accuracy; added `+60` deep `services` topics (`48 → 108` across F5, Check Point R82, Zscaler, Infoblox, Cloudflare, Akamai, Netskope, BlueCat, PKI & E2E Flows A–D), expanded simulator to `50` scenarios and `39` timed panels, and shipped `8` stdlib Python suites (`41` tests PASS).');
+w('  - **Batch 4.5 Quality & Release Checkpoint:** Corrected `SC-081v3` `200d/100d/47d/10d` PKI schedule, Cilium BGP convergence nuances, Infoblox `set traffic_capture` CLI, Batch 4A–4D category/subcategory `.name` metadata, `5` sample-review URL/version repairs (`TECHNICAL_SAMPLE_REVIEW.md` 60/60), `20/20` auditor synthetic regression tests (`content-quality-audit.test.cjs`), honest `SERVICES_EXPANSION_BACKLOG.md` (~105 remaining topics), and `CISCO_EXPERT_BACKLOG.md` (Batch 5 prep across 32 Cisco competencies).');
+w('- **Queued Next Priorities (`Batch 5+` in `CONTENT_GAPS.md`, `CISCO_EXPERT_BACKLOG.md` & `SERVICES_EXPANSION_BACKLOG.md`):**');
+w('  1. **Batch 5 (Cisco Enterprise Mastery):** Execute Wave 1 (`P0`) and Wave 2/3 topics per `CISCO_EXPERT_BACKLOG.md` (`87 → ~123–150`).');
+w('  2. **Batch 6+ (Remaining Services & Domains):** Execute ~105 remaining Services/PKI/Security topics per `SERVICES_EXPANSION_BACKLOG.md` plus `palo-alto`, `aruba`, `core-engineering`, `cloud`, and `automation`.');
+w('  3. On a Linux VM with Docker + Containerlab, execute `labs/linux/link.sh`, `labs/frr/`, `labs/ospf-mtu/mtu.clab.yml`, and `labs/bgp-leak/bgp-leak.clab.yml`.');
 w('');
 
 w('### 0.6 Repository File Hierarchy');
@@ -400,12 +405,12 @@ for (const v of hub.vendors) {
   w('');
 
   for (const cat of v.categories) {
-    w(`### Category: ${cat.name} (\`${cat.id}\`)`);
+    w(`### Category: ${cat.name || cat.title || cat.id} (\`${cat.id}\`)`);
     if (cat.summary) w('', cat.summary);
     w('');
 
     for (const sub of cat.subcategories) {
-      w(`#### Subcategory: ${sub.name} (\`${sub.id}\`)`);
+      w(`#### Subcategory: ${sub.name || sub.title || sub.id} (\`${sub.id}\`)`);
       if (sub.summary) w('', sub.summary);
       w('');
 
@@ -1058,6 +1063,8 @@ w('- **Domains:** Enterprise Networking, Routing & Switching, Firewall Engineeri
 w('- **Dimensions:** Theoretical | Configuration | Troubleshooting | Architecture | Production Proof.');
 w('');
 
-fs.writeFileSync(outFile, out.join('\n'), 'utf8');
+const rendered = out.join('\n');
+fs.writeFileSync(outFile, rendered, 'utf8');
 const stats = fs.statSync(outFile);
-console.log('EXPORTED:', outFile, 'lines=' + out.length, 'sizeMB=' + (stats.size / (1024 * 1024)).toFixed(2));
+const physicalLines = rendered.split(/\r?\n/).length;
+console.log('EXPORTED:', outFile, 'lines=' + physicalLines, 'segments=' + out.length, 'sizeMB=' + (stats.size / (1024 * 1024)).toFixed(2));

@@ -315,7 +315,7 @@ show install rollback`
               },
               references: [
                 {
-                  label: 'Cisco Catalyst 9000 IOS XE 17.15.x Release Notes (Install, ISSU & xFSU)',
+                  label: 'Cisco Catalyst 9300 IOS XE 17.12.x Release Notes (Upgrading Switch Software — Install, ISSU & xFSU)',
                   url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/release_notes/ol-17-12-9300/upgrading_the_switch_software.html'
                 }
               ]
@@ -1568,7 +1568,7 @@ show ip arp suppression-cache detail`
               references: [
                 {
                   label: 'Cisco Nexus 9000 NX-OS VXLAN Configuration Guide, Release 10.4(x)',
-                  url: 'https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-103x/m_configuring_multisite_93x.html'
+                  url: 'https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-104x/m_configuring_vxlan_bgp_evpn.html'
                 }
               ]
             },

@@ -42,26 +42,41 @@
     }
   };
 
-  const catEdge = { id: 'cdn-edge-cloudflare-akamai', title: 'Edge Security, CDN & Anycast WAN (Cloudflare & Akamai)' };
+  const catEdge = {
+    id: 'cdn-edge-cloudflare-akamai',
+    name: 'Edge Security, CDN & Anycast WAN (Cloudflare & Akamai)',
+    icon: '🌐',
+    summary: 'Cloudflare Anycast Proxy, SSL Strict/mTLS, cloudflared/WARP, Magic WAN GRE/IPsec 1360B MSS, WAF GitOps, Akamai Property Manager, Origin Shield, SureRoute, GTM & App & API Protector.'
+  };
   const subCF = {
     id: 'cloudflare-edge-wan',
-    title: 'Cloudflare Proxy, SSL/mTLS, cloudflared, Magic WAN & WAF GitOps'
+    name: 'Cloudflare Proxy, SSL/mTLS, cloudflared, Magic WAN & WAF GitOps'
   };
   const subAkamai = {
     id: 'akamai-edge-gtm-waf',
-    title: 'Akamai Property Manager, Origin Shield, GTM & App & API Protector'
+    name: 'Akamai Property Manager, Origin Shield, GTM & App & API Protector'
   };
 
-  const catNetskope = { id: 'sse-casb-netskope', title: 'Cloud Security & CASB / SSE (Netskope NewEdge)' };
+  const catNetskope = {
+    id: 'sse-casb-netskope',
+    name: 'Cloud Security & CASB / SSE (Netskope NewEdge)',
+    icon: '🛡️',
+    summary: 'Netskope NewEdge IPSec/GRE steering, inline & API CASB instance detection, Unified DLP/SSL bypass troubleshooting, and NPA Private Access Publishers.'
+  };
   const subNetskope = {
     id: 'netskope-newedge-casb-npa',
-    title: 'NewEdge Steering, Inline/API CASB, Unified DLP & NPA Publishers'
+    name: 'NewEdge Steering, Inline/API CASB, Unified DLP & NPA Publishers'
   };
 
-  const catBlueCat = { id: 'ddi-bluecat-enterprise', title: 'Enterprise DDI & BlueCat Integrity (BAM / BDDS)' };
+  const catBlueCat = {
+    id: 'ddi-bluecat-enterprise',
+    name: 'Enterprise DDI & BlueCat Integrity (BAM / BDDS)',
+    icon: '🗂️',
+    summary: 'BlueCat Integrity BAM/BDDS xHA architecture, DHCP failover & deployment queues, RESTful v2 API Python automation, and Infoblox/AD DDI migrations.'
+  };
   const subBlueCat = {
     id: 'bluecat-bam-bdds-automation',
-    title: 'BAM/BDDS xHA Architecture, DHCP Failover, REST v2 API & DDI Migration'
+    name: 'BAM/BDDS xHA Architecture, DHCP Failover, REST v2 API & DDI Migration'
   };
 
   // =========================================================================
@@ -834,8 +849,8 @@ akamai property-manager list-activations --property shop-corp-example
       ]
     },
     references: [
-      { label: 'Akamai Property Manager & Tiered Distribution', url: 'https://techdocs.akamai.com/property-mgr/docs' },
-      { label: 'Akamai SureRoute & Origin Shield Concepts', url: 'https://techdocs.akamai.com/property-mgr/docs/sureroute' }
+      { label: 'Akamai Property Manager — Understand the Request Flow & Origin Tiering', url: 'https://techdocs.akamai.com/property-mgr/docs/understand-the-request-flow' },
+      { label: 'Akamai Property Manager — Prepare Your Origin Server & TLS', url: 'https://techdocs.akamai.com/property-mgr/docs/prepare-your-origin-server' }
     ]
   });
 
@@ -1670,8 +1685,8 @@ dig @10.10.53.12 corp.example SOA +short
       ]
     },
     references: [
-      { label: 'BlueCat Integrity Architecture & xHA Documentation', url: 'https://docs.bluecatnetworks.com/' },
-      { label: 'BlueCat Address Manager High Availability & BDDS', url: 'https://docs.bluecatnetworks.com/r/en-US/Address-Manager-Administration-Guide/' }
+      { label: 'BlueCat Address Manager Administration Guide (v26.1.0)', url: 'https://docs.bluecatnetworks.com/r/en-US/Address-Manager-Administration-Guide/26.1.0' },
+      { label: 'BlueCat Integrity Failover Package Administration Guide (v26.3.1)', url: 'https://docs.bluecatnetworks.com/r/en-US/Failover-Package-Administration-Guide/26.3.1' }
     ]
   });
 
@@ -1789,8 +1804,8 @@ grep -iE "failover|partner|MCLT|option 82|no free leases" /var/log/messages | ta
       ]
     },
     references: [
-      { label: 'BlueCat DHCP Failover & Deployment Guide', url: 'https://docs.bluecatnetworks.com/r/en-US/Address-Manager-Administration-Guide/' },
-      { label: 'BlueCat Integrity Deployment Roles', url: 'https://docs.bluecatnetworks.com/' }
+      { label: 'BlueCat Failover Package Administration Guide (DHCP Failover, v26.3.1)', url: 'https://docs.bluecatnetworks.com/r/en-US/Failover-Package-Administration-Guide/26.3.1' },
+      { label: 'BlueCat Address Manager Administration Guide (BDDS Deployment, v26.1.0)', url: 'https://docs.bluecatnetworks.com/r/en-US/Address-Manager-Administration-Guide/26.1.0' }
     ]
   });
 
@@ -1912,7 +1927,7 @@ curl -s "https://bam.corp.example/api/openapi.json" | jq '.info.version, (.paths
       ]
     },
     references: [
-      { label: 'BlueCat Address Manager RESTful v2 API Documentation', url: 'https://docs.bluecatnetworks.com/' },
+      { label: 'BlueCat Address Manager RESTful v2 API Guide (v26.1.0)', url: 'https://docs.bluecatnetworks.com/r/en-US/Address-Manager-RESTful-v2-API-Guide/26.1.0' },
       { label: 'BlueCat Integrity REST v2 OpenAPI Reference', url: 'https://github.com/bluecatlabs' }
     ]
   });
@@ -2032,8 +2047,8 @@ interface Vlan140
       ]
     },
     references: [
-      { label: 'Infoblox NIOS vs Active Directory DNS Best Practices', url: 'https://docs.infoblox.com/space/nios90' },
-      { label: 'BlueCat Address Manager DDI Integration & Migration Guide', url: 'https://docs.bluecatnetworks.com/' }
+      { label: 'Infoblox NIOS 9.0 — Managing Microsoft DNS Services', url: 'https://docs.infoblox.com/space/nios90/280401233/Managing+Microsoft+DNS+Services' },
+      { label: 'BlueCat Address Manager Administration Guide (v26.1.0)', url: 'https://docs.bluecatnetworks.com/r/en-US/Address-Manager-Administration-Guide/26.1.0' }
     ]
   });
 })();

@@ -1510,32 +1510,32 @@
   regTopic(
     'svc-infoblox-tshoot-dig-grid-sync',
     {
-      title: 'Діагностика Infoblox: `show grid_status`, збої трансферу зон (`AXFR`/`IXFR`) та захоплення пакетів `set capture`',
-      designBrief: 'Усувайте збої реплікації зон (розбіжність SOA Serial, помилки часу TSIG, закритий TCP/53), збирайте pcap у CLI через set capture і виправляйте помилки завантаження named.',
-      overview: 'Коли зовнішній Secondary DNS не отримує оновлень, причина майже завжди в **`TCP/53`** (NOTIFY іде по `UDP/53`, а `AXFR`/`IXFR` — по `TCP/53`!), **нижчому SOA Serial** чи **зсуві годинника TSIG (`BADTIME`)**. А вбудований **`set capture`** знімає дамп прямо з консолі NIOS без root-доступу.',
+      title: 'Діагностика Infoblox: `show status`, збої трансферу зон (`AXFR`/`IXFR`) та захоплення пакетів `set traffic_capture`',
+      designBrief: 'Усувайте збої реплікації зон (розбіжність SOA Serial, помилки часу TSIG, закритий TCP/53), збирайте pcap у CLI через set traffic_capture і виправляйте помилки завантаження named.',
+      overview: 'Коли зовнішній Secondary DNS не отримує оновлень, причина майже завжди в **`TCP/53`** (NOTIFY іде по `UDP/53`, а `AXFR`/`IXFR` — по `TCP/53`!), **нижчому SOA Serial** чи **зсуві годинника TSIG (`BADTIME`)**. А вбудований **`set traffic_capture`** знімає дамп прямо з консолі NIOS без root-доступу.',
       keyConcepts: [
         { term: 'Невідповідність SOA Serial та блокування `TCP/53`', detail: 'Перевіряйте `dig SOA` на всіх серверах; нижчий серійний номер на Master не змусить Secondary оновитися!' },
-        { term: 'Вбудований сніфер `set capture` у NIOS', detail: '`set capture interface LAN1 filter "port 53 or port 67"` — не забудьте зупинити (`set capture off`), щоб не переповнити диск!' },
-        { term: 'Небезпека `DNS Query Logging` при 50k+ QPS', detail: 'Постійне текстове логування на диск при 50k+ QPS кладе диски й підвищує латентність `named`; використовуйте `set capture` тимчасово.' },
+        { term: 'Вбудований сніфер `set traffic_capture` у NIOS', detail: '`set traffic_capture on port lan1 duration 120 filter \'port 53 or port 67\'` (статус: `show traffic_capture_status`, потребує `>= 500 MB`, ліміт `1 GB`) — вимикайте через `set traffic_capture off`!' },
+        { term: 'Небезпека `DNS Query Logging` при 50k+ QPS', detail: 'Постійне текстове логування на диск при 50k+ QPS кладе диски й підвищує латентність `named`; використовуйте тимчасовий `set traffic_capture`.' },
         { term: 'Помилка `CNAME` в корені зони (Zone Apex)', detail: 'Один `CNAME` в апексі (`corp.example`) поруч із `SOA`/`NS` порушує RFC 1034 і зупиняє завантаження зони в `named`!' }
       ],
       architectureDetails: [
         'Чому RFC 1034 забороняє `CNAME` у корені зони.',
-        'Передумови та попередження про ризик: обмежуйте тривалість `set capture` і не вмикайте постійний `Log Queries` на високонавантажених резолверах.',
+        'Передумови та попередження про ризик: контролюйте `>= 500 MB` диска й обмежуйте `duration` у `set traffic_capture`, не вмикайте постійний `Log Queries` на високонавантажених резолверах.',
         'Чутливість `TSIG` до часового зсуву `> 300s` (`BADTIME`).',
         'Детермінований відкат: тримайте CSV/WAPI бекап зони перед імпортом, видаляйте невалідний `CNAME` в апексі та звіряйте зростання `SOA Serial`.'
       ],
       cliTitles: [
-        'Обмежений дамп `set capture` і аналіз помилок `named` у NIOS',
+        'Обмежений дамп `set traffic_capture` і аналіз статусу Grid (`show status` / `named`) у NIOS',
         'Порівняння `SOA Serial` між Primary і Secondary та тест `TCP/53 AXFR`'
       ],
-      expected: 'Simulated evidence (Приклад базової лінії): `SOA` серійні номери збігаються на `10.10.53.10` і `10.20.53.10`, `set capture` фіксує успішний `TCP/53 IXFR`, а `/var/log/syslog` без помилок `named`.',
+      expected: 'Simulated evidence (Приклад базової лінії): `SOA` серійні номери збігаються на `10.10.53.10` і `10.20.53.10`, `set traffic_capture` фіксує успішний `TCP/53 IXFR`, а `/var/log/syslog` без помилок `named`.',
       comparisonTable: {
         title: 'Діагностичні інструменти Infoblox',
         headers: ['Команда', 'Де виконується', 'Що перевіряє', 'Застереження'],
         rows: [
-          ['`show db_replication`', 'NIOS Admin CLI', 'Черга БД між GM і Member', 'Безпечна (Read-Only)'],
-          ['`set capture interface ...`', 'NIOS Admin CLI', 'Живий `.pcap` DNS/DHCP/Anycast', 'Обовʼязково зупинити `set capture off`'],
+          ['`show status` і `show db_replication`', 'NIOS Admin CLI', 'Статус Grid/HA і черга БД GM <-> Member', 'Безпечна (Read-Only)'],
+          ['`set traffic_capture on port lan1 ...`', 'NIOS Admin CLI', 'Живий `.cap` (`<= 1 GB`) DNS/DHCP/Anycast', 'Потребує `>= 500 MB`; зупиняйте `set traffic_capture off`'],
           ['`dig @<ip> <zone> SOA`', 'Робоча станція', 'Збіг SOA Serial по серверах', 'Безпечна (Read-Only)'],
           ['`dig @<ip> <zone> AXFR +tcp`', 'Авторизований Secondary', 'Доступність `TCP/53`, ACL або TSIG', 'Поверне відмову, якщо IP хоста не в ACL']
         ]
@@ -1546,42 +1546,42 @@
       ],
       interviewQA: [
         { q: 'Чому DNS **NOTIFY** доходить до зовнішнього Secondary, а сам трансфер `IXFR`/`AXFR` зависає?', a: 'NOTIFY працює по `UDP/53`, а трансфери зон `AXFR`/`IXFR` — по `TCP/53`; якщо ACL пропустив лише UDP, трансфер вмирає по таймауту.', difficulty: 'Senior' },
-        { q: 'Чому вмикати постійний `DNS Query Logging` на 60k-QPS Infoblox небезпечно?', a: 'Запис 60 тис. рядків за секунду на локальний диск перевантажує IOPS та CPU, гальмуючи відповіді `named`. Беріть тимчасовий `set capture` або потоковий експорт.', difficulty: 'Principal' },
+        { q: 'Чому вмикати постійний `DNS Query Logging` на 60k-QPS Infoblox небезпечно?', a: 'Запис 60 тис. рядків за секунду на локальний диск перевантажує IOPS та CPU, гальмуючи відповіді `named`. Беріть тимчасовий `set traffic_capture` або потоковий експорт.', difficulty: 'Principal' },
         { q: 'Що трапиться після відновлення бекапу зони, чий **SOA Serial** менший за поточний на Secondary?', a: 'Secondary побачить менше число й відмовиться забирати старішу на його думку зону, поки ви не піднімете SOA Serial вище поточного.', difficulty: 'Principal' }
       ],
       labExercise: {
         title: 'Лабораторна: Захват `TCP/53` IXFR і виправлення застарілого SOA Serial',
-        objectives: ['Виконати `set capture` безпечно в NIOS CLI.', 'Усунути відмову Secondary при меншому SOA Serial.'],
-        steps: ['Порівняйте `SOA`, зніміть обмежений `set capture` під час оновлення запису (`port 53`), вимкніть `set capture off` і перевірте синхронний `SOA Serial`.']
+        objectives: ['Виконати `set traffic_capture` безпечно в NIOS CLI.', 'Усунути відмову Secondary при меншому SOA Serial.'],
+        steps: ['Порівняйте `SOA`, зніміть обмежений `set traffic_capture on port lan1 duration 120` під час оновлення запису (`port 53`), вимкніть `set traffic_capture off` і перевірте синхронний `SOA Serial`.']
       }
     },
     {
-      title: 'Diagnostyka operacyjna Infoblox: `show grid_status`, błędy transferu stref (`AXFR`/`IXFR`) i przechwytywanie `set capture`',
-      designBrief: 'Rozwiązuj błędy transferu stref (rozbieżny SOA Serial, przesunięcie zegara TSIG, zablokowany TCP/53), wykonuj zrzuty pcap w CLI przez set capture i usuwaj błędy ładowania named.',
-      overview: 'Gdy zewnętrzny Secondary DNS nie pobiera zmian, powodem niemal zawsze jest **`TCP/53`** (`NOTIFY` leci po `UDP/53`, a `AXFR`/`IXFR` po `TCP/53`!), **niższy SOA Serial** lub **błąd zegara TSIG (`BADTIME`)**. Natomiast wbudowane **`set capture`** zrzuca pakiety wprost z konsoli NIOS bez powłoki root.',
+      title: 'Diagnostyka operacyjna Infoblox: `show status`, błędy transferu stref (`AXFR`/`IXFR`) i `set traffic_capture`',
+      designBrief: 'Rozwiązuj błędy transferu stref (rozbieżny SOA Serial, przesunięcie zegara TSIG, zablokowany TCP/53), wykonuj zrzuty pcap w CLI przez set traffic_capture i usuwaj błędy ładowania named.',
+      overview: 'Gdy zewnętrzny Secondary DNS nie pobiera zmian, powodem niemal zawsze jest **`TCP/53`** (`NOTIFY` leci po `UDP/53`, a `AXFR`/`IXFR` po `TCP/53`!), **niższy SOA Serial** lub **błąd zegara TSIG (`BADTIME`)**. Natomiast wbudowane **`set traffic_capture`** zrzuca pakiety wprost z konsoli NIOS bez powłoki root.',
       keyConcepts: [
         { term: 'Niezgodny SOA Serial i blokada `TCP/53`', detail: 'Porównuj `dig SOA` na wszystkich serwerach; mniejszy numer seryjny na Primary nie wymusi aktualizacji na Secondary!' },
-        { term: 'Wbudowany sniffer `set capture` w NIOS', detail: '`set capture interface LAN1 filter "port 53 or port 67"` — pamiętaj o zatrzymaniu (`set capture off`), by nie zapełnić dysku!' },
-        { term: 'Pułapka wydajnościowa `DNS Query Logging` przy 50k+ QPS', detail: 'Ciągły zapis dziesiątek tysięcy zapytań na sekundę na dysk dławi IOPS i spowalnia `named`; używaj doraźnego `set capture`.' },
+        { term: 'Wbudowany sniffer `set traffic_capture` w NIOS', detail: '`set traffic_capture on port lan1 duration 120 filter \'port 53 or port 67\'` (status: `show traffic_capture_status`, wymaga `>= 500 MB`, limit `1 GB`) — zatrzymuj przez `set traffic_capture off`!' },
+        { term: 'Pułapka wydajnościowa `DNS Query Logging` przy 50k+ QPS', detail: 'Ciągły zapis dziesiątek tysięcy zapytań na sekundę na dysk dławi IOPS i spowalnia `named`; używaj doraźnego `set traffic_capture`.' },
         { term: 'Błąd `CNAME` w wierzchołku strefy (Zone Apex)', detail: 'Przypadkowy `CNAME` na szczycie strefy (`corp.example`) obok `SOA`/`NS` łamie RFC 1034 i zatrzymuje wczytanie strefy przez `named`!' }
       ],
       architectureDetails: [
         'Dlaczego RFC 1034 zabrania `CNAME` w wierzchołku strefy.',
-        'Warunki wstępne i ostrzeżenie o ryzyku: ograniczaj czas `set capture` i nie włączaj ciągłego `Log Queries` na mocno obciążonych resolverach.',
+        'Warunki wstępne i ostrzeżenie o ryzyku: sprawdź `>= 500 MB` miejsca i ogranicz `duration` w `set traffic_capture`; nie włączaj ciągłego `Log Queries` na mocno obciążonych resolverach.',
         'Wrażliwość `TSIG` na rozjazd zegara `> 300s` (`BADTIME`).',
         'Deterministyczny rollback: zachowuj kopię CSV/WAPI strefy przed importem, usuń błędny `CNAME` w apexie i sprawdź przyrost `SOA Serial`.'
       ],
       cliTitles: [
-        'Ograniczony zrzut `set capture` oraz analiza błędów `named` w NIOS',
+        'Ograniczony zrzut `set traffic_capture` oraz analiza statusu Grid (`show status` / `named`) w NIOS',
         'Porównanie `SOA Serial` między Primary a Secondary i test `TCP/53 AXFR`'
       ],
-      expected: 'Simulated evidence (Przykładowy punkt odniesienia): numery `SOA` są identyczne na `10.10.53.10` i `10.20.53.10`, `set capture` potwierdza udany `TCP/53 IXFR`, a `/var/log/syslog` nie zawiera błędów `named`.',
+      expected: 'Simulated evidence (Przykładowy punkt odniesienia): numery `SOA` są identyczne na `10.10.53.10` i `10.20.53.10`, `set traffic_capture` potwierdza udany `TCP/53 IXFR`, a `/var/log/syslog` nie zawiera błędów `named`.',
       comparisonTable: {
         title: 'Narzędzia diagnostyczne Infoblox',
         headers: ['Polecenie', 'Gdzie uruchamiane', 'Co izoluje', 'Zastrzeżenie'],
         rows: [
-          ['`show db_replication`', 'NIOS Admin CLI', 'Opóźnienie replikacji GM <-> Member', 'Bezpieczne (Read-Only)'],
-          ['`set capture interface ...`', 'NIOS Admin CLI', 'Zrzut `.pcap` na żywo z DNS/DHCP/BGP', 'Wyłącz niezwłocznie (`set capture off`)'],
+          ['`show status` i `show db_replication`', 'NIOS Admin CLI', 'Status Grid/HA i opóźnienie GM <-> Member', 'Bezpieczne (Read-Only)'],
+          ['`set traffic_capture on port lan1 ...`', 'NIOS Admin CLI', 'Zrzut `.cap` (`<= 1 GB`) na żywo z DNS/DHCP/BGP', 'Wymaga `>= 500 MB`; zatrzymaj (`set traffic_capture off`)'],
           ['`dig @<ip> <zone> SOA`', 'Stacja admina', 'Rozbieżny SOA Serial między serwerami', 'Bezpieczne (Read-Only)'],
           ['`dig @<ip> <zone> AXFR +tcp`', 'Autoryzowany Secondary', 'Blokada `TCP/53`, ACL lub zegar TSIG', 'Odrzuci nieuprawniony IP w ACL']
         ]
@@ -1592,13 +1592,13 @@
       ],
       interviewQA: [
         { q: 'Dlaczego pakiety DNS **NOTIFY** dochodzą do zewnętrznego Secondary, a sam transfer `IXFR`/`AXFR` zawodzi?', a: 'NOTIFY działa po `UDP/53`, natomiast transfery stref `AXFR`/`IXFR` używają `TCP/53`; gdy ACL zezwala tylko na UDP, transfer wygasa.', difficulty: 'Senior' },
-        { q: 'Dlaczego stałe włączenie `DNS Query Logging` na 60k-QPS Infobloxie bywa niebezpieczne?', a: 'Synchroniczny zapis 60 tys. linii na sekundę wysyca IOPS dysku i CPU, zwiększając opóźnienia odpowiedzi `named`. Używaj tymczasowego `set capture` lub eksportu strumieniowego.', difficulty: 'Principal' },
+        { q: 'Dlaczego stałe włączenie `DNS Query Logging` na 60k-QPS Infobloxie bywa niebezpieczne?', a: 'Synchroniczny zapis 60 tys. linii na sekundę wysyca IOPS dysku i CPU, zwiększając opóźnienia odpowiedzi `named`. Używaj tymczasowego `set traffic_capture` lub eksportu strumieniowego.', difficulty: 'Principal' },
         { q: 'Co stanie się po odtworzeniu starszej kopii strefy, której **SOA Serial** jest mniejszy niż na serwerach Secondary?', a: 'Secondary uzna, że ma nowszą wersję strefy i odmówi pobrania danych z Primary, dopóki nie podbijesz SOA Serial powyżej aktualnej wartości.', difficulty: 'Principal' }
       ],
       labExercise: {
         title: 'Laboratorium: Zrzut `TCP/53` IXFR i naprawa niższego SOA Serial',
-        objectives: ['Bezpiecznie uruchomić `set capture` w NIOS CLI.', 'Rozwiązać odmowę Secondary przy niższym SOA Serial.'],
-        steps: ['Porównaj `SOA`, wykonaj krótki `set capture` podczas dodania rekordu (`port 53`), zatrzymaj `set capture off` i potwierdź zgodny `SOA Serial`.']
+        objectives: ['Bezpiecznie uruchomić `set traffic_capture` w NIOS CLI.', 'Rozwiązać odmowę Secondary przy niższym SOA Serial.'],
+        steps: ['Porównaj `SOA`, wykonaj krótki `set traffic_capture on port lan1 duration 120` podczas dodania rekordu (`port 53`), zatrzymaj `set traffic_capture off` i potwierdź zgodny `SOA Serial`.']
       }
     }
   );

@@ -49,3 +49,20 @@
 - **Issue C — Juniper SRX NAT Example (`junos-srx-nat-source-dest-static` EN/UK/PL):**
   - Completed missing Destination NAT stanza (`security nat destination pool ... address 172.16.50.10/32 port 8443`, `rule-set`, `proxy-arp`, custom `APP-TCP-8443`, and **post-DNAT `UNTRUST -> DMZ`** Security Policy + verification commands & simulated evidence) matching the documented `203.0.113.50:443 -> 172.16.50.10:8443` scenario.
 - **Automated Quality Auditor (`content-quality-audit.cjs`):** Built repeatable static/heuristic auditor checking all `807` topics + Desktop MD export parity, verifying **`confirmedErrors: 0, potentialInconsistencies: 0, manualReviewRequired: 0`**.
+
+---
+
+## 6. Batch 4.5 Independent Quality Corrections (`2026-12-18`) — Resolved Across EN / UK / PL
+
+- **Enterprise PKI `SC-081v3` Schedule (`svc-pki-short-lived-47day-governance` EN/UK/PL):**
+  - Replaced generic `"10–15 days"` DCV reuse prose and root homepage links (`cabforum.org/`, `letsencrypt.org/docs/`) with the exact **CA/Browser Forum Ballot `SC-081v3`** dated schedule (`< 2026-03-15: 398d/398d`, `2026-03-15: 200d/200d`, `2027-03-15: 100d/100d`, `2029-03-15: 47d max validity / 10d DCV reuse`), separating OV/EV Identity validation reuse (`398d`), ARI / ~2/3 renewal guidance, Internal Private PKI exemptions (not subject to SC-081v3 or public CT), and direct Ballot `SC-081v3` / TLS Baseline Requirements URLs.
+- **Cilium BGP Convergence & `ETP: Local` Nuances (`cn-cilium-bgp-lbipam-tor-integ`, `svc-e2e-flow-k8s-cilium-bgp-evpn-ngfw-core`, Scenario 50):**
+  - Eliminated wording implying BGP `WITHDRAW` guarantees instantaneous or zero-drop inbound pinning strictly to live Pod nodes. Documented finite control-plane propagation (`kubelet` readiness -> `EndpointSlice` -> GoBGP `WITHDRAW` -> ToR/Spine FIB reprogramming), ECMP hash reshuffling vs active flows, `externalTrafficPolicy: Local` blackholes when all local pods terminate without `preStop` drains, upstream SNAT proxy exceptions (`PROXY`/`XFF`), and hard node-crash stale GR route risks.
+- **Infoblox NIOS 9.0 CLI Verification (`svc-infoblox-tshoot-dig-grid-sync`, `core.js` + EN/UK/PL):**
+  - Checking live NIOS 9.0 docs (`docs.infoblox.com/space/nios90/280920695` & `280822323`) proved non-existent commands `set capture interface LAN1` and `show grid_status`; replaced with documentation-verified **`set traffic_capture on port lan1 duration 120`**, **`show traffic_capture_status`**, **`set traffic_capture off`**, **`show status`**, and **`show db_replication`**.
+- **Batch 4 Category & Subcategory `.name` UI Defect (`batch4a–4d` + `app.js` + `content-quality-audit.cjs`):**
+  - Batch 4A–4D previously defined `title:` instead of `name:` on 5 new categories and 10 subcategories, causing `app.js` (`normalizeCategory` / `normalizeSubcategory`) to render generic `"Category"` / `"Subcategory"` in English UI and exports. Fixed `.name` (and icons/summaries) across `batch4a–4d`, added `c.name || c.title` defensive fallback in `app.js`, and added `MISSING_CATEGORY_NAME` / `MISSING_SUBCATEGORY_NAME` checks to `content-quality-audit.cjs`.
+- **Batch 4 URL Verification & 60-Topic Manual Sample Review (`SOURCE_VERIFICATION.md`, `TECHNICAL_SAMPLE_REVIEW.md`):**
+  - Fixed all `404`s and generic root links across 109 Batch 4 URLs, plus **5 additional version/URL mismatches** caught in our 60-topic manual sample (`issu-xfsu-upgrades` 17-12 label alignment, `vxlan-evpn-underlay-control-plane` NX-OS 10.4x URL, `aruba-vsx-vs-vsf` AOS-CX 10.15 `vsx.pdf`+`vsf.pdf`, `aws-azure-directconnect-expressroute` `virtual-wan-about`, `vr-bgp-ospf-asymmetric` `ngfw/networking/bgp`).
+- **Auditor Regex Fixes & 20-Case Synthetic Regression Suite (`content-quality-audit.test.cjs`):**
+  - Fixed `INVALID_CIDR` false positives on FortiOS dotted masks (`/255.255.255.255`) and Junos `flowd` `IP/port;proto` session lines, fixed dead `\1` backreference in `INCONSISTENT_IP_ADDRESSING`, fixed self-matching `lab`/`containerlab` token in `MISSING_LAB_PREREQUISITES`, and verified `20/20` automated synthetic regression tests.

@@ -2325,7 +2325,7 @@ route-map IPSEC-BACKUP-OUT permit 10
               },
               references: [
                 { label: 'AWS Direct Connect & Transit Gateway Associations', url: 'https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-transit-gateways.html' },
-                { label: 'Azure Virtual WAN Documentation', url: 'https://learn.microsoft.com/en-us/azure/virtual-wan/' },
+                { label: 'Azure Virtual WAN Overview & Hub Architecture', url: 'https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about' },
                 { label: 'Azure Route Server Overview', url: 'https://learn.microsoft.com/en-us/azure/route-server/overview' }
               ]
             }
@@ -3215,13 +3215,13 @@ ping <ip>                               ! Connectivity check`
               keyConcepts: [
                 { term: 'Firewall Session & Packet Tracing', detail: 'PAN-OS uses `show session all` / `show counter global` / `test security-policy-match`; Check Point Gaia uses `fw tab -t connections -s`, `fw monitor`, `fw ctl pstat`, and `cpview`.' },
                 { term: 'ADC Virtual Server & Connection State', detail: 'F5 BIG-IP uses `tmsh` (`Traffic Management Shell`) to inspect `ltm virtual`, `ltm pool`, `sys connection`, `cm failover-status`, and `tcpdump -nni 0.0:nnn` for multi-interface captures.' },
-                { term: 'DDI & Cloud SASE Connectors', detail: 'Infoblox NIOS exposes `show grid_status`, `show dns`, `show dhcp`, and `restart_services`. Zscaler is a cloud SSE/SASE service with no switch CLI—diagnostics run on Linux **ZPA App Connector / Branch Connector** VMs via `systemctl`, `journalctl`, `ss`, `dig`, `curl`, and `openssl s_client`.' }
+                { term: 'DDI & Cloud SASE Connectors', detail: 'Infoblox NIOS exposes `show status`, `show db_replication`, `show dns`, `show dhcp`, and `set traffic_capture`. Zscaler is a cloud SSE/SASE service with no switch CLI—diagnostics run on Linux **ZPA App Connector / Branch Connector** VMs via `systemctl`, `journalctl`, `ss`, `dig`, `curl`, and `openssl s_client`.' }
               ],
               architectureDetails: [
                 '**Palo Alto PAN-OS** separates operational mode (`show ...`, `test ...`) from candidate config mode (`configure`, `show`, `commit`).',
                 '**Check Point Gaia** combines Clish (`show interfaces`, `show route`, `save config`) with Expert/kernel diagnostics (`cphaprob state`, `fw tab`, `fw monitor`, `cpstat fw`, `cpview`).',
                 '**F5 BIG-IP TMOS** wraps L2/L3/LTM/HA telemetry inside `tmsh show ...` and `tmsh list net`, with `qkview` generating full support bundles.',
-                '**Infoblox NIOS** uses a dedicated appliance CLI for Grid replication (`show grid_status`), DNS/DHCP health, and interface management.',
+                '**Infoblox NIOS** uses a dedicated appliance CLI for Grid/HA health (`show status`, `show db_replication`), DNS/DHCP checks, and `set traffic_capture`.',
                 '**Zscaler ZPA App Connector** runs on hardened Linux; verifying cloud control-plane reachability requires `curl -I https://gateway.zscaler.net`, `openssl s_client`, `chronyc tracking`, and `journalctl -u zpa-connector -f`.'
               ],
               cliConfigs: [
@@ -3313,7 +3313,7 @@ show disk                              ! Disk space utilization
 show ntp                               ! NTP synchronization status
 show dns                               ! DNS service status
 show dhcp                              ! DHCP service status
-show grid_status                       ! Infoblox Grid replication status
+show db_replication                      ! Infoblox Grid DB replication status
 show log                               ! System logs
 set network                            ! Configure network/IP settings
 set interface                          ! Configure interface speed/duplex
@@ -3351,7 +3351,7 @@ ping <ip>                              ! Host reachability test`
                 title: 'NGFW, ADC, DDI & SASE Operational Diagnostic Matrix',
                 headers: ['Diagnostic Need', 'Palo Alto PAN-OS', 'Check Point Gaia', 'F5 BIG-IP TMOS', 'Infoblox NIOS', 'Zscaler ZPA VM'],
                 rows: [
-                  ['HA / Cluster Status', '`show high-availability state`', '`cphaprob state`', '`tmsh show cm failover-status`', '`show grid_status`', 'Redundant App Connectors in Portal + `systemctl status zpa-connector`'],
+                  ['HA / Cluster Status', '`show high-availability state`', '`cphaprob state`', '`tmsh show cm failover-status`', '`show status`', 'Redundant App Connectors in Portal + `systemctl status zpa-connector`'],
                   ['Active Sessions', '`show session all`', '`fw tab -t connections -s`', '`tmsh show sys connection`', '`show dns` / `show dhcp`', '`ss -tulnp`'],
                   ['Packet Capture', '`debug dataplane packet-diag`', '`fw monitor` / `tcpdump -i <int>`', '`tcpdump -nni 0.0:nnn`', 'GUI Packet Capture / `traffic_capture`', '`tcpdump -i any`'],
                   ['Routing & ARP', '`show routing route` / `show arp all`', '`show route` / `show arp dynamic all`', '`tmsh show net route` / `tmsh show net arp`', '`show routes` / `show arp`', '`ip route show` / `ip neigh show`'],

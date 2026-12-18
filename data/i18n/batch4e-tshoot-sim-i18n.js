@@ -2713,8 +2713,8 @@
       stage4Remediation: {
         actions: {
           'cil-act-safe': {
-            label: 'Встановити **`net.ipv4.conf.*.rp_filter=2`** (`loose`) через sysctl DaemonSet, перевести Service на **`externalTrafficPolicy: Local`** (тільки вузли з Ready-подами анонсують `/32` VIP без SNAT!) і перевірити `hubble observe`.',
-            feedback: 'Правильний фікс: відновлює міжстійкову маршрутизацію та зберігає справжній IP клієнта на вході.'
+            label: 'Встановити **`net.ipv4.conf.*.rp_filter=2`** (`loose`) через sysctl DaemonSet, перевести Service на **`externalTrafficPolicy: Local`** (тільки вузли з Ready-подами анонсують `/32` VIP без K8s SNAT, якщо немає upstream SNAT!), додати `preStop` під конвергенцію BGP і перевірити `hubble observe`.',
+            feedback: 'Правильний фікс: відновлює міжстійкову маршрутизацію та уникає міжвузлового K8s SNAT (за умови відсутності upstream SNAT і `preStop` довшого за ToR BGP `WITHDRAW`).'
           },
           'cil-act-change-asn': {
             label: 'Змінити `localASN` у `CiliumBGPClusterConfig` в надії інсталювати маршрути в Linux.',
@@ -2780,8 +2780,8 @@
       stage4Remediation: {
         actions: {
           'cil-act-safe': {
-            label: 'Ustaw **`net.ipv4.conf.*.rp_filter=2`** (`loose`) w sysctl DaemonSecie, przełącz Service na **`externalTrafficPolicy: Local`** (tylko węzły z Ready Podami rozgłaszają `/32` VIP bez SNAT!) i potwierdź w `hubble observe`.',
-            feedback: 'Poprawna naprawa: odblokowuje ruch międzyszafowy eBPF i zachowuje źródłowe IP klientów.'
+            label: 'Ustaw **`net.ipv4.conf.*.rp_filter=2`** (`loose`) w sysctl DaemonSecie, przełącz Service na **`externalTrafficPolicy: Local`** (tylko węzły z Ready Podami ogłaszają `/32` VIP bez K8s SNAT, o ile brak upstream SNAT!), dodaj `preStop` pod zbieżność BGP i sprawdź w `hubble observe`.',
+            feedback: 'Poprawna naprawa: odblokowuje ruch międzyszafowy eBPF i usuwa międzywęzłowy K8s SNAT (pod warunkiem braku wcześniejszego SNAT i `preStop` dłuższego od BGP `WITHDRAW`).'
           },
           'cil-act-change-asn': {
             label: 'Zmień `localASN` w `CiliumBGPClusterConfig` w celu wymuszenia wpisów w Linux FIB.',

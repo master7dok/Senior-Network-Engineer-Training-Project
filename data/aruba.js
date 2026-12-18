@@ -431,11 +431,11 @@ show vsf link`
               references: [
                 {
                   label: 'AOS-CX 10.15 Virtual Switching Extension (VSX) Guide',
-                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/10.13/PDF/vsx.pdf'
+                  url: 'https://arubanetworking.hpe.com/techdocs/AOS-CX/10.15/PDF/vsx.pdf'
                 },
                 {
                   label: 'AOS-CX 10.15 VSF Stacking Guide',
-                  url: 'https://www.arubanetworks.com/techdocs/AOS-CX/10.13/PDF/vsx.pdf'
+                  url: 'https://arubanetworking.hpe.com/techdocs/AOS-CX/10.15/PDF/vsf.pdf'
                 }
               ]
             }

@@ -1703,13 +1703,13 @@ window.LEARNING_I18N.uk.vendors['core-engineering'] = {
       keyConcepts: [
         { term: 'Сесії та трасування пакетів на NGFW', detail: 'PAN-OS використовує `show session all` / `show counter global` / `test security-policy-match`; Check Point Gaia — `fw tab -t connections -s`, `fw monitor`, `fw ctl pstat` та `cpview`.' },
         { term: 'Стан Virtual Server та пулів на ADC', detail: 'F5 BIG-IP використовує оболонку `tmsh` для перевірки `ltm virtual`, `ltm pool`, `sys connection`, `cm failover-status` і захоплення пакетів `tcpdump -nni 0.0:nnn`.' },
-        { term: 'DDI та хмарні конектори SASE', detail: 'Infoblox NIOS надає `show grid_status`, `show dns`, `show dhcp`, `restart_services`. Zscaler — це хмарний сервіс без власної комутаторної CLI; діагностика виконується на Linux-віртуалках **ZPA App Connector / Branch Connector** через `systemctl`, `journalctl`, `ss`, `dig`, `curl` та `openssl s_client`.' }
+        { term: 'DDI та хмарні конектори SASE', detail: 'Infoblox NIOS надає `show status`, `show db_replication`, `show dns`, `show dhcp` і `set traffic_capture`. Zscaler — це хмарний сервіс без власної комутаторної CLI; діагностика виконується на Linux-віртуалках **ZPA App Connector / Branch Connector** через `systemctl`, `journalctl`, `ss`, `dig`, `curl` та `openssl s_client`.' }
       ],
       architectureDetails: [
         '**Palo Alto PAN-OS** розділяє операційний режим (`show ...`, `test ...`) та режим конфігурації (`configure`, `show`, `commit`).',
         '**Check Point Gaia** поєднує Clish (`show interfaces`, `show route`, `save config`) та Expert/kernel-утиліти (`cphaprob state`, `fw tab`, `fw monitor`, `cpstat fw`, `cpview`).',
         '**F5 BIG-IP TMOS** об’єднує мережеву й LTM-телеметрію в `tmsh show ...` та `tmsh list net`, а `qkview` формує повний пакет діагностики.',
-        '**Infoblox NIOS** використовує спеціалізований CLI для контролю реплікації Grid (`show grid_status`), служб DNS/DHCP і мережевих інтерфейсів.',
+        '**Infoblox NIOS** використовує спеціалізований CLI для контролю стану Grid/HA (`show status`, `show db_replication`), служб DNS/DHCP і захоплення пакетів.',
         '**Zscaler ZPA App Connector** працює на базі Linux; для перевірки зв’язку з хмарою використовуються `curl -I https://gateway.zscaler.net`, `openssl s_client`, `chronyc tracking` та `journalctl -u zpa-connector -f`.'
       ],
       cliTitles: [
@@ -1723,7 +1723,7 @@ window.LEARNING_I18N.uk.vendors['core-engineering'] = {
         title: 'Матриця діагностики NGFW, ADC, DDI та SASE',
         headers: ['Задача діагностики', 'Palo Alto PAN-OS', 'Check Point Gaia', 'F5 BIG-IP TMOS', 'Infoblox NIOS', 'Zscaler ZPA VM'],
         rows: [
-          ['Статус HA / Кластера', '`show high-availability state`', '`cphaprob state`', '`tmsh show cm failover-status`', '`show grid_status`', 'Резервні App Connectors у порталі + `systemctl status zpa-connector`'],
+          ['Статус HA / Кластера', '`show high-availability state`', '`cphaprob state`', '`tmsh show cm failover-status`', '`show status`', 'Резервні App Connectors у порталі + `systemctl status zpa-connector`'],
           ['Активні сесії', '`show session all`', '`fw tab -t connections -s`', '`tmsh show sys connection`', '`show dns` / `show dhcp`', '`ss -tulnp`'],
           ['Захоплення пакетів', '`debug dataplane packet-diag`', '`fw monitor` / `tcpdump -i <int>`', '`tcpdump -nni 0.0:nnn`', 'GUI Packet Capture / `traffic_capture`', '`tcpdump -i any`'],
           ['Маршрути та ARP', '`show routing route` / `show arp all`', '`show route` / `show arp dynamic all`', '`tmsh show net route` / `tmsh show net arp`', '`show routes` / `show arp`', '`ip route show` / `ip neigh show`'],

@@ -4053,12 +4053,12 @@
           detail: 'LB-IPAM (`cilium.io/v2alpha1`) нативно замінює виділення IP із MetalLB усередині `cilium-operator` через `serviceSelector`, контроль `.0`/`.255` (`allowFirstLastIPs: No`) та `io.cilium/lb-ipam-ips`. Критично пам’ятати: **Cilium BGP Control Plane ЛИШЕ оголошує префікси назовні** до ToR-пірів і **НЕ програмує таблицю маршрутизації ядра Linux чи eBPF datapath отриманими маршрутами BGP**! Міжвузловий трафік Pod-to-Pod працює або через VXLAN/Geneve оверлей (`routingMode: tunnel`), або через маршрутизацію андерлею ToR/Spine (`routingMode: native` через типовий шлюз вузла).'
         },
         {
-          term: 'Дизайн стійкових ASN для ToR eBGP і здоров’я `externalTrafficPolicy: Local`',
-          detail: 'У корпоративних фабриках Spine-Leaf пари ToR мають окремі по-стійкові ASN (`65010`, `65020`) або контрольований `allowas-in` на фабриці, тоді як вузли Kubernetes підіймають 1-хоповий eBGP із локальними SVI ToR (`localASN: 65101`). Анонсування `/32` `LoadBalancer` VIP з `externalTrafficPolicy: Local` гарантує, що Cilium оголошує VIP ЛИШЕ з вузлів зі здоровими локальними Pod — миттєво відкликаючи BGP при дренуванні Pod!'
+          term: 'Дизайн стійкових ASN для ToR eBGP і умови `externalTrafficPolicy: Local`',
+          detail: 'У корпоративних фабриках Spine-Leaf пари ToR мають окремі стійкові ASN (`65010`, `65020`) або контрольований `allowas-in`, тоді як вузли K8s підіймають 1-хоповий eBGP із локальними SVI ToR (`localASN: 65101`). За `externalTrafficPolicy: Local` `cilium-agent` відстежує статус `Ready` в `EndpointSlice` і оголошує `/32` VIP лише з вузлів із локальними здоровими Pod — але за **обов’язкових умов**: (1) відкликання BGP (`EndpointSlice -> GoBGP -> ToR/Spine FIB`) **не миттєве** (сотні мс – секунди; використовуйте `preStop` довший за конвергенцію ToR); (2) до завершення збіжності або за провалу eBPF/вузла пакети без локального Pod **відкидаються** (немає міжвузлового пересилання, а stale-маршрути Graceful Restart продовжують blackhole); (3) збереження Source IP діє лише на вході K8s, не скасовуючи upstream SNAT (`F5`/NAT).'
         },
         {
-          term: 'Реалії Graceful Restart (без гарантії нульових втрат) і захист префіксів ToR',
-          detail: 'Увімкнення BGP **Graceful Restart (`restartTimeSeconds: 120`)** допомагає ЛИШЕ під час **перезапуску агента/control plane за умови справної площини форвардингу eBPF/ядра**, дозволяючи ToR тимчасово не викидати ECMP-шляхи. Це **НЕ гарантує нульової втрати пакетів**: при **повному краху вузла, обриві NIC чи відмові data plane** застарілі маршрути на ToR спричиняють **чорну діру в ECMP** до завершення `restartTimeSeconds`! Для планових оновлень використовуйте виведення вузла (`kubectl cordon` + відкликання `CiliumBGPAdvertisement` чи `graceful-shutdown` RFC 8326), а ToR захищайте вхідним `prefix-list` + `maximum-routes`.'
+          term: 'Реалії Graceful Restart (крах вузла/datapath) і захист ToR',
+          detail: 'BGP **Graceful Restart (`restartTimeSeconds: 120`)** допомагає ЛИШЕ при **рестарті `cilium-agent` зі справним ядром/eBPF datapath**. Він **НЕ гарантує нульової втрати пакетів** і **подовжує аварію (`blackhole`) при краху всього вузла, обриві NIC або зависанні eBPF** аж до завершення `restartTimeSeconds` чи падіння фізичного лінку! Оскільки **OSS Cilium BGP (GoBGP) не має нативного BFD** (`v2alpha1` у `1.16`, `v2` GA у `1.17+`; BFD лише в Enterprise/зовнішньому FRR), планово виводьте вузли через `kubectl cordon` + відкликання `CiliumBGPAdvertisement` (або `graceful-shutdown` RFC 8326), а ToR захищайте `prefix-list` + `maximum-routes`.'
         }
       ],
       architectureDetails: [
@@ -4106,8 +4106,8 @@
       ],
       interviewQA: [
         {
-          q: 'Як анонсування `/32` `LoadBalancer` VIP через Cilium BGP Control Plane з `externalTrafficPolicy: Local` запобігає міжвузловим петлям hairpin і чорним дірам?',
-          a: 'За `externalTrafficPolicy: Local` на Service `cilium-agent` кожного вузла перевіряє, чи працює локально хоча б один Ready бекенд-Pod. Вузли ІЗ локальними здоровими Pod анонсують `VIP/32` у ToR ECMP; вузли БЕЗ локальних Pod автоматично відкликають `VIP/32` із BGP — гарантуючи, що ToR шлють вхідний трафік виключно туди, де Pod обслуговується локально без міжвузлового SNAT!',
+          q: 'Як анонсування `/32` `LoadBalancer` VIP через Cilium BGP Control Plane з `externalTrafficPolicy: Local` прибирає міжвузлові стрибки — і за яких винятків пакети або клієнтський IP все одно втрачаються?',
+          a: 'За `externalTrafficPolicy: Local` (`Cilium 1.16 v2alpha1` / `1.17+ v2`) `cilium-agent` стежить за готовністю (`Ready`) в `EndpointSlice` і анонсує `VIP/32` лише за наявності локального здорового Pod, оминаючи міжвузловий eBPF SNAT. **Критичні винятки:** (1) це **НЕ дає нульових втрат чи миттєвого зняття маршруту** — поширення `EndpointSlice`, BGP `WITHDRAW` і перебудова ECMP на ToR/Spine тривають сотні мілісекунд–секунди (без `preStop` довше за конвергенцію ToR нові пакети падають на вузлі без локального бекенду, а крах вузла/dataplane при активному Graceful Restart утворює blackhole до закінчення таймера, бо OSS GoBGP не підтримує BFD); (2) збереження Source IP діє лише на межі кластера й не відміняє upstream SNAT (`F5`/проксі) без `XFF`/`PROXY protocol`.',
           difficulty: 'Principal'
         },
         {
@@ -4148,12 +4148,12 @@
           detail: 'LB-IPAM (`cilium.io/v2alpha1`) natywnie zastępuje przydział IP z MetalLB wewnątrz `cilium-operator` przez `serviceSelector`, kontrolę `.0`/`.255` (`allowFirstLastIPs: No`) i `io.cilium/lb-ipam-ips`. Kluczowe: **Cilium BGP Control Plane WYŁĄCZNIE rozgłasza prefiksy na zewnątrz** do peerów ToR i **NIE programuje tablicy routingu jądra Linux ani płaszczyzny eBPF odebranymi trasami BGP**! Ruch Pod-do-Poda między węzłami opiera się na nakładce VXLAN/Geneve (`routingMode: tunnel`) lub routingu underlay ToR/Spine (`routingMode: native` przez bramę domyślną węzła).'
         },
         {
-          term: 'Projekt ASN per szafa dla ToR eBGP i zdrowie `externalTrafficPolicy: Local`',
-          detail: 'W korporacyjnych szkieletach Spine-Leaf pary ToR mają osobne ASN na szafę (`65010`, `65020`) lub kontrolowany `allowas-in` w sieci, podczas gdy węzły Kubernetes zestawiają 1-skokowy eBGP z lokalnymi SVI ToR (`localASN: 65101`). Ogłaszanie `/32` `LoadBalancer` VIP z `externalTrafficPolicy: Local` sprawia, że Cilium rozgłasza VIP WYŁĄCZNIE z węzłów posiadających zdrowe lokalne Pody — cofając BGP natychmiast przy drenowaniu Podów!'
+          term: 'Projekt ASN per szafa dla ToR eBGP i warunki `externalTrafficPolicy: Local`',
+          detail: 'W korporacyjnych szkieletach Spine-Leaf pary ToR mają osobne ASN na szafę (`65010`, `65020`) lub kontrolowany `allowas-in`, podczas gdy węzły K8s zestawiają 1-skokowy eBGP z lokalnymi SVI ToR (`localASN: 65101`). Przy `externalTrafficPolicy: Local` `cilium-agent` śledzi stan `Ready` w `EndpointSlice` i ogłasza `/32` VIP tylko z węzłów z lokalnym zdrowym Podem — lecz pod **ścisłymi warunkami**: (1) wycofanie BGP (`EndpointSlice -> GoBGP -> ToR/Spine FIB`) **nie jest natychmiastowe** (setki ms – sekundy; wymagany `preStop` dłuższy niż zbieżność ToR); (2) przed zbieżnością lub przy awarii eBPF pakiety trafiające na węzeł bez lokalnego Poda **wypadają** (brak fallbacku międzywęzłowego, a nieaktualne trasy Graceful Restart tworzą blackhole); (3) zachowanie Source IP dotyczy tylko skoku K8s i nie cofa SNAT na wcześniejszych proxy (`F5`/NAT).'
         },
         {
-          term: 'Realia Graceful Restart (brak gwarancji zerowych strat) i limit prefiksów ToR',
-          detail: 'Włączenie BGP **Graceful Restart (`restartTimeSeconds: 120`)** pomaga WYŁĄCZNIE przy **restarcie agenta/control plane ze sprawną płaszczyzną przekazywania eBPF/jądra**, pozwalając ToR tymczasowo nie usuwać tras ECMP. **NIE gwarantuje zerowej utraty pakietów**: w razie **pełnej awarii węzła, łącza NIC lub data plane** przestarzałe trasy na ToR powodują **czarną dziurę ECMP** aż do wygaśnięcia `restartTimeSeconds`! Przy planowych pracach opróżniaj węzły (`kubectl cordon` + wycofanie `CiliumBGPAdvertisement` lub `graceful-shutdown` RFC 8326), a na ToR zawsze stosuj `prefix-list` + `maximum-routes`.'
+          term: 'Realia Graceful Restart (awaria węzła/dataplane) i limit prefiksów ToR',
+          detail: 'BGP **Graceful Restart (`restartTimeSeconds: 120`)** pomaga WYŁĄCZNIE przy **restarcie samego `cilium-agent` przy sprawnej płaszczyźnie eBPF/jądra**. **NIE gwarantuje zerowej utraty pakietów** i **wydłuża awarię (`ECMP blackholing`) przy pełnym padzie węzła, łącza NIC lub zawieszeniu eBPF** aż do wygaśnięcia `restartTimeSeconds` lub detekcji link-down! Ponieważ **OSS Cilium BGP (GoBGP) nie ma natywnego BFD** (`v2alpha1` w `1.16`, `v2` GA w `1.17+`; BFD wymaga Enterprise lub zewnętrznego FRR), planowo opróżniaj węzły przez `kubectl cordon` + wycofanie `CiliumBGPAdvertisement` (lub `graceful-shutdown` RFC 8326), a ToR zabezpiecz przez `prefix-list` + `maximum-routes`.'
         }
       ],
       architectureDetails: [
@@ -4201,8 +4201,8 @@
       ],
       interviewQA: [
         {
-          q: 'Jak rozgłaszanie `/32` `LoadBalancer` VIP przez Cilium BGP Control Plane z `externalTrafficPolicy: Local` zapobiega przeskokom międzywęzłowym hairpin i czarnym dziurom?',
-          a: 'Przy ustawieniu `externalTrafficPolicy: Local` na Service, `cilium-agent` na każdym węźle sprawdza, czy lokalnie działa co najmniej jeden gotowy Pod backendowy. Węzły Z lokalnymi zdrowymi Podami ogłaszają `VIP/32` do ECMP ToR; węzły BEZ lokalnych Podów automatycznie wycofują `VIP/32` z BGP — gwarantując, że przełączniki ToR kierują ruch przychodzący wyłącznie do węzłów obsługujących Poda lokalnie z zerowym międzywęzłowym SNAT!',
+          q: 'Jak rozgłaszanie `/32` `LoadBalancer` VIP przez Cilium BGP Control Plane z `externalTrafficPolicy: Local` eliminuje zbędny przeskok — i jakie warunki nadal powodują utratę pakietów lub zmianę IP klienta?',
+          a: 'Przy `externalTrafficPolicy: Local` (`Cilium 1.16 v2alpha1` / `1.17+ v2`) `cilium-agent` sprawdza status `Ready` w `EndpointSlice` i ogłasza `VIP/32` wyłącznie z węzłów posiadających lokalnego zdrowego Poda, eliminując międzywęzłowy eBPF SNAT. **Krytyczne wyjąki:** (1) nie daje to **zerowej utraty ani natychmiastowego wycofania** — aktualizacja `EndpointSlice`, `WITHDRAW` BGP oraz konwergencja ECMP na ToR/Spine trwają setki ms do sekund (bez `preStop` dłuższego od zbieżności ToR nowe połączenia wypadną na pustym węźle, a pad węzła/dataplane przy włączonym Graceful Restart tworzy blackhole do końca timera, bo OSS GoBGP nie ma natywnego BFD); (2) zachowanie Source IP dotyczy tylko styku K8s i nie cofa SNAT wcześniejszych proxy (`F5`/NAT) bez `XFF`/`PROXY protocol`.',
           difficulty: 'Principal'
         },
         {

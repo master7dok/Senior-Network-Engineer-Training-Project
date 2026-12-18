@@ -670,95 +670,95 @@
   regTopic(
     'svc-pki-short-lived-47day-governance',
     {
-      title: 'Управління Public vs Private PKI, готовність до `47`-денних сертифікатів і кінець ручного обліку',
-      designBrief: 'Адаптуйте інфраструктуру й моніторинг до скорочення публічних TLS-сертифікатів (200->100->47 днів), ізолюйте внутрішні домени від CT-логів і перевіряйте серійні номери у RAM.',
-      overview: 'Максимальний термін публічних TLS-сертифікатів скорочується (`398 -> 200 -> 100 -> 47 днів`!). Ручне поновлення через таблиці Excel гарантує постійні інциденти, а фіксовані алерти `<= 30 днів` спамлять без упину. Готовність до 47-денного циклу означає **100% ACME/API автоматизацію**, розділення **Public PKI** (із публічними **CT-логами**) та **Private PKI**, алерти за **відсотком життя (`< 33%`)** та звірку серійного номера у RAM після reload!',
+      title: 'Управління Public vs Private PKI, графік CA/B Forum `SC-081v3` (`200 -> 100 -> 47` днів) і готовність до коротких циклів',
+      designBrief: 'Підготуйте команди до графіка CA/Browser Forum Ballot SC-081v3 (200 -> 100 -> 47 днів публічних TLS-сертів і 10-денного ліміту повторного використання DCV до 2029-03-15), розмежуйте Public і Private PKI та налаштуйте ACME + звірку RAM-серійників.',
+      overview: 'Згідно з **CA/Browser Forum Ballot `SC-081v3`** (розділи `4.2.1` та `6.3.2` Baseline Requirements), максимальна тривалість **публічних довірених TLS-сертифікатів** зменшується за точним графіком: **`200 днів` (`2026-03-15`) -> `100 днів` (`2027-03-15`) -> `47 днів` (`2029-03-15`)**, а строк повторного використання перевірки домену/IP (**`DCV reuse`**) стискається до **`200 -> 100 -> 10 днів`**. Важливо розрізняти межі: `SC-081v3` зобовʼязує лише **публічні Web PKI CA** (НЕ приватну корпоративну PKI), тоді як інтервали рекомендованого поновлення (`~2/3` строку чи ACME `ARI`) і короткі профілі (наприклад, `6-day` ACME) є **операційною практикою або політикою конкретного CA**, а не єдиним стандартом галузі.',
       keyConcepts: [
-        { term: 'Стиснення терміну публічних сертів (`398d -> 47d`)', detail: '47-денні сертифікати потребують оновлення кожні ~30 днів (8+ разів на рік) — ручні тікети більше не життєздатні.' },
-        { term: 'Public PKI vs Private PKI та пастка `Certificate Transparency (CT)`', detail: 'Публічні CA зобовʼязані публікувати кожен домен у відкритих CT-логах (`crt.sh`) — не видавайте публічні сертифікати для внутрішніх `.internal`/staging імен!' },
-        { term: 'Пропорційні алерти (`< 33%` / `< 15%` ресурсу)', detail: 'Фіксований поріг `30 днів` спрацьовує миттєво на 47-денних чи 10-денних сертифікатах; рахуйте залишок у відсотках від загальної тривалості.' },
-        { term: 'Розбіжність файлу на диску й сертифіката в памʼяті RAM', detail: 'Часта причина аутіджу: `certbot` зберіг новий файл на диск, але без `--deploy-hook` Nginx продовжив віддавати старий прострочений сертифікат із RAM!' }
+        { term: 'Графік `SC-081v3` (`BR 4.2.1 & 6.3.2`): валідність і `DCV reuse`', detail: 'До `2026-03-15`: `398d` / `398d` DCV; **`2026-03-15`**: `200d` валідність / `200d` DCV reuse; **`2027-03-15`**: `100d` / `100d`; **`2029-03-15`**: **`47d` максимум дії сертифіката** та **`10d` повторного використання Domain/IP валідації**. До 2029 р. навіть позапланове перевидання вимагатиме автоматичної `HTTP-01`/`DNS-01` перевірки!' },
+        { term: 'Валідність vs `DCV reuse` vs ідентифікація (`OV/EV`) vs вікно поновлення', detail: 'Чотири окремі параметри: (1) валідність серта (`398->200->100->47d`), (2) `Domain/IP DCV reuse` (`398->200->100->10d`), (3) повторне використання організаційної перевірки `Subject Identity` (`OV/EV`, окремо до `398d`), та (4) рекомендований момент поновлення (`~2/3` життя / `ARI` RFC 9773 — операційний буфер або політика CA, не вимога BR).' },
+        { term: 'Public PKI (`CT` обовʼязково) vs Private PKI (`SC-081v3` не діє)', detail: '`SC-081v3` і публічні логи **Certificate Transparency (`CT`)** стосуються лише **публічних CA**. Приватні внутрішні центри (`AD CS`, `Vault`, `step-ca`) не підпадають під `SC-081v3`, не світять `.internal` назви в `crt.sh`, але враховують політики ОС (зокрема ліміт Apple `397/398` днів).' },
+        { term: 'Розбіжність файлу на диску й сертифіката в RAM + пропорційні алерти (`< 33%`)', detail: 'Статичний поріг `<= 30 днів` шумить безперервно на 47-денних і коротших профілях; використовуйте відсоткові алерти (`< 33%` / `< 15%`) і перевіряйте `DISK_SERIAL == LIVE_SERIAL` після `--deploy-hook`!' }
       ],
       architectureDetails: [
         'Пристрої без нативного ACME (старі фаєрволи/аплаєнси) переводять за **F5/Cloudflare/ALB** або оновлюють скриптами **Ansible/REST API**.',
-        'Безперервне сканування портів + інвентаризація API хмар (`ACM`/`Key Vault`) замість ручних реєстрів.',
-        'Передумови та попередження про ризик: завжди тестуйте reload-хуки й звіряйте `DISK_SERIAL == LIVE_SERIAL` після оновлення сертифіката.',
+        'Автоматизуйте `DNS-01`/`HTTP-01` та `ACME Renewal Information (ARI)` під обмеження конкретного CA (`rate limits`, власні короткі профілі), а інвентаризацію ведіть сканерами портів і API хмар (`ACM`/`Key Vault`).',
+        'Передумови та попередження про ризик: завжди тестуйте reload-хуки й звіряйте `DISK_SERIAL == LIVE_SERIAL` у живій памʼяті після оновлення сертифіката.',
         'Детермінований відкат: тримайте попередню версію сертифіката в секретах/сховищі і валідуйте `openssl s_client` одразу після reload.'
       ],
       cliTitles: [
         'Звірка серійного номера на диску й у живому сокеті RAM (`DISK_SERIAL` vs `LIVE_SERIAL`)',
         'Аудит витоків внутрішніх імен у публічні CT-логи (`crt.sh` JSON API)'
       ],
-      expected: 'Simulated evidence: `DISK_SERIAL == LIVE_SERIAL` підтверджує успішний reload Nginx/HAProxy у RAM, відсоткові алерти `< 33%` не шумлять на 47-денних профілях, а CT-аудит чистий від внутрішніх імен.',
+      expected: 'Simulated evidence: `DISK_SERIAL == LIVE_SERIAL` підтверджує успішний reload Nginx/HAProxy у RAM, відсоткові алерти `< 33%` не шумлять під графіком `200d`/`100d`/`47d`, а CT-аудит чистий від внутрішніх імен.',
       comparisonTable: {
-        title: 'Межі Public PKI та Private Enterprise PKI',
-        headers: ['Параметр', 'Public PKI (`DigiCert`/`Let’s Encrypt`)', 'Private PKI (`AD CS`/`Vault`/`Step-CA`)', 'Архітектурне правило'],
+        title: 'Віхи CA/B Forum `SC-081v3`, Public vs Private PKI та операційні межі',
+        headers: ['Віха / Правило', 'Макс. дія публічного TLS (`BR 6.3.2`)', 'Макс. `DCV reuse` Домен/IP (`BR 4.2.1`)', 'OV/EV Ідентифікація та примітки'],
         rows: [
-          ['**Довіра клієнтів**', 'Вбудована у всі глобальні браузери й ОС', 'Корпоративні пристрої через MDM / GPO', 'Не пушити приватний Root на чужі мобільні пристрої'],
-          ['**CT-логи / видимість**', '**Обовʼязкова публічна фіксація** (`crt.sh`)', '**Приватні (без публічного витоку)**', 'Внутрішні імена тримати виключно у Private PKI'],
-          ['**Терміни дії**', 'Стиснення **`200d -> 100d -> 47d`**', 'За політикою (`7d–365d`; SPIFFE `1h`)', 'Публічні — 100% ACME; внутрішні — EST/ACME/SCEP'],
-          ['**Поріг алерту**', '**Відсоток (`< 33%` / `< 15%`)**', '**Відсоток (`< 33%` / `< 15%`)**', 'Заборонити плоскі «30-денні» правила моніторингу']
+          ['**До `2026-03-15`**', '`398` днів', '`398` днів', 'Орг. ідентифікація `398d`; публічне `CT`-логування обовʼязкове'],
+          ['**`2026-03-15` (Фаза 1)**', '**`200` днів**', '**`200` днів**', '`OV/EV` окремо (`до 398d`); час поновлення лишається рекомендацією (`~2/3` / `ARI`)'],
+          ['**`2027-03-15` (Фаза 2)**', '**`100` днів**', '**`100` днів**', 'Ручні заявки/Excel перестають масштабуватися без `ACME`/`CLM`'],
+          ['**`2029-03-15` (Фаза 3)**', '**`47` днів**', '**`10` днів** (`суворий DCV`)', 'Кеш DCV згорає за `10d`; **внутрішня Private PKI поза дією `SC-081v3` і `CT`**']
         ]
       },
       troubleshooting: [
         { symptom: 'Моніторинг бʼє тривогу `"Сертифікат спливає за 2 години"`, попри оновлений файл у `/etc/letsencrypt/live/`', causes: ['Клієнт ACME оновив PEM на диску, але забув **`--deploy-hook`**, тому веб-сервер тримає старий сертифікат у RAM.'], resolution: ['Порівняйте `DISK_SERIAL` vs `LIVE_SERIAL` через `openssl s_client`, перевантажте демон та інтегруйте перевірку у deploy hook.'] },
-        { symptom: 'Пентестери знайшли 120 внутрішніх назв БД і стейджингів без доступу до корпоративної мережі', causes: ['Для внутрішніх доменів замовили публічні Let’s Encrypt сертифікати, що зафіксувало всі хости в публічних **Certificate Transparency (`CT`)** логах.'], resolution: ['Перенесіть внутрішні сервіси на приватний ACME-центр (`step-ca` / AD CS / Vault).'] }
+        { symptom: 'Пентестери знайшли 120 внутрішніх назв БД і стейджингів без доступу до корпоративної мережі', causes: ['Для внутрішніх доменів замовили публічні Let’s Encrypt сертифікати, що зафіксувало всі хости в публічних **Certificate Transparency (`CT`)** логах.'], resolution: ['Перенесіть внутрішні сервіси на приватний ACME-центр (`step-ca` / AD CS / Vault), ізольований від публічних CT-логів і `SC-081v3`.'] }
       ],
       interviewQA: [
-        { q: 'Чому перехід до **47-денних сертифікатів** руйнує класичні алерти «за 30 днів до закінчення» і ручне оновлення через ServiceNow?', a: '47-денні сертифікати оновлюються щомісяця (~кожен 30-й день), тож статичний 30-денний алерт кричатиме постійно; потрібна повна автоматизація ACME/CLM та відсоткові пороги (`< 33%` залишку).', difficulty: 'Principal' },
-        { q: 'Як файл на диску може показувати дату до 2027 року, поки користувачі в браузері отримують помилку простроченого сертифіката?', a: 'Сервер завантажує TLS-сертифікат у **RAM** при старті або reload — без `--deploy-hook` для Nginx/HAProxy/F5 демон роздає прострочений обʼєкт із памʼяті.', difficulty: 'Senior' },
-        { q: 'Чому небезпечно випускати публічні сертифікати Let’s Encrypt для внутрішніх `.internal` чи staging-серверів?', a: 'Кожен публічний сертифікат потрапляє у публічні **CT-логи (`crt.sh`)**, розкриваючи архітектуру внутрішньої мережі будь-кому в інтернеті.', difficulty: 'Senior' }
+        { q: 'Які точні дати й ліміти задає **Ballot `SC-081v3`** CA/Browser Forum для терміну дії публічного TLS та повторного використання DCV?', a: 'З **`2026-03-15`**: дія `200d` / `DCV reuse` `200d`; **`2027-03-15`**: `100d` / `100d`; **`2029-03-15`**: **`47d` максимум публічного TLS** і **`10d` повторне використання Domain/IP DCV** (`BR 6.3.2 & 4.2.1`). Перевірка організації OV/EV (`до 398d`) та рекомендований поріг поновлення (`~2/3` / `ARI` як операційна практика, а не стандарт) є окремими.', difficulty: 'Principal' },
+        { q: 'Чи зобовʼязує **Ballot `SC-081v3`** скоротити до `47` днів внутрішні сертифікати Active Directory / `802.1X` Private PKI?', a: '**Ні.** `SC-081v3` і вимоги **Certificate Transparency (`CT`)** поширюються виключно на **публічні довірені Web PKI сертифікати**. Внутрішні CA керуються політикою безпеки компанії та лімітами ОС клієнтів (наприклад, Apple `397/398` днів).', difficulty: 'Principal' },
+        { q: 'Як файл на диску може показувати нову дату дії, поки користувачі в браузері отримують помилку простроченого сертифіката?', a: 'Сервер завантажує TLS-сертифікат у **RAM** при старті або reload — без `--deploy-hook` для Nginx/HAProxy/F5 демон роздає прострочений обʼєкт із памʼяті.', difficulty: 'Senior' }
       ],
       labExercise: {
-        title: 'Lab: Звірка серійника у RAM проти диска і 47-денні відсоткові алерти',
-        objectives: ['Виявляти незастосовані сертифікати порівнянням `DISK_SERIAL` і `LIVE_SERIAL`.', 'Налаштувати відсоткові пороги `< 33%` / `< 15%`.'],
-        steps: ['Запустіть звірку серійників між локальним PEM і `openssl s_client`.', 'Розрахуйте дні тривоги для циклів `365d`, `47d` і `7d`.']
+        title: 'Lab: Звірка серійника у RAM проти диска і відсоткові алерти під `SC-081v3`',
+        objectives: ['Виявляти незастосовані сертифікати порівнянням `DISK_SERIAL` і `LIVE_SERIAL`.', 'Налаштувати відсоткові пороги `< 33%` / `< 15%` та розмежувати Public vs Private PKI.'],
+        steps: ['Запустіть звірку серійників між локальним PEM і `openssl s_client`.', 'Розрахуйте дні тривоги для циклів `200d`, `100d`, `47d` і `7d` без фіксованих 30-денних правил.']
       }
     },
     {
-      title: 'Zarządzanie Public vs Private PKI, gotowość na certyfikaty `47`-dniowe i koniec ręcznych arkuszy',
-      designBrief: 'Przygotuj infrastrukturę i monitoring na skrócenie ważności publicznych certyfikatów TLS (200->100->47 dni), odizoluj nazwy wewnętrzne od logów CT i kontroluj numery seryjne w RAM.',
-      overview: 'Maksymalna ważność publicznych certyfikatów TLS spada (`398 -> 200 -> 100 -> 47 dni`!). Ręczne odnowienia gwarantują awarie, a stałe alerty `<= 30 dni` zasypują SOC szumem. Gotowość na 47 dni wymaga **100% automatyzacji ACME/API**, rozdziału **Public PKI** (publiczne **logi CT**) od **Private PKI**, alertów procentowych (`< 33%`) i weryfikacji numeru seryjnego w RAM po przeładowaniu!',
+      title: 'Zarządzanie Public vs Private PKI, harmonogram CA/B Forum `SC-081v3` (`200 -> 100 -> 47` dni) i gotowość operacyjna',
+      designBrief: 'Przygotuj zespoły na harmonogram CA/Browser Forum Ballot SC-081v3 (200 -> 100 -> 47 dni ważności TLS oraz 10 dni limitu ponownego użycia DCV od 2029-03-15), oddziel Public od Private PKI i zautomatyzuj ACME z kontrolą numerów seryjnych w RAM.',
+      overview: 'Zgodnie z **CA/Browser Forum Ballot `SC-081v3`** (sekcje `4.2.1` i `6.3.2` Baseline Requirements), maksymalny czas ważności **publicznie zaufanych certyfikatów TLS** maleje według ścisłego harmonogramu: **`200 dni` (`2026-03-15`) -> `100 dni` (`2027-03-15`) -> `47 dni` (`2029-03-15`)**, a okres ponownego użycia walidacji domeny/IP (**`DCV reuse`**) skraca się do **`200 -> 100 -> 10 dni`**. Należy ściśle rozróżniać zakres: `SC-081v3` wiąże wyłącznie **publiczne urzędy Web PKI** (NIE prywatne PKI), natomiast zalecane okno odnowienia (`np. ~2/3 życia` lub `ARI`) oraz krótsze profile (`np. 6-dniowe ACME`) to **praktyka operacyjna lub polityka konkretnego CA**, a nie powszechny wymóg normy.',
       keyConcepts: [
-        { term: 'Kompresja ważności publicznych certyfikatów (`398d -> 47d`)', detail: '47-dniowe certyfikaty wymagają rotacji co ~30 dni (8+ razy rocznie) — ręczne tickety przestają działać.' },
-        { term: 'Public PKI vs Private PKI i pułapka `Certificate Transparency (CT)`', detail: 'Publiczne CA logują każdą domenę w publicznych rejestrach CT (`crt.sh`) — nie wystawiaj publicznych certyfikatów dla nazw wewnętrznych `.internal`/staging!' },
-        { term: 'Alerty procentowe (`< 33%` / `< 15%` ważności)', detail: 'Sztywny próg `30 dni` wyje od razu po wystawieniu certyfikatu 47- lub 10-dniowego; alertuj względem procentu pozostałego czasu.' },
-        { term: 'Rozjazd pliku na dysku z certyfikatem w RAM', detail: 'Klasyczna pułapka: `certbot` odnowił plik na dysku, ale bez `--deploy-hook` Nginx nadal serwuje wygasły certyfikat z RAM!' }
+        { term: 'Harmonogram `SC-081v3` (`BR 4.2.1 & 6.3.2`): ważność i `DCV reuse`', detail: 'Przed `2026-03-15`: `398d` / `398d` DCV; **`2026-03-15`**: `200d` ważności / `200d` DCV reuse; **`2027-03-15`**: `100d` / `100d`; **`2029-03-15`**: **`47d` maksymalnej ważności certyfikatu** oraz **`10d` ponownego użycia walidacji Domain/IP**. Od 2029 r. nawet nagłe odnowienia wymagają ciągłej automatyzacji `HTTP-01`/`DNS-01`.' },
+        { term: 'Ważność vs `DCV reuse` vs tożsamość (`OV/EV`) vs okno odnowienia', detail: 'Rozdziel cztery zegary: (1) ważność certyfikatu (`398->200->100->47d`), (2) `Domain/IP DCV reuse` (`398->200->100->10d`), (3) ponowne użycie walidacji tożsamości organizacji `Subject Identity` (`OV/EV`, odrębnie do `398d`), oraz (4) zalecany moment odnowienia (`~2/3` ważności / `ARI` RFC 9773 — bufor operacyjny lub polityka CA, nie obowiązkowy przepis BR).' },
+        { term: 'Public PKI (obowiązkowe `CT`) vs Private PKI (poza `SC-081v3`)', detail: '`SC-081v3` oraz publiczne rejestry **Certificate Transparency (`CT`)** dotyczą wyłącznie **publicznego Web PKI**. Prywatne wewnętrzne CA (`AD CS`, `Vault`, `step-ca`) nie podlegają `SC-081v3`, nie ujawniają nazw `.internal` w `crt.sh`, ale respektują limity systemów klienckich (np. Apple `397/398` dni).' },
+        { term: 'Rozjazd pliku na dysku z RAM oraz alerty procentowe (`< 33%` / `< 15%`)', detail: 'Sztywny próg `<= 30 dni` generuje ciągły alarm przy certyfikatach 47-dniowych i krótszych; stosuj progi procentowe (`< 33%` / `< 15%`) oraz sprawdzanie `DISK_SERIAL == LIVE_SERIAL` po każdym reloadzie.' }
       ],
       architectureDetails: [
         'Urządzenia bez natywnego ACME (starsze firewalle) chowa się za **F5/Cloudflare/ALB** albo automatyzuje przez **Ansible/REST API**.',
-        'Ciągłe skanowanie portów oraz inwentaryzacja API chmury (`ACM`/`Key Vault`) zamiast arkuszy Excel.',
-        'Warunki wstępne i ostrzeżenie o ryzyku: zawsze testuj skrypty przeładowania i sprawdzaj `DISK_SERIAL == LIVE_SERIAL` tuż po rotacji.',
+        'Zautomatyzuj wyzwania `DNS-01`/`HTTP-01` oraz `ACME Renewal Information (ARI)` z uwzględnieniem limitów wybranego CA (`rate limits`), łącząc skanowanie portów z API chmurowym (`ACM`/`Key Vault`).',
+        'Warunki wstępne i ostrzeżenie o ryzyku: zawsze testuj skrypty przeładowania i sprawdzaj `DISK_SERIAL == LIVE_SERIAL` w pamięci tuż po rotacji.',
         'Deterministyczny rollback: utrzymuj poprzedni certyfikat w skarbcu/sekretach oraz wykonuj test `openssl s_client` automatycznie po reloadzie.'
       ],
       cliTitles: [
         'Porównanie numeru seryjnego na dysku z żywym gniazdem TLS w RAM (`DISK_SERIAL` vs `LIVE_SERIAL`)',
         'Audyt wycieku nazw wewnętrznych do publicznych logów CT (`crt.sh` JSON API)'
       ],
-      expected: 'Simulated evidence: `DISK_SERIAL == LIVE_SERIAL` potwierdza wczytanie nowego certyfikatu do RAM, progi `< 33%` eliminują fałszywe alarmy dla cyklu 47d, a audyt CT jest wolny od nazw wewnętrznych.',
+      expected: 'Simulated evidence: `DISK_SERIAL == LIVE_SERIAL` potwierdza wczytanie nowego certyfikatu do RAM, progi `< 33%` eliminują fałszywe alarmy w cyklach `200d`/`100d`/`47d`, a audyt CT jest wolny od nazw wewnętrznych.',
       comparisonTable: {
-        title: 'Granice między Public PKI a Private Enterprise PKI',
-        headers: ['Cecha', 'Public PKI (`DigiCert`/`Let’s Encrypt`)', 'Private PKI (`AD CS`/`Vault`/`Step-CA`)', 'Zasada architektoniczna'],
+        title: 'Kamienie milowe CA/B Forum `SC-081v3`, Public vs Private PKI i granice operacyjne',
+        headers: ['Etap / Reguła', 'Maks. ważność publicznego TLS (`BR 6.3.2`)', 'Maks. `DCV reuse` Domena/IP (`BR 4.2.1`)', 'Walidacja OV/EV i uwagi'],
         rows: [
-          ['**Zaufanie klientów**', 'Wbudowane we wszystkie przeglądarki i OS', 'Urządzenia firmowe przez MDM / GPO', 'Nie wgrywaj prywatnego Roota na niezarządzane telefony'],
-          ['**Logi CT / widoczność**', '**Obowiązkowe publiczne logi CT** (`crt.sh`)', '**Prywatne (zero wycieku CT)**', 'Nazwy wewnętrzne trzymaj ściśle w Private PKI'],
-          ['**Cykl życia**', 'Skracany **`200d -> 100d -> 47d`**', 'Według polityki (`7d–365d`; SPIFFE `1h`)', 'Publiczne — 100% ACME; prywatne — EST/ACME/SCEP'],
-          ['**Próg alertowania**', '**Procentowy (`< 33%` / `< 15%`)**', '**Procentowy (`< 33%` / `< 15%`)**', 'Zrezygnuj ze sztywnych reguł „30 dni”']
+          ['**Przed `2026-03-15`**', '`398` dni', '`398` dni', 'Tożsamość organizacji `398d`; publiczne logi `CT` obowiązkowe'],
+          ['**`2026-03-15` (Faza 1)**', '**`200` dni**', '**`200` dni**', 'Tożsamość OV/EV osobno (`do 398d`); okno odnowienia pozostaje zaleceniem (`~2/3` / `ARI`)'],
+          ['**`2027-03-15` (Faza 2)**', '**`100` dni**', '**`100` dni**', 'Ręczne arkusze i tickety ITSM przestają być wykonalne bez `ACME`/`CLM`'],
+          ['**`2029-03-15` (Faza 3)**', '**`47` dni**', '**`10` dni** (`ścisły DCV`)', 'Dane DCV wygasają po `10d`; **wewnętrzne Private PKI zwolnione z `SC-081v3` i `CT`**']
         ]
       },
       troubleshooting: [
         { symptom: 'Monitoring alarmuje `"Certyfikat wygasa za 2 godziny"` mimo świeżego pliku w `/etc/letsencrypt/live/`', causes: ['Klient ACME odnowił PEM na dysku, lecz zabrakło **`--deploy-hook`**, przez co serwer WWW serwuje stary certyfikat z RAM.'], resolution: ['Porównaj `DISK_SERIAL` i `LIVE_SERIAL` przez `openssl s_client`, przeładuj demona i dopisz weryfikację do deploy hooka.'] },
-        { symptom: 'Pentesterzy poznali 120 wewnętrznych nazw baz i środowisk testowych bez wejścia do sieci LAN', causes: ['Dla nazw wewnętrznych wystawiono publiczne certyfikaty Let’s Encrypt, co ujawniło hosty w publicznych rejestrach **Certificate Transparency (`CT`)**.'], resolution: ['Przenieś wewnętrzne serwisy na prywatne CA z obsługą ACME (`step-ca` / AD CS / Vault).'] }
+        { symptom: 'Pentesterzy poznali 120 wewnętrznych nazw baz i środowisk testowych bez wejścia do sieci LAN', causes: ['Dla nazw wewnętrznych wystawiono publiczne certyfikaty Let’s Encrypt, co ujawniło hosty w publicznych rejestrach **Certificate Transparency (`CT`)**.'], resolution: ['Przenieś wewnętrzne serwisy na prywatne CA z obsługą ACME (`step-ca` / AD CS / Vault), odizolowane od publicznych logów CT i `SC-081v3`.'] }
       ],
       interviewQA: [
-        { q: 'Dlaczego przejście na **47-dniowe certyfikaty** przekreśla ręczne procesy ITSM oraz stałe alerty „30 dni przed końcem”?', a: '47-dniowe certyfikaty muszą odnawiać się co ~30 dni, przez co próg 30-dniowy wywołuje ciągłe alarmy; konieczna jest pełna automatyzacja ACME/CLM i progi procentowe (`< 33%` ważności).', difficulty: 'Principal' },
-        { q: 'Jak plik na dysku może mieć ważność do 2027 r., podczas gdy przeglądarka zgłasza wygasły certyfikat?', a: 'Serwer ładuje certyfikat do pamięci **RAM** przy starcie lub przeładowaniu — brak działającego `--deploy-hook` powoduje dalsze serwowanie starego certyfikatu z pamięci.', difficulty: 'Senior' },
-        { q: 'Dlaczego wystawianie publicznych certyfikatów Let’s Encrypt dla wewnętrznych nazw `.internal` stanowi lukę bezpieczeństwa?', a: 'Każdy publiczny certyfikat trafia do publicznych **logów CT (`crt.sh`)**, ujawniając wewnętrzne nazewnictwo i architekturę każdemu skanerowi w sieci.', difficulty: 'Senior' }
+        { q: 'Jakie dokładne daty i limity wprowadza **Ballot `SC-081v3`** CA/Browser Forum dla ważności publicznych TLS oraz ponownego użycia DCV?', a: 'Od **`2026-03-15`**: ważność `200d` / `DCV reuse` `200d`; **`2027-03-15`**: `100d` / `100d`; **`2029-03-15`**: **`47d` maksymalnej ważności TLS** i **`10d` maksymalnego ponownego użycia Domain/IP DCV** (`BR 6.3.2 & 4.2.1`). Walidacja tożsamości OV/EV (`do 398d`) i zalecany termin odnowienia (`~2/3` / `ARI` jako praktyka operacyjna, nie wymóg normy) są rozdzielone.', difficulty: 'Principal' },
+        { q: 'Czy **Ballot `SC-081v3`** nakazuje skrócenie wewnętrznych certyfikatów Active Directory / `802.1X` Private PKI do `47` dni?', a: '**Nie.** `SC-081v3` oraz polityki **Certificate Transparency (`CT`)** obejmują wyłącznie **publicznie zaufane certyfikaty Web PKI**. Wewnętrzne CA podlegają politykom firmy oraz limitom systemów klienckich (np. limit Apple `397/398` dni).', difficulty: 'Principal' },
+        { q: 'Jak plik na dysku może mieć świeżą datę wygaśnięcia, podczas gdy przeglądarka zgłasza wygasły certyfikat?', a: 'Serwer ładuje certyfikat do pamięci **RAM** przy starcie lub przeładowaniu — brak działającego `--deploy-hook` powoduje dalsze serwowanie starego certyfikatu z pamięci.', difficulty: 'Senior' }
       ],
       labExercise: {
-        title: 'Lab: Kontrola numeru seryjnego RAM vs dysk oraz progi procentowe 47d',
-        objectives: ['Wykrywać nieprzeładowane demony porównaniem `DISK_SERIAL` z `LIVE_SERIAL`.', 'Przeliczyć alerty procentowe `< 33%` / `< 15%`.'],
-        steps: ['Porównaj numer seryjny pliku PEM z gniazdem `openssl s_client`.', 'Wyznacz dni alertu dla okresów `365d`, `47d` i `7d`.']
+        title: 'Lab: Kontrola numeru seryjnego RAM vs dysk oraz progi procentowe `SC-081v3`',
+        objectives: ['Wykrywać nieprzeładowane demony porównaniem `DISK_SERIAL` z `LIVE_SERIAL`.', 'Przeliczyć alerty procentowe `< 33%` / `< 15%` i oddzielić Public vs Private PKI.'],
+        steps: ['Porównaj numer seryjny pliku PEM z gniazdem `openssl s_client`.', 'Wyznacz dni alertu dla okresów `200d`, `100d`, `47d` i `7d` bez sztywnych progów 30-dniowych.']
       }
     }
   );
@@ -1157,7 +1157,7 @@
       keyConcepts: [
         { term: 'Border Leaf `Type 5` -> NGFW -> Spine/ToR VRF `CORP_K8S`', detail: 'Трафік перетинає інспекцію NGFW на межі VRF `CORP_CORE <-> CORP_K8S` і входить у VXLAN L3VNI до стійкових ToR Leaf.' },
         { term: 'Cilium BGP Control Plane (`cilium.io/v2`) — суто вихідний анонс', detail: 'Cilium не програмує Linux `ip route` із прийнятих BGP-префіксів! Звʼязність між стійками йде через шлюз ToR Leaf Anycast та EVPN Spine.' },
-        { term: '`externalTrafficPolicy: Local` проти `Cluster`', detail: '`Local` змушує анонсувати `10.240.80.10/32` лише вузли з живими подами — зберігаючи реальний IP клієнта і уникаючи зайвого стрибка між нодами.' },
+        { term: '`externalTrafficPolicy: Local` проти `Cluster` (умови та винятки)', detail: '`Local` (`Cilium 1.17+ v2`) оголошує `10.240.80.10/32` лише з вузлів із живим `Ready` Pod — оминаючи міжвузловий SNAT. **Винятки:** зняття маршруту в BGP (`preStop` + ToR FIB) не миттєве, крах вузла при активному GR створює blackhole до закінчення таймера (OSS GoBGP не має BFD), а upstream SNAT (`F5`/NGFW) усе одно ховає IP без `PROXY`/`XFF`.' },
         { term: 'Cilium eBPF (`bpf_sock` / `Hubble`) та бюджет MTU', detail: 'Обходить `iptables`, а при вкладеному EVPN+Cilium оверлеї потребує Jumbo MTU (`9000+`) в underlay або `native-routing` + `rp_filter=2`.' }
       ],
       architectureDetails: [
@@ -1186,7 +1186,7 @@
         { symptom: 'Трафік між Pod Rack 1 і Rack 2 зникає попри наявність усіх `PodCIDR` у BGP на обох ToR', causes: ['Суворий **`rp_filter = 1`** на нодах або відсутній експорт `Type 5` між стійками.'], resolution: ['Перевірте `show bgp evpn route-type ip-prefix` на Spine/ToR та поставте `rp_filter=2` (`loose`).'] }
       ],
       interviewQA: [
-        { q: 'У Сценарії D поясніть, чому перемикання K8s Service на **`externalTrafficPolicy: Local`** одночасно зберігає реальний IP клієнта й прибирає зайвий хоп.', a: 'У `Cluster` ToR шле пакети на будь-яку ноду й Cilium мусить робити SNAT+пересилання на вузол із подом; у `Local` `/32` VIP анонсують лише ноди з Ready-подами, доставляючи трафік напряму без SNAT.', difficulty: 'Principal' },
+        { q: 'У Сценарії D поясніть, чому перемикання K8s Service на **`externalTrafficPolicy: Local`** прибирає зайвий хоп і які умови потрібні для збереження IP клієнта без втрат?', a: 'У `Cluster` ToR шле пакети на будь-яку ноду й Cilium мусить робити SNAT+пересилання на вузол із подом; у `Local` `/32` VIP анонсують лише ноди з Ready-подами. Проте IP клієнта зберігається лише без upstream SNAT (`F5`/NGFW), а відсутність втрат потребує `preStop` довше за конвергенцію ToR BGP `WITHDRAW` і врахування таймерів GR при відмовах вузла.', difficulty: 'Principal' },
         { q: 'Якщо ноди в Rack-2 не можуть звʼязатися з подами в Rack-1, чому зміна **ASN у Cilium BGP** не допоможе, і де шукати корінь проблеми?', a: 'Cilium BGP працює **виключно на вихідний анонс** і не додає BGP-маршрутів у Linux FIB; ноди йдуть у сусідню стійку через свій шлюз **ToR Leaf + EVPN-VXLAN Spine (`Type 5`)**, тому перевіряти треба саме ToR VRF/EVPN та `rp_filter`.', difficulty: 'Principal' },
         { q: 'Чому **Hubble (`hubble observe --verdict DROPPED`)** діагностує проблеми швидше за сирий `tcpdump`?', a: 'Hubble читає події безпосередньо з eBPF-кілець ядра, одразу підписуючи мітки Pod-ів, Service та точний код вердикту (`POLICY_DENIED` vs мережевий дроп).', difficulty: 'Senior' }
       ],
@@ -1203,7 +1203,7 @@
       keyConcepts: [
         { term: 'Border Leaf `Type 5` -> NGFW -> Spine/ToR VRF `CORP_K8S`', detail: 'Ruch przechodzi inspekcję NGFW na granicy VRF `CORP_CORE <-> CORP_K8S` i wpada do VXLAN L3VNI w stronę ToR Leaf.' },
         { term: 'Cilium BGP Control Plane (`cilium.io/v2`) — tylko w górę', detail: 'Cilium nie programuje Linux `ip route` z odebranych tras BGP! Łączność między szafami działa przez bramę ToR Leaf Anycast oraz EVPN Spine.' },
-        { term: '`externalTrafficPolicy: Local` vs `Cluster`', detail: '`Local` ogranicza rozgłaszanie `10.240.80.10/32` do węzłów z aktywnymi Podami — zachowując prawdziwe IP klienta bez dodatkowego skoku.' },
+        { term: '`externalTrafficPolicy: Local` vs `Cluster` (warunki i wyjątki)', detail: '`Local` (`Cilium 1.17+ v2`) ogłasza `10.240.80.10/32` tylko z węzłów z aktywnym Podem `Ready` — pomijając międzywęzłowy SNAT. **Wyjątki:** wycofanie BGP (`preStop` + ToR FIB) nie jest natychmiastowe, pad węzła przy GR tworzy blackhole do końca timera (OSS GoBGP nie ma BFD), a wcześniejszy SNAT (`F5`/NGFW) i tak maskuje IP bez `PROXY`/`XFF`.' },
         { term: 'Cilium eBPF (`bpf_sock` / `Hubble`) i budżet MTU', detail: 'Omija `iptables`, a przy nakładce EVPN+Cilium wymaga Jumbo MTU (`9000+`) w underlay lub `native-routing` + `rp_filter=2`.' }
       ],
       architectureDetails: [
@@ -1232,7 +1232,7 @@
         { symptom: 'Ruch Pod-do-Pod między Rack 1 i Rack 2 zanika mimo poprawnych `PodCIDR` w BGP na obu ToR', causes: ['Restrykcyjny **`rp_filter = 1`** na węzłach roboczych lub brak tras `Type 5` w fabryce EVPN.'], resolution: ['Zweryfikuj `show bgp evpn route-type ip-prefix` na Spine/ToR oraz ustaw `rp_filter=2` (`loose`).'] }
       ],
       interviewQA: [
-        { q: 'W Scenariuszu D wyjaśnij, dlaczego ustawienie **`externalTrafficPolicy: Local`** jednocześnie zachowuje źródłowe IP klienta i eliminuje zbędny przeskok.', a: 'W trybie `Cluster` ToR wysyła ruch na losowy węzeł, zmuszając Cilium do SNAT i przesłania dalej; w `Local` `/32` VIP rozgłaszają wyłącznie węzły mające Ready Pody, dostarczając pakiety wprost bez SNAT.', difficulty: 'Principal' },
+        { q: 'W Scenariuszu D wyjaśnij, dlaczego przełączenie K8s Service na **`externalTrafficPolicy: Local`** usuwa zbędny przeskok i jakie warunki muszą być spełnione dla zachowania IP klienta?', a: 'W trybie `Cluster` ToR wysyła ruch na losowy węzeł, zmuszając Cilium do SNAT i przesłania dalej; w `Local` `/32` VIP rozgłaszają wyłącznie węzły z Ready Podami. Jednak oryginalne IP zachowa się tylko bez wcześniejszego SNAT (`F5`/NGFW), a ograniczenie strat wymaga `preStop` dłuższego od zbieżności BGP `WITHDRAW` i kontroli timerów GR.', difficulty: 'Principal' },
         { q: 'Dlaczego przy braku łączności między Rack-2 a Podami w Rack-1 zmiana **ASN w Cilium BGP** nie naprawi problemu i gdzie leży prawdziwa przyczyna?', a: 'Cilium BGP działa **wyłącznie w trybie rozgłaszania wychodzącego** i nie instaluje tras przychodzących w Linux FIB; ruch międzyszafowy zależy od bramy **ToR Leaf + EVPN-VXLAN Spine (`Type 5`)** oraz ustawień `rp_filter` węzła.', difficulty: 'Principal' },
         { q: 'Dlaczego **Hubble (`hubble observe --verdict DROPPED`)** izoluje błędy szybciej niż klasyczny `tcpdump`?', a: 'Hubble czyta zdarzenia bezpośrednio z buforów eBPF, od razu łącząc je z etykietami Podów, Service oraz dokładnym powodem odrzucenia (`POLICY_DENIED` vs problem sieciowy).', difficulty: 'Senior' }
       ],

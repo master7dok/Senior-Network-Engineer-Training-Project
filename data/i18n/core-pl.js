@@ -1703,13 +1703,13 @@ window.LEARNING_I18N.pl.vendors['core-engineering'] = {
       keyConcepts: [
         { term: 'Sesje i śledzenie pakietów na NGFW', detail: 'PAN-OS wykorzystuje `show session all` / `show counter global` / `test security-policy-match`; Check Point Gaia — `fw tab -t connections -s`, `fw monitor`, `fw ctl pstat` oraz `cpview`.' },
         { term: 'Stan Virtual Server i pul na ADC', detail: 'F5 BIG-IP używa powłoki `tmsh` do inspekcji `ltm virtual`, `ltm pool`, `sys connection`, `cm failover-status` oraz przechwytywania pakietów `tcpdump -nni 0.0:nnn`.' },
-        { term: 'DDI i chmurowe konektory SASE', detail: 'Infoblox NIOS udostępnia `show grid_status`, `show dns`, `show dhcp`, `restart_services`. Zscaler to usługa chmurowa bez własnego CLI przełączników — diagnostyka odbywa się na maszynach wirtualnych Linux **ZPA App Connector / Branch Connector** przez `systemctl`, `journalctl`, `ss`, `dig`, `curl` i `openssl s_client`.' }
+        { term: 'DDI i chmurowe konektory SASE', detail: 'Infoblox NIOS udostępnia `show status`, `show db_replication`, `show dns`, `show dhcp` oraz `set traffic_capture`. Zscaler to usługa chmurowa bez własnego CLI przełączników — diagnostyka odbywa się na maszynach wirtualnych Linux **ZPA App Connector / Branch Connector** przez `systemctl`, `journalctl`, `ss`, `dig`, `curl` i `openssl s_client`.' }
       ],
       architectureDetails: [
         '**Palo Alto PAN-OS** rozdziela tryb operacyjny (`show ...`, `test ...`) od trybu konfiguracji kandydującej (`configure`, `show`, `commit`).',
         '**Check Point Gaia** łączy Clish (`show interfaces`, `show route`, `save config`) z narzędziami Expert/jądra (`cphaprob state`, `fw tab`, `fw monitor`, `cpstat fw`, `cpview`).',
         '**F5 BIG-IP TMOS** grupuje telemetrię sieciową i LTM w `tmsh show ...` oraz `tmsh list net`, a `qkview` generuje paczkę diagnostyczną.',
-        '**Infoblox NIOS** oferuje dedykowane CLI do kontroli replikacji Grid (`show grid_status`), usług DNS/DHCP oraz interfejsów.',
+        '**Infoblox NIOS** oferuje dedykowane CLI do kontroli klastra Grid/HA (`show status`, `show db_replication`), usług DNS/DHCP i przechwytywania pakietów.',
         '**Zscaler ZPA App Connector** działa na Linuksie; weryfikacja łączności z chmurą wymaga `curl -I https://gateway.zscaler.net`, `openssl s_client`, `chronyc tracking` i `journalctl -u zpa-connector -f`.'
       ],
       cliTitles: [
@@ -1723,7 +1723,7 @@ window.LEARNING_I18N.pl.vendors['core-engineering'] = {
         title: 'Macierz diagnostyczna NGFW, ADC, DDI i SASE',
         headers: ['Obszar diagnostyki', 'Palo Alto PAN-OS', 'Check Point Gaia', 'F5 BIG-IP TMOS', 'Infoblox NIOS', 'Zscaler ZPA VM'],
         rows: [
-          ['Status HA / Klastra', '`show high-availability state`', '`cphaprob state`', '`tmsh show cm failover-status`', '`show grid_status`', 'Redundantne App Connectors w portalu + `systemctl status zpa-connector`'],
+          ['Status HA / Klastra', '`show high-availability state`', '`cphaprob state`', '`tmsh show cm failover-status`', '`show status`', 'Redundantne App Connectors w portalu + `systemctl status zpa-connector`'],
           ['Aktywne sesje', '`show session all`', '`fw tab -t connections -s`', '`tmsh show sys connection`', '`show dns` / `show dhcp`', '`ss -tulnp`'],
           ['Przechwytywanie pakietów', '`debug dataplane packet-diag`', '`fw monitor` / `tcpdump -i <int>`', '`tcpdump -nni 0.0:nnn`', 'GUI Packet Capture / `traffic_capture`', '`tcpdump -i any`'],
           ['Routing i ARP', '`show routing route` / `show arp all`', '`show route` / `show arp dynamic all`', '`tmsh show net route` / `tmsh show net arp`', '`show routes` / `show arp`', '`ip route show` / `ip neigh show`'],

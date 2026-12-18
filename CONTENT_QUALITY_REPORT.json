@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T00:02:26.237Z",
+  "generatedAt": "2026-12-18T07:33:13.198Z",
   "topicsAudited": 807,
   "vendorsAudited": 12,
   "counts": {
@@ -7,11 +7,34 @@
     "potentialInconsistencies": 0,
     "manualReviewRequired": 0,
     "missingInformation": 583,
-    "informationalWarnings": 709
+    "informationalWarnings": 994
   },
+  "categoryBreakdown": {
+    "confirmedErrors": {},
+    "potentialInconsistencies": {},
+    "manualReviewRequired": {},
+    "missingInformation": {
+      "MISSING_DESIGN_BRIEF": 458,
+      "MISSING_EXPECTED_OUTPUT": 125
+    },
+    "informationalWarnings": {
+      "MISSING_PLATFORM_VERSION": 283,
+      "MISSING_RISK_OR_PREREQ": 472,
+      "MISSING_ROLLBACK_NOTE": 124,
+      "VAGUE_CLI_PLATFORM": 112,
+      "MISSING_LAB_PREREQUISITES": 3
+    }
+  },
+  "staticAnalysisLimitations": [
+    "Live vendor CLI semantic compilation and hardware ASIC/version-specific command availability (must be verified on target OS/lab or official docs).",
+    "Authentic prose accuracy when statements are technically flawed without trigger phrases (addressed by manual sampling & independent review).",
+    "Semantic cross-device routing/ACL/NAT reachability, return-path symmetry, and subtle logic flaws that parse syntactically clean without failing static rules.",
+    "Interactive web-portal UI/JS-SPA documentation accuracy where automated HTTP checks only verify 200 shell or login redirects.",
+    "Runtime Linux kernel namespace, Containerlab FRR/cEOS, eBPF dataplane, and physical transceiver/PoE behavior (requires Linux/hardware labs)."
+  ],
   "desktopExportCheck": {
     "exists": true,
-    "bytes": 7213319,
+    "bytes": 7220540,
     "missingTopicsCount": 0,
     "missingSample": [],
     "suspiciousUndefined": true
@@ -2939,6 +2962,16 @@
     ],
     "informationalWarnings": [
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/switching-l2-resilience/stp-rstp-mstp/stp-rstp-mstp-deep-dive#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE / Arista EOS / Aruba AOS-CX Pattern\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/switching-l2-resilience/stp-rstp-mstp/stp-rstp-mstp-deep-dive#cli[1]",
+        "detail": "Platform \"HPE Aruba AOS-CX\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "core-engineering/switching-l2-resilience/l2-loop-protection/l2-loop-protection-guards",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -2947,6 +2980,16 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "core-engineering/switching-l2-resilience/l2-loop-protection/l2-loop-protection-guards",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/switching-l2-resilience/l2-loop-protection/l2-loop-protection-guards#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE / Arista EOS\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/switching-l2-resilience/lag-mlag-architecture/lacp-mlag-vpc-vsx#cli[0]",
+        "detail": "Platform \"Arista EOS\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -2954,9 +2997,24 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/switching-l2-resilience/vlans-qinq-fhrp/vlans-8021q-qinq-fhrp#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/switching-l2-resilience/l2-security-macsec/l2-security-dai-macsec#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "core-engineering/routing-ospf-bgp-evpn/ospf-deep-dive/ospf-adjacency-states-lsas",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/routing-ospf-bgp-evpn/ospf-deep-dive/ospf-adjacency-states-lsas#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -2964,9 +3022,19 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/routing-ospf-bgp-evpn/ospf-deep-dive/ospf-adjacency-failures#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE / NX-OS / Arista EOS\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "core-engineering/routing-ospf-bgp-evpn/bgp-deep-dive/bgp-attributes-path-selection",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/routing-ospf-bgp-evpn/bgp-deep-dive/bgp-attributes-path-selection#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE / FRR / Arista EOS Pattern\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -2974,6 +3042,16 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/routing-ospf-bgp-evpn/bgp-deep-dive/bgp-communities-rpki-graceful-restart#cli[0]",
+        "detail": "Platform \"Cisco IOS-XR / FRRouting / Arista EOS Concept\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/routing-ospf-bgp-evpn/evpn-vxlan-overlay/evpn-vxlan-architecture#cli[0]",
+        "detail": "Platform \"Arista EOS / Cisco NX-OS Pattern\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "core-engineering/dark-fiber-optics/fiber-physics-standards/smf-vs-mmf-dispersion",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -2982,6 +3060,11 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "core-engineering/dark-fiber-optics/fiber-physics-standards/smf-vs-mmf-dispersion",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/dark-fiber-optics/fiber-physics-standards/smf-vs-mmf-dispersion#cli[0]",
+        "detail": "Platform \"Arista EOS / Cisco IOS-XE / NX-OS\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_ROLLBACK_NOTE",
@@ -2989,6 +3072,11 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/dark-fiber-optics/optical-transceivers-reach/transceivers-10g-400g-zr#cli[0]",
+        "detail": "Platform \"Arista EOS / Cisco IOS-XR\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "core-engineering/dark-fiber-optics/dark-fiber-cwdm-dwdm/cwdm-dwdm-roadm-edfa",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -2997,6 +3085,11 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "core-engineering/dark-fiber-optics/dark-fiber-cwdm-dwdm/cwdm-dwdm-roadm-edfa",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/dark-fiber-optics/dark-fiber-cwdm-dwdm/cwdm-dwdm-roadm-edfa#cli[0]",
+        "detail": "Platform \"Cisco IOS-XR / Optical Line System Concept\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3009,6 +3102,11 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/dark-fiber-optics/optical-diagnostics-otdr/diagnosing-low-rx-otdr#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE / Arista EOS / Junos\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "core-engineering/dark-fiber-optics/optical-redundancy-protection/optical-redundancy-olp-bfd",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -3017,6 +3115,11 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "core-engineering/dark-fiber-optics/optical-redundancy-protection/optical-redundancy-olp-bfd",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/dark-fiber-optics/optical-redundancy-protection/optical-redundancy-olp-bfd#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE / Arista EOS Pattern\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_ROLLBACK_NOTE",
@@ -3024,6 +3127,11 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/security-zero-trust/segmentation-ztna-sase/zero-trust-microsegmentation-sase#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE Pattern\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "core-engineering/monitoring-observability/telemetry-snmp-gnmi/solarwinds-vs-gnmi-observability",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -3032,6 +3140,11 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "core-engineering/monitoring-observability/telemetry-snmp-gnmi/solarwinds-vs-gnmi-observability",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/monitoring-observability/telemetry-snmp-gnmi/solarwinds-vs-gnmi-observability#cli[0]",
+        "detail": "Platform \"Arista EOS / Cisco IOS-XE Concept\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_ROLLBACK_NOTE",
@@ -3042,6 +3155,11 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "core-engineering/cloud-hybrid-connectivity/aws-azure-hybrid-cloud/aws-azure-directconnect-expressroute",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/cloud-hybrid-connectivity/aws-azure-hybrid-cloud/aws-azure-directconnect-expressroute#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE / FRR Pattern\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3064,6 +3182,16 @@
         "detail": "Platform \"Wireshark (Monitor Mode Capture)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/wireless-rf/wifi-csmaca-vendor-tuning/csmaca-vs-csmacd#cli[0]",
+        "detail": "Platform \"Wireshark (Monitor Mode Capture)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/wireless-rf/wifi-csmaca-vendor-tuning/wifi-csmaca-vendor-config#cli[2]",
+        "detail": "Platform \"Fortinet FortiOS CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-campus-switches-5",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -3074,14 +3202,29 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-campus-switches-5#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-campus-switches-5#cli[1]",
         "detail": "Platform \"FortiSwitchOS\" lacks clear OS/tool identifier."
       },
       {
-        "code": "VAGUE_CLI_PLATFORM",
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-campus-switches-5#cli[1]",
+        "detail": "Platform \"FortiSwitchOS\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-campus-switches-5#cli[2]",
+        "detail": "Platform \"HPE Aruba AOS-CX\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
         "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-campus-switches-5#cli[3]",
-        "detail": "Platform \"Extreme EXOS\" lacks clear OS/tool identifier."
+        "detail": "Platform \"Extreme EXOS\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -3089,9 +3232,24 @@
         "detail": "Platform \"UniFi / EdgeSwitch\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-campus-switches-5#cli[4]",
+        "detail": "Platform \"UniFi / EdgeSwitch\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-dc-nos-5",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-dc-nos-5#cli[0]",
+        "detail": "Platform \"Juniper Junos OS\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-dc-nos-5#cli[1]",
+        "detail": "Platform \"Arista EOS\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -3099,14 +3257,39 @@
         "detail": "Platform \"NVIDIA Cumulus NVUE\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-dc-nos-5#cli[2]",
+        "detail": "Platform \"NVIDIA Cumulus NVUE\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-dc-nos-5#cli[4]",
         "detail": "Platform \"Huawei VRP\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/multi-vendor-cli-reference/cli-ref-switching-nos/cli-dc-nos-5#cli[4]",
+        "detail": "Platform \"Huawei VRP\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "core-engineering/multi-vendor-cli-reference/cli-ref-security-adc-sase/cli-ngfw-adc-ddi-sase-5",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/multi-vendor-cli-reference/cli-ref-security-adc-sase/cli-ngfw-adc-ddi-sase-5#cli[0]",
+        "detail": "Platform \"Palo Alto PAN-OS\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/multi-vendor-cli-reference/cli-ref-security-adc-sase/cli-ngfw-adc-ddi-sase-5#cli[1]",
+        "detail": "Platform \"Check Point Gaia\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/multi-vendor-cli-reference/cli-ref-security-adc-sase/cli-ngfw-adc-ddi-sase-5#cli[3]",
+        "detail": "Platform \"Infoblox NIOS\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3219,6 +3402,11 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_LAB_PREREQUISITES",
+        "location": "core-engineering/practice-qos-tbf/incident-labs/qos-tbf",
+        "detail": "Lab references Containerlab/Linux namespace runtime without stating environment prerequisites."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "core-engineering/practice-qos-tbf/incident-labs/qos-netem",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -3229,9 +3417,19 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_LAB_PREREQUISITES",
+        "location": "core-engineering/practice-qos-tbf/incident-labs/qos-netem",
+        "detail": "Lab references Containerlab/Linux namespace runtime without stating environment prerequisites."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "core-engineering/practice-qos-tbf/incident-labs/qos-fairness",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_LAB_PREREQUISITES",
+        "location": "core-engineering/practice-qos-tbf/incident-labs/qos-fairness",
+        "detail": "Lab references Containerlab/Linux namespace runtime without stating environment prerequisites."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3294,14 +3492,44 @@
         "detail": "Platform \"Vendor-Neutral NGFW / Industrial Firewall Conduit Design\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/ot-ics-industrial-networking/purdue-iec62443-architecture/ot-purdue-iec62443-conduits#cli[0]",
+        "detail": "Platform \"Vendor-Neutral NGFW / Industrial Firewall Conduit Design\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "core-engineering/ot-ics-industrial-networking/purdue-iec62443-architecture/ot-purdue-iec62443-conduits#cli[1]",
         "detail": "Platform \"Industrial Switch Read-Only Diagnostics (No Active PLC Scanning)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/ot-ics-industrial-networking/purdue-iec62443-architecture/ot-purdue-iec62443-conduits#cli[1]",
+        "detail": "Platform \"Industrial Switch Read-Only Diagnostics (No Active PLC Scanning)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/enterprise-architecture-design/campus-wan-ddi-architecture/core-arch-enterprise-wan-hybrid#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE / FRRouting Border Router Pattern\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/enterprise-architecture-design/campus-wan-ddi-architecture/core-arch-dns-dhcp-ipam-ddi#cli[1]",
+        "detail": "Platform \"Cisco IOS-XE Dual-Stack Campus SVI Pattern\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "core-engineering/enterprise-architecture-design/qos-change-window-reliability/core-arch-change-window-rollback#cli[0]",
         "detail": "Platform \"Enterprise Change Engineering Runbook (YAML)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/enterprise-architecture-design/qos-change-window-reliability/core-arch-change-window-rollback#cli[0]",
+        "detail": "Platform \"Enterprise Change Engineering Runbook (YAML)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "core-engineering/enterprise-architecture-design/qos-change-window-reliability/core-arch-change-window-rollback#cli[1]",
+        "detail": "Platform \"Cisco IOS-XE / Juniper Junos / Arista EOS CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3344,9 +3572,19 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/datacenter-nxos/aci-multipod-fabric/cisco-aci-multipod-l3out#cli[0]",
+        "detail": "Platform \"Cisco NX-OS / IOS-XE (IPN Device)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cisco/datacenter-nxos/aci-multipod-fabric/cisco-aci-multipod-l3out#cli[1]",
         "detail": "Platform \"Cisco ACI Leaf/Spine CLI\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/datacenter-nxos/aci-multipod-fabric/cisco-aci-multipod-l3out#cli[1]",
+        "detail": "Platform \"Cisco ACI Leaf/Spine CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3407,6 +3645,11 @@
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cisco/programmability-telemetry/cat-center-epc-packet-trace/cisco-catcenter-assurance#cli[1]",
         "detail": "Platform \"REST API / curl (Simulated Example)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/programmability-telemetry/cat-center-epc-packet-trace/cisco-catcenter-assurance#cli[1]",
+        "detail": "Platform \"REST API / curl (Simulated Example)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3559,6 +3802,16 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-xe-eigrp-dual/incident-labs/xe-stub-boundary#cli[0]",
+        "detail": "Platform \"IOS XE classic EIGRP • stub routing feature\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-xe-eigrp-dual/incident-labs/xe-stub-boundary#cli[1]",
+        "detail": "Platform \"IOS XE classic EIGRP • stub routing feature\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "cisco/practice-xe-eigrp-dual/incident-labs/xe-isis-level",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -3574,6 +3827,16 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-xe-eigrp-dual/incident-labs/xe-sr-index#cli[0]",
+        "detail": "Platform \"IOS XE Segment Routing with IS-IS • SR-MPLS capable platform\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-xe-eigrp-dual/incident-labs/xe-sr-index#cli[1]",
+        "detail": "Platform \"IOS XE Segment Routing with IS-IS • SR-MPLS capable platform\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "cisco/practice-aci-arp/incident-labs/aci-arp",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -3584,9 +3847,19 @@
         "detail": "Platform \"Cisco APIC and ACI leaf fabric • hardware-backed lab for forwarding tests\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-aci-arp/incident-labs/aci-arp#cli[0]",
+        "detail": "Platform \"Cisco APIC and ACI leaf fabric • hardware-backed lab for forwarding tests\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cisco/practice-aci-arp/incident-labs/aci-arp#cli[1]",
         "detail": "Platform \"Cisco APIC and ACI leaf fabric • hardware-backed lab for forwarding tests\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-aci-arp/incident-labs/aci-arp#cli[1]",
+        "detail": "Platform \"Cisco APIC and ACI leaf fabric • hardware-backed lab for forwarding tests\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3599,9 +3872,19 @@
         "detail": "Platform \"Cisco ACI • enforced VRF, separate EPGs\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-aci-arp/incident-labs/aci-contract#cli[0]",
+        "detail": "Platform \"Cisco ACI • enforced VRF, separate EPGs\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cisco/practice-aci-arp/incident-labs/aci-contract#cli[1]",
         "detail": "Platform \"Cisco ACI • enforced VRF, separate EPGs\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-aci-arp/incident-labs/aci-contract#cli[1]",
+        "detail": "Platform \"Cisco ACI • enforced VRF, separate EPGs\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3624,9 +3907,19 @@
         "detail": "Platform \"Meraki MX Auto VPN • licensed Dashboard lab, firmware-dependent status labels\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-mx-registry/incident-labs/mx-registry#cli[0]",
+        "detail": "Platform \"Meraki MX Auto VPN • licensed Dashboard lab, firmware-dependent status labels\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cisco/practice-mx-registry/incident-labs/mx-registry#cli[1]",
         "detail": "Platform \"Meraki MX Auto VPN • licensed Dashboard lab, firmware-dependent status labels\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-mx-registry/incident-labs/mx-registry#cli[1]",
+        "detail": "Platform \"Meraki MX Auto VPN • licensed Dashboard lab, firmware-dependent status labels\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3639,9 +3932,19 @@
         "detail": "Platform \"Meraki MX routed warm spare • supported matching pair and Dashboard access\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-mx-registry/incident-labs/mx-ha-vip#cli[0]",
+        "detail": "Platform \"Meraki MX routed warm spare • supported matching pair and Dashboard access\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cisco/practice-mx-registry/incident-labs/mx-ha-vip#cli[1]",
         "detail": "Platform \"Meraki MX routed warm spare • supported matching pair and Dashboard access\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-mx-registry/incident-labs/mx-ha-vip#cli[1]",
+        "detail": "Platform \"Meraki MX routed warm spare • supported matching pair and Dashboard access\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3654,6 +3957,16 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-mx-registry/incident-labs/sdwan-omp-scope#cli[0]",
+        "detail": "Platform \"Catalyst SD-WAN Controller and Manager • IOS XE WAN edges\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-mx-registry/incident-labs/sdwan-omp-scope#cli[1]",
+        "detail": "Platform \"Catalyst SD-WAN Controller and Manager • IOS XE WAN edges\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "cisco/practice-ftd-hairpin/incident-labs/ftd-hairpin",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -3664,9 +3977,19 @@
         "detail": "Platform \"FMC-managed Secure Firewall Threat Defense • verify NAT support on installed release\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-ftd-hairpin/incident-labs/ftd-hairpin#cli[0]",
+        "detail": "Platform \"FMC-managed Secure Firewall Threat Defense • verify NAT support on installed release\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cisco/practice-ftd-hairpin/incident-labs/ftd-hairpin#cli[1]",
         "detail": "Platform \"FMC-managed Secure Firewall Threat Defense • verify NAT support on installed release\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/practice-ftd-hairpin/incident-labs/ftd-hairpin#cli[1]",
+        "detail": "Platform \"FMC-managed Secure Firewall Threat Defense • verify NAT support on installed release\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3804,6 +4127,11 @@
         "detail": "Platform \"AOS-CX CLI & Mobility Gateway CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "aruba/aruba-clearpass/clearpass-policy-engine/aruba-clearpass-ubt-dynamic-seg#cli[1]",
+        "detail": "Platform \"AOS-CX CLI & Mobility Gateway CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "aruba/aruba-clearpass/clearpass-dot1x-radsec-tacacs/clearpass-dot1x-eaptls-radsec-coa",
         "detail": "Configuration examples lack explicit rollback guidance."
@@ -3814,6 +4142,11 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "aruba/aruba-clearpass/clearpass-dot1x-radsec-tacacs/aruba-clearpass-eaptls-ocsp-crl#cli[1]",
+        "detail": "Platform \"ClearPass CLI (`appadmin`) & `openssl` Diagnostics\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "aruba/aruba-clearpass/clearpass-vs-ise/cisco-ise-vs-aruba-clearpass",
         "detail": "Configuration examples lack explicit rollback guidance."
@@ -3822,6 +4155,11 @@
         "code": "VAGUE_CLI_PLATFORM",
         "location": "aruba/aruba-clearpass/clearpass-vs-ise/cisco-ise-vs-aruba-clearpass#cli[0]",
         "detail": "Platform \"ClearPass Enforcement Comparison\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "aruba/aruba-clearpass/clearpass-vs-ise/cisco-ise-vs-aruba-clearpass#cli[0]",
+        "detail": "Platform \"ClearPass Enforcement Comparison\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3837,6 +4175,11 @@
         "code": "VAGUE_CLI_PLATFORM",
         "location": "aruba/aruba-clearpass/clearpass-vs-ise/aruba-cisco-migration-playbook#cli[1]",
         "detail": "Platform \"AOS-CX CLI Verification\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "aruba/aruba-clearpass/clearpass-vs-ise/aruba-cisco-migration-playbook#cli[1]",
+        "detail": "Platform \"AOS-CX CLI Verification\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3857,6 +4200,16 @@
         "code": "VAGUE_CLI_PLATFORM",
         "location": "aruba/aruba-monitoring/central-vs-airwave/aruba-central-groups-templates#cli[1]",
         "detail": "Platform \"AOS-CX CLI & Central REST API\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "aruba/aruba-monitoring/central-vs-airwave/aruba-central-groups-templates#cli[1]",
+        "detail": "Platform \"AOS-CX CLI & Central REST API\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "aruba/aruba-monitoring/central-vs-airwave/aruba-central-hierarchy-multi-edit#cli[0]",
+        "detail": "Platform \"Aruba Central Template Group (AOS-CX Syntax)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3902,6 +4255,16 @@
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "aruba/practice-cppm-service-trace/incident-labs/central-roam-timeline",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "aruba/practice-cppm-service-trace/incident-labs/central-roam-timeline#cli[0]",
+        "detail": "Platform \"HPE Aruba Networking Classic Central · online help, tenant features vary\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "aruba/practice-cppm-service-trace/incident-labs/central-roam-timeline#cli[1]",
+        "detail": "Platform \"HPE Aruba Networking Classic Central · online help, tenant features vary\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -3999,9 +4362,29 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "aruba/aruba-sdwan/edgeconnect-architecture/aruba-edgeconnect-sdwan#cli[0]",
+        "detail": "Platform \"HPE Aruba EdgeConnect CLI (Privileged EXEC)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "aruba/aruba-sdwan/edgeconnect-architecture/aruba-edgeconnect-sdwan#cli[1]",
+        "detail": "Platform \"Aruba Orchestrator REST API (Read-Only)\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-1-2/day1-panos-fundamentals",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-1-2/day1-panos-fundamentals#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Configure Mode)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-1-2/day1-panos-fundamentals#cli[1]",
+        "detail": "Platform \"PAN-OS CLI (Operational Mode)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_ROLLBACK_NOTE",
@@ -4009,6 +4392,11 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-1-2/day2-security-policies#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Configure Mode)\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-3-5/day3-nat-bootcamp",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -4017,6 +4405,11 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-3-5/day3-nat-bootcamp",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-3-5/day3-nat-bootcamp#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Configure Mode)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -4029,6 +4422,11 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-3-5/day4-vpn-bootcamp#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Configure & Operational Mode)\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-3-5/day5-ha-bootcamp",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -4039,6 +4437,11 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-3-5/day5-ha-bootcamp#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Configure & Operational Mode)\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-6-7/day6-panorama-scm",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -4047,6 +4450,11 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-6-7/day6-panorama-scm",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-6-7/day6-panorama-scm#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Operational Mode)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_ROLLBACK_NOTE",
@@ -4054,9 +4462,19 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-7day-bootcamp/bootcamp-days-6-7/day7-troubleshooting-mock-interview#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Operational Mode)\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "palo-alto/panos-security-architecture/sp3-packet-flow-appid/sp3-packet-flow-eval-order",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-security-architecture/sp3-packet-flow-appid/sp3-packet-flow-eval-order#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Operational Mode)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_ROLLBACK_NOTE",
@@ -4064,9 +4482,34 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-security-architecture/sp3-packet-flow-appid/appid-userid-contentid#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Operational Mode)\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "palo-alto/panos-security-architecture/ssl-tls-decryption/ssl-tls-decryption-deep-dive",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-security-architecture/ssl-tls-decryption/ssl-tls-decryption-deep-dive#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Configure & Operational Mode)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-security-architecture/scm-prisma-sase/pan-scm-prisma-access#cli[1]",
+        "detail": "Platform \"PAN-OS Operational CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-security-architecture/policy-zone-nat-progression/pan-policy-zone-nat-deep#cli[1]",
+        "detail": "Platform \"PAN-OS Operational CLI (Read-Only)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-security-architecture/threat-dns-wildfire/pan-wildfire-dns-security#cli[1]",
+        "detail": "Platform \"PAN-OS Operational CLI (Read-Only)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_ROLLBACK_NOTE",
@@ -4074,9 +4517,19 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-networking-ha/vr-routing-asymmetry/vr-bgp-ospf-asymmetric#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Configure & Operational Mode)\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "palo-alto/panos-networking-ha/advanced-nat-vpn-ha/advanced-nat-patterns",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-networking-ha/advanced-nat-vpn-ha/advanced-nat-patterns#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Configure Mode)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_ROLLBACK_NOTE",
@@ -4084,6 +4537,46 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-networking-ha/advanced-nat-vpn-ha/ha-ap-vs-aa-split-brain#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Operational Mode)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-networking-ha/advanced-nat-vpn-ha/pan-gp-hip-saml#cli[1]",
+        "detail": "Platform \"PAN-OS Operational CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-networking-ha/advanced-nat-vpn-ha/pan-ipsec-ikev2-routebased#cli[1]",
+        "detail": "Platform \"PAN-OS Operational CLI (Read-Only)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-networking-ha/migration-hw-refresh/pan-expedition-hw-refresh#cli[0]",
+        "detail": "Platform \"PAN-OS Operational / Configure CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-networking-ha/migration-hw-refresh/pan-expedition-hw-refresh#cli[1]",
+        "detail": "Platform \"PAN-OS Operational CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-networking-ha/migration-hw-refresh/pan-enterprise-firewall-migration#cli[0]",
+        "detail": "Platform \"PAN-OS / Panorama Staging CLI (Configure & Operational)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-networking-ha/migration-hw-refresh/pan-enterprise-firewall-migration#cli[1]",
+        "detail": "Platform \"PAN-OS Operational CLI (Read-Only Acceptance)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-networking-ha/pan-ha-panorama-recovery/pan-config-mgmt-commits-rbac#cli[1]",
+        "detail": "Platform \"PAN-OS / Panorama Configure & Operational CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "palo-alto/panos-troubleshooting-interview/cli-diagnostics-interview-qa/panos-cli-diagnostics-mastery",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -4094,6 +4587,11 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-troubleshooting-interview/cli-diagnostics-interview-qa/panos-cli-diagnostics-mastery#cli[0]",
+        "detail": "Platform \"PAN-OS CLI (Operational Mode)\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "palo-alto/panos-troubleshooting-interview/cli-diagnostics-interview-qa/panos-senior-interview-masterclass",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -4102,6 +4600,16 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "palo-alto/panos-troubleshooting-interview/cli-diagnostics-interview-qa/panos-senior-interview-masterclass",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-troubleshooting-interview/cli-diagnostics-interview-qa/panos-senior-interview-masterclass#cli[0]",
+        "detail": "Platform \"PAN-OS CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "palo-alto/panos-troubleshooting-interview/cli-diagnostics-interview-qa/pan-dp-resource-exhaustion#cli[1]",
+        "detail": "Platform \"PAN-OS Operational CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -4399,6 +4907,11 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "fortinet/fortios-architecture-security/ot-iec62443-segmentation/forti-ot-iec62443-nis2#cli[1]",
+        "detail": "Platform \"FortiOS Diagnostic CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "fortinet/fortinet-sdwan-vpn/sdwan-advpn-2/fortinet-sdwan-advpn2",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -4417,6 +4930,11 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "fortinet/fortinet-sdwan-vpn/sdwan-advpn-2/forti-advpn2-loopback",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "fortinet/fortinet-sdwan-vpn/sdwan-advpn-2/forti-advpn2-loopback#cli[1]",
+        "detail": "Platform \"FortiOS Diagnostic CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_ROLLBACK_NOTE",
@@ -4432,6 +4950,11 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "fortinet/fortinet-ha-management-cli/fortimanager-fortianalyzer-cli/fortigate-cli-troubleshooting",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "fortinet/fortinet-ha-management-cli/forti-b3-ha-resilience-operations/forti-b3-fgcp-splitbrain-debug#cli[1]",
+        "detail": "Platform \"FortiOS Operational CLI (Execute via `ha-mgmt-interfaces` OOB IP)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -4889,11 +5412,26 @@
         "detail": "Platform \"FortiManager JSON-RPC Pattern (Read-Only Gate) + Rollback CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "fortinet/fortinet-lifecycle-operations/forti-b3-fmg-lifecycle-governance/forti-b3-fmg-workspace-locking-install#cli[1]",
+        "detail": "Platform \"FortiManager JSON-RPC Pattern (Read-Only Gate) + Rollback CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "juniper/junos-fundamentals/junos-architecture-commits/junos-control-forwarding-commits",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-fundamentals/junos-architecture-commits/junos-control-forwarding-commits#cli[0]",
+        "detail": "Platform \"Junos OS / Junos OS Evolved\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-fundamentals/junos-architecture-commits/junos-control-forwarding-commits#cli[1]",
+        "detail": "Platform \"Junos OS (MX / QFX / EX)\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "juniper/junos-fundamentals/junos-architecture-commits/junos-automation-netconf-pyez",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -4902,6 +5440,26 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "juniper/junos-fundamentals/junos-architecture-commits/junos-automation-netconf-pyez",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-fundamentals/junos-architecture-commits/junos-commit-confirmed-rollback-rescue#cli[0]",
+        "detail": "Platform \"Junos OS / Junos OS Evolved\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-fundamentals/junos-architecture-commits/junos-commit-confirmed-rollback-rescue#cli[1]",
+        "detail": "Platform \"Junos OS CLI (Operational & Config Modes)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-fundamentals/cisco-to-juniper-transition/junos-apply-groups-upgrades-lifecycle#cli[0]",
+        "detail": "Platform \"Junos OS / Junos OS Evolved\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-fundamentals/cisco-to-juniper-transition/junos-cisco-iosxe-transition#cli[1]",
+        "detail": "Platform \"Junos OS CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -4914,6 +5472,11 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-dc-campus-switching/junos-vc-esilag/junos-vc-split-member-replacement#cli[1]",
+        "detail": "Platform \"Junos OS CLI (Operational & Config Modes)\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "juniper/junos-dc-campus-switching/junos-evpn-vxlan-crb-erb/junos-crb-vs-erb",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -4922,6 +5485,36 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "juniper/junos-dc-campus-switching/junos-evpn-vxlan-crb-erb/junos-crb-vs-erb",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-dc-campus-switching/junos-ex-switching-security/junos-vlan-irb-native-ae-lacp#cli[1]",
+        "detail": "Platform \"Junos OS ELS CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-dc-campus-switching/junos-ex-switching-security/junos-ex-dhcp-8021x-poe#cli[1]",
+        "detail": "Platform \"Junos OS ELS (EX Series)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-dc-campus-switching/junos-ex-switching-security/junos-catalyst-vs-ex-nac-comparison#cli[1]",
+        "detail": "Platform \"Junos OS CLI (EX Series)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-dc-campus-switching/junos-qfx-apstra-dc/junos-qfx-evpn-anycast-dist-routing#cli[1]",
+        "detail": "Platform \"Junos OS / Junos OS Evolved (QFX Series)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-dc-campus-switching/junos-qfx-apstra-dc/junos-qfx-spine-leaf-dci-type5#cli[1]",
+        "detail": "Platform \"Junos OS CLI (QFX Series)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-dc-campus-switching/junos-qfx-apstra-dc/junos-apstra-ibn-blueprints#cli[0]",
+        "detail": "Platform \"Junos OS / Junos OS Evolved (Apstra Managed QFX)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -4934,6 +5527,31 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-enterprise-sp-routing/junos-bgp-ospf-policy/junos-policy-bgp-ospf-bfd#cli[1]",
+        "detail": "Platform \"Junos OS\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-enterprise-sp-routing/junos-bgp-ospf-policy/junos-static-qnh-bfd-ecmp#cli[0]",
+        "detail": "Platform \"Junos OS (MX / SRX / EX)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-enterprise-sp-routing/junos-bgp-ospf-policy/junos-ospf-ospfv3-deep-dive#cli[1]",
+        "detail": "Platform \"Junos OS CLI (Operational & Config Modes)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-enterprise-sp-routing/junos-bgp-ospf-policy/junos-isis-enterprise-engineering#cli[1]",
+        "detail": "Platform \"Junos OS CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-enterprise-sp-routing/junos-bgp-ospf-policy/junos-bgp-policies-rr-tshoot#cli[1]",
+        "detail": "Platform \"Junos OS CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "juniper/junos-enterprise-sp-routing/junos-routing-instances-vrfs/junos-vrfs-route-leaking",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -4942,6 +5560,21 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "juniper/junos-enterprise-sp-routing/junos-routing-instances-vrfs/junos-vrfs-route-leaking",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-enterprise-sp-routing/junos-routing-instances-vrfs/junos-vrfs-route-leaking#cli[0]",
+        "detail": "Platform \"Junos OS (MX / QFX / SRX)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-enterprise-sp-routing/junos-routing-instances-vrfs/junos-routing-tables-preference-vrfs#cli[0]",
+        "detail": "Platform \"Junos OS (MX / QFX / SRX)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-enterprise-sp-routing/junos-routing-ha-redistribution/junos-redistribution-nsr-gres#cli[0]",
+        "detail": "Platform \"Junos OS (MX / SRX Hub Routers)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -4957,6 +5590,36 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "juniper/junos-srx-firewalls/junos-srx-flow-nat/srx-chassis-cluster-ipsec",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-srx-firewalls/junos-srx-flow-nat/srx-chassis-cluster-ipsec#cli[1]",
+        "detail": "Platform \"Junos OS (SRX)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-srx-firewalls/junos-srx-flow-nat/junos-srx-flowd-addrbook-apps#cli[1]",
+        "detail": "Platform \"Junos OS CLI (SRX)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-srx-firewalls/junos-srx-flow-nat/junos-srx-nat-source-dest-static#cli[1]",
+        "detail": "Platform \"Junos OS CLI (SRX)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-srx-firewalls/junos-srx-ha-mnha/junos-srx-mnha-vs-chassis-cluster#cli[1]",
+        "detail": "Platform \"Junos OS CLI (SRX MNHA)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-srx-firewalls/junos-srx-ha-mnha/junos-srx-ipsec-traceoptions-ha#cli[1]",
+        "detail": "Platform \"Junos OS CLI (SRX)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/junos-srx-firewalls/junos-srx-ha-mnha/junos-srx-vs-pan-fortigate#cli[0]",
+        "detail": "Platform \"Junos OS (SRX Series)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -4979,9 +5642,24 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/juniper-mist-ai/mist-assurance-marvis/mist-marvis-vna-aiops#cli[0]",
+        "detail": "Platform \"Junos OS (EX Series)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "juniper/juniper-mist-ai/mist-assurance-marvis/junos-mist-wan-assurance-ssr#cli[0]",
         "detail": "Platform \"Juniper Mist WAN Assurance (SSR / SRX Spoke)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/juniper-mist-ai/mist-assurance-marvis/junos-mist-wan-assurance-ssr#cli[0]",
+        "detail": "Platform \"Juniper Mist WAN Assurance (SSR / SRX Spoke)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/juniper-mist-ai/mist-assurance-marvis/junos-mist-wan-assurance-ssr#cli[1]",
+        "detail": "Platform \"Juniper SSR (PCLI) & Junos SRX CLI\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -4989,9 +5667,19 @@
         "detail": "Platform \"Juniper Mist Org Governance Policy\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/juniper-mist-ai/mist-assurance-marvis/junos-mist-marvis-capabilities-limits#cli[1]",
+        "detail": "Platform \"Juniper Mist Org Governance Policy\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "juniper/juniper-mist-ai/mist-cloud-api-operations/junos-mist-cloud-templates-onboarding#cli[1]",
         "detail": "Platform \"Juniper Mist Cloud API / Template Model\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/juniper-mist-ai/mist-cloud-api-operations/junos-mist-cloud-templates-onboarding#cli[1]",
+        "detail": "Platform \"Juniper Mist Cloud API / Template Model\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -4999,9 +5687,29 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-isis-net/incident-labs/jn-isis-net#cli[0]",
+        "detail": "Platform \"Junos OS • MX/vMX with IS-IS support, confirm target release\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-isis-net/incident-labs/jn-isis-net#cli[1]",
+        "detail": "Platform \"Junos OS • MX/vMX with IS-IS support, confirm target release\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "juniper/practice-jn-isis-net/incident-labs/jn-ldp-path",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-isis-net/incident-labs/jn-ldp-path#cli[0]",
+        "detail": "Platform \"Junos OS • MPLS-capable MX/vMX, release-specific support required\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-isis-net/incident-labs/jn-ldp-path#cli[1]",
+        "detail": "Platform \"Junos OS • MPLS-capable MX/vMX, release-specific support required\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5019,9 +5727,29 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-filter-range/incident-labs/jn-rpm-source#cli[0]",
+        "detail": "Platform \"Junos OS • classic services rpm capable platforms, verify image support\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-filter-range/incident-labs/jn-rpm-source#cli[1]",
+        "detail": "Platform \"Junos OS • classic services rpm capable platforms, verify image support\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "juniper/practice-jn-filter-range/incident-labs/jn-count-terms",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-filter-range/incident-labs/jn-count-terms#cli[0]",
+        "detail": "Platform \"Junos OS • family inet on a dedicated test interface\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-filter-range/incident-labs/jn-count-terms#cli[1]",
+        "detail": "Platform \"Junos OS • family inet on a dedicated test interface\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5034,6 +5762,16 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-evpn-move-loop/incident-labs/jn-evpn-move-loop#cli[0]",
+        "detail": "Platform \"Junos OS • EVPN MAC mobility, confirm detection settings on target release\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-evpn-move-loop/incident-labs/jn-evpn-move-loop#cli[1]",
+        "detail": "Platform \"Junos OS • EVPN MAC mobility, confirm detection settings on target release\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "juniper/practice-jn-evpn-move-loop/incident-labs/jn-pure-prefix",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -5042,6 +5780,16 @@
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "juniper/practice-jn-evpn-move-loop/incident-labs/jn-df-carving",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-evpn-move-loop/incident-labs/jn-df-carving#cli[0]",
+        "detail": "Platform \"Junos OS • all-active EVPN multihoming, default service carving model\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "juniper/practice-jn-evpn-move-loop/incident-labs/jn-df-carving#cli[1]",
+        "detail": "Platform \"Junos OS • all-active EVPN multihoming, default service carving model\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5194,9 +5942,19 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "arista/arista-cloudvision-telemetry/arista-cvp-fleet-automation/arista-cvp-studios-vs-configlets#cli[0]",
+        "detail": "Platform \"CloudVision Studios / AVD Schema (Reference Input)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "arista/arista-cloudvision-telemetry/arista-cvp-fleet-automation/arista-cvp-apis-automation#cli[0]",
         "detail": "Platform \"CloudVision REST API Gateway (Synthetic Fixtures)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "arista/arista-cloudvision-telemetry/arista-cvp-fleet-automation/arista-cvp-apis-automation#cli[0]",
+        "detail": "Platform \"CloudVision REST API Gateway (Synthetic Fixtures)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5217,6 +5975,16 @@
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "arista/practice-eos-minlinks/incident-labs/eos-minlinks",
         "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "arista/practice-eos-minlinks/incident-labs/eos-minlinks#cli[0]",
+        "detail": "Platform \"Arista EOS • min-links capable release, check hardware constraints\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "arista/practice-eos-minlinks/incident-labs/eos-minlinks#cli[1]",
+        "detail": "Platform \"Arista EOS • min-links capable release, check hardware constraints\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5494,9 +6262,19 @@
         "detail": "Platform \"EVPN-VXLAN vs SPBM Diagnostic Pipeline (Read-Only)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "extreme/extreme-cross-vendor-campus/campus-fabric-architecture-comparison/extreme-vlan-vs-evpn-vs-spbm#cli[1]",
+        "detail": "Platform \"EVPN-VXLAN vs SPBM Diagnostic Pipeline (Read-Only)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "extreme/extreme-cross-vendor-campus/campus-fabric-architecture-comparison/extreme-campus-failure-domains-tco#cli[1]",
         "detail": "Platform \"Switch Engine / Fabric Engine (Read-Only)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "extreme/extreme-cross-vendor-campus/campus-fabric-architecture-comparison/extreme-campus-failure-domains-tco#cli[1]",
+        "detail": "Platform \"Switch Engine / Fabric Engine (Read-Only)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5524,6 +6302,16 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-aws-nat-return/incident-labs/azure-blob-private-dns#cli[0]",
+        "detail": "Platform \"Azure Private Link · Storage blob · BIND dig\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-aws-nat-return/incident-labs/azure-blob-private-dns#cli[1]",
+        "detail": "Platform \"Azure Private Link · Storage blob · BIND dig\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "cloud/practice-aws-nat-return/incident-labs/gcp-tagged-route",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -5539,9 +6327,19 @@
         "detail": "Platform \"Cloud DNS private managed zones · gcloud DNS\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-aws-nat-return/incident-labs/gcp-dns-shadow#cli[0]",
+        "detail": "Platform \"Cloud DNS private managed zones · gcloud DNS\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud/practice-aws-nat-return/incident-labs/gcp-dns-shadow#cli[1]",
         "detail": "Platform \"Cloud DNS private managed zones · gcloud DNS\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-aws-nat-return/incident-labs/gcp-dns-shadow#cli[1]",
+        "detail": "Platform \"Cloud DNS private managed zones · gcloud DNS\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5589,6 +6387,16 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-azure-er-edge/incident-labs/azure-vwan-intent#cli[0]",
+        "detail": "Platform \"Azure Virtual WAN • secured virtual hub and Azure Firewall, Azure CLI virtual-wan extension\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-azure-er-edge/incident-labs/azure-vwan-intent#cli[1]",
+        "detail": "Platform \"Azure Virtual WAN • secured virtual hub and Azure Firewall, Azure CLI virtual-wan extension\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "cloud/practice-gcp-ha-vpn-failure/incident-labs/gcp-ha-vpn-failure",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -5604,9 +6412,19 @@
         "detail": "Platform \"Google Cloud VPC • dynamic routing mode, gcloud CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-ha-vpn-failure/incident-labs/gcp-dynamic-scope#cli[0]",
+        "detail": "Platform \"Google Cloud VPC • dynamic routing mode, gcloud CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud/practice-gcp-ha-vpn-failure/incident-labs/gcp-dynamic-scope#cli[1]",
         "detail": "Platform \"Google Cloud VPC • dynamic routing mode, gcloud CLI\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-ha-vpn-failure/incident-labs/gcp-dynamic-scope#cli[1]",
+        "detail": "Platform \"Google Cloud VPC • dynamic routing mode, gcloud CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5619,9 +6437,19 @@
         "detail": "Platform \"Google Cloud Dedicated Interconnect • multi-region reference topology, gcloud CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-ha-vpn-failure/incident-labs/gcp-interconnect-domains#cli[0]",
+        "detail": "Platform \"Google Cloud Dedicated Interconnect • multi-region reference topology, gcloud CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud/practice-gcp-ha-vpn-failure/incident-labs/gcp-interconnect-domains#cli[1]",
         "detail": "Platform \"Google Cloud Dedicated Interconnect • multi-region reference topology, gcloud CLI\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-ha-vpn-failure/incident-labs/gcp-interconnect-domains#cli[1]",
+        "detail": "Platform \"Google Cloud Dedicated Interconnect • multi-region reference topology, gcloud CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5654,9 +6482,29 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-az-transit/incident-labs/az-transit#cli[0]",
+        "detail": "Platform \"Azure · portal and Azure CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-az-transit/incident-labs/az-transit#cli[1]",
+        "detail": "Platform \"Azure · portal and Azure CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "cloud/practice-az-transit/incident-labs/az-nsg",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-az-transit/incident-labs/az-nsg#cli[0]",
+        "detail": "Platform \"Azure · portal and Azure CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-az-transit/incident-labs/az-nsg#cli[1]",
+        "detail": "Platform \"Azure · portal and Azure CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5664,14 +6512,44 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-az-transit/incident-labs/az-probe#cli[0]",
+        "detail": "Platform \"Azure · portal and Azure CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-az-transit/incident-labs/az-probe#cli[1]",
+        "detail": "Platform \"Azure · portal and Azure CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "cloud/practice-az-transit/incident-labs/az-resolver",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-az-transit/incident-labs/az-resolver#cli[0]",
+        "detail": "Platform \"Azure · portal and Azure CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-az-transit/incident-labs/az-resolver#cli[1]",
+        "detail": "Platform \"Azure · portal and Azure CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "cloud/practice-az-transit/incident-labs/az-appgw",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-az-transit/incident-labs/az-appgw#cli[0]",
+        "detail": "Platform \"Azure · portal and Azure CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-az-transit/incident-labs/az-appgw#cli[1]",
+        "detail": "Platform \"Azure · portal and Azure CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5684,9 +6562,19 @@
         "detail": "Platform \"Google Cloud · gcloud CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-sa-target#cli[0]",
+        "detail": "Platform \"Google Cloud · gcloud CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-sa-target#cli[1]",
         "detail": "Platform \"Google Cloud · gcloud CLI\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-sa-target#cli[1]",
+        "detail": "Platform \"Google Cloud · gcloud CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5699,9 +6587,19 @@
         "detail": "Platform \"Google Cloud · gcloud CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-psa-range#cli[0]",
+        "detail": "Platform \"Google Cloud · gcloud CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-psa-range#cli[1]",
         "detail": "Platform \"Google Cloud · gcloud CLI\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-psa-range#cli[1]",
+        "detail": "Platform \"Google Cloud · gcloud CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5714,9 +6612,19 @@
         "detail": "Platform \"Google Cloud · gcloud CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-psc-state#cli[0]",
+        "detail": "Platform \"Google Cloud · gcloud CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-psc-state#cli[1]",
         "detail": "Platform \"Google Cloud · gcloud CLI\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-psc-state#cli[1]",
+        "detail": "Platform \"Google Cloud · gcloud CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5729,9 +6637,19 @@
         "detail": "Platform \"Google Cloud · gcloud CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-nat-burst#cli[0]",
+        "detail": "Platform \"Google Cloud · gcloud CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-nat-burst#cli[1]",
         "detail": "Platform \"Google Cloud · gcloud CLI\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-nat-burst#cli[1]",
+        "detail": "Platform \"Google Cloud · gcloud CLI\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5744,14 +6662,39 @@
         "detail": "Platform \"Google Cloud · gcloud CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-proxy-subnet#cli[0]",
+        "detail": "Platform \"Google Cloud · gcloud CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-proxy-subnet#cli[1]",
         "detail": "Platform \"Google Cloud · gcloud CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/practice-gcp-sa-target/incident-labs/gcp-proxy-subnet#cli[1]",
+        "detail": "Platform \"Google Cloud · gcloud CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud/cloud-architecture-connectivity/multicloud-dns-finops/cloud-multicloud-hybrid-dns#cli[1]",
         "detail": "Platform \"BIND dig & Cloud CLI (Read-Only Verification)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/cloud-architecture-connectivity/multicloud-dns-finops/cloud-multicloud-hybrid-dns#cli[1]",
+        "detail": "Platform \"BIND dig & Cloud CLI (Read-Only Verification)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/cloud-architecture-connectivity/aws-hybrid-global-wan/cloud-aws-dx-vif-bgp-bfd#cli[1]",
+        "detail": "Platform \"Cisco IOS-XE / FRR Customer Colocation Router\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud/cloud-architecture-connectivity/aws-hybrid-global-wan/cloud-aws-cloudwan-corenetwork#cli[0]",
+        "detail": "Platform \"JSON Policy (AWS Network Manager / Cloud WAN)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5799,14 +6742,44 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zpa-group-path/incident-labs/zpa-group-path#cli[0]",
+        "detail": "Platform \"Zscaler Private Access • authorized tenant or tabletop, indexed help excerpt\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zpa-group-path/incident-labs/zpa-group-path#cli[1]",
+        "detail": "Platform \"Zscaler Private Access • authorized tenant or tabletop, indexed help excerpt\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "services/practice-zpa-group-path/incident-labs/zia-pac-decision",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zpa-group-path/incident-labs/zia-pac-decision#cli[0]",
+        "detail": "Platform \"Zscaler Internet Access • cloud tenant, historical reference architecture, verify tenant controls\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zpa-group-path/incident-labs/zia-pac-decision#cli[1]",
+        "detail": "Platform \"Zscaler Internet Access • cloud tenant, historical reference architecture, verify tenant controls\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "services/practice-zpa-group-path/incident-labs/zia-ca-migration",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zpa-group-path/incident-labs/zia-ca-migration#cli[0]",
+        "detail": "Platform \"Zscaler Internet Access • cloud tenant, historical reference architecture, verify tenant controls\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zpa-group-path/incident-labs/zia-ca-migration#cli[1]",
+        "detail": "Platform \"Zscaler Internet Access • cloud tenant, historical reference architecture, verify tenant controls\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5959,9 +6932,29 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zia-gre#cli[0]",
+        "detail": "Platform \"Zscaler Internet Access • authorized tenant or closed simulation, historical design guide\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zia-gre#cli[1]",
+        "detail": "Platform \"Zscaler Internet Access • authorized tenant or closed simulation, historical design guide\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "services/practice-zia-gre/incident-labs/zia-egress-mtu",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zia-egress-mtu#cli[0]",
+        "detail": "Platform \"Zscaler Internet Access • authorized tenant or closed simulation, historical design guide\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zia-egress-mtu#cli[1]",
+        "detail": "Platform \"Zscaler Internet Access • authorized tenant or closed simulation, historical design guide\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5974,9 +6967,29 @@
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zia-location#cli[0]",
+        "detail": "Platform \"Zscaler Internet Access • authorized tenant or closed simulation, historical design guide\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zia-location#cli[1]",
+        "detail": "Platform \"Zscaler Internet Access • authorized tenant or closed simulation, historical design guide\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "services/practice-zia-gre/incident-labs/zia-group-drift",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zia-group-drift#cli[0]",
+        "detail": "Platform \"Zscaler Internet Access • authorized tenant or closed simulation, historical design guide\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zia-group-drift#cli[1]",
+        "detail": "Platform \"Zscaler Internet Access • authorized tenant or closed simulation, historical design guide\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -5984,9 +6997,29 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zpa-segment-scope#cli[0]",
+        "detail": "Platform \"Zscaler Private Access • tenant pilot, confirm current entitlements and endpoint versions\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zpa-segment-scope#cli[1]",
+        "detail": "Platform \"Zscaler Private Access • tenant pilot, confirm current entitlements and endpoint versions\" omits explicit OS/software version."
+      },
+      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "services/practice-zia-gre/incident-labs/zpa-dependencies",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zpa-dependencies#cli[0]",
+        "detail": "Platform \"Zscaler Private Access • tenant pilot, confirm current entitlements and endpoint versions\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/practice-zia-gre/incident-labs/zpa-dependencies#cli[1]",
+        "detail": "Platform \"Zscaler Private Access • tenant pilot, confirm current entitlements and endpoint versions\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -5994,9 +7027,29 @@
         "detail": "Platform \"Client Endpoint / ZPA Admin Portal / LSS Telemetry\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-zia-zpa-architecture/svc-zscaler-zpa-appconnector#cli[1]",
+        "detail": "Platform \"Client Endpoint / ZPA Admin Portal / LSS Telemetry\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-zcc-tunnel-modes#cli[0]",
+        "detail": "Platform \"Zscaler Client Connector CLI / PowerShell & Endpoint Diagnostics (Read-Only)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-zcc-tunnel-modes#cli[1]",
+        "detail": "Platform \"Zscaler App Profile PAC File Reference (Synthetic Example)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-zia-ssl-bypass-nss#cli[1]",
         "detail": "Platform \"Endpoint / Branch Diagnostic CLI\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-zia-ssl-bypass-nss#cli[1]",
+        "detail": "Platform \"Endpoint / Branch Diagnostic CLI\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6004,9 +7057,19 @@
         "detail": "Platform \"Endpoint Diagnostic CLI (Windows/macOS)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-zpa-private-access-deep#cli[1]",
+        "detail": "Platform \"Endpoint Diagnostic CLI (Windows/macOS)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-zdx-digital-experience#cli[0]",
         "detail": "Platform \"Windows/macOS Endpoint Diagnostic Reference\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-zdx-digital-experience#cli[0]",
+        "detail": "Platform \"Windows/macOS Endpoint Diagnostic Reference\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6014,9 +7077,24 @@
         "detail": "Platform \"ZCC / ZDX Client Telemetry Inspection\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-zdx-digital-experience#cli[1]",
+        "detail": "Platform \"ZCC / ZDX Client Telemetry Inspection\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-idp-scim-saml-posture#cli[0]",
+        "detail": "Platform \"Zscaler ZPA / ZIA Admin Diagnostics & Endpoint Posture Check\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-idp-scim-saml-posture#cli[1]",
         "detail": "Platform \"Microsoft Entra ID / Okta SCIM Enterprise App Validation Checklist\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-idp-scim-saml-posture#cli[1]",
+        "detail": "Platform \"Microsoft Entra ID / Okta SCIM Enterprise App Validation Checklist\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6024,9 +7102,19 @@
         "detail": "Platform \"Windows PowerShell / Endpoint Triage CLI (Read-Only)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-tshoot-pac-dns-routing#cli[0]",
+        "detail": "Platform \"Windows PowerShell / Endpoint Triage CLI (Read-Only)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-tshoot-pac-dns-routing#cli[1]",
         "detail": "Platform \"Endpoint Browser / Curl Verification\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-zscaler-tshoot-pac-dns-routing#cli[1]",
+        "detail": "Platform \"Endpoint Browser / Curl Verification\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6039,9 +7127,39 @@
         "detail": "Platform \"Inline SSE/CASB Validation Checklist\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sase-ztna-zscaler/zscaler-enterprise-sse/svc-sse-zscaler-vs-netskope-prisma-cf#cli[1]",
+        "detail": "Platform \"Inline SSE/CASB Validation Checklist\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-ddi-infoblox/infoblox-enterprise-ddi/svc-infoblox-dns-anycast-bgp-views#cli[0]",
+        "detail": "Platform \"Infoblox NIOS CLI + Cisco IOS-XE / Arista ToR BGP Peer Reference\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-ddi-infoblox/infoblox-enterprise-ddi/svc-infoblox-dhcp-failover-option82-ipam#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE Campus SVI + Infoblox NIOS CLI (Verification)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-ddi-infoblox/infoblox-enterprise-ddi/svc-infoblox-wapi-ansible-terraform#cli[1]",
+        "detail": "Platform \"Terraform (`infobloxopen/infoblox` HCL) + Rollback Curl\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-ddi-infoblox/infoblox-enterprise-ddi/svc-infoblox-bloxone-universal-ddi#cli[1]",
+        "detail": "Platform \"Infoblox Universal DDI API (`csp.infoblox.com` — Synthetic Reference)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/enterprise-ddi-infoblox/infoblox-enterprise-ddi/svc-infoblox-msad-dns-integration#cli[0]",
         "detail": "Platform \"Windows PowerShell / DNS Diagnostic CLI (Read-Only)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-ddi-infoblox/infoblox-enterprise-ddi/svc-infoblox-msad-dns-integration#cli[0]",
+        "detail": "Platform \"Windows PowerShell / DNS Diagnostic CLI (Read-Only)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6049,9 +7167,24 @@
         "detail": "Platform \"External Diagnostic Host `dig` CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-ddi-infoblox/infoblox-enterprise-ddi/svc-infoblox-tshoot-dig-grid-sync#cli[1]",
+        "detail": "Platform \"External Diagnostic Host `dig` CLI\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/cdn-edge-cloudflare-akamai/cloudflare-edge-wan/svc-cf-anycast-dns-proxy-architecture#cli[1]",
+        "detail": "Platform \"Nginx Origin Server Behind Cloudflare Proxy (Synthetic Example)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/cdn-edge-cloudflare-akamai/cloudflare-edge-wan/svc-cf-ssl-strict-authenticated-origin-pulls#cli[0]",
         "detail": "Platform \"Endpoint & Origin Verification CLI (Read-Only)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/cdn-edge-cloudflare-akamai/cloudflare-edge-wan/svc-cf-ssl-strict-authenticated-origin-pulls#cli[0]",
+        "detail": "Platform \"Endpoint & Origin Verification CLI (Read-Only)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6059,9 +7192,29 @@
         "detail": "Platform \"Nginx Origin TLS Terminating Config (Synthetic Example)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/cdn-edge-cloudflare-akamai/cloudflare-edge-wan/svc-cf-ssl-strict-authenticated-origin-pulls#cli[1]",
+        "detail": "Platform \"Nginx Origin TLS Terminating Config (Synthetic Example)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/cdn-edge-cloudflare-akamai/cloudflare-edge-wan/svc-cf-magic-wan-gre-ipsec-mss#cli[0]",
+        "detail": "Platform \"Cisco IOS-XE Edge Router -> Cloudflare Magic WAN\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/cdn-edge-cloudflare-akamai/cloudflare-edge-wan/svc-cf-magic-wan-gre-ipsec-mss#cli[1]",
+        "detail": "Platform \"IOS-XE CLI & Cloudflare Magic API Diagnostic Commands\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/cdn-edge-cloudflare-akamai/cloudflare-edge-wan/svc-cf-waf-gateway-terraform-gitops#cli[1]",
         "detail": "Platform \"GitOps CI Pipeline Verification Commands\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/cdn-edge-cloudflare-akamai/cloudflare-edge-wan/svc-cf-waf-gateway-terraform-gitops#cli[1]",
+        "detail": "Platform \"GitOps CI Pipeline Verification Commands\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6069,9 +7222,19 @@
         "detail": "Platform \"Edge Cache Forensics & Staging Verification CLI (Read-Only)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/cdn-edge-cloudflare-akamai/akamai-edge-gtm-waf/svc-akamai-property-manager-caching-origin-shield#cli[0]",
+        "detail": "Platform \"Edge Cache Forensics & Staging Verification CLI (Read-Only)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/cdn-edge-cloudflare-akamai/akamai-edge-gtm-waf/svc-akamai-property-manager-caching-origin-shield#cli[1]",
         "detail": "Platform \"Akamai CLI (`akamai property-manager`)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/cdn-edge-cloudflare-akamai/akamai-edge-gtm-waf/svc-akamai-property-manager-caching-origin-shield#cli[1]",
+        "detail": "Platform \"Akamai CLI (`akamai property-manager`)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6084,9 +7247,19 @@
         "detail": "Platform \"Origin Load Balancer / Application Liveness Check Pattern\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/cdn-edge-cloudflare-akamai/akamai-edge-gtm-waf/svc-akamai-gtm-edge-dns-failover#cli[1]",
+        "detail": "Platform \"Origin Load Balancer / Application Liveness Check Pattern\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/cdn-edge-cloudflare-akamai/akamai-edge-gtm-waf/svc-akamai-app-api-protector-bot-waf#cli[0]",
         "detail": "Platform \"Edge WAF Triage & Header Verification (Read-Only)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/cdn-edge-cloudflare-akamai/akamai-edge-gtm-waf/svc-akamai-app-api-protector-bot-waf#cli[0]",
+        "detail": "Platform \"Edge WAF Triage & Header Verification (Read-Only)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6094,9 +7267,24 @@
         "detail": "Platform \"Akamai CLI (`akamai appsec`)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/cdn-edge-cloudflare-akamai/akamai-edge-gtm-waf/svc-akamai-app-api-protector-bot-waf#cli[1]",
+        "detail": "Platform \"Akamai CLI (`akamai appsec`)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/sse-casb-netskope/netskope-newedge-casb-npa/svc-netskope-newedge-steering-gre-ipsec#cli[0]",
         "detail": "Platform \"Netskope Client CLI (`nsdiag` on Windows/macOS)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sse-casb-netskope/netskope-newedge-casb-npa/svc-netskope-newedge-steering-gre-ipsec#cli[0]",
+        "detail": "Platform \"Netskope Client CLI (`nsdiag` on Windows/macOS)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sse-casb-netskope/netskope-newedge-casb-npa/svc-netskope-newedge-steering-gre-ipsec#cli[1]",
+        "detail": "Platform \"Cisco IOS-XE Branch GRE Steering Toward Netskope NewEdge\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6104,9 +7292,19 @@
         "detail": "Platform \"Synthetic Validation of Inline Header Enforcement & Skope IT Audit\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sse-casb-netskope/netskope-newedge-casb-npa/svc-netskope-casb-instance-detection-headers#cli[0]",
+        "detail": "Platform \"Synthetic Validation of Inline Header Enforcement & Skope IT Audit\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/sse-casb-netskope/netskope-newedge-casb-npa/svc-netskope-dlp-ssl-bypass-diagnostics#cli[0]",
         "detail": "Platform \"SSL Decryption Triage CLI (Read-Only)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sse-casb-netskope/netskope-newedge-casb-npa/svc-netskope-dlp-ssl-bypass-diagnostics#cli[0]",
+        "detail": "Platform \"SSL Decryption Triage CLI (Read-Only)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6114,9 +7312,19 @@
         "detail": "Platform \"Netskope EDM Indexer (Synthetic Reference Command)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sse-casb-netskope/netskope-newedge-casb-npa/svc-netskope-dlp-ssl-bypass-diagnostics#cli[1]",
+        "detail": "Platform \"Netskope EDM Indexer (Synthetic Reference Command)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/sse-casb-netskope/netskope-newedge-casb-npa/svc-netskope-npa-publisher-ztna-comparison#cli[0]",
         "detail": "Platform \"Netskope Publisher CLI / SSH Shell (Ubuntu OVA / AMI)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sse-casb-netskope/netskope-newedge-casb-npa/svc-netskope-npa-publisher-ztna-comparison#cli[0]",
+        "detail": "Platform \"Netskope Publisher CLI / SSH Shell (Ubuntu OVA / AMI)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6124,9 +7332,19 @@
         "detail": "Platform \"Netskope Client (`nsdiag`) on User Laptop\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/sse-casb-netskope/netskope-newedge-casb-npa/svc-netskope-npa-publisher-ztna-comparison#cli[1]",
+        "detail": "Platform \"Netskope Client (`nsdiag`) on User Laptop\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/ddi-bluecat-enterprise/bluecat-bam-bdds-automation/svc-bluecat-bam-bdds-xha-architecture#cli[0]",
         "detail": "Platform \"BlueCat BDDS / BAM Protean CLI (`Adonis` / SSH Appliance Shell)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/ddi-bluecat-enterprise/bluecat-bam-bdds-automation/svc-bluecat-bam-bdds-xha-architecture#cli[0]",
+        "detail": "Platform \"BlueCat BDDS / BAM Protean CLI (`Adonis` / SSH Appliance Shell)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6134,9 +7352,24 @@
         "detail": "Platform \"BlueCat BDDS CLI / Packet Capture Diagnostics\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/ddi-bluecat-enterprise/bluecat-bam-bdds-automation/svc-bluecat-dhcp-failover-dns-deployment#cli[1]",
+        "detail": "Platform \"BlueCat BDDS CLI / Packet Capture Diagnostics\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/ddi-bluecat-enterprise/bluecat-bam-bdds-automation/svc-bluecat-rest-v2-api-python-workflow#cli[1]",
         "detail": "Platform \"OpenAPI Introspection (`curl` + `jq`)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/ddi-bluecat-enterprise/bluecat-bam-bdds-automation/svc-bluecat-rest-v2-api-python-workflow#cli[1]",
+        "detail": "Platform \"OpenAPI Introspection (`curl` + `jq`)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/ddi-bluecat-enterprise/bluecat-bam-bdds-automation/svc-ddi-infoblox-bluecat-ad-migration#cli[1]",
+        "detail": "Platform \"Cisco IOS-XE Core Switch SVI Cutover Pattern\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6144,9 +7377,34 @@
         "detail": "Platform \"Windows Server Offline Root CA + Enterprise Sub-CA (PowerShell / CAPolicy)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-two-tier-offline-root-subca#cli[0]",
+        "detail": "Platform \"Windows Server Offline Root CA + Enterprise Sub-CA (PowerShell / CAPolicy)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-x509-chain-san-eku-openssl#cli[1]",
+        "detail": "Platform \"OpenSSL CSR Request Config (`san-csr.cnf`)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-crl-ocsp-stapling-deprecation#cli[0]",
         "detail": "Platform \"Revocation Health & Stapling Audit CLI (Read-Only)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-crl-ocsp-stapling-deprecation#cli[0]",
+        "detail": "Platform \"Revocation Health & Stapling Audit CLI (Read-Only)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-crl-ocsp-stapling-deprecation#cli[1]",
+        "detail": "Platform \"OpenSSL OCSP Responder Diagnostic\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-eap-tls-adcs-intune-nac#cli[0]",
+        "detail": "Platform \"Windows Client (`certutil`) & OpenSSL Audit (Read-Only)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6154,9 +7412,19 @@
         "detail": "Platform \"Workstation & Firewall SSL Inspection Verification (Read-Only)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-tls-proxy-subca-pinning-rotation#cli[0]",
+        "detail": "Platform \"Workstation & Firewall SSL Inspection Verification (Read-Only)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-tls-proxy-subca-pinning-rotation#cli[1]",
         "detail": "Platform \"Enterprise Java Truststore Provisioning (Synthetic Example)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-tls-proxy-subca-pinning-rotation#cli[1]",
+        "detail": "Platform \"Enterprise Java Truststore Provisioning (Synthetic Example)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6164,9 +7432,19 @@
         "detail": "Platform \"CLM Audit & Post-Renewal Verification CLI (Read-Only)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-short-lived-47day-governance#cli[0]",
+        "detail": "Platform \"CLM Audit & Post-Renewal Verification CLI (Read-Only)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-short-lived-47day-governance#cli[1]",
         "detail": "Platform \"CT Log Reconnaissance Hygiene Verification\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-short-lived-47day-governance#cli[1]",
+        "detail": "Platform \"CT Log Reconnaissance Hygiene Verification\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6174,9 +7452,19 @@
         "detail": "Platform \"Windows Server Offline Root CA (Air-Gapped Incident Response)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-emergency-subca-revocation-recovery#cli[0]",
+        "detail": "Platform \"Windows Server Offline Root CA (Air-Gapped Incident Response)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-emergency-subca-revocation-recovery#cli[1]",
         "detail": "Platform \"Windows Endpoint / GPO Remediation Script (Synthetic Example)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-emergency-subca-revocation-recovery#cli[1]",
+        "detail": "Platform \"Windows Endpoint / GPO Remediation Script (Synthetic Example)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6184,9 +7472,19 @@
         "detail": "Platform \"Cross-Vendor Hybrid Diagnostic Suite (Read-Only)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/e2e-enterprise-packet-flows/e2e-multi-vendor-packet-flows/svc-e2e-flow-branch-sdwan-ngfw-aws-k8s#cli[1]",
+        "detail": "Platform \"AWS Transit Gateway Route Audit (Read-Only)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/e2e-enterprise-packet-flows/e2e-multi-vendor-packet-flows/svc-e2e-flow-remote-sse-zia-zpa-datacenter#cli[0]",
         "detail": "Platform \"Windows / macOS Remote Endpoint Forensics (Read-Only)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/e2e-enterprise-packet-flows/e2e-multi-vendor-packet-flows/svc-e2e-flow-remote-sse-zia-zpa-datacenter#cli[0]",
+        "detail": "Platform \"Windows / macOS Remote Endpoint Forensics (Read-Only)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6194,14 +7492,29 @@
         "detail": "Platform \"DC Connector Host (`ss` + `dig` + `nc`)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/e2e-enterprise-packet-flows/e2e-multi-vendor-packet-flows/svc-e2e-flow-remote-sse-zia-zpa-datacenter#cli[1]",
+        "detail": "Platform \"DC Connector Host (`ss` + `dig` + `nc`)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/e2e-enterprise-packet-flows/e2e-multi-vendor-packet-flows/svc-e2e-flow-k8s-cilium-bgp-evpn-ngfw-core#cli[0]",
         "detail": "Platform \"ToR EVPN Leaf & Kubernetes Worker Node Diagnostics (Read-Only)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/e2e-enterprise-packet-flows/e2e-multi-vendor-packet-flows/svc-e2e-flow-k8s-cilium-bgp-evpn-ngfw-core#cli[0]",
+        "detail": "Platform \"ToR EVPN Leaf & Kubernetes Worker Node Diagnostics (Read-Only)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "services/e2e-enterprise-packet-flows/e2e-multi-vendor-packet-flows/svc-e2e-flow-k8s-cilium-bgp-evpn-ngfw-core#cli[1]",
         "detail": "Platform \"Kubernetes Worker Node Network Validation\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "services/e2e-enterprise-packet-flows/e2e-multi-vendor-packet-flows/svc-e2e-flow-k8s-cilium-bgp-evpn-ngfw-core#cli[1]",
+        "detail": "Platform \"Kubernetes Worker Node Network Validation\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -6262,6 +7575,16 @@
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "automation/practice-ansible-check-scope/incident-labs/ansible-peer-assert",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "automation/practice-ansible-check-scope/incident-labs/ansible-peer-assert#cli[0]",
+        "detail": "Platform \"ansible-core • ansible.builtin.assert on localhost, normalized fixtures\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "automation/practice-ansible-check-scope/incident-labs/ansible-peer-assert#cli[1]",
+        "detail": "Platform \"ansible-core • ansible.builtin.assert on localhost, normalized fixtures\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",
@@ -6394,9 +7717,24 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "automation/python-iac-testing-pipelines/python-parsing-orchestration/auto-ansible-collections-checkmode#cli[1]",
+        "detail": "Platform \"Ansible (paloaltonetworks.panos Collection)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "automation/python-iac-testing-pipelines/state-sot-digital-twin/auto-terraform-cloud-net-state#cli[1]",
+        "detail": "Platform \"Bash / jq / Terraform CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "automation/observability-gitops-lifecycle/gitops-telemetry-secrets-swim/auto-gitops-gitlab-github-cicd#cli[0]",
         "detail": "Platform \"GitHub Actions YAML (PR Sim -> Canary -> Manual Gate -> Prod + Drift)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "automation/observability-gitops-lifecycle/gitops-telemetry-secrets-swim/auto-gitops-gitlab-github-cicd#cli[0]",
+        "detail": "Platform \"GitHub Actions YAML (PR Sim -> Canary -> Manual Gate -> Prod + Drift)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6404,9 +7742,19 @@
         "detail": "Platform \"GitLab CI YAML (.gitlab-ci.yml)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "automation/observability-gitops-lifecycle/gitops-telemetry-secrets-swim/auto-gitops-gitlab-github-cicd#cli[1]",
+        "detail": "Platform \"GitLab CI YAML (.gitlab-ci.yml)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "automation/observability-gitops-lifecycle/gitops-telemetry-secrets-swim/auto-vault-oidc-secrets-rbac#cli[0]",
         "detail": "Platform \"HashiCorp Vault CLI / HCL (GUI: Access > Auth Methods > JWT)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "automation/observability-gitops-lifecycle/gitops-telemetry-secrets-swim/auto-vault-oidc-secrets-rbac#cli[0]",
+        "detail": "Platform \"HashiCorp Vault CLI / HCL (GUI: Access > Auth Methods > JWT)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6414,9 +7762,34 @@
         "detail": "Platform \"GitHub Actions YAML + HashiCorp Vault SSH Signer\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "automation/observability-gitops-lifecycle/gitops-telemetry-secrets-swim/auto-vault-oidc-secrets-rbac#cli[1]",
+        "detail": "Platform \"GitHub Actions YAML + HashiCorp Vault SSH Signer\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/k8s-cilium-networking/cni-ebpf-calico/k8s-cilium-ebpf-bgp-hubble#cli[1]",
+        "detail": "Platform \"Cilium CLI / Hubble CLI (Diagnostic Only)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud-native/k8s-cilium-networking/cni-ebpf-calico/k8s-calico-mtu-encap-tshoot#cli[0]",
         "detail": "Platform \"Calico Tigera Operator / Project Calico CRD (YAML)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/k8s-cilium-networking/cni-ebpf-calico/k8s-calico-mtu-encap-tshoot#cli[0]",
+        "detail": "Platform \"Calico Tigera Operator / Project Calico CRD (YAML)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/k8s-cilium-networking/k8s-policy-gateway-multicluster/k8s-networkpolicy-default-deny#cli[1]",
+        "detail": "Platform \"kubectl & Cilium Hubble Verification (Diagnostic Only)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/k8s-cilium-networking/k8s-policy-gateway-multicluster/k8s-cilium-clustermesh-multicluster#cli[1]",
+        "detail": "Platform \"Cilium CLI & cilium-dbg (Lab / Operational Diagnostic)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6424,9 +7797,19 @@
         "detail": "Platform \"Kubernetes Gateway API TLSRoute + ExternalDNS CLI Flags\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/k8s-cilium-networking/k8s-policy-gateway-multicluster/k8s-gateway-api-tls-canary#cli[1]",
+        "detail": "Platform \"Kubernetes Gateway API TLSRoute + ExternalDNS CLI Flags\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud-native/k8s-cilium-networking/k8s-ebpf-sriov-telco/k8s-ebpf-tetragon-observability#cli[1]",
         "detail": "Platform \"Tetragon CLI (tetra) & Prometheus PromQL\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/k8s-cilium-networking/k8s-ebpf-sriov-telco/k8s-ebpf-tetragon-observability#cli[1]",
+        "detail": "Platform \"Tetragon CLI (tetra) & Prometheus PromQL\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6434,9 +7817,19 @@
         "detail": "Platform \"Kubernetes Multus / SR-IOV CNI (YAML)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/k8s-cilium-networking/k8s-ebpf-sriov-telco/k8s-multus-sriov-industrial-telco#cli[0]",
+        "detail": "Platform \"Kubernetes Multus / SR-IOV CNI (YAML)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud-native/network-sre-reliability/slo-observability-rca/sre-sli-slo-blameless-rca#cli[0]",
         "detail": "Platform \"Prometheus Recording & Alerting Rules (YAML)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/network-sre-reliability/slo-observability-rca/sre-sli-slo-blameless-rca#cli[0]",
+        "detail": "Platform \"Prometheus Recording & Alerting Rules (YAML)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6449,9 +7842,19 @@
         "detail": "Platform \"kubectl & In-Cluster DNS Diagnostic CLI\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/container-k8s-network-engineering/container-pod-ipam-services/cn-k8s-services-clusterip-lb-headless#cli[1]",
+        "detail": "Platform \"kubectl & In-Cluster DNS Diagnostic CLI\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud-native/container-k8s-network-engineering/container-pod-ipam-services/cn-k8s-endpointslices-topology-routing#cli[1]",
         "detail": "Platform \"kubectl Diagnostic CLI (Diagnostic Only)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/container-k8s-network-engineering/container-pod-ipam-services/cn-k8s-endpointslices-topology-routing#cli[1]",
+        "detail": "Platform \"kubectl Diagnostic CLI (Diagnostic Only)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6459,9 +7862,19 @@
         "detail": "Platform \"Kubernetes CoreDNS ConfigMap & PodSpec (YAML)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/container-k8s-network-engineering/k8s-dns-proxy-gateway-ngfw/cn-k8s-coredns-ndots-nodelocal#cli[0]",
+        "detail": "Platform \"Kubernetes CoreDNS ConfigMap & PodSpec (YAML)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud-native/container-k8s-network-engineering/k8s-dns-proxy-gateway-ngfw/cn-k8s-kubeproxy-modes-epf-races#cli[0]",
         "detail": "Platform \"Kubernetes Worker Node Diagnostic CLI (Diagnostic Only)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/container-k8s-network-engineering/k8s-dns-proxy-gateway-ngfw/cn-k8s-kubeproxy-modes-epf-races#cli[0]",
+        "detail": "Platform \"Kubernetes Worker Node Diagnostic CLI (Diagnostic Only)\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6469,9 +7882,34 @@
         "detail": "Platform \"kubectl Diagnostic CLI (Diagnostic Only)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/container-k8s-network-engineering/k8s-dns-proxy-gateway-ngfw/cn-k8s-ingress-gateway-externaldns#cli[1]",
+        "detail": "Platform \"kubectl Diagnostic CLI (Diagnostic Only)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/cilium-calico-cni-deep-dive/cilium-ebpf-bgp-observability/cn-cilium-identities-vs-ip-firewalls#cli[0]",
+        "detail": "Platform \"Kubernetes + Cilium CLI (Diagnostic & ConfigMap)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud-native/cilium-calico-cni-deep-dive/cilium-ebpf-bgp-observability/cn-cilium-hubble-flow-drop-tshoot#cli[0]",
         "detail": "Platform \"Hubble CLI (hubble-relay gRPC Client, Diagnostic Only)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/cilium-calico-cni-deep-dive/cilium-ebpf-bgp-observability/cn-cilium-hubble-flow-drop-tshoot#cli[0]",
+        "detail": "Platform \"Hubble CLI (hubble-relay gRPC Client, Diagnostic Only)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/cilium-calico-cni-deep-dive/cilium-ebpf-bgp-observability/cn-cilium-hubble-flow-drop-tshoot#cli[1]",
+        "detail": "Platform \"Cilium Agent Pod CLI (Diagnostic Only)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/cilium-calico-cni-deep-dive/cilium-ebpf-bgp-observability/cn-cilium-bgp-lbipam-tor-integ#cli[1]",
+        "detail": "Platform \"Cilium CLI + Arista EOS / NX-OS / Junos ToR Reference\" omits explicit OS/software version."
       },
       {
         "code": "VAGUE_CLI_PLATFORM",
@@ -6479,9 +7917,19 @@
         "detail": "Platform \"calicoctl & Kubernetes Diagnostic CLI (Diagnostic Only)\" lacks clear OS/tool identifier."
       },
       {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/cilium-calico-cni-deep-dive/calico-scale-e2e-packet-traces/cn-calico-bgp-rr-typha-ipam#cli[1]",
+        "detail": "Platform \"calicoctl & Kubernetes Diagnostic CLI (Diagnostic Only)\" omits explicit OS/software version."
+      },
+      {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cloud-native/cilium-calico-cni-deep-dive/calico-scale-e2e-packet-traces/cn-end-to-end-enterprise-k8s-packet-flow#cli[0]",
         "detail": "Platform \"Cross-Domain Enterprise CLI Playbook (Diagnostic Only)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cloud-native/cilium-calico-cni-deep-dive/calico-scale-e2e-packet-traces/cn-end-to-end-enterprise-k8s-packet-flow#cli[0]",
+        "detail": "Platform \"Cross-Domain Enterprise CLI Playbook (Diagnostic Only)\" omits explicit OS/software version."
       }
     ]
   }
