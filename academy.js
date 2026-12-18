@@ -75,45 +75,83 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   if(track==='projects'){
     const projI18n=(window.LEARNING_I18N&&window.LEARNING_I18N[state.lang]&&window.LEARNING_I18N[state.lang].academyProjects)||{}
     const sec=projI18n.sections||{}
+    const lbl=projI18n.labels||{}
+    const fmtCount=(tpl,n)=>String(tpl||'').replaceAll('{count}',String(n))
     const archList=window.ARCHITECTURE_ASSIGNMENTS||[]
     const migList=window.MIGRATION_PROJECTS||[]
     const cfgList=window.CONFIG_REVIEWS||[]
     const archHtml=archList.map((a,i)=>{
       const ov=(projI18n.architectureAssignments&&projI18n.architectureAssignments[a.id])||{}
+      const reqs=ov.requirements||a.requirements||[]
+      const cons=ov.constraints||a.constraints||[]
+      const dels=ov.deliverables||a.deliverables||[]
+      const rub=ov.gradingRubric||a.gradingRubric||[]
+      const ref=ov.referenceSolution||a.referenceSolution||{}
       return `<details><summary>${i+1}. ${esc(ov.title||a.title)} · <small>${esc(ov.roleFocus||a.roleFocus)}</small></summary>
-        <p><strong>Business Drivers:</strong> ${esc(ov.businessDrivers||a.businessDrivers)}</p>
-        <h4>Requirements</h4><ul>${(a.requirements||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-        <h4>Constraints</h4><ul>${(a.constraints||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-        <h4>Deliverables</h4><ul>${(a.deliverables||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-        <h4>Grading Rubric</h4><ul>${(a.gradingRubric||[]).map(g=>`<li><strong>${esc(g.criterion)} (${esc(g.weight)}):</strong> ${esc(g.expectation)}</li>`).join('')}</ul>
+        <p><strong>${esc(lbl.businessDrivers||'Business Drivers:')}</strong> ${esc(ov.businessDrivers||a.businessDrivers)}</p>
+        <h4>${esc(lbl.requirements||'Requirements')}</h4><ul>${reqs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <h4>${esc(lbl.constraints||'Constraints')}</h4><ul>${cons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <h4>${esc(lbl.deliverables||'Deliverables')}</h4><ul>${dels.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <h4>${esc(lbl.gradingRubric||'Grading Rubric')}</h4><ul>${rub.map(g=>`<li><strong>${esc(g.criterion)} (${esc(g.weight)}):</strong> ${esc(g.expectation)}</li>`).join('')}</ul>
         ${note('proj:'+a.id)}
-        <details><summary>Reference Solution &amp; Validation Checklist (Simulated)</summary>
-          <p>${esc(a.referenceSolution.hldSummary)}</p>
-          <ul>${(a.referenceSolution.addressingMatrix||[]).map(m=>`<li><code>${esc(m)}</code></li>`).join('')}</ul>
-          <pre class="cli-pre" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${esc(a.referenceSolution.validationChecklist)}</code></pre>
+        <details><summary>${esc(lbl.refSolutionSummary||'Reference Solution & Validation Checklist (Simulated)')}</summary>
+          <p>${esc(ref.hldSummary||a.referenceSolution.hldSummary)}</p>
+          <ul>${(ref.addressingMatrix||a.referenceSolution.addressingMatrix||[]).map(m=>`<li><code>${esc(m)}</code></li>`).join('')}</ul>
+          <pre class="cli-pre" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${esc(ref.validationChecklist||a.referenceSolution.validationChecklist)}</code></pre>
         </details></details>`
     }).join('')
     const migHtml=migList.map((m,i)=>{
       const ov=(projI18n.migrationProjects&&projI18n.migrationProjects[m.id])||{}
-      return `<details><summary>${i+1}. ${esc(ov.title||m.title)} (${esc(m.sourcePlatform)} → ${esc(m.targetPlatform)})</summary>
-        <p><strong>Scope &amp; Risk:</strong> ${esc(ov.scopeAndRisk||m.scopeAndRisk)}</p>
-        ${(m.waves||[]).map(w=>`<h4>${esc(w.wave)}</h4><ul>${(w.actions||[]).map(act=>`<li>${esc(act)}</li>`).join('')}</ul>`).join('')}
-        ${m.verificationGates?`<h4>Verification Gates</h4><ul>${m.verificationGates.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}
-        ${m.rollbackPlan?`<p><strong>Deterministic Rollback:</strong> ${esc(m.rollbackPlan)}</p>`:''}
-        ${m.commonFailureTraps?`<h4>Common Failure Traps</h4><ul>${m.commonFailureTraps.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+      const waves=(m.waves||[]).map((w,wi)=>{
+        const wov=(ov.waves&&ov.waves[wi])||{}
+        return {
+          wave:wov.wave||w.wave,
+          name:wov.name||w.name,
+          scope:wov.scope||w.scope,
+          steps:wov.steps||w.steps||w.actions||[],
+          exitCriteria:wov.exitCriteria||w.exitCriteria||''
+        }
+      })
+      const gates=ov.verificationGates||m.verificationGates
+      const traps=ov.commonFailureTraps||m.commonFailureTraps
+      const tplLines=[
+        `# Migration Runbook Template: ${m.title}`,
+        `Source: ${m.sourcePlatform}`,
+        `Target: ${m.targetPlatform}`,
+        '',
+        `## Business Scope & Risk\n${m.scopeAndRisk}`,
+        '',
+        '## Migration Waves & Cutover Gates',
+        ...waves.map(w=>`### ${w.wave}${w.name?' — '+w.name:''}\nScope: ${w.scope||''}\n${(w.steps||[]).map((s,si)=>`${si+1}. [ ] ${s}`).join('\n')}\nExit Criteria: ${w.exitCriteria}`),
+        '',
+        gates?`## Verification Gates\n${gates.map(g=>`- [ ] ${g}`).join('\n')}`:'',
+        '',
+        `## Deterministic Rollback Trigger & Procedure\n${m.rollbackPlan||''}`,
+        '',
+        traps?`## Risk Register / Common Failure Traps\n${traps.map(f=>`- ${f}`).join('\n')}`:''
+      ].filter(Boolean).join('\n')
+      return `<details><summary>${i+1}. ${esc(ov.title||m.title)} (${esc(ov.sourcePlatform||m.sourcePlatform)} → ${esc(ov.targetPlatform||m.targetPlatform)})</summary>
+        <p><strong>${esc(lbl.scopeAndRisk||'Scope & Risk:')}</strong> ${esc(ov.scopeAndRisk||m.scopeAndRisk)}</p>
+        <p><a class="btn" href="data:text/markdown;charset=utf-8,${encodeURIComponent(tplLines)}" download="${esc(m.id)}-template.md">${esc(lbl.downloadTemplate||'Download Migration Template (.md)')}</a></p>
+        ${waves.map(w=>`<h4>${esc(w.wave)}${w.name?' · '+esc(w.name):''}</h4>${w.scope?`<p><em>${esc(w.scope)}</em></p>`:''}<ul>${w.steps.map(act=>`<li>${esc(act)}</li>`).join('')}</ul>${w.exitCriteria?`<p><small>✓ ${esc(w.exitCriteria)}</small></p>`:''}`).join('')}
+        ${gates?`<h4>${esc(lbl.verificationGates||'Verification Gates')}</h4><ul>${gates.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}
+        ${(ov.rollbackPlan||m.rollbackPlan)?`<p><strong>${esc(lbl.rollbackPlan||'Deterministic Rollback:')}</strong> ${esc(ov.rollbackPlan||m.rollbackPlan)}</p>`:''}
+        ${traps?`<h4>${esc(lbl.commonFailureTraps||'Common Failure Traps')}</h4><ul>${traps.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
         ${note('proj:'+m.id)}</details>`
     }).join('')
     const cfgHtml=cfgList.map((c,i)=>{
       const ov=(projI18n.configReviews&&projI18n.configReviews[c.id])||{}
-      return `<details><summary>${i+1}. ${esc(ov.title||c.title)} · <small>${esc(c.vendorPlatform)} (${c.hiddenDefectsCount} defects)</small></summary>
-        <p><strong>Context:</strong> ${esc(ov.businessContext||c.businessContext)}</p>
+      const defs=ov.defectsAnalysis||c.defectsAnalysis||[]
+      const revTitle=lbl.revealDefects?fmtCount(lbl.revealDefects,c.hiddenDefectsCount):`Reveal Defects (${c.hiddenDefectsCount}) & Corrected Baseline`
+      return `<details><summary>${i+1}. ${esc(ov.title||c.title)} · <small>${esc(ov.vendorPlatform||c.vendorPlatform)} (${c.hiddenDefectsCount} ${esc(lbl.defectsUnit||'defects')})</small></summary>
+        <p><strong>${esc(lbl.context||'Context:')}</strong> ${esc(ov.businessContext||c.businessContext)}</p>
         <pre class="cli-pre" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${esc(c.flawedConfig)}</code></pre>
         ${note('proj:'+c.id)}
-        <details><summary>Reveal Defects (${c.hiddenDefectsCount}) &amp; Corrected Baseline</summary>
-          <ul>${(c.defectsAnalysis||[]).map(d=>`<li><strong>${esc(d.defect)}:</strong> ${esc(d.impact)}</li>`).join('')}</ul>
-          <h4>Corrected Configuration</h4>
+        <details><summary>${esc(revTitle)}</summary>
+          <ul>${defs.map(d=>`<li><strong>${esc(d.defect)}:</strong> ${esc(d.impact)}</li>`).join('')}</ul>
+          <h4>${esc(lbl.correctedConfig||'Corrected Configuration')}</h4>
           <pre class="cli-pre" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${esc(c.correctedConfig)}</code></pre>
-          <h4>Rollback</h4>
+          <h4>${esc(lbl.rollback||'Rollback')}</h4>
           <pre class="cli-pre" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${esc(c.rollbackCommand)}</code></pre>
         </details></details>`
     }).join('')
@@ -122,17 +160,34 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
       ['labs/pre-post-validation/','Pre/Post Maintenance Validator','validator.py','pre_state.json'],
       ['labs/netbox-reconciliation/','NetBox API Reconciliation','reconcile_netbox.py','mock_netbox_api.json'],
       ['labs/firmware-lifecycle/','Enterprise Firmware Lifecycle','firmware_planner.py','fleet_inventory.json'],
-      ['labs/health-compliance-reporting/','Health & Compliance Reporter','health_compliance.py','telemetry_feed.json']
+      ['labs/health-compliance-reporting/','Health & Compliance Reporter','health_compliance.py','telemetry_feed.json'],
+      ['labs/interface-health-analyzer/','Multivendor Interface Health Analyzer','analyze_interfaces.py','interface_snapshots.json'],
+      ['labs/bgp-policy-validator/','BGP Routing Policy & Prefix Validator','validate_bgp_policy.py','bgp_intended.json'],
+      ['labs/evpn-vxlan-consistency/','EVPN-VXLAN Consistency Checker','check_evpn_vxlan.py','fabric_state.json'],
+      ['labs/k8s-connectivity-evidence/','K8s Connectivity Evidence Analyzer','analyze_k8s_evidence.py','cluster_evidence.json'],
+      ['labs/migration-readiness-assessor/','Migration Readiness & Risk Assessor','assess_migration.py','migration_plan.json'],
+      ['labs/f5-as3-policy-auditor/','F5 AS3 Policy Auditor','audit_as3.py','as3_declaration.json'],
+      ['labs/fw-nat-shadow-analyzer/','Firewall NAT & Rule-Shadow Analyzer','analyze_nat_shadow.py','fw_policies.json'],
+      ['labs/ddi-split-dns-consistency/','DDI Split-Horizon & SOA Checker','check_split_dns.py','ddi_views.json'],
+      ['labs/sse-pac-bypass-validator/','SSE PAC & Bypass Validator','validate_pac_sse.py','sse_steering_bundle.json'],
+      ['labs/pki-chain-crl-ocsp-auditor/','Enterprise PKI Chain & CRL Auditor','audit_pki_chain.py','pki_inventory.json'],
+      ['labs/e2e-packet-path-tracer/','E2E Hybrid Packet Path Tracer','trace_e2e_path.py','hybrid_topology.json'],
+      ['labs/cdn-waf-origin-verifier/','CDN & WAF Origin Verifier','verify_cdn_origin.py','edge_zones.json'],
+      ['labs/ztna-posture-scim-reconciler/','ZTNA Posture & SCIM Reconciler','reconcile_ztna_scim.py','idp_ztna_state.json']
     ]
-    work.innerHTML=`<section id="academy-arch-assignments"><article><h2>${esc(sec.architecture||'Enterprise Architecture Assignments (3)')}</h2>
+    const archTitle=sec.architecture?`${sec.architecture} (${archList.length})`:`Enterprise Architecture Assignments (${archList.length})`
+    const migTitle=sec.migrations?`${sec.migrations} (${migList.length})`:`Multi-Wave Migration Projects (${migList.length})`
+    const cfgTitle=sec.configReviews?`${sec.configReviews} (${cfgList.length})`:`Advanced Flawed Configuration Reviews (${cfgList.length})`
+    const pyTitle=sec.pythonProjects?fmtCount(sec.pythonProjects,pyLabs.length):`Offline Python Automation Suites (${pyLabs.length})`
+    work.innerHTML=`<section id="academy-arch-assignments"><article><h2>${esc(archTitle)}</h2>
       <p>${esc(sec.architectureHint||'Design HLD/LLD blueprints, failure domains, and IPAM summarization before expanding the reference checklist.')}</p>${archHtml}</article></section>
-      <section id="academy-migration-projects"><article><h2>${esc(sec.migrations||'Multi-Wave Migration Projects (3)')}</h2>
+      <section id="academy-migration-projects"><article><h2>${esc(migTitle)}</h2>
       <p>${esc(sec.migrationsHint||'Execute phased migrations with zero-guess cutover gates and deterministic rollback deadlines.')}</p>${migHtml}</article></section>
-      <section id="academy-config-reviews"><article><h2>${esc(sec.configReviews||'Advanced Flawed Configuration Reviews (5)')}</h2>
+      <section id="academy-config-reviews"><article><h2>${esc(cfgTitle)}</h2>
       <p>${esc(sec.configReviewsHint||'Identify every hidden production defect in the proposed config before revealing corrections and rollbacks.')}</p>${cfgHtml}</article></section>
-      <section id="academy-python-projects"><article><h2>Offline Python Automation Suites (${pyLabs.length})</h2>
-      <p>Downloadable Python 3.11+ stdlib-only projects with synthetic fixtures and unit tests:</p>
-      <p>${pyLabs.map(([dir,lbl,py,js])=>`<a class="btn" href="${dir}README.md" download>${esc(lbl)} (README)</a> <a class="btn" href="${dir}${py}" download>${esc(py)}</a> <a class="btn" href="${dir}${js}" download>${esc(js)}</a>`).join(' ')}</p></article></section>`
+      <section id="academy-python-projects"><article><h2>${esc(pyTitle)}</h2>
+      <p>${esc(sec.pythonProjectsHint||'Downloadable Python 3.11+ stdlib-only projects with synthetic fixtures and unit tests:')}</p>
+      <p>${pyLabs.map(([dir,lblTxt,py,js])=>`<a class="btn" href="${dir}README.md" download>${esc(lblTxt)} (README)</a> <a class="btn" href="${dir}${py}" download>${esc(py)}</a> <a class="btn" href="${dir}${js}" download>${esc(js)}</a>`).join(' ')}</p></article></section>`
     return
   }
   if(track==='cases'){

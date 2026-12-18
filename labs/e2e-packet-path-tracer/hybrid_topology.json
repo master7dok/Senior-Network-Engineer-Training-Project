@@ -1,0 +1,11 @@
+{
+  "flow_id": "scenario-a-c-d-clean-hybrid",
+  "hops": [
+    {"name": "Branch-Catalyst-9300", "kind": "l2_access", "mtu": 1500},
+    {"name": "SDWAN-IPsec-Edge", "kind": "ipsec_sdwan", "mtu": 1400, "tcp_mss_clamp": 1360, "pmtud_blocked": true},
+    {"name": "AWS-TGW-Inspection", "kind": "aws_tgw_inspection", "mtu": 1500, "multi_az": true, "appliance_mode": true},
+    {"name": "Anycast-DDI-Core", "kind": "anycast_ecmp", "ecmp_hash": "L3+L4", "protocol": "TCP/53"},
+    {"name": "F5-BIGIP-LTM", "kind": "f5_ltm", "topology": "one-arm", "snat": "auto", "f5_is_default_gw": false},
+    {"name": "K8s-Cilium-Worker", "kind": "cilium_worker", "rp_filter": 2, "service_etp": "Local"}
+  ]
+}

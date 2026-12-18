@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "plan_id": "eu-core-modernization-2026-q4",
+    "owner": "principal-network-architecture"
+  },
+  "waves": [
+    {
+      "wave_id": "wave-01-campus-cat-to-ex",
+      "track": "catalyst_to_ex",
+      "site": "pl-waw-campus1",
+      "maintenance_window_min": 180,
+      "estimated_cutover_min": 60,
+      "rollback_duration_min": 30,
+      "pre_snapshot_captured": true,
+      "snapshot_age_hours": 1.5,
+      "rollback_plan_tested": true,
+      "checkpoint_verified": true,
+      "change_freeze_active": false,
+      "concurrent_window_conflicts": [],
+      "out_of_band_access_verified": true,
+      "optical_links": [
+        {"link": "waw-dist-01:et-0/0/48->core", "rx_dbm": -4.2, "rx_sensitivity_dbm": -9.6}
+      ],
+      "l2_safety": {
+        "stp_bpdu_guard_verified": true,
+        "stp_root_guard_verified": true,
+        "mlag_dual_primary_configured": true,
+        "vrrp_preempt_delay_verified": true
+      },
+      "track_checks": {
+        "native_vlan_aligned": true,
+        "radius_coa_parity": true
+      }
+    },
+    {
+      "wave_id": "wave-02-dc-nexus-to-arista",
+      "track": "nexus_to_arista",
+      "site": "pl-waw-dc1",
+      "maintenance_window_min": 240,
+      "estimated_cutover_min": 90,
+      "rollback_duration_min": 45,
+      "pre_snapshot_captured": false,
+      "rollback_plan_tested": true,
+      "checkpoint_verified": true,
+      "change_freeze_active": false,
+      "concurrent_window_conflicts": [],
+      "out_of_band_access_verified": true,
+      "optical_links": [
+        {"link": "waw-leaf-04:Eth49/1->spine", "rx_dbm": -8.7, "rx_sensitivity_dbm": -9.9}
+      ],
+      "l2_safety": {
+        "stp_bpdu_guard_verified": true,
+        "stp_root_guard_verified": true,
+        "mlag_dual_primary_configured": false,
+        "vrrp_preempt_delay_verified": true
+      },
+      "track_checks": {
+        "vpc_to_mlag_system_mac_planned": true,
+        "evpn_rt_rd_mapped": true
+      }
+    },
+    {
+      "wave_id": "wave-03-core-vlan-to-spbm",
+      "track": "vlan_to_fabric_connect",
+      "site": "de-ber-campus1",
+      "maintenance_window_min": 120,
+      "estimated_cutover_min": 90,
+      "rollback_duration_min": 50,
+      "pre_snapshot_captured": true,
+      "snapshot_age_hours": 2.0,
+      "rollback_plan_tested": true,
+      "checkpoint_verified": true,
+      "change_freeze_active": true,
+      "concurrent_window_conflicts": ["carrier-circuit-swap-ber-01"],
+      "out_of_band_access_verified": true,
+      "optical_links": [
+        {"link": "ber-core-01:1/49->beb-02", "rx_dbm": -3.1, "rx_sensitivity_dbm": -9.5}
+      ],
+      "l2_safety": {
+        "stp_bpdu_guard_verified": false,
+        "stp_root_guard_verified": false,
+        "mlag_dual_primary_configured": true,
+        "vrrp_preempt_delay_verified": true
+      },
+      "track_checks": {
+        "isid_conflicts": 2,
+        "bvlan_parity": true
+      }
+    },
+    {
+      "wave_id": "wave-04-vpn-ssl-to-ztna",
+      "track": "fortios_sslvpn_to_ikev2_ztna",
+      "site": "de-fra-edge1",
+      "maintenance_window_min": 120,
+      "estimated_cutover_min": 40,
+      "rollback_duration_min": 20,
+      "pre_snapshot_captured": true,
+      "snapshot_age_hours": 3.0,
+      "rollback_plan_tested": true,
+      "checkpoint_verified": true,
+      "change_freeze_active": false,
+      "concurrent_window_conflicts": [],
+      "out_of_band_access_verified": true,
+      "dns_ttl_seconds": 180,
+      "track_checks": {
+        "ikev2_cert_days_remaining": 25,
+        "split_tunnel_dns_conflict": false
+      }
+    },
+    {
+      "wave_id": "wave-05-k8s-ingress-to-gwapi",
+      "track": "ingress_to_gateway_api",
+      "site": "nl-ams-k8s1",
+      "maintenance_window_min": 90,
+      "estimated_cutover_min": 35,
+      "rollback_duration_min": 15,
+      "pre_snapshot_captured": true,
+      "snapshot_age_hours": 1.0,
+      "rollback_plan_tested": false,
+      "checkpoint_verified": false,
+      "change_freeze_active": false,
+      "concurrent_window_conflicts": [],
+      "out_of_band_access_verified": true,
+      "dns_ttl_seconds": 3600,
+      "track_checks": {
+        "gateway_class_accepted": true,
+        "reference_grant_verified": false,
+        "tls_secret_parity": true
+      }
+    }
+  ]
+}

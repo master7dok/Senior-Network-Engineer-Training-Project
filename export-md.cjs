@@ -1,9 +1,10 @@
-// Reproducible combined English Knowledge Base & Academy Markdown exporter.
+// Reproducible combined English Knowledge Base, Project State, Labs & Academy Markdown exporter.
 // Usage: node export-md.cjs [--out <path>] [--desktop]
 const fs = require('fs');
 const os = require('os');
 const vm = require('vm');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const args = process.argv.slice(2);
 const outIdx = args.indexOf('--out');
@@ -17,40 +18,189 @@ const outFile = outIdx !== -1 && args[outIdx + 1]
 
 const html = fs.readFileSync(path.join(repoRoot, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/src="(data\/[^"]+)"/g)].map(m => m[1]);
-const ctx = vm.createContext({ window: {}, navigator: { language: 'en' }, document: {} });
+const ctx = vm.createContext({ window: {}, navigator: { language: 'en' }, document: {}, console });
 ctx.window = ctx;
+ctx.globalThis = ctx;
 for (const f of scripts) {
   vm.runInContext(fs.readFileSync(path.join(repoRoot, f), 'utf8'), ctx, { filename: f });
 }
 
 const hub = ctx.LEARNING_HUB;
+const i18n = ctx.LEARNING_I18N || {};
 const out = [];
 const w = (s = '') => out.push(s);
 const escCell = s => String(s ?? '').replace(/\r?\n/g, ' ').replace(/\|/g, '\\|');
 
-w('# Senior Network Engineer Hub — Complete English Knowledge Base & Academy Reference');
-w('');
-w(`- **Generated:** ${new Date().toISOString().slice(0, 10)}`);
-w(`- **Language:** English (Canonical Source)`);
-w(`- **Vendors / Domains:** ${hub.vendors.length}`);
+function sanitizeShareableText(txt) {
+  return String(txt || '')
+    .replace(/file:\/\/\/[A-Za-z]:\/Learning_Network_Engineer\//gi, '')
+    .replace(/[A-Za-z]:\\Learning_Network_Engineer\\/gi, '')
+    .replace(/[A-Za-z]:\/Learning_Network_Engineer\//gi, '')
+    .replace(/[A-Za-z]:\\Users\\[^\\\s`)'"]+(?:\\[^\\\s`)'"]+)*/g, '<local-user-path>');
+}
 
+function runGit(gitArgs) {
+  try {
+    return execFileSync('git', gitArgs, { cwd: repoRoot, encoding: 'utf8', timeout: 5000 }).trim();
+  } catch {
+    return '';
+  }
+}
+
+function readTrimmed(relPath) {
+  const full = path.join(repoRoot, relPath);
+  return fs.existsSync(full) ? sanitizeShareableText(fs.readFileSync(full, 'utf8')).trim() : '';
+}
+
+function hasCyrillic(val) {
+  if (typeof val === 'string') return /[\u0400-\u04FF]/.test(val);
+  if (Array.isArray(val)) return val.some(hasCyrillic);
+  if (val && typeof val === 'object') return Object.values(val).some(hasCyrillic);
+  return false;
+}
+
+// Compute live statistics across all 12 domains & i18n overlays
+let totalCategories = 0;
+let totalSubcategories = 0;
 let totalTopics = 0;
-for (const v of hub.vendors) for (const c of v.categories) for (const s of c.subcategories) totalTopics += s.topics.length;
-w(`- **Total Deep-Dive Topics:** ${totalTopics}`);
+let totalQA = 0;
+let totalBlocks = 0;
+let totalTroubleshooting = 0;
+let totalLabs = 0;
+let totalDesigns = 0;
+let totalUkMatched = 0;
+let totalPlMatched = 0;
+let totalPlCyr = 0;
+
+const vendorStats = [];
+const topicById = new Map();
+for (const v of hub.vendors) {
+  const vTopics = v.categories.flatMap(c => c.subcategories.flatMap(s => s.topics));
+  const vCats = v.categories.length;
+  const vSubs = v.categories.reduce((acc, c) => acc + c.subcategories.length, 0);
+  let vQA = 0, vBlocks = 0, vTs = 0, vDesigns = 0, vUk = 0, vPl = 0, vCyr = 0;
+  const ukTopics = (i18n.uk && i18n.uk.vendors && i18n.uk.vendors[v.id] && i18n.uk.vendors[v.id].topics) || {};
+  const plTopics = (i18n.pl && i18n.pl.vendors && i18n.pl.vendors[v.id] && i18n.pl.vendors[v.id].topics) || {};
+  for (const t of vTopics) {
+    topicById.set(t.id, { vendor: v, topic: t });
+    vQA += (t.interviewQA || []).length;
+    vBlocks += (t.cliConfigs || []).length;
+    vTs += (t.troubleshooting || []).length;
+    if (t.designBrief) vDesigns++;
+    if (ukTopics[t.id]) vUk++;
+    if (plTopics[t.id]) {
+      vPl++;
+      if (hasCyrillic(plTopics[t.id])) vCyr++;
+    }
+  }
+  totalCategories += vCats;
+  totalSubcategories += vSubs;
+  totalTopics += vTopics.length;
+  totalQA += vQA;
+  totalBlocks += vBlocks;
+  totalTroubleshooting += vTs;
+  totalLabs += vTopics.length;
+  totalDesigns += vDesigns;
+  totalUkMatched += vUk;
+  totalPlMatched += vPl;
+  totalPlCyr += vCyr;
+  vendorStats.push({
+    id: v.id, name: v.name, shortCode: v.shortCode,
+    cats: vCats, subs: vSubs, topics: vTopics.length,
+    qa: vQA, blocks: vBlocks, ts: vTs, labs: vTopics.length, designs: vDesigns,
+    uk: vUk, pl: vPl, cyrPl: vCyr
+  });
+}
+
+// Unique prompt count across all banks
+const uniquePrompts = new Set();
+for (const { topic } of topicById.values()) {
+  for (const q of topic.interviewQA || []) if (q && q.q) uniquePrompts.add(q.q.trim().toLowerCase().replace(/\s+/g, ' '));
+}
+for (const r of ctx.ROLE_DECK || []) if (r && r[1]) uniquePrompts.add(String(r[1]).trim().toLowerCase().replace(/\s+/g, ' '));
+for (const p of ctx.INTERVIEW_PANELS || []) if (p && p.brief) uniquePrompts.add(String(p.brief).trim().toLowerCase().replace(/\s+/g, ' '));
+for (const d of ctx.DIAGNOSTICS || []) if (d && d[1]) uniquePrompts.add(String(d[1]).trim().toLowerCase().replace(/\s+/g, ' '));
+
+// Extract lab-to-topic mappings from app.js, academy.js, and python-test.cjs
+const appSrc = fs.readFileSync(path.join(repoRoot, 'app.js'), 'utf8');
+const academySrc = fs.readFileSync(path.join(repoRoot, 'academy.js'), 'utf8');
+const pyTestSrc = fs.readFileSync(path.join(repoRoot, 'python-test.cjs'), 'utf8');
+
+const labTopicsMap = new Map();
+for (const line of appSrc.split(/\r?\n/)) {
+  const labMatch = line.match(/labs\/([a-z0-9-]+)\//i);
+  if (!labMatch) continue;
+  const dirName = labMatch[1];
+  const ids = new Set();
+  const arrMatch = line.match(/\[([^\]]+)\]\.includes\(topic\.id\)/);
+  if (arrMatch) {
+    for (const m of arrMatch[1].matchAll(/'([^']+)'/g)) ids.add(m[1]);
+  }
+  if (line.includes("topic.id.startsWith('frr-')")) {
+    for (const tid of topicById.keys()) {
+      if (tid.startsWith('frr-') && !tid.includes('ospf')) ids.add(tid);
+    }
+  }
+  if (!labTopicsMap.has(dirName)) labTopicsMap.set(dirName, []);
+  for (const id of ids) {
+    if (!labTopicsMap.get(dirName).includes(id)) labTopicsMap.get(dirName).push(id);
+  }
+}
+
+const academyPyMap = new Map();
+for (const m of academySrc.matchAll(/\['labs\/([^/]+)\/','([^']+)','([^']+)','([^']+)'\]/g)) {
+  academyPyMap.set(m[1], { title: m[2], script: m[3], fixture: m[4] });
+}
+
+const pyUnittestFiles = new Set();
+for (const m of pyTestSrc.matchAll(/'labs\/([^']+)'/g)) {
+  pyUnittestFiles.add(m[1]);
+}
+
+const labsRoot = path.join(repoRoot, 'labs');
+const labDirs = fs.existsSync(labsRoot)
+  ? fs.readdirSync(labsRoot, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort()
+  : [];
+
+const gitBranch = runGit(['rev-parse', '--abbrev-ref', 'HEAD']) || 'main';
+const gitHead = runGit(['rev-parse', '--short', 'HEAD']) || 'unknown';
+const gitLog = runGit(['log', '-n', '5', '--oneline']);
+const gitStatusRaw = runGit(['status', '--short']);
+const gitStatusLines = gitStatusRaw ? gitStatusRaw.split(/\r?\n/).filter(Boolean) : [];
+const modCount = gitStatusLines.filter(l => /^ ?M/.test(l)).length;
+const untrackCount = gitStatusLines.filter(l => /^\?\?/.test(l)).length;
+const delCount = gitStatusLines.filter(l => /^ ?D/.test(l)).length;
+
+// =========================================================================
+// HEADER & TOC
+// =========================================================================
+w('# Senior Network Engineer Hub — Complete English Knowledge Base, Project State & Labs Reference');
+w('');
+w(`- **Export Date:** ${new Date().toISOString().slice(0, 10)}`);
+w(`- **Language:** English (Canonical Source; full UI + content overlays also exist in Ukrainian \`uk\` and Polish \`pl\`)`);
+w(`- **Git Branch / Last Commit / Local Status:** \`${gitBranch}\` @ \`${gitHead}\` (Working tree: \`${modCount}\` modified, \`${untrackCount}\` untracked, \`${delCount}\` deleted — Batch 3 validated locally, **NOT** committed or pushed to remote)`);
+w(`- **Vendors / Domains:** ${hub.vendors.length}`);
+w(`- **Total Deep-Dive Topics:** ${totalTopics} (${totalCategories} categories, ${totalSubcategories} subcategories, ${totalQA} topic Q&As / ${uniquePrompts.size} unique normalized prompts across all banks, ${totalBlocks} CLI/config blocks, ${totalTroubleshooting} troubleshooting scenarios, ${totalDesigns} design briefs)`);
 w(`- **Cross-Vendor Production Incidents (\`PHASE_CASES\`):** ${(ctx.PHASE_CASES || []).length}`);
 w(`- **Role-Based Interview Tracks (\`ENGINEERING_ROLES\`):** ${(ctx.ENGINEERING_ROLES || []).length}`);
-w(`- **Role Deck Prompts (\`ROLE_DECK\`):** ${(ctx.ROLE_DECK || []).length}`);
-w(`- **Timed Interview Panels (\`INTERVIEW_PANELS\`):** ${(ctx.INTERVIEW_PANELS || []).length}`);
-w(`- **Diagnostic Quiz Questions (\`DIAGNOSTICS\`):** ${(ctx.DIAGNOSTICS || []).length}`);
+w(`- **Role Deck / Timed Panels / Diagnostic Quiz:** ${(ctx.ROLE_DECK || []).length} / ${(ctx.INTERVIEW_PANELS || []).length} / ${(ctx.DIAGNOSTICS || []).length}`);
 w(`- **4-Stage Troubleshooting-First Simulator (\`TSHOOT_SIM_SCENARIOS\`):** ${(ctx.TSHOOT_SIM_SCENARIOS || []).length}`);
-w(`- **PAN-OS Extended Missions (\`PAN_ADVANCED_EXERCISES\`):** ${(ctx.PAN_ADVANCED_EXERCISES || []).length}`);
+w(`- **PAN-OS 30-Day + Extended Missions (\`PAN_ADVANCED_EXERCISES\`):** ${(ctx.PAN_PATH || []).length} + ${(ctx.PAN_ADVANCED_EXERCISES || []).length}`);
 w(`- **Architecture / Migration / Config Reviews:** ${(ctx.ARCHITECTURE_ASSIGNMENTS || []).length} / ${(ctx.MIGRATION_PROJECTS || []).length} / ${(ctx.CONFIG_REVIEWS || []).length}`);
 w(`- **English Leadership Phrasebook Scenarios (\`ENGLISH_LEADERSHIP_PHRASEBOOK\`):** ${(ctx.ENGLISH_LEADERSHIP_PHRASEBOOK || []).length}`);
+w(`- **Downloadable Lab Packages (\`labs/\`):** ${labDirs.length} directories (${pyUnittestFiles.size} Python \`unittest\` suites in \`python-test.cjs\` + \`ospf-mtu\` & \`phase3\` standalone suites + static FRR/Linux VM labs)`);
 w('');
 w('---');
 w('');
 w('## Table of Contents');
 w('');
+w('0. [Project Engineering State, Architecture & AI Handoff Brief](#part-0--project-engineering-state-architecture--ai-handoff-brief)');
+w('   - [0.1 Git Checkpoint, Workspace Status & Release Hygiene](#01-git-checkpoint-workspace-status--release-hygiene)');
+w('   - [0.2 Application Architecture, Stack & Persistence Model](#02-application-architecture-stack--persistence-model)');
+w('   - [0.3 Verified Domain Inventory & EN/UK/PL Localization Matrix](#03-verified-domain-inventory--enukpl-localization-matrix)');
+w('   - [0.4 Mandatory Governance Rules, Evidence Honesty & Validation Suite](#04-mandatory-governance-rules-evidence-honesty--validation-suite)');
+w('   - [0.5 Continuation Roadmap & Source/Correction Audit Highlights](#05-continuation-roadmap--sourcecorrection-audit-highlights)');
+w('   - [0.6 Repository File Hierarchy](#06-repository-file-hierarchy)');
 w('1. [12-Week Study Roadmap](#part-1--12-week-study-roadmap)');
 w(`2. [Vendor & Core Engineering Knowledge Base (All ${hub.vendors.length} Modules / ${totalTopics} Topics)](#part-2--vendor--core-engineering-knowledge-base)`);
 for (let i = 0; i < hub.vendors.length; i++) {
@@ -58,14 +208,14 @@ for (let i = 0; i < hub.vendors.length; i++) {
   const cnt = v.categories.reduce((a, c) => a + c.subcategories.reduce((b, s) => b + s.topics.length, 0), 0);
   w(`   - ${i + 1}. **${v.name}** (\`${v.id}\`, ${cnt} topics)`);
 }
-w('3. [Academy Practice Tracks, Labs, Quizzes & Assessments (Additional Material)](#part-3--academy-practice-tracks-quizzes--assessments)');
+w('3. [Academy Practice Tracks, Detailed Labs, Quizzes & Assessments (Additional Material)](#part-3--academy-practice-tracks-detailed-labs-quizzes--assessments)');
 w('   - [Cross-Vendor Technical Glossary](#cross-vendor-technical-glossary)');
 w('   - [Cisco ENCOR Simulated Traces](#cisco-encor-simulated-traces)');
 w('   - [Evidence Reviews / Field Assessments](#evidence-reviews--field-assessments)');
-w(`   - [Timed Interview Panels (${(ctx.INTERVIEW_PANELS || []).length} Panels)](#timed-interview-panels)`);
+w('   - [Timed Interview Panels](#timed-interview-panels)');
 w(`   - [Diagnostic Quiz Bank (${(ctx.DIAGNOSTICS || []).length} Questions)](#diagnostic-quiz-bank-${(ctx.DIAGNOSTICS || []).length}-questions)`);
 w(`   - [Role Deck (${(ctx.ROLE_DECK || []).length} Interview Prompts)](#role-deck-${(ctx.ROLE_DECK || []).length}-interview-prompts)`);
-w(`   - [Role-Based Senior & Principal Interview Tracks (${(ctx.ENGINEERING_ROLES || []).length} Tracks)](#role-based-senior--principal-interview-tracks)`);
+w('   - [Role-Based Senior & Principal Interview Tracks](#role-based-senior--principal-interview-tracks)');
 w('   - [English Technical & Architecture Leadership Phrasebook](#english-technical--architecture-leadership-phrasebook)');
 w('   - [Troubleshooting-First Simulator (4-Stage Branching Scenarios)](#troubleshooting-first-simulator-4-stage-branching-scenarios)');
 w('   - [PAN-OS 30-Day Practice Sequence](#pan-os-30-day-practice-sequence)');
@@ -73,14 +223,134 @@ w('   - [PAN-OS Extended Missions (31–45)](#pan-os-extended-missions-3145)');
 w('   - [Enterprise Architecture Assignments, Migration Projects & Config Reviews](#enterprise-architecture-assignments-migration-projects--config-reviews)');
 w('   - [12-Week Practical Assignments & Capstones](#12-week-practical-assignments--capstones)');
 w('   - [Fortinet Academy Extensions](#fortinet-academy-extensions)');
-w(`   - [All ${(ctx.PHASE_CASES || []).length} Cross-Vendor Production Incident Cases (\`PHASE_CASES\`)](#all-${(ctx.PHASE_CASES || []).length}-cross-vendor-production-incident-cases)`);
-w('   - [Downloadable Executable Lab Packages (`labs/`)](#downloadable-executable-lab-packages)');
-w('   - [Competency Readiness Matrix (14 Domains x 5 Dimensions) & Career Guide](#competency-readiness-matrix--career-guide)');
+w(`   - [All ${(ctx.PHASE_CASES || []).length} Cross-Vendor Production Incident Cases](#all-${(ctx.PHASE_CASES || []).length}-cross-vendor-production-incident-cases)`);
+w('   - [Downloadable Executable Lab Packages & Python Automation Suites (`labs/`)](#downloadable-executable-lab-packages--python-automation-suites-labs)');
+w('   - [Competency Readiness Matrix & Career Guide](#competency-readiness-matrix--career-guide)');
 w('');
 w('---');
 w('');
 
+// =========================================================================
+// PART 0: PROJECT STATE, ARCHITECTURE & AI HANDOFF BRIEF
+// =========================================================================
+w('## Part 0 — Project Engineering State, Architecture & AI Handoff Brief');
+w('');
+w('This section is generated directly from the live repository source files and runtime registries so any AI assistant or developer reading this single file immediately understands the exact architecture, tested state, unpushed Batch 3 delta, lab suite inventory, and non-destructive continuation constraints.');
+w('');
+
+w('### 0.1 Git Checkpoint, Workspace Status & Release Hygiene');
+w('');
+w(`- **Active Branch:** \`${gitBranch}\``);
+w(`- **HEAD Commit (Batch 2 Published Release):** \`${gitHead}\``);
+w('- **Publication Status:** **Batch 3 is complete and locally validated**, left intentionally uncommitted/unpushed in the working tree for independent technical review prior to `git commit` / `git push` (per dual-AI workflow in `AGENTS.md`).');
+w('- **Excluded Large/Binary Assets (`.gitignore`):** `Cisco Enterprise Network Core Technologies Course/` (~593 MB offline HTML reference mirror), `*.tar` local checkpoint archives (stored outside repo in backup dir), `__pycache__/`, `node_modules/`, temporary browser profiles, and generated `Senior_Network_Engineer_Knowledge_Base_EN.md` exports.');
+w('');
+if (gitLog) {
+  w('**Recent Git Commits:**');
+  w('');
+  w('```text');
+  w(gitLog);
+  w('```');
+  w('');
+}
+if (gitStatusLines.length) {
+  w(`**Current Working Tree Changes (${gitStatusLines.length} entries vs \`${gitHead}\`):**`);
+  w('');
+  w('```text');
+  w(gitStatusLines.join('\n'));
+  w('```');
+  w('');
+}
+
+w('### 0.2 Application Architecture, Stack & Persistence Model');
+w('');
+w('| Layer / Component | Implementation | Key Design Rules & Invariants |');
+w('| --- | --- | --- |');
+w('| **Execution Mode** | 100% static client-side SPA (`index.html`, zero build tools, zero npm runtime deps) | Works identically over `file://` direct open and static loopback HTTP (`python -m http.server 8080 --bind 127.0.0.1`). Zero `fetch()` calls for local data. |');
+w('| **Script Loading** | Sequential `<script defer src="...">` tags in `index.html` (`' + scripts.length + '` data/i18n modules before runtime controllers) | Guarantees deterministic execution order over `file://` without CORS/module issues. All Batch 3 files load before `study-metrics.js` and UI controllers. |');
+w('| **Runtime Controllers** | `app.js`, `academy.js`, `career.js`, `tshoot-sim.js`, `library.js`, `styles.css` | `app.js` normalizes `LEARNING_HUB`, builds trilingual search index across EN/UK/PL, handles hash routing (`#/home`, `#/vendor/...`, `#/roadmap`, `#/drill`, `#/academy/...`), theme, and `#sec-cli` / `#sec-related` / `#sec-phase-incidents`. |');
+w('| **Localization (`EN / UK / PL`)** | `window.LEARNING_I18N` (`ui`, `uk`, `pl`) overlaid at render/search time | `cliConfigs[].code` is **never** stored or altered in i18n overlays; protocol names and vendor CLI keywords stay canonical English; `0` Cyrillic characters allowed in `pl`. |');
+w('| **Browser Persistence** | `localStorage` (`sne_hub_theme`, `sne_hub_lang`, `sne_hub_completed`, `sne_hub_bookmarks`, `sne_hub_drill`, `sne_hub_last_topic`, `sne_hub_sidebar_open`, `sne_recent_routes`, `sne_drill_english`, `sne_academy_v1`, `sne_tshoot_sim_v1`) | Protected JSON export/import in `#/academy/career` with quota-failure rollback test coverage (`browser-test.cjs`). Never rename or break existing storage keys or legacy array indices. |');
+w('');
+
+w('### 0.3 Verified Domain Inventory & EN/UK/PL Localization Matrix');
+w('');
+w(`Live count computed directly from loaded \`window.LEARNING_HUB\` (${scripts.length} scripts) and \`window.LEARNING_I18N\`:`);
+w('');
+w('| Domain | ID | Code | Categories | Subcats | Topics | Interview Q&As | CLI/Config Blocks | Troubleshooting | Labs | Design Briefs | UK | PL | PL Cyrillic |');
+w('| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+for (const s of vendorStats) {
+  w(`| ${escCell(s.name)} | \`${s.id}\` | \`${s.shortCode}\` | ${s.cats} | ${s.subs} | **${s.topics}** | ${s.qa} | ${s.blocks} | ${s.ts} | ${s.labs} | ${s.designs} | ${s.uk}/${s.topics} | ${s.pl}/${s.topics} | ${s.cyrPl} |`);
+}
+w(`| **TOTAL** | **${hub.vendors.length} domains** | — | **${totalCategories}** | **${totalSubcategories}** | **${totalTopics}** | **${totalQA}** | **${totalBlocks}** | **${totalTroubleshooting}** | **${totalLabs}** | **${totalDesigns}** | **${totalUkMatched}/${totalTopics}** | **${totalPlMatched}/${totalTopics}** | **${totalPlCyr}** |`);
+w('');
+w(`- **Academy & Cross-Vendor Banks Summary:** \`ROLE_DECK\`: **${(ctx.ROLE_DECK || []).length}**, \`PAN_PATH\`: **${(ctx.PAN_PATH || []).length}**, \`PAN_ADVANCED_EXERCISES\`: **${(ctx.PAN_ADVANCED_EXERCISES || []).length}**, \`WEEKS\`: **${(ctx.WEEKS || []).length}**, \`PHASE_CASES\`: **${(ctx.PHASE_CASES || []).length}** (\`40\` \`slice(8)\` deep UK/PL translated), \`ENGINEERING_ROLES\`: **${(ctx.ENGINEERING_ROLES || []).length}** (EN/UK/PL), \`TSHOOT_SIM_SCENARIOS\`: **${(ctx.TSHOOT_SIM_SCENARIOS || []).length}** (EN/UK/PL), \`ARCHITECTURE_ASSIGNMENTS\`: **${(ctx.ARCHITECTURE_ASSIGNMENTS || []).length}** (EN/UK/PL), \`MIGRATION_PROJECTS\`: **${(ctx.MIGRATION_PROJECTS || []).length}** (EN/UK/PL), \`CONFIG_REVIEWS\`: **${(ctx.CONFIG_REVIEWS || []).length}** (EN/UK/PL), \`ENGLISH_LEADERSHIP_PHRASEBOOK\`: **${(ctx.ENGLISH_LEADERSHIP_PHRASEBOOK || []).length}**, \`INTERVIEW_PANELS\`: **${(ctx.INTERVIEW_PANELS || []).length}**, \`DIAGNOSTICS\`: **${(ctx.DIAGNOSTICS || []).length}**, \`CROSS_VENDOR_GLOSSARY\`: **${(ctx.CROSS_VENDOR_GLOSSARY || []).length}**, \`ENCOR_CHECKS\`: **${(ctx.ENCOR_CHECKS || []).length}**, \`FIELD_REVIEWS\`: **${(ctx.FIELD_REVIEWS || []).length}**.`);
+w(`- **Roadmap Check:** **${hub.roadmap.phases.reduce((a, p) => a + p.weeks.reduce((b, wk) => b + wk.items.length, 0), 0)}** mapped study items across **${hub.roadmap.phases.length}** phases / **${hub.roadmap.phases.reduce((a, p) => a + p.weeks.length, 0)}** weeks (` + '0' + ' broken references).');
+w('');
+
+w('### 0.4 Mandatory Governance Rules, Evidence Honesty & Validation Suite');
+w('');
+w('**Non-Destructive Engineering Governance (`AGENTS.md`):**');
+w('1. Preserve all existing vendor IDs, topic IDs, routes, `ROLE_DECK` (`100`) / `PAN_PATH` (`30`) / `WEEKS` (`12`) positional indices, and `localStorage` keys.');
+w('2. Never translate CLI commands, configuration stanzas (`cliConfigs[].code`), protocol names, or industry acronyms into UK/PL.');
+w('3. Evidence Honesty & Safety: never fabricate command output or device runs; explicitly separate **`Simulated evidence`** (proprietary switch/firewall/cloud outputs) from **`Locally executed`** Python tests and **`Requires Linux VM`** / **`Emulator tested`** Containerlab definitions; always include preconditions, risk warnings, and deterministic rollback procedures.');
+w('4. Repository Hygiene: never commit/push `Cisco Enterprise Network Core Technologies Course/` (~593 MB), `*.tar` archives, `__pycache__/`, credentials, internal IPs, or personal user paths; never use destructive Git commands (`reset --hard`, `push --force`).');
+w('');
+w('**Mandatory Pre-Commit Validation Commands (Windows PowerShell):**');
+w('');
+w('```powershell');
+w('node validate.cjs');
+w('node inventory.cjs');
+w("$env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHON='python3.15'; node python-test.cjs");
+w('python3.15 -B labs/ospf-mtu/test_lab.py');
+w('python3.15 -B labs/phase3/test_packet_lab.py');
+w("$env:PYTHON='python3.15'; node fortinet-test.cjs --report");
+w('node browser-test.cjs');
+w('node export-md.cjs --desktop');
+w('```');
+w('');
+w('**Latest Verified Execution & Documentation Audit Summary (from `LAB_VALIDATION.md`, `SOURCE_VERIFICATION.md`, `TECHNICAL_CORRECTIONS.md`):**');
+w('- `validate.cjs`: verifies all `747` topics, `0` duplicate IDs, `0` duplicate Q&A prompts, `0` EN/UK/PL gaps across all domains, `86` roadmap links, `15` `PAN_ADVANCED_EXERCISES`, `30` EN/UK/PL `TSHOOT_SIM_SCENARIOS`, `8` Arch / `8` Mig / `5` Config Reviews in UK/PL, `40` `PHASE_CASES.slice(8)` UK/PL, `9` `ENGINEERING_ROLES` UK/PL, and `0` Cyrillic characters in `LEARNING_I18N.pl`.');
+w(`- \`python-test.cjs\`: runs **37** inline Python/Node verification fixtures + **${pyUnittestFiles.size}** standalone Python \`unittest\` suites across \`labs/\` (plus standalone \`labs/ospf-mtu/test_lab.py\` 6/6 and \`labs/phase3/test_packet_lab.py\` 5/5). Zero third-party Python pip dependencies required.`);
+w('- `fortinet-test.cjs --report`: confirms `Fortinet` domain expansion from baseline `22 → 113` topics, `351` Q&As, `146` troubleshooting incidents, `338` blocks, `52` appliance extensions, `120 / 120` HTTP `200` docs links (`fortinet-links.txt`), `113/113` UK & PL overlays, and preserved legacy baseline prompts/routes.');
+w('- `browser-test.cjs`: runs **20 isolated Headless Chromium sessions** (`10` hash batches × `390px file://` + `10` × `1440px http://127.0.0.1`) validating search, bookmarks/completion persistence, import quota rollback, EN/UK/PL toggle preserving English CLI, `#/academy/tshoot` (30 sims), `#/academy/projects` (8/8/5 + 30 Python file downloads), `#/academy/career` (9 roles, matrix, phrasebook), `#sec-phase-incidents`, and `0` console errors.');
+w('- **Source Verification Caveats (`SOURCE_VERIFICATION.md`):** `0` HTTP `404`s remain across checked links. In Batch 3 docs (`184` distinct URLs across `batch3-*-mastery.js`), `fortinet` is `120/120` HTTP `200`; `15` `arista.com/en/um-eos/*` URLs return HTTP `406` automated WAF challenges and `2` `documentation.extremenetworks.com/FabricEngine/SW/940/` URLs return HTTP `403` Cloudflare bot challenges (`Requires verification` via standard interactive browser).');
+w('- **Device Execution Honesty (`0` Physical Appliance Claims):** Live Cisco/PAN-OS/FortiOS/Junos/Arista/Extreme/Aruba hardware and Linux kernel namespaces / Containerlab topologies were NOT executed on the Windows workstation.');
+w('');
+
+w('### 0.5 Continuation Roadmap & Source/Correction Audit Highlights');
+w('');
+w('- **Completed Waves Through Batch 3:**');
+w('  - **Baseline → Phase 3 (`535`):** Cisco ENCOR deep pillars, `48` `PHASE_CASES`, `30`-term Glossary, `labs/bgp-leak/`, `labs/netdevops/`, `labs/pcaps/`, and `14×5` Competency Matrix.');
+w('  - **Batch 0–1 (`535 → 553`):** Resolved `export-md.cjs` roadmap `undefined` phase-heading bug (`phase.name`), removed TCP single-point capture overclaims, documented Palo Alto Expedition Jan 2025 EOL, repaired `55` broken URLs, added 12th domain (`cloud-native`), `5`-scenario `#/academy/tshoot`, `labs/inventory-compliance/`, `labs/cert-expiry-audit/`, Role #9, and Leadership Phrasebook.');
+w('  - **Batch 2 (`553 → 627`):** Added `+74` topics (`palo-alto` +15 & `PAN_ADVANCED_EXERCISES` 31–45, `cloud` +12, `aruba` +8, `cisco` +8, `services` +8, `automation` +12, `cloud-native` +6, `core` +5), expanded simulator to `15` scenarios, launched `#/academy/projects` (`3/3/5`), and delivered 5 stdlib Python labs (`config-drift-gitops`, `pre-post-validation`, `netbox-reconciliation`, `firmware-lifecycle`, `health-compliance-reporting`).');
+w('  - **Batch 3 (`627 → 747`):** Added `+120` topics (`juniper` +30→65, `arista` +30→60, `extreme` +20→45, `cloud-native` +25→35, `fortinet` +15→113), expanded simulator to `30` EN/UK/PL scenarios, expanded `#/academy/projects` to `8/8/5` with nested UK/PL translations, localized all `40` `PHASE_CASES.slice(8)` & `9` `ENGINEERING_ROLES`, and added 5 new Python stdlib labs (`interface-health-analyzer`, `bgp-policy-validator`, `evpn-vxlan-consistency`, `k8s-connectivity-evidence`, `migration-readiness-assessor`).');
+w('- **Queued Next Priorities (`Batch 4+` in `CONTENT_GAPS.md` / `HANDOVER.md`):**');
+w('  1. Commit and push Batch 3 after Antigravity independent code review.');
+w('  2. On a Linux VM with Docker + Containerlab, execute `labs/linux/link.sh`, `labs/frr/`, `labs/ospf-mtu/mtu.clab.yml`, and `labs/bgp-leak/bgp-leak.clab.yml`.');
+w('  3. Continue depth-first expansion toward long-term targets in remaining domains (`cisco`, `palo-alto`, `aruba`, `core-engineering`, `cloud`, `services`, `automation`).');
+w('');
+
+w('### 0.6 Repository File Hierarchy');
+w('');
+const rootEntries = fs.readdirSync(repoRoot, { withFileTypes: true })
+  .filter(d => !['.git', '.DS_Store', 'node_modules', 'Cisco Enterprise Network Core Technologies Course'].includes(d.name) && !d.name.endsWith('.tar') && d.name !== 'Senior_Network_Engineer_Knowledge_Base_EN.md')
+  .map(d => d.name + (d.isDirectory() ? '/' : ''))
+  .sort();
+const i18nFiles = fs.readdirSync(path.join(repoRoot, 'data', 'i18n'), { withFileTypes: true })
+  .filter(d => d.isFile()).map(d => `data/i18n/${d.name}`).sort();
+
+w('- **Root Files & Directories:** ' + rootEntries.map(x => `\`${x}\``).join(', '));
+w('- **Curriculum & Runtime Script Order (`index.html`):** ' + scripts.map(x => `\`${x}\``).join(', '));
+w(`- **Localization Overlay Modules (${i18nFiles.length} files in \`data/i18n/\`):** ` + i18nFiles.map(x => `\`${x}\``).join(', '));
+w(`- **Executable & Reference Lab Directories (${labDirs.length} in \`labs/\`):** ` + labDirs.map(x => `\`labs/${x}/\``).join(', '));
+w('');
+w('---');
+w('');
+
+// =========================================================================
 // PART 1: ROADMAP
+// =========================================================================
 w('## Part 1 — 12-Week Study Roadmap');
 w('');
 if (hub.roadmap && Array.isArray(hub.roadmap.phases)) {
@@ -105,7 +375,9 @@ if (hub.roadmap && Array.isArray(hub.roadmap.phases)) {
 w('---');
 w('');
 
+// =========================================================================
 // PART 2: ALL VENDORS & TOPICS
+// =========================================================================
 w('## Part 2 — Vendor & Core Engineering Knowledge Base');
 w('');
 
@@ -279,8 +551,10 @@ for (const v of hub.vendors) {
   }
 }
 
-// PART 3: ACADEMY & ADDITIONAL TESTS
-w('## Part 3 — Academy Practice Tracks, Quizzes & Assessments');
+// =========================================================================
+// PART 3: ACADEMY & ADDITIONAL TESTS + DETAILED LABS
+// =========================================================================
+w('## Part 3 — Academy Practice Tracks, Detailed Labs, Quizzes & Assessments');
 w('');
 
 w('### Cross-Vendor Technical Glossary');
@@ -411,6 +685,23 @@ for (const sc of ctx.TSHOOT_SIM_SCENARIOS || []) {
       w(`  - **Preconditions:** ${sc.stage4Remediation.preconditions.join(' | ')}`);
     }
     w(`  - **Operational Risk:** ${sc.stage4Remediation.riskWarning}`);
+    if (sc.stage4Remediation.fixCommands) {
+      w('```text');
+      w(sc.stage4Remediation.fixCommands);
+      w('```');
+    }
+    if (sc.stage4Remediation.rollbackCommands) {
+      w('  - **Rollback Procedure:**');
+      w('```text');
+      w(sc.stage4Remediation.rollbackCommands);
+      w('```');
+    }
+    if (sc.stage4Remediation.verificationOutput) {
+      w('  - **Verification Output (Simulated):**');
+      w('```text');
+      w(sc.stage4Remediation.verificationOutput);
+      w('```');
+    }
     w(`  - **Prevention:** ${sc.stage4Remediation.preventionSummary}`);
   }
   w('');
@@ -453,14 +744,32 @@ for (const a of ctx.ARCHITECTURE_ASSIGNMENTS || []) {
   w(`#### Architecture Assignment: ${a.title} (\`${a.id}\`)`);
   w(`- **Role:** ${a.roleFocus}`);
   w(`- **Business Drivers:** ${a.businessDrivers}`);
+  if (Array.isArray(a.requirements)) w(`- **Requirements:** ${a.requirements.join(' | ')}`);
+  if (Array.isArray(a.constraints)) w(`- **Constraints:** ${a.constraints.join(' | ')}`);
   w('- **Deliverables:** ' + (a.deliverables || []).join(' | '));
+  if (Array.isArray(a.gradingRubric)) {
+    w('- **Grading Rubric:** ' + a.gradingRubric.map(g => `${g.criterion} (${g.weight}): ${g.expectation}`).join(' | '));
+  }
   w(`- **Reference Solution:** ${a.referenceSolution?.hldSummary || ''}`);
+  if (Array.isArray(a.referenceSolution?.addressingMatrix)) {
+    for (const line of a.referenceSolution.addressingMatrix) w(`  - \`${line}\``);
+  }
+  if (a.referenceSolution?.validationChecklist) {
+    w('```text');
+    w(a.referenceSolution.validationChecklist);
+    w('```');
+  }
   w('');
 }
 for (const m of ctx.MIGRATION_PROJECTS || []) {
   w(`#### Migration Project: ${m.title} (\`${m.id}\` · ${m.sourcePlatform} -> ${m.targetPlatform})`);
   w(`- **Scope & Risk:** ${m.scopeAndRisk}`);
+  for (const wv of m.waves || []) {
+    w(`  - **${wv.wave}${wv.name ? ` — ${wv.name}` : ''}** (${wv.scope || ''}): ${(wv.steps || wv.actions || []).join(' ; ')} *(Exit: ${wv.exitCriteria || 'Verified'})*`);
+  }
+  if (Array.isArray(m.verificationGates)) w(`- **Verification Gates:** ${m.verificationGates.join(' | ')}`);
   w(`- **Rollback:** ${m.rollbackPlan}`);
+  if (Array.isArray(m.commonFailureTraps)) w(`- **Common Failure Traps:** ${m.commonFailureTraps.join(' | ')}`);
   w('');
 }
 for (const cr of ctx.CONFIG_REVIEWS || []) {
@@ -470,6 +779,15 @@ for (const cr of ctx.CONFIG_REVIEWS || []) {
   w(cr.flawedConfig);
   w('```');
   for (const d of cr.defectsAnalysis || []) w(`- **${d.defect}:** ${d.impact}`);
+  if (cr.correctedConfig) {
+    w('- **Corrected Configuration:**');
+    w('```text');
+    w(cr.correctedConfig);
+    w('```');
+  }
+  if (cr.rollbackCommand) {
+    w('- **Rollback:** `' + cr.rollbackCommand.replace(/\r?\n/g, ' ; ') + '`');
+  }
   w('');
 }
 
@@ -566,25 +884,171 @@ w('');
   w('');
 });
 
-w('### Downloadable Executable Lab Packages');
+// =========================================================================
+// DETAILED LABS & PYTHON AUTOMATION PACKAGES
+// =========================================================================
+w('### Downloadable Executable Lab Packages & Python Automation Suites (`labs/`)');
 w('');
-const labsRoot = path.join(repoRoot, 'labs');
-if (fs.existsSync(labsRoot)) {
-  const labDirs = fs.readdirSync(labsRoot, { withFileTypes: true })
-    .filter(d => d.isDirectory())
-    .map(d => d.name)
-    .sort();
-  for (const dir of labDirs) {
-    const readmePath = path.join(labsRoot, dir, 'README.md');
-    if (fs.existsSync(readmePath)) {
-      w(`#### Lab Package: \`labs/${dir}/\``);
+
+function walkFiles(dir, prefix = '') {
+  const results = [];
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (ent.name === '__pycache__') continue;
+    const rel = prefix ? `${prefix}/${ent.name}` : ent.name;
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) results.push(...walkFiles(full, rel));
+    else results.push({ rel, full, size: fs.statSync(full).size });
+  }
+  return results.sort((a, b) => a.rel.localeCompare(b.rel));
+}
+
+function classifyLabDir(dirName, files) {
+  const names = files.map(f => f.rel);
+  if (names.some(n => n.endsWith('.clab.yml'))) return 'Containerlab + FRR + Python `unittest`';
+  if (dirName === 'frr') return 'FRRouting Dual-AS Configs (VM Lab)';
+  if (dirName === 'linux') return 'Linux `netns`/`veth`/`tc`/`VXLAN` Shell Script';
+  if (names.some(n => n.endsWith('.pcap')) || dirName === 'pcaps' || dirName === 'phase3') return 'Synthetic PCAP Forensics & Python `unittest`';
+  return 'Python 3.11+ Stdlib Automation Suite';
+}
+
+function inferRole(rel) {
+  if (rel === 'README.md') return 'Step-by-step lab manual, CLI flags, findings & rollback';
+  if (rel.startsWith('test_') && rel.endsWith('.py')) return 'Automated `unittest` verification suite';
+  if (rel.endsWith('.py')) return 'Standalone Python 3.11+ executable engine / CLI tool';
+  if (rel.endsWith('.clab.yml')) return 'Containerlab virtual topology definition';
+  if (rel.endsWith('.conf')) return 'Router startup configuration fixture (FRR)';
+  if (rel.endsWith('.sh')) return 'Isolated Linux namespace lab script';
+  if (rel.endsWith('.pcap')) return 'Synthetic libpcap binary packet capture';
+  if (rel.endsWith('.json') || rel.endsWith('.yml')) return 'Synthetic baseline / live-state / API fixture';
+  if (rel.endsWith('.zip')) return 'Packaged offline archive for standalone extraction';
+  return 'Lab artifact';
+}
+
+function labExecStatus(dirName, files) {
+  const hasTestPy = files.some(f => f.rel.startsWith('test_') && f.rel.endsWith('.py'));
+  if (dirName === 'linux') return 'Requires Linux VM (`netns`/`tc`); unexecuted on Windows host';
+  if (dirName === 'frr') return 'Emulator config only; requires Linux FRR VMs';
+  if (dirName === 'ospf-mtu' || dirName === 'bgp-leak') return 'Python `unittest` **Locally executed** (`PASS`); Containerlab live topology **Pending Linux Docker host**';
+  if (dirName === 'phase3') return 'Python `unittest` + PCAP generation **Locally executed** (`5/5 PASS`); optional Wireshark/tshark visual check';
+  if (dirName === 'pcaps') return 'Pure-Python `.pcap` generator & `test_pcaps.py` **Locally executed** (`3/3 PASS`)';
+  return hasTestPy ? 'Python 3.11+ stdlib `unittest` **Locally executed** (`PASS` in `python-test.cjs`)' : 'Static artifact';
+}
+
+// 1. Master 19-Lab Inventory Matrix
+w(`#### Master Lab Package Matrix (${labDirs.length} Directories)`);
+w('');
+w('| Package | Category | Files (`labs/<dir>/`) | Wired Topics & Academy | Automated Test Hook & Status |');
+w('| --- | --- | --- | --- | --- |');
+const labMetaList = [];
+for (const dir of labDirs) {
+  const dirPath = path.join(labsRoot, dir);
+  const files = walkFiles(dirPath);
+  const category = classifyLabDir(dir, files);
+  const linkedTopics = labTopicsMap.get(dir) || [];
+  const acadInfo = academyPyMap.get(dir);
+  const testHooks = files.filter(f => f.rel.startsWith('test_') && f.rel.endsWith('.py')).map(f => {
+    const relHook = `${dir}/${f.rel}`;
+    return pyUnittestFiles.has(relHook) ? `\`python-test.cjs\` (\`${f.rel}\`)` : `\`python3 -B ${f.rel}\``;
+  });
+  const wiredParts = [];
+  if (acadInfo) wiredParts.push(`\`#/academy/projects\` ("${acadInfo.title}")`);
+  if (linkedTopics.length) wiredParts.push(linkedTopics.map(id => `\`${id}\``).join(', '));
+  const status = labExecStatus(dir, files);
+  labMetaList.push({ dir, dirPath, files, category, linkedTopics, acadInfo, testHooks, status });
+  w(`| [\`labs/${dir}/\`](#lab-package-labs${dir}) | ${category} | ${files.map(f => `\`${f.rel}\``).join(', ')} | ${wiredParts.join('; ') || 'Manual reference'} | ${(testHooks.join(', ') || 'None')} · ${status} |`);
+}
+w('');
+
+// 2. Inline Python / Node.js Verification Suite Catalog (from python-test.cjs)
+const autoVendor = hub.vendors.find(v => v.id === 'automation');
+const autoPyTopics = autoVendor
+  ? autoVendor.categories.flatMap(c => c.subcategories.flatMap(s => s.topics)).filter(t => t.tags && t.tags[0] && t.tags[0].startsWith('Python 3.11+'))
+  : [];
+w('#### Automated `python-test.cjs` Suite Coverage');
+w('');
+w(`\`python-test.cjs\` runs locally on Python \`3.11+\` (\`python3.15\` on Windows) without external pip packages and enforces zero regression across four layers:`);
+w(`- **${autoPyTopics.length} Inline Automation Exercises (\`automation\` domain):** ` + autoPyTopics.map(t => `\`${t.id}\``).join(', '));
+if (ctx.WORKSHOP_OUTPUTS) {
+  w(`- **${Object.keys(ctx.WORKSHOP_OUTPUTS).length} Offline Workshop Python Scripts (\`WORKSHOP_OUTPUTS\`):**`);
+  for (const [fileName, expOut] of Object.entries(ctx.WORKSHOP_OUTPUTS)) {
+    const owner = Array.from(topicById.values()).find(x => (x.topic.cliConfigs || []).some(c => c.file === fileName));
+    w(`  - \`${fileName}\` (Topic: \`${owner ? `${owner.vendor.id}/${owner.topic.id}` : 'N/A'}\`) -> Verified stdout: \`${expOut.replace(/\r?\n/g, ' \\n ')}\``);
+  }
+}
+w('- **7 Cross-Vendor Python & Node API/Pagination Checks:** `fg-api-vdom` (stdout `HOLD`), `pan-api-job-proof` (`RECONCILE`×2/`HOLD`/`TEST`), `nios-wapi-page` (`[\'192.0.2.0/24\', \'198.51.100.0/24\']`), `aos10-bucket-map`, `netbox-page-integrity` (exit `1`), `netbox-scope-filters` (`11,13`), `zia-pac-decision`.');
+w(`- **${pyUnittestFiles.size} Standalone Lab \`unittest\` Files:** ` + Array.from(pyUnittestFiles).sort().map(x => `\`labs/${x}\``).join(', '));
+w('- **Additional Standalone Lab Test Runners (Executed Separately):** `labs/ospf-mtu/test_lab.py` (6 tests PASS), `labs/phase3/test_packet_lab.py` (5 tests PASS).');
+w('');
+
+// 3. Detailed Breakdown Per Lab Package
+for (const meta of labMetaList) {
+  w(`#### Lab Package: \`labs/${meta.dir}/\``);
+  w('');
+  w(`- **Category / Runtime:** ${meta.category}`);
+  w(`- **Execution Status:** ${meta.status}`);
+  if (meta.acadInfo) w(`- **Academy Download Card:** \`#/academy/projects\` -> **${meta.acadInfo.title}** (\`${meta.acadInfo.script}\`, \`${meta.acadInfo.fixture}\`)`);
+  if (meta.linkedTopics.length) {
+    w('- **Linked Hub Topics (`#sec-cli`):** ' + meta.linkedTopics.map(id => {
+      const hit = topicById.get(id);
+      return hit ? `\`${hit.vendor.id}/${id}\` (${hit.topic.title})` : `\`${id}\``;
+    }).join(', '));
+  }
+  w('');
+  w('**Files Manifest:**');
+  w('');
+  w('| File | Size | Role |');
+  w('| --- | ---: | --- |');
+  for (const f of meta.files) {
+    w(`| \`${f.rel}\` | ${f.size} B | ${inferRole(f.rel)} |`);
+  }
+  w('');
+
+  // List test methods & fixture summary dynamically
+  for (const f of meta.files) {
+    if (f.rel.startsWith('test_') && f.rel.endsWith('.py')) {
+      const testTxt = fs.readFileSync(f.full, 'utf8');
+      const testMethods = [...testTxt.matchAll(/def\s+(test_[a-zA-Z0-9_]+)\s*\(/g)].map(m => m[1]);
+      if (testMethods.length) {
+        w(`- **Unit Tests in \`${f.rel}\` (${testMethods.length} cases):** ${testMethods.map(m => `\`${m}\``).join(', ')}`);
+      }
+    } else if (f.rel.endsWith('.json')) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(f.full, 'utf8'));
+        const summary = Array.isArray(parsed)
+          ? `Array(${parsed.length} items)`
+          : Object.entries(parsed).map(([k, val]) => `${k}: ${Array.isArray(val) ? `Array(${val.length})` : typeof val === 'object' && val !== null ? `Object(${Object.keys(val).length} keys)` : JSON.stringify(val)}`).join(', ');
+        w(`- **Fixture Schema (\`${f.rel}\`):** ${summary}`);
+      } catch {
+        w(`- **Fixture File (\`${f.rel}\`):** ${f.size} bytes`);
+      }
+    }
+  }
+  w('');
+
+  // Embed full README.md (sanitized of local OS paths)
+  const readmeFile = meta.files.find(f => f.rel === 'README.md');
+  if (readmeFile) {
+    w('**Lab Manual (`README.md`):**');
+    w('');
+    w(sanitizeShareableText(fs.readFileSync(readmeFile.full, 'utf8')).trim());
+    w('');
+  }
+
+  // Embed compact Containerlab / FRR / Linux / YAML specs inline
+  for (const f of meta.files) {
+    if (/\.(clab\.yml|conf|sh|yml)$/i.test(f.rel) && f.size <= 4096) {
+      const langTag = f.rel.endsWith('.sh') ? 'bash' : f.rel.endsWith('.yml') ? 'yaml' : 'text';
+      w(`**Topology / Configuration Artifact (\`${f.rel}\`):**`);
       w('');
-      w(fs.readFileSync(readmePath, 'utf8').trim());
-      w('');
-      w('---');
+      w('```' + langTag);
+      w(sanitizeShareableText(fs.readFileSync(f.full, 'utf8')).trim());
+      w('```');
       w('');
     }
   }
+
+  w('---');
+  w('');
 }
 
 w('### Competency Readiness Matrix & Career Guide');

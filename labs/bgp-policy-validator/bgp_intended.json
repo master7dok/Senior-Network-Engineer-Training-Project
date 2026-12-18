@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "contract_id": "bgp-sec-contract-2026-q4",
+    "owner": "enterprise-core-routing"
+  },
+  "devices": [
+    {
+      "hostname": "waw-edge-01",
+      "vendor": "cisco_iosxe",
+      "local_asn": 65100,
+      "is_route_reflector": false,
+      "peers": [
+        {
+          "peer_ip": "198.51.100.1",
+          "peer_asn": 65201,
+          "peer_type": "ebgp",
+          "role": "primary_transit",
+          "import_policy": "RM-TRANSIT-A-IN",
+          "export_policy": "RM-ENTERPRISE-OUT",
+          "allowed_export_prefixes": ["192.0.2.0/24", "2001:db8:100::/48"],
+          "allow_private_prefixes": false,
+          "default_originate_allowed": false,
+          "expected_local_pref": 200,
+          "expected_as_path_prepend": 0,
+          "forbid_private_asn_in_path": true,
+          "maximum_prefix": 50000,
+          "maximum_prefix_action": "teardown"
+        }
+      ]
+    },
+    {
+      "hostname": "waw-rr-01",
+      "vendor": "arista_eos",
+      "local_asn": 65100,
+      "is_route_reflector": true,
+      "rr_cluster_group": "eu-central-cluster",
+      "rr_cluster_id": "192.0.2.250",
+      "peers": [
+        {
+          "peer_ip": "192.0.2.11",
+          "peer_asn": 65100,
+          "peer_type": "ibgp",
+          "role": "rr_client",
+          "rr_client": true,
+          "import_policy": "RM-IBGP-CORE-IN",
+          "export_policy": "RM-IBGP-CORE-OUT"
+        }
+      ]
+    },
+    {
+      "hostname": "fra-edge-01",
+      "vendor": "juniper_junos",
+      "local_asn": 65100,
+      "is_route_reflector": false,
+      "peers": [
+        {
+          "peer_ip": "198.51.100.5",
+          "peer_asn": 65201,
+          "peer_type": "ebgp",
+          "role": "primary_transit",
+          "import_policy": "POL-TRANSIT-IN",
+          "export_policy": "POL-ENTERPRISE-OUT",
+          "allowed_export_prefixes": ["192.0.2.0/24"],
+          "allow_private_prefixes": false,
+          "default_originate_allowed": false,
+          "expected_local_pref": 200,
+          "expected_as_path_prepend": 0,
+          "forbid_private_asn_in_path": true,
+          "maximum_prefix": 50000,
+          "maximum_prefix_action": "teardown"
+        }
+      ]
+    },
+    {
+      "hostname": "fra-edge-02",
+      "vendor": "cisco_iosxe",
+      "local_asn": 65100,
+      "is_route_reflector": false,
+      "peers": [
+        {
+          "peer_ip": "203.0.113.5",
+          "peer_asn": 65310,
+          "peer_type": "ebgp",
+          "role": "backup_transit",
+          "import_policy": "RM-TRANSIT-B-IN",
+          "export_policy": "RM-ENTERPRISE-BACKUP-OUT",
+          "allowed_export_prefixes": ["192.0.2.0/24"],
+          "allow_private_prefixes": false,
+          "default_originate_allowed": false,
+          "expected_local_pref": 90,
+          "expected_as_path_prepend": 2,
+          "forbid_private_asn_in_path": true,
+          "maximum_prefix": 50000,
+          "maximum_prefix_action": "teardown"
+        }
+      ]
+    },
+    {
+      "hostname": "ams-rr-02",
+      "vendor": "arista_eos",
+      "local_asn": 65100,
+      "is_route_reflector": true,
+      "rr_cluster_group": "eu-central-cluster",
+      "rr_cluster_id": "192.0.2.250",
+      "peers": [
+        {
+          "peer_ip": "192.0.2.12",
+          "peer_asn": 65100,
+          "peer_type": "ibgp",
+          "role": "rr_client",
+          "rr_client": true,
+          "import_policy": "RM-IBGP-CORE-IN",
+          "export_policy": "RM-IBGP-CORE-OUT"
+        },
+        {
+          "peer_ip": "203.0.113.21",
+          "peer_asn": 65202,
+          "peer_type": "ebgp",
+          "role": "primary_transit",
+          "import_policy": "RM-PARTNER-IN",
+          "export_policy": "RM-PARTNER-OUT",
+          "allowed_export_prefixes": ["192.0.2.0/24"],
+          "expected_as_path_prepend": 0,
+          "maximum_prefix": 5000,
+          "maximum_prefix_action": "teardown"
+        }
+      ]
+    },
+    {
+      "hostname": "ber-br-01",
+      "vendor": "frr",
+      "local_asn": 65100,
+      "is_route_reflector": false,
+      "peers": [
+        {
+          "peer_ip": "203.0.113.9",
+          "peer_asn": 4200001001,
+          "peer_type": "ebgp",
+          "role": "partner_extranet",
+          "import_policy": "RM-PARTNER-IN",
+          "export_policy": "RM-PARTNER-OUT",
+          "allowed_export_prefixes": ["192.0.2.0/24"],
+          "allow_private_prefixes": false,
+          "default_originate_allowed": false,
+          "expected_local_pref": 150,
+          "maximum_prefix": 1000,
+          "maximum_prefix_action": "teardown"
+        }
+      ]
+    }
+  ]
+}

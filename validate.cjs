@@ -128,7 +128,11 @@ for(const r of window.ENGINEERING_ROLES){
  for(const field of ['name','question','short','expanded','example','followup'])checkText(r[field],r.name)
  assert(Array.isArray(r.groups)&&r.groups.length&&Array.isArray(r.criteria)&&r.criteria.length,r.name)
 }
-assert.equal((window.TSHOOT_SIM_SCENARIOS||[]).length,15,'TSHOOT_SIM_SCENARIOS expected 15')
+assert.equal((window.TSHOOT_SIM_SCENARIOS||[]).length,50,'TSHOOT_SIM_SCENARIOS expected 50')
+for(const lang of ['uk','pl']){
+  const ts=window.LEARNING_I18N[lang].tshootSim||{}
+  for(const sc of window.TSHOOT_SIM_SCENARIOS)assert(ts[sc.id],'Missing tshootSim '+lang+' overlay for '+sc.id)
+}
 for(const sc of window.TSHOOT_SIM_SCENARIOS){
  for(const lang of ['uk','pl']){
   const tr=LEARNING_I18N[lang]?.tshootSim?.[sc.id]
@@ -144,8 +148,20 @@ for(const [idx,m] of window.PAN_ADVANCED_EXERCISES.entries()){
  assert(ids.has('palo-alto/'+m.targetTopicId),'Missing PAN_ADVANCED_EXERCISES topic '+m.targetTopicId)
  for(const lang of ['uk','pl'])assert(LEARNING_I18N[lang]?.panAdvancedExercises?.[idx]?.title,'Missing '+lang+' panAdvancedExercises['+idx+']')
 }
-assert.equal((window.ARCHITECTURE_ASSIGNMENTS||[]).length,3,'ARCHITECTURE_ASSIGNMENTS expected 3')
-assert.equal((window.MIGRATION_PROJECTS||[]).length,3,'MIGRATION_PROJECTS expected 3')
+assert.equal((window.ARCHITECTURE_ASSIGNMENTS||[]).length,8,'ARCHITECTURE_ASSIGNMENTS expected 8')
+assert.equal((window.MIGRATION_PROJECTS||[]).length,8,'MIGRATION_PROJECTS expected 8')
 assert.equal((window.CONFIG_REVIEWS||[]).length,5,'CONFIG_REVIEWS expected 5')
 assert.equal((window.ENGLISH_LEADERSHIP_PHRASEBOOK||[]).length,6,'ENGLISH_LEADERSHIP_PHRASEBOOK expected 6')
+for(const lang of ['uk','pl']){
+  const ap=window.LEARNING_I18N[lang].academyProjects||{}
+  for(const a of window.ARCHITECTURE_ASSIGNMENTS)assert(ap.architectureAssignments&&ap.architectureAssignments[a.id],'Missing '+lang+' arch assignment '+a.id)
+  for(const m of window.MIGRATION_PROJECTS)assert(ap.migrationProjects&&ap.migrationProjects[m.id],'Missing '+lang+' mig project '+m.id)
+  for(const r of window.CONFIG_REVIEWS)assert(ap.configReviews&&ap.configReviews[r.id],'Missing '+lang+' config review '+r.id)
+  const pc=window.LEARNING_I18N[lang].phaseCases||{}
+  for(const c of window.PHASE_CASES.slice(8))assert(pc[c.topic+'::'+c.title]||pc[c.title]||pc[c.topic],'Missing '+lang+' phaseCase '+c.topic+' / '+c.title)
+  const er=window.LEARNING_I18N[lang].engineeringRoles||{}
+  for(const r of window.ENGINEERING_ROLES)assert(er[r.name||r.id],'Missing '+lang+' engineeringRole '+(r.name||r.id))
+}
+const checkNoCyrPl=(v,p)=>{if(typeof v==='string')assert(!/[\u0400-\u04FF]/.test(v),'Cyrillic in PL '+p);else if(Array.isArray(v))v.forEach((x,i)=>checkNoCyrPl(x,p+'['+i+']'));else if(v&&typeof v==='object')Object.entries(v).forEach(([k,x])=>checkNoCyrPl(x,p+'.'+k))}
+checkNoCyrPl(window.LEARNING_I18N.pl,'LEARNING_I18N.pl')
 console.log({role:ROLE_DECK.length,pan:PAN_PATH.length,panAdv:PAN_ADVANCED_EXERCISES.length,weeks:WEEKS.length,phaseCases:PHASE_CASES.length,engineeringRoles:ENGINEERING_ROLES.length,tshootSims:TSHOOT_SIM_SCENARIOS.length,archAssign:ARCHITECTURE_ASSIGNMENTS.length,migProj:MIGRATION_PROJECTS.length,cfgRev:CONFIG_REVIEWS.length,phrasebook:ENGLISH_LEADERSHIP_PHRASEBOOK.length})

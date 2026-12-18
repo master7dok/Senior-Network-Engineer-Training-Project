@@ -55,7 +55,7 @@ function test(){
  check(JSON.parse(localStorage.sne_academy_v1).competency_matrix?.['Enterprise Networking']?.Theoretical===true)
  click('#competency-readiness-matrix input[type="checkbox"]')
  route('/academy/tshoot')
- check(document.querySelectorAll('#tshoot-scenario-select option').length===15)
+ check(document.querySelectorAll('#tshoot-scenario-select option').length===50)
  click('[data-action="start-stage2"]')
  click('[data-probe-id="pan-probe-policy-nat"]')
  click('[data-action="start-stage3"]')
@@ -70,10 +70,24 @@ function test(){
  route('/academy/pan')
  check(document.querySelectorAll('#pan-advanced-missions details').length===15)
  route('/academy/projects')
- check(document.querySelectorAll('#academy-arch-assignments > article > details').length===3)
- check(document.querySelectorAll('#academy-migration-projects > article > details').length===3)
+ check(document.querySelectorAll('#academy-arch-assignments > article > details').length===8)
+ check(document.querySelectorAll('#academy-migration-projects > article > details').length===8)
  check(document.querySelectorAll('#academy-config-reviews > article > details').length===5)
  check($('#academy-python-projects a[href="labs/config-drift-gitops/drift_checker.py"][download]'))
+ check($('#academy-python-projects a[href="labs/evpn-vxlan-consistency/check_evpn_vxlan.py"][download]'))
+ check($('#academy-python-projects a[href="labs/f5-as3-policy-auditor/audit_as3.py"][download]'))
+ check($('#academy-python-projects a[href="labs/pki-chain-crl-ocsp-auditor/audit_pki_chain.py"][download]'))
+ check(document.querySelectorAll('#academy-python-projects a[download]').length===54)
+ route('/vendor/services/adc-load-balancing-f5/f5-enterprise-engineering/svc-f5-tmm-cmp-architecture')
+ check($('#main-content').textContent.includes('TMM'))
+ route('/vendor/services/enterprise-pki-certificates/pki-ca-enrollment-revocation/svc-pki-two-tier-offline-root-subca')
+ check($('#main-content').textContent.includes('Offline Root CA'))
+ route('/academy/projects')
+ click('.lang-btn[data-lang="pl"]')
+ check($('#academy-arch-assignments h2').textContent.includes('(8)')&&!$('#academy-arch-assignments').textContent.includes('undefined'))
+ click('.lang-btn[data-lang="uk"]')
+ check($('#academy-migration-projects h2').textContent.includes('(8)')&&!$('#academy-migration-projects').textContent.includes('undefined'))
+ click('.lang-btn[data-lang="en"]')
  route('/vendor/core-engineering/routing-ospf-bgp-evpn/bgp-deep-dive/bgp-communities-rpki-graceful-restart')
  check($('#sec-cli a[href="labs/bgp-leak/bgp-leak.clab.yml"][download]'))
  route('/vendor/automation')
@@ -83,6 +97,10 @@ function test(){
  check($('#sec-cli a[href="labs/config-drift-gitops/drift_checker.py"][download]'))
  route('/vendor/automation/python-iac-testing-pipelines/state-sot-digital-twin/auto-netbox-graphql-webhooks')
  check($('#sec-cli a[href="labs/netbox-reconciliation/reconcile_netbox.py"][download]'))
+ route('/vendor/arista/arista-evpn-vxlan-ebgp/arista-evpn-overlay-border-dci/arista-evpn-vxlan-deep-tshoot')
+ check($('#sec-cli a[href="labs/evpn-vxlan-consistency/check_evpn_vxlan.py"][download]'))
+ route('/vendor/cloud-native/cilium-calico-cni-deep-dive/calico-scale-e2e-packet-traces/cn-end-to-end-enterprise-k8s-packet-flow')
+ check($('#sec-cli a[href="labs/k8s-connectivity-evidence/analyze_k8s_evidence.py"][download]'))
  route('/vendor/palo-alto/practice-pan-shared-identity/incident-labs/pan-cert-lifecycle')
  check($('#sec-cli a[href="labs/cert-expiry-audit/audit_certs.py"][download]'))
  route('/vendor/palo-alto/panos-security-architecture/pan-packet-flow-identity/pan-sp3-session-lifecycle')
@@ -97,6 +115,9 @@ function test(){
  check($('#sec-phase-incidents')&&!$('#sec-phase-incidents details').open)
  click('#sec-phase-incidents details summary')
  check($('#sec-phase-incidents details').open)
+ click('.lang-btn[data-lang="uk"]')
+ check($('#sec-phase-incidents details summary')&&!$('#sec-phase-incidents').textContent.includes('undefined'))
+ click('.lang-btn[data-lang="en"]')
  for(const [id,,,,,,choices,key] of FIELD_REVIEWS){
    route('/academy/evidence/'+id)
    check($('#investigation').value===id)
@@ -187,7 +208,7 @@ function test(){
  click('.lang-btn[data-lang="en"]')
  let counter=0
  for(const v of LEARNING_HUB.vendors)for(const c of v.categories)for(const s of c.subcategories)for(const t of s.topics){
-   if(counter++%8!==Number(location.search.slice(1)))continue
+   if(counter++%10!==Number(location.search.slice(1)))continue
    route('/vendor/'+[v.id,c.id,s.id,t.id].join('/'))
    check($('#topic-notes')&&$('#topic-bookmark-btn').dataset.topicKey===v.id+'::'+t.id)
    const exercise=ENCOR_CHECKS.find(r=>r[0]===t.id)
@@ -218,7 +239,11 @@ function test(){
  click('#design')
  check(document.querySelectorAll('#results article').length===LEARNING_HUB.vendors.flatMap(v=>v.categories.flatMap(c=>c.subcategories.flatMap(s=>s.topics))).filter(t=>t.designBrief&&t.expected).length)
  click('#results a')
- route('/academy/role')
+ route('/academy/career')
+ check(document.querySelectorAll('#engineering-role-tracks > details').length===9)
+ click('.lang-btn[data-lang="uk"]')
+ check($('#engineering-role-tracks > details summary')&&!$('#engineering-role-tracks').textContent.includes('undefined'))
+ click('.lang-btn[data-lang="en"]')
  route('/academy')
  click('#mock')
  for(let i=0;i<5;i++){click('#reveal');click('[data-score="2"]')}
@@ -300,7 +325,7 @@ const server=http.createServer((req,res)=>{
 server.listen(0,'127.0.0.1',async()=>{
  try{
  for(const [w,url] of [[390,pathToFileURL(index).href],[1440,'http://127.0.0.1:'+server.address().port+'/index.html']]){
- for(const batch of [0,1,2,3,4,5,6,7]){
+ for(const batch of [0,1,2,3,4,5,6,7,8,9]){
  const {stdout}=await require('node:util').promisify(execFile)(chrome,['--headless','--disable-gpu','--no-first-run','--user-data-dir='+path.join(root,'profile'+w+'-'+batch),'--window-size='+w+',900','--dump-dom',url+'?'+batch],{windowsHide:true,timeout:20000,maxBuffer:5000000})
  const result=stdout.match(/<body[^>]*data-result="([^"]*)"/)?.[1]
  console.log(w,result||stdout.slice(-600))

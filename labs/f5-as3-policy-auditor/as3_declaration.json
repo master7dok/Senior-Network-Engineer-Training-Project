@@ -1,0 +1,49 @@
+{
+  "class": "AS3",
+  "action": "deploy",
+  "declaration": {
+    "class": "ADC",
+    "schemaVersion": "3.45.0",
+    "id": "synthetic-corp-portal-prod",
+    "Tenant_CorpPortal": {
+      "class": "Tenant",
+      "App_WebPortal": {
+        "class": "Application",
+        "template": "https",
+        "vs_portal_443": {
+          "class": "Service_HTTPS",
+          "topology": "one-arm",
+          "virtualAddresses": ["192.0.2.100"],
+          "virtualPort": 443,
+          "pool": "pool_portal_8443",
+          "snat": "auto",
+          "serverTLS": "tls_portal_cert",
+          "iRules": ["irule_xff_safe"]
+        },
+        "tls_portal_cert": {
+          "class": "TLS_Server",
+          "certificates": [{"certificate": "cert_portal"}]
+        },
+        "cert_portal": {
+          "class": "Certificate",
+          "certificate": "-----BEGIN CERTIFICATE-----\nMII...SYNTHETIC...\n-----END CERTIFICATE-----"
+        },
+        "irule_xff_safe": {
+          "class": "iRule",
+          "iRule": "when HTTP_REQUEST { HTTP::header insert X-Forwarded-For [IP::client_addr] }"
+        },
+        "pool_portal_8443": {
+          "class": "Pool",
+          "monitors": [{"use": "mon_portal_ecv"}],
+          "members": [{"servicePort": 8443, "serverAddresses": ["10.30.20.11", "10.30.20.12"]}]
+        },
+        "mon_portal_ecv": {
+          "class": "Monitor",
+          "monitorType": "https",
+          "send": "GET /health HTTP/1.1\r\nHost: portal.corp.example\r\nConnection: Close\r\n\r\n",
+          "receive": "200 OK"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "metadata": {
+    "fabric_id": "waw-dc1-evpn-vxlan",
+    "asn": 65100,
+    "target_underlay_mtu": 9000,
+    "vxlan_overhead_bytes": 50,
+    "expected_anycast_mac": "02:00:00:00:01:00"
+  },
+  "nodes": [
+    {
+      "hostname": "waw-spine-01",
+      "vendor": "arista_eos",
+      "role": "spine",
+      "underlay_rib_prefixes": ["192.0.2.11/32", "192.0.2.12/32", "192.0.2.13/32", "192.0.2.14/32"]
+    },
+    {
+      "hostname": "waw-spine-02",
+      "vendor": "cisco_nxos",
+      "role": "spine",
+      "underlay_rib_prefixes": ["192.0.2.11/32", "192.0.2.12/32", "192.0.2.13/32", "192.0.2.14/32"]
+    },
+    {
+      "hostname": "waw-leaf-01",
+      "vendor": "arista_eos",
+      "role": "leaf",
+      "vtep_ip": "192.0.2.11/32",
+      "underlay_rib_prefixes": ["192.0.2.12/32", "192.0.2.13/32", "192.0.2.14/32"],
+      "l2vnis": [
+        {
+          "vlan_id": 10,
+          "vni": 10010,
+          "rd": "192.0.2.11:10010",
+          "export_rts": ["65100:10010"],
+          "import_rts": ["65100:10010"],
+          "svi_ip": "10.10.10.1/24",
+          "anycast_mac": "02:00:00:00:01:00",
+          "overlay_mtu": 1500
+        },
+        {
+          "vlan_id": 20,
+          "vni": 10020,
+          "rd": "192.0.2.11:10020",
+          "export_rts": ["65100:10020"],
+          "import_rts": ["65100:10020"],
+          "svi_ip": "10.10.20.1/24",
+          "anycast_mac": "02:00:00:00:01:00",
+          "overlay_mtu": 1500
+        }
+      ],
+      "l3vnis": [
+        {
+          "vrf": "PROD-APP",
+          "vni": 50001,
+          "rd": "192.0.2.11:50001",
+          "export_rts": ["65100:50001"],
+          "import_rts": ["65100:50001"],
+          "overlay_mtu": 1500
+        }
+      ],
+      "mlag": {
+        "pair_id": "mlag-rack-01",
+        "peer_link_state": "up",
+        "keepalive_state": "up",
+        "dual_primary_detection_enabled": true,
+        "system_mac": "02:1c:73:00:00:10",
+        "orphan_ports": []
+      },
+      "esi_links": [
+        {
+          "interface": "Port-Channel11",
+          "esi": "00:11:22:33:44:55:66:77:88:01",
+          "lacp_system_id": "02:11:22:33:44:01",
+          "df_election_mode": "modulus",
+          "active": true
+        }
+      ]
+    },
+    {
+      "hostname": "waw-leaf-02",
+      "vendor": "arista_eos",
+      "role": "leaf",
+      "vtep_ip": "192.0.2.12/32",
+      "underlay_rib_prefixes": ["192.0.2.11/32", "192.0.2.13/32", "192.0.2.14/32"],
+      "l2vnis": [
+        {
+          "vlan_id": 10,
+          "vni": 10010,
+          "rd": "192.0.2.12:10010",
+          "export_rts": ["65100:10010"],
+          "import_rts": ["65100:10010"],
+          "svi_ip": "10.10.10.1/24",
+          "anycast_mac": "02:00:00:00:01:00",
+          "overlay_mtu": 1500
+        },
+        {
+          "vlan_id": 20,
+          "vni": 10020,
+          "rd": "192.0.2.12:10020",
+          "export_rts": ["65100:10099"],
+          "import_rts": ["65100:10020"],
+          "svi_ip": "10.10.20.1/24",
+          "anycast_mac": "02:00:00:00:99:99",
+          "overlay_mtu": 1500
+        }
+      ],
+      "l3vnis": [
+        {
+          "vrf": "PROD-APP",
+          "vni": 50001,
+          "rd": "192.0.2.12:50001",
+          "export_rts": ["65100:50001"],
+          "import_rts": ["65100:50001"],
+          "overlay_mtu": 1500
+        }
+      ],
+      "mlag": {
+        "pair_id": "mlag-rack-01",
+        "peer_link_state": "up",
+        "keepalive_state": "up",
+        "dual_primary_detection_enabled": false,
+        "system_mac": "02:1c:73:00:00:10",
+        "orphan_ports": ["Ethernet12"]
+      },
+      "esi_links": [
+        {
+          "interface": "Port-Channel11",
+          "esi": "00:11:22:33:44:55:66:77:88:01",
+          "lacp_system_id": "02:11:22:33:44:99",
+          "df_election_mode": "preference",
+          "active": true
+        }
+      ]
+    },
+    {
+      "hostname": "waw-leaf-03",
+      "vendor": "juniper_junos",
+      "role": "leaf",
+      "vtep_ip": "192.0.2.13/32",
+      "underlay_rib_prefixes": ["192.0.2.11/32", "192.0.2.12/32", "192.0.2.14/32"],
+      "l2vnis": [
+        {
+          "vlan_id": 20,
+          "vni": 10025,
+          "rd": "192.0.2.13:10025",
+          "export_rts": ["65100:10020"],
+          "import_rts": ["65100:10020"],
+          "svi_ip": "10.10.20.1/24",
+          "anycast_mac": "02:00:00:00:01:00",
+          "overlay_mtu": 1500
+        }
+      ],
+      "l3vnis": [
+        {
+          "vrf": "PROD-APP",
+          "vni": 50001,
+          "rd": "192.0.2.13:50001",
+          "export_rts": ["65100:50001"],
+          "import_rts": ["65100:50001"],
+          "overlay_mtu": 1500
+        }
+      ],
+      "esi_links": [
+        {
+          "interface": "ae20",
+          "esi": "00:aa:bb:cc:dd:ee:ff:00:00:20",
+          "lacp_system_id": "02:aa:bb:cc:dd:20",
+          "df_election_mode": "modulus",
+          "active": true
+        }
+      ]
+    },
+    {
+      "hostname": "waw-border-01",
+      "vendor": "cisco_nxos",
+      "role": "border",
+      "vtep_ip": "192.0.2.14/32",
+      "underlay_rib_prefixes": ["192.0.2.11/32", "192.0.2.12/32"],
+      "l2vnis": [],
+      "l3vnis": [
+        {
+          "vrf": "PROD-APP",
+          "vni": 50001,
+          "rd": "192.0.2.11:50001",
+          "export_rts": ["65100:50001"],
+          "import_rts": ["65100:50001"],
+          "overlay_mtu": 1500
+        }
+      ]
+    }
+  ],
+  "underlay_links": [
+    {"a_node": "waw-spine-01", "a_iface": "Ethernet1/1", "a_mtu": 9216, "b_node": "waw-leaf-01", "b_iface": "Ethernet49/1", "b_mtu": 9216},
+    {"a_node": "waw-spine-01", "a_iface": "Ethernet1/2", "a_mtu": 9216, "b_node": "waw-leaf-02", "b_iface": "Ethernet49/1", "b_mtu": 9216},
+    {"a_node": "waw-spine-01", "a_iface": "Ethernet1/3", "a_mtu": 9216, "b_node": "waw-leaf-03", "b_iface": "et-0/0/48", "b_mtu": 1500},
+    {"a_node": "waw-spine-02", "a_iface": "Ethernet1/4", "a_mtu": 9000, "b_node": "waw-border-01", "b_iface": "Ethernet1/49", "b_mtu": 9000}
+  ]
+}

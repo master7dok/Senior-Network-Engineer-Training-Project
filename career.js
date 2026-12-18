@@ -99,17 +99,35 @@ window.renderCareerPaths=(state,records,esc)=>{
  <p>Each ratio counts practice prompts you rated at least 2/3. A score reflects your self-assessment. Use the portfolio test to check it against evidence. The same skill can matter for several roles.</p>
  ${summary}</article>
  ${competencySection}
- ${(window.ENGINEERING_ROLES && window.ENGINEERING_ROLES.length) ? `<article id="engineering-role-tracks"><h2>Role-Based Senior &amp; Principal Interview Tracks (${window.ENGINEERING_ROLES.length})</h2>
- <p>Structured oral rehearsal scenarios across eight senior infrastructure, security, automation, and architecture tracks. Attempt your 30-second executive summary before revealing the model response and scoring rubric.</p>
- ${window.ENGINEERING_ROLES.map(r => `<details><summary>${esc(r.name)} · ${esc((r.groups || []).join(' · '))}</summary>
- <p><strong>Scenario:</strong> ${esc(r.question)}</p>
- <details><summary>Reveal Model Answer, Worked Example &amp; Scoring Criteria</summary>
- <p><strong>Short Interview Answer:</strong> ${esc(r.short)}</p>
- <p><strong>Expanded Technical Reasoning:</strong> ${esc(r.expanded)}</p>
- <p><strong>Worked Example:</strong> ${esc(r.example)}</p>
- <p><strong>Panel Follow-Ups:</strong> ${esc(r.followup)}</p>
- <p><strong>Scoring Criteria:</strong></p><ul>${(r.criteria || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
- </details></details>`).join('')}</article>` : ''}
+ ${(() => {
+    const roles = window.ENGINEERING_ROLES || [];
+    if (!roles.length) return '';
+    const langObj = (state.lang !== 'en' && window.LEARNING_I18N && window.LEARNING_I18N[state.lang]) || {};
+    const rMap = langObj.engineeringRoles || {};
+    const rUi = langObj.engineeringRolesUi || {};
+    const heading = (rUi.heading || 'Role-Based Senior & Principal Interview Tracks ({count})').replace('{count}', String(roles.length));
+    const intro = rUi.intro || 'Structured oral rehearsal scenarios across senior infrastructure, security, automation, and architecture tracks. Attempt your 30-second executive summary before revealing the model response and scoring rubric.';
+    return `<article id="engineering-role-tracks"><h2>${esc(heading)}</h2>
+  <p>${esc(intro)}</p>
+  ${roles.map(r => {
+    const rov = rMap[r.name] || {};
+    const roleTitle = rov.roleTitle || r.name;
+    const grpList = (rov.groups && rov.groups.length ? rov.groups : r.groups) || [];
+    const origQ = rov.questionOriginal || r.question;
+    const transQ = rov.questionTranslated;
+    const crit = (rov.criteria && rov.criteria.length ? rov.criteria : r.criteria) || [];
+    return `<details><summary>${esc(roleTitle)} · ${esc(grpList.join(' · '))}</summary>
+  <p><strong>${esc(rUi.englishPromptLabel || rUi.scenarioLabel || 'Scenario:')}</strong> ${esc(origQ)}</p>
+  ${transQ ? `<p><strong>${esc(rUi.translatedPromptLabel || 'Translated Scenario:')}</strong> ${esc(transQ)}</p>` : ''}
+  <details><summary>${esc(rUi.revealSummary || 'Reveal Model Answer, Worked Example & Scoring Criteria')}</summary>
+  <p><strong>${esc(rUi.shortAnswer || 'Short Interview Answer:')}</strong> ${esc(rov.short || r.short)}</p>
+  <p><strong>${esc(rUi.expandedAnswer || 'Expanded Technical Reasoning:')}</strong> ${esc(rov.expanded || r.expanded)}</p>
+  <p><strong>${esc(rUi.example || 'Worked Example:')}</strong> ${esc(rov.example || r.example)}</p>
+  <p><strong>${esc(rUi.followup || 'Panel Follow-Ups:')}</strong> ${esc(rov.followup || r.followup)}</p>
+  <p><strong>${esc(rUi.criteria || 'Scoring Criteria:')}</strong></p><ul>${crit.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+  </details></details>`;
+  }).join('')}</article>`;
+  })()}
  ${(window.ENGLISH_LEADERSHIP_PHRASEBOOK && window.ENGLISH_LEADERSHIP_PHRASEBOOK.length) ? `<article id="english-leadership-phrasebook"><h2>Professional English &amp; Technical Leadership Communication (${window.ENGLISH_LEADERSHIP_PHRASEBOOK.length})</h2>
  <p>Practical phrasing across three registers (Concise B1–B2, Senior Engineering, Management-Facing) for incident bridges, Change Advisory Board pushes, TAC escalations, rollbacks, and offer discussions.</p>
  ${window.ENGLISH_LEADERSHIP_PHRASEBOOK.map(item => `<details><summary>${esc(item.title)}</summary>

@@ -1223,7 +1223,9 @@ show counter global filter severity drop delta yes`
               tags: ['Interview Prep', 'SP3', 'NAT Order', 'App-ID', 'HA', 'Decryption', 'Panorama', 'SCM'],
               overview: 'Comprehensive model answers for the 9 highest-frequency Senior Palo Alto Networks Security Engineer interview scenarios—covering architecture, edge cases, CLI proof, and 2026–2027 operational best practices.',
               keyConcepts: [
-                { term: 'Scenario Focus Areas', detail: 'SP3 vs Legacy UTM, Pre-NAT IP / Post-NAT Zone rule, App-ID `incomplete` vs `insufficient-data`, `application-default`, U-Turn NAT, SSL Forward Trust vs Untrust, A/P vs A/A HA + Split-Brain, Panorama Pre/Local/Post vs SCM, and Dataplane Troubleshooting.' }
+                { term: 'SP3 Single-Pass Pipeline & NAT/Zone Timing', detail: 'SP3 inspects L7 App-ID, User-ID, and Content-ID in one parallel pass. Slow Path resolves **Pre-NAT Source/Destination IP** paired with the **Post-NAT Destination Zone** inside Security Policy evaluation.' },
+                { term: 'App-ID Shift, Dependencies & Application Default', detail: 'Sessions open provisionally (`incomplete` / `insufficient-data`) then shift as payload arrives (`ssl` -> `web-browsing` -> `slack-base`). Enforcing `application-default` blocks non-standard port tunneling safely.' },
+                { term: 'SSL Forward Proxy, HA Split-Brain & Panorama/SCM', detail: 'Dual-CA signing (Forward Trust + Untrust) preserves invalid-cert browser warnings. Active/Passive HA uses HA1 (control) + HA2 (session state), while Panorama Pre/Local/Post policies and Strata Cloud Manager standardize multi-firewall governance.' }
               ],
               architectureDetails: [
                 'Interviewers at senior/principal tiers test depth beyond GUI checkboxes: expect follow-ups on packet rewrite timing, why App-ID shifts mid-session, how HA2 syncs IPsec SAs, and why SSL decryption fails on pinned apps.',

@@ -798,7 +798,9 @@ window.LEARNING_I18N.uk.vendors['palo-alto'] = {
       title: 'Майстер-клас до Senior-співбесіди PAN-OS (9 ключових сценаріїв)',
       overview: 'Вичерпні еталонні відповіді на 9 найчастіших сценаріїв технічної співбесіди на позицію Senior Palo Alto Networks Security Engineer — з урахуванням архітектури, підводних каменів, CLI-доказів та практик 2026–2027 років.',
       keyConcepts: [
-        { term: 'Ключові блоки співбесіди', detail: 'SP3 проти класичного UTM, правило Pre-NAT IP / Post-NAT Zone, App-ID `incomplete` проти `insufficient-data`, `application-default`, U-Turn NAT, SSL Forward Trust проти Untrust, A/P vs A/A HA + Split-Brain, Panorama Pre/Local/Post проти SCM та діагностика dataplane.' }
+        { term: 'Конвеєр SP3 Single-Pass і порядок NAT/Zone', detail: 'SP3 інспектує L7 App-ID, User-ID і Content-ID за один прохід. Slow Path зіставляє **Pre-NAT Source/Destination IP** із **Post-NAT Destination Zone** при оцінці Security Policy.' },
+        { term: 'Зміна App-ID, залежності та Application Default', detail: 'Сесії відкриваються умовно (`incomplete` / `insufficient-data`) й уточнюються за L7-корисним навантаженням (`ssl` -> `web-browsing` -> `slack-base`). `application-default` блокує нетипові порти.' },
+        { term: 'SSL Forward Proxy, HA Split-Brain і Panorama/SCM', detail: 'Подвійна модель CA (Forward Trust + Untrust) зберігає попередження про недійсні сертифікати. Active/Passive HA спирається на HA1 + HA2, а Panorama Pre/Local/Post і Strata Cloud Manager уніфікують політики.' }
       ],
       architectureDetails: [
         'Інтерв’юери рівня Senior/Principal перевіряють глибину поза межами чекбоксів GUI: очікуйте уточнень щодо моменту переписування заголовків NAT, зміни App-ID посеред сесії, синхронізації IPsec SA по HA2 та причин падіння SSL-дешифрування на pinned-застосунках.',

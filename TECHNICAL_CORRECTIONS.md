@@ -37,3 +37,15 @@
 - Executed live HTTP checks across **524 unique reference URLs** spanning all 11 vendor modules:
   - Fixed **52 broken (`404` / `403`)** URLs and **8 shallow homepage-only** URLs across `core.js`, `cisco.js`, `aruba.js`, `paloalto.js`, `juniper.js`, `arista.js`, `extreme.js`, `phase3-cisco-deep.js`, `phase3-pan-deep.js`, and `phase3-aruba-deep.js`.
   - Replaced retired PAN-OS `/pan-os/11-2/` / `/expedition` / `/globalprotect/10-1/` subpaths, moved Juniper `/juniper.net/...` broken subpaths, broken Cisco `/17-15/` release-note slugs, and forbidden `/techdocs/AOS-CX/` / `/techdocs/ClearPass/` directory indexes with verified live **HTTP 200** specific technical documentation URLs.
+
+---
+
+## 5. Batch 3.5 Mandatory Corrections (`2026-12-18`) — Resolved Across EN / UK / PL
+
+- **Issue A & Issue D — Cilium BGP Control Plane (`cn-cilium-bgp-lbipam-tor-integ`, `k8s-cilium-ebpf-bgp-hubble`):**
+  - Replaced the invalid `"differing local ASNs prevented Rack 2 workers from installing Rack 1 PodCIDR routes"` scenario with valid **ToR EVPN Type-5 / Linux FIB / `rp_filter=2`** troubleshooting. Explicitly documented that Cilium GoBGP is **outbound-only** (`advertises PodCIDR & LoadBalancer VIPs to ToR; never installs received BGP routes into Linux kernel routing tables`), clarified `cilium.io/v2alpha1` (Cilium `1.16`) -> `cilium.io/v2` GA (`CiliumBGPClusterConfig` / `PeerConfig` / `Advertisement` in Cilium `1.17+` while `CiliumLoadBalancerIPPool` stays `v2alpha1`), and clarified OSS GoBGP lacks native BFD (`Isovalent Enterprise` only).
+- **Issue B — Graceful Restart & ISSU Overclaims (`core.js`, `cisco.js`, `batch2-cisco-services.js`, `batch3-arista-mastery.js`, `batch3-juniper-mastery.js` + UK/PL overlays):**
+  - Removed misleading `"zero packet loss"` claims around BGP Graceful Restart and ISSU. Explicitly separated intact-datapath control-plane restarts from hardware/link/node crashes (`blackholing stale routes`, ECMP asymmetry, Restart Timer expiration, C-bit BFD coordination, and RFC 8326 planned `graceful-shutdown`) and framed ISSU as control-plane hitless SSO (`<200 ms` where supported, bounded by platform constraints).
+- **Issue C — Juniper SRX NAT Example (`junos-srx-nat-source-dest-static` EN/UK/PL):**
+  - Completed missing Destination NAT stanza (`security nat destination pool ... address 172.16.50.10/32 port 8443`, `rule-set`, `proxy-arp`, custom `APP-TCP-8443`, and **post-DNAT `UNTRUST -> DMZ`** Security Policy + verification commands & simulated evidence) matching the documented `203.0.113.50:443 -> 172.16.50.10:8443` scenario.
+- **Automated Quality Auditor (`content-quality-audit.cjs`):** Built repeatable static/heuristic auditor checking all `807` topics + Desktop MD export parity, verifying **`confirmedErrors: 0, potentialInconsistencies: 0, manualReviewRequired: 0`**.

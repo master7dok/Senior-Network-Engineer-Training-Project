@@ -798,7 +798,9 @@ window.LEARNING_I18N.pl.vendors['palo-alto'] = {
       title: 'Masterclass rozmowy Senior PAN-OS (9 kluczowych scenariuszy)',
       overview: 'Wyczerpujące wzorcowe odpowiedzi na 9 najczęstszych scenariuszy rozmów kwalifikacyjnych na stanowisko Senior Palo Alto Networks Security Engineer — obejmujące architekturę, przypadki brzegowe, dowody z CLI i praktyki na lata 2026–2027.',
       keyConcepts: [
-        { term: 'Główne obszary pytań', detail: 'SP3 vs tradycyjne UTM, zasada Pre-NAT IP / Post-NAT Zone, App-ID `incomplete` vs `insufficient-data`, `application-default`, U-Turn NAT, SSL Forward Trust vs Untrust, A/P vs A/A HA + Split-Brain, Panorama Pre/Local/Post vs SCM oraz diagnostyka dataplane.' }
+        { term: 'Potok SP3 Single-Pass i kolejność NAT/Zone', detail: 'SP3 skanuje L7 App-ID, User-ID i Content-ID w jednym przebiegu. Slow Path ocenia **Pre-NAT Source/Destination IP** wraz z **Post-NAT Destination Zone** w regułach Security Policy.' },
+        { term: 'Zmiana App-ID, zależności i Application Default', detail: 'Sesje startują warunkowo (`incomplete` / `insufficient-data`), a po analizie L7 zmieniają identyfikator (`ssl` -> `web-browsing` -> `slack-base`). `application-default` blokuje niestandardowe porty.' },
+        { term: 'SSL Forward Proxy, HA Split-Brain i Panorama/SCM', detail: 'Podwójny model CA (Forward Trust + Untrust) zachowuje ostrzeżenia o błędnych certyfikatach. Active/Passive HA korzysta z HA1 + HA2, a Panorama Pre/Local/Post i Strata Cloud Manager porządkują reguły.' }
       ],
       architectureDetails: [
         'Rekruterzy na poziomach Senior/Principal sprawdzają głębię wykraczającą poza GUI: spodziewaj się pytań uzupełniających o moment przepisywania nagłówków NAT, zmianę App-ID w trakcie sesji, synchronizację IPsec SA po HA2 czy błędy SSL Decryption dla aplikacji z pinningiem.',

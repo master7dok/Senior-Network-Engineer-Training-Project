@@ -1,0 +1,52 @@
+{
+  "reference_now": "2026-12-18T12:00:00Z",
+  "crls": [
+    {
+      "name": "Corp-Root-CA",
+      "url": "http://pki.corp.example/pki/Corp-Root-CA.crl",
+      "non_ad_clients_consume": true,
+      "next_update": "2027-05-01T00:00:00Z"
+    },
+    {
+      "name": "Corp-Issuing-SubCA",
+      "url": "http://pki.corp.example/pki/Corp-Issuing-SubCA.crl",
+      "non_ad_clients_consume": true,
+      "next_update": "2027-01-10T00:00:00Z"
+    }
+  ],
+  "certificates": [
+    {
+      "common_name": "api.corp.example",
+      "role": "server",
+      "signed_by_intermediate": true,
+      "presented_chain": ["leaf", "intermediate"],
+      "sans": ["DNS:api.corp.example"],
+      "eku": ["serverAuth"],
+      "not_before": "2026-12-01T00:00:00Z",
+      "not_after": "2027-01-17T00:00:00Z"
+    },
+    {
+      "common_name": "ise-psn01.corp.example",
+      "role": "radius",
+      "signed_by_intermediate": true,
+      "presented_chain": ["leaf", "intermediate"],
+      "sans": ["DNS:ise-psn01.corp.example"],
+      "eku": ["serverAuth"],
+      "not_before": "2026-09-01T00:00:00Z",
+      "not_after": "2027-09-15T00:00:00Z"
+    },
+    {
+      "common_name": "Corp-TLS-Proxy-SubCA",
+      "role": "subca",
+      "is_proxy_subca": true,
+      "ca_true": true,
+      "pathlen": 0,
+      "signed_by_intermediate": false,
+      "presented_chain": ["intermediate"],
+      "sans": ["DNS:proxy-ca.corp.example"],
+      "eku": ["serverAuth"],
+      "not_before": "2025-01-01T00:00:00Z",
+      "not_after": "2030-01-01T00:00:00Z"
+    }
+  ]
+}

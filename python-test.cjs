@@ -51,7 +51,20 @@ for(const labTest of [
  'labs/pre-post-validation/test_validation.py',
  'labs/netbox-reconciliation/test_reconciliation.py',
  'labs/firmware-lifecycle/test_firmware_lifecycle.py',
- 'labs/health-compliance-reporting/test_health_compliance.py'
+ 'labs/health-compliance-reporting/test_health_compliance.py',
+ 'labs/interface-health-analyzer/test_interface_health.py',
+ 'labs/bgp-policy-validator/test_bgp_policy.py',
+ 'labs/evpn-vxlan-consistency/test_evpn_vxlan.py',
+ 'labs/k8s-connectivity-evidence/test_k8s_evidence.py',
+ 'labs/migration-readiness-assessor/test_migration_readiness.py',
+ 'labs/f5-as3-policy-auditor/test_as3_auditor.py',
+ 'labs/fw-nat-shadow-analyzer/test_nat_shadow.py',
+ 'labs/ddi-split-dns-consistency/test_split_dns.py',
+ 'labs/sse-pac-bypass-validator/test_pac_sse.py',
+ 'labs/pki-chain-crl-ocsp-auditor/test_pki_chain.py',
+ 'labs/e2e-packet-path-tracer/test_e2e_tracer.py',
+ 'labs/cdn-waf-origin-verifier/test_cdn_origin.py',
+ 'labs/ztna-posture-scim-reconciler/test_ztna_scim.py'
 ]){
  execFileSync(process.env.PYTHON||'python3',[require('node:path').join(__dirname,labTest)],{cwd:__dirname,encoding:'utf8',timeout:15000})
  console.log('PASS',labTest)

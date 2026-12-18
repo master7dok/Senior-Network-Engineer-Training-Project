@@ -1,0 +1,201 @@
+{
+  "metadata": {
+    "snapshot_id": "netops-iface-2026-12-17T0800Z",
+    "collected_utc": "2026-12-17T08:00:00Z",
+    "environment": "synthetic-enterprise-lab"
+  },
+  "devices": [
+    {
+      "hostname": "waw-core-sw-01",
+      "vendor": "cisco_iosxe",
+      "site": "pl-waw-dc1",
+      "interfaces": [
+        {
+          "name": "TwentyFiveGigE1/0/1",
+          "description": "Uplink to waw-spine-01",
+          "admin_state": "up",
+          "oper_state": "up",
+          "expected_speed_mbps": 25000,
+          "actual_speed_mbps": 25000,
+          "duplex": "full",
+          "prev_counters": {"crc_errors": 0, "input_errors": 0, "output_errors": 0, "out_discards": 12, "carrier_transitions": 1},
+          "curr_counters": {"crc_errors": 0, "input_errors": 0, "output_errors": 0, "out_discards": 15, "carrier_transitions": 1},
+          "dom": {
+            "lanes": [{"lane": 0, "rx_dbm": -2.4, "tx_dbm": -1.8}]
+          }
+        },
+        {
+          "name": "Port-channel10",
+          "description": "Core LAG to waw-core-sw-02",
+          "admin_state": "up",
+          "oper_state": "up",
+          "expected_speed_mbps": 50000,
+          "actual_speed_mbps": 50000,
+          "duplex": "full",
+          "lacp": {
+            "bundle": "Port-channel10",
+            "expected_members": 2,
+            "active_members": 2,
+            "min_links": 1,
+            "partner_sync": true,
+            "expected_rate": "fast",
+            "lacp_rate": "fast",
+            "member_states": {"TwentyFiveGigE1/0/23": "bundled", "TwentyFiveGigE1/0/24": "bundled"}
+          }
+        }
+      ]
+    },
+    {
+      "hostname": "fra-edge-rtr-01",
+      "vendor": "juniper_junos",
+      "site": "de-fra-edge1",
+      "interfaces": [
+        {
+          "name": "et-0/0/48",
+          "description": "100G-LR4 Transit Primary",
+          "admin_state": "up",
+          "oper_state": "up",
+          "expected_speed_mbps": 100000,
+          "actual_speed_mbps": 100000,
+          "duplex": "full",
+          "prev_counters": {"crc_errors": 2, "input_errors": 2, "output_errors": 0},
+          "curr_counters": {"crc_errors": 5, "input_errors": 6, "output_errors": 0},
+          "dom": {
+            "lanes": [
+              {"lane": 0, "rx_dbm": -3.1, "tx_dbm": -1.2},
+              {"lane": 1, "rx_dbm": -4.0, "tx_dbm": -1.4},
+              {"lane": 2, "rx_dbm": -16.4, "tx_dbm": -1.5},
+              {"lane": 3, "rx_dbm": -3.5, "tx_dbm": -1.3}
+            ]
+          }
+        },
+        {
+          "name": "xe-0/0/10",
+          "description": "Partner handoff static historic CRC",
+          "admin_state": "up",
+          "oper_state": "up",
+          "expected_speed_mbps": 10000,
+          "actual_speed_mbps": 10000,
+          "duplex": "full",
+          "prev_counters": {"crc_errors": 14, "input_errors": 14, "output_errors": 0},
+          "curr_counters": {"crc_errors": 14, "input_errors": 14, "output_errors": 0},
+          "dom": {
+            "lanes": [{"lane": 0, "rx_dbm": -4.2, "tx_dbm": -2.1}]
+          }
+        }
+      ]
+    },
+    {
+      "hostname": "waw-leaf-01",
+      "vendor": "arista_eos",
+      "site": "pl-waw-dc1",
+      "interfaces": [
+        {
+          "name": "Ethernet49/1",
+          "description": "100G Fabric Uplink to waw-spine-01",
+          "admin_state": "up",
+          "oper_state": "up",
+          "expected_speed_mbps": 100000,
+          "actual_speed_mbps": 100000,
+          "duplex": "full",
+          "prev_counters": {"crc_errors": 120, "input_errors": 125, "output_errors": 0, "out_discards": 10, "carrier_transitions": 0},
+          "curr_counters": {"crc_errors": 167, "input_errors": 177, "output_errors": 0, "out_discards": 15, "carrier_transitions": 3},
+          "dom": {
+            "lanes": [
+              {"lane": 0, "rx_dbm": -5.1, "tx_dbm": -1.9},
+              {"lane": 1, "rx_dbm": -5.4, "tx_dbm": -2.0},
+              {"lane": 2, "rx_dbm": -5.0, "tx_dbm": -1.8},
+              {"lane": 3, "rx_dbm": -5.3, "tx_dbm": -2.1}
+            ]
+          }
+        },
+        {
+          "name": "Ethernet50/1",
+          "description": "Storage rack burst egress",
+          "admin_state": "up",
+          "oper_state": "up",
+          "expected_speed_mbps": 25000,
+          "actual_speed_mbps": 25000,
+          "duplex": "full",
+          "prev_counters": {"crc_errors": 0, "out_discards": 200},
+          "curr_counters": {"crc_errors": 0, "out_discards": 520}
+        }
+      ]
+    },
+    {
+      "hostname": "ber-acc-sw-01",
+      "vendor": "extreme_exos",
+      "site": "de-ber-campus1",
+      "interfaces": [
+        {
+          "name": "1:49",
+          "description": "LACP uplink LAG-UPLINK-01",
+          "admin_state": "up",
+          "oper_state": "up",
+          "expected_speed_mbps": 10000,
+          "actual_speed_mbps": 10000,
+          "duplex": "full",
+          "lacp": {
+            "bundle": "LAG-UPLINK-01",
+            "expected_members": 2,
+            "active_members": 1,
+            "min_links": 1,
+            "partner_sync": false,
+            "expected_rate": "fast",
+            "lacp_rate": "slow",
+            "member_states": {"1:49": "bundled", "1:50": "suspended"}
+          }
+        },
+        {
+          "name": "1:12",
+          "description": "Legacy building controller uplink",
+          "admin_state": "up",
+          "oper_state": "up",
+          "expected_speed_mbps": 1000,
+          "actual_speed_mbps": 100,
+          "duplex": "half",
+          "prev_counters": {"crc_errors": 0, "input_errors": 0, "output_errors": 0},
+          "curr_counters": {"crc_errors": 2, "input_errors": 4, "output_errors": 8}
+        }
+      ]
+    },
+    {
+      "hostname": "ams-dist-sw-01",
+      "vendor": "aruba_aoscx",
+      "site": "nl-ams-dc1",
+      "interfaces": [
+        {
+          "name": "1/1/49",
+          "description": "25G Access Aggregated Link",
+          "admin_state": "up",
+          "oper_state": "up",
+          "expected_speed_mbps": 25000,
+          "actual_speed_mbps": 10000,
+          "duplex": "full",
+          "dom": {
+            "lanes": [{"lane": 0, "rx_dbm": -11.2, "tx_dbm": -2.4}]
+          }
+        },
+        {
+          "name": "1/1/51",
+          "description": "Decommissioned spare port",
+          "admin_state": "down",
+          "oper_state": "down"
+        }
+      ]
+    },
+    {
+      "hostname": "waw-leaf-02",
+      "vendor": "arista_eos",
+      "site": "pl-waw-dc1",
+      "interfaces": [
+        {
+          "name": "Ethernet49/1",
+          "description": "Clean CLI-parsed fabric port",
+          "expected_speed_mbps": 100000,
+          "raw_cli": "Ethernet49/1 is up, line protocol is up (connected)\n  Full-duplex, 100Gb/s\n  0 input errors, 0 CRC, 0 frame\n  0 output errors, 0 total output drops\n  Rx Power: -3.20 dBm, Tx Power: -1.50 dBm"
+        }
+      ]
+    }
+  ]
+}

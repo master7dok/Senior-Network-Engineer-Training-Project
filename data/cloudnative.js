@@ -263,8 +263,8 @@ spec:
                     detail: 'L3/L4 rules run purely in kernel eBPF. When a `CiliumNetworkPolicy` specifies HTTP paths, gRPC methods, or Kafka topics, Cilium transparently redirects matching sockets via eBPF (`tproxy`) to a node-local Envoy proxy. `toFQDNs` intercepts DNS responses to dynamically whitelist resolved IPs in BPF `ipcache`.'
                   },
                   {
-                    term: 'Cilium BGP Control Plane (Native Routing & LB VIPs)',
-                    detail: '`CiliumBGPClusterConfig`, `CiliumBGPPeerConfig`, and `CiliumBGPAdvertisement` run an embedded GoBGP speaker inside `cilium-agent` on each node, peering with ToR leaf switches to advertise node Pod CIDRs (eliminating VXLAN/Geneve overhead) and `LoadBalancerIPPool` VIPs with ECMP.'
+                    term: 'Cilium BGP Control Plane (Outbound Advertisement & `v2alpha1` -> `v2` GA)',
+                    detail: '`CiliumBGPClusterConfig`, `CiliumBGPPeerConfig`, and `CiliumBGPAdvertisement` (`cilium.io/v2alpha1` in Cilium `1.16`, graduated to `cilium.io/v2` in `1.17+`; `CiliumLoadBalancerIPPool` stays `v2alpha1`) run an embedded GoBGP speaker inside `cilium-agent` to advertise node Pod CIDRs and `LoadBalancerIPPool` VIPs outbound to ToR switches. It does **not** program the node routing table with received BGP routes (inter-node Pod routing uses native underlay/ToR default gateway or VXLAN/Geneve overlay), and open-source Cilium lacks native BFD.'
                   },
                   {
                     term: 'Hubble Observability & Drop Reason Telemetry',
@@ -280,8 +280,9 @@ spec:
                 cliConfigs: [
                   {
                     title: 'Cilium BGP Control Plane v2 + Identity & DNS-Aware CiliumNetworkPolicy',
-                    platform: 'Cilium 1.16+ CRDs (YAML)',
-                    code: `apiVersion: cilium.io/v2alpha1
+                    platform: 'Cilium 1.16 (v2alpha1) / 1.17+ (v2 BGP CRDs) YAML',
+                    code: `# API Version Note: BGP CRDs moved v2alpha1 (1.16) -> cilium.io/v2 (1.17+); CiliumNetworkPolicy is cilium.io/v2.
+apiVersion: cilium.io/v2
 kind: CiliumBGPClusterConfig
 metadata:
   name: prod-tor-bgp
@@ -299,7 +300,7 @@ spec:
           peerConfigRef:
             name: tor-peer-profile
 ---
-apiVersion: cilium.io/v2alpha1
+apiVersion: cilium.io/v2
 kind: CiliumBGPPeerConfig
 metadata:
   name: tor-peer-profile
@@ -317,7 +318,7 @@ spec:
         matchLabels:
           advertise: "k8s-pods-and-vips"
 ---
-apiVersion: cilium.io/v2alpha1
+apiVersion: cilium.io/v2
 kind: CiliumBGPAdvertisement
 metadata:
   name: advertise-pods-vips

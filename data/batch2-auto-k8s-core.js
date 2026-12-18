@@ -4103,7 +4103,7 @@ show interface 1/1/49 qos`
         },
         {
           q: 'Why must a Strict Priority Queue (`priority level 1`) ALWAYS include an admission rate ceiling (`percent 15` / policer)?',
-          a: 'An unpoliced Strict Priority Queue always empties to zero before lower-priority queues receive a single transmission slot. If an unexpected video conference storm or loop floods the priority class at 100% of link rate, unpoliced LLQ completely starves OSPF/BGP/SSH and drops management sessions. Bounded PQ guarantees zero-jitter for voice while protecting remaining classes.',
+          a: 'An unpoliced Strict Priority Queue always empties its queue before lower-priority queues receive transmission slots. If an unexpected video conference storm or loop floods the priority class at 100% of link rate, unpoliced LLQ completely starves OSPF/BGP/SSH and drops management sessions. Bounded PQ keeps voice jitter low under normal load while protecting remaining classes.',
           difficulty: 'Senior'
         },
         {

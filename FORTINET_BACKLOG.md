@@ -4,23 +4,23 @@ Generated with `node fortinet-test.cjs --report`. The comparison point is 6fac74
 
 |Measure|Checkpoint|Current|
 |---|---:|---:|
-|categories|6|23|
-|subcategories|8|26|
-|topics|22|98|
-|questions|41|321|
-|incidents|22|116|
-|blocks|37|308|
-|withConfigStanza|6|29|
-|exercises|22|98|
+|categories|6|24|
+|subcategories|8|32|
+|topics|22|113|
+|questions|41|351|
+|incidents|22|146|
+|blocks|37|338|
+|withConfigStanza|6|50|
+|exercises|22|113|
 |applianceExtensions|0|52|
-|designs|2|25|
+|designs|2|40|
 |panels|0|5|
-|minutes|1980|4786.5|
-|cardHours|51|86|
-|urls|19|110|
-|http200|19|110|
-|pl|7|98|
-|uk|7|98|
+|minutes|1980|5776.5|
+|cardHours|51|103|
+|urls|19|120|
+|http200|19|120|
+|pl|7|113|
+|uk|7|113|
 
 Blocks include GUI workflows, synthetic inputs and verification plans. withConfigStanza counts blocks with a line starting with config. The hours card rounds the core study times. Exercises include simulations and architecture work. Optional appliance extensions add 60–120 minutes each. Six Python fixtures have automated run evidence. No appliances were used.
 
@@ -54,12 +54,22 @@ Each row has passed static validation. Browser checks run separately. Source tit
 |fortios-spu-np7-offload|FortiOS 7.4/7.6 Architecture & SPU/NP7 Hardware Offloading|1 HTTP 200|No execution claim|validate lab and release|
 |fortios-policy-inspection-ztna|Firewall Policies, Flow vs Proxy Inspection, SSL & ZTNA|3 HTTP 200|No execution claim|validate lab and release|
 |forti-ot-iec62443-nis2|FortiGate OT / IEC 62443 / NIS2 Zero-Trust Segmentation, Virtual Patching & Audit|2 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-ztna-agentless-vs-ikev2|Remote Access Architecture Matrix: IKEv2 TCP/443 vs ZTNA Access Proxy vs Agentless VPN vs FortiSASE|3 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-np7-proxy-flow-2gb-limits|FortiOS 7.4/7.6 Flow vs Proxy Inspection Matrix, 2 GB RAM Deprecations & NP7 Offload Counters|4 HTTP 200|No execution claim|validate lab and release|
 |fortinet-sdwan-advpn2|Fortinet SD-WAN (SLA Probes, Rules) & ADVPN 2.0 Dynamic Shortcuts|1 HTTP 200|No execution claim|validate lab and release|
 |forti-advpn2-loopback|FortiOS 7.4/7.6 ADVPN 2.0 on Loopback & BGP-per-Overlay Design, NP7 Offload & Licensing Caveats|2 HTTP 200|No execution claim|validate lab and release|
 |ipsec-remote-access-fortios76|IPsec Site-to-Site & Remote Access (FortiOS 7.6 SSL-VPN Deprecation)|3 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-sslvpn-ikev2-tcp443-migration|FortiOS 7.6.3+ SSL VPN Tunnel Mode Removal & Dial-Up IKEv2 over TCP/443 Migration|3 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-forticlient-ems-ikev2-rollout|FortiClient 7.4.4+ & EMS Rollout: IKEv1 Removal, Entra/Okta SAML + Cert Auth & Ring Rollback|3 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-sdwan-active-passive-sla|SD-WAN Performance SLA Engineering: Active vs Passive Probes, Hysteresis, `sla-fail-log-period` & `preserve-session-route`|3 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-sdwan-app-steering-dns-isdb|SD-WAN Application & ISDB Steering: First-Packet `app-id` Cache, DNS Snooping & Implicit Rule Fallback|3 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-advpn2-brownout-asymmetry|ADVPN 2.0 Brownout Convergence, BGP Community Pinning & Asymmetric Return Recovery|4 HTTP 200|No execution claim|validate lab and release|
 |fortinet-fgcp-ha|FGCP High Availability: A/P, A/A, Election, Session Pickup & Split-Brain|2 HTTP 200|No execution claim|validate lab and release|
 |fortimanager-fortianalyzer|Centralized Management: FortiManager ADOMs & FortiAnalyzer|2 HTTP 200|No execution claim|validate lab and release|
 |fortigate-cli-troubleshooting|FortiGate CLI Troubleshooting & Senior Interview Playbook|2 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-fgcp-upgrade-maintenance-deep|FGCP HA Uninterruptible Firmware Upgrades: Sequence, Session Pickup, OOB Mgmt & Abort Timing|4 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-fgcp-splitbrain-debug|FGCP Split-Brain Triage: Heartbeat Loss, Override Flapping, Virtual-MAC Storms & `dump-by` Debug|3 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-fgsp-vs-virtual-clustering|FGSP Session Sync Across Routed DCs vs Virtual Clustering Multi-VDOM Load Sharing|3 HTTP 200|No execution claim|validate lab and release|
 |forti-central-snat|Central SNAT and source identity|1 HTTP 200|No execution claim|validate lab and release|
 |forti-vip-publish|VIP port forwarding and server return paths|1 HTTP 200|No execution claim|validate lab and release|
 |forti-vdom-path|Inter-VDOM service handoff|1 HTTP 200|No execution claim|validate lab and release|
@@ -149,3 +159,8 @@ Each row has passed static validation. Browser checks run separately. Source tit
 |ft-project-hq|Headquarters • Prove independent firewall and carrier recovery|1 HTTP 200|No execution claim|validate lab and release|
 |ft-project-wan|International SD-WAN • Stage a regional rollout and survive path degradation|1 HTTP 200|Offline Python passed|live scope review|
 |ft-project-plant|Manufacturing • Approve a controlled IT/OT maintenance window|1 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-fmg-adom-upgrade-matrix|FortiManager 7.6 ADOM Upgrade Matrix: Mixed 7.0–7.6 Versions, Upgrade Order & Parse Readiness|3 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-fmg-workspace-locking-install|FortiManager Workspace Locking, Install Preview Diffs & Policy Package Validation Gates|4 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-fmg-drift-revision-recovery|FortiManager Configuration Drift & Recovery: Retrieve vs Auto-Update, ADOM Revision Revert vs Local Restore|3 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-faz-ingestion-retention-sizing|FortiAnalyzer 7.6 Log Ingestion Sizing, Analytics vs Archive Curves & WAN-Outage OFTPS Queueing|3 HTTP 200|No execution claim|validate lab and release|
+|forti-b3-faz-event-handlers-siem-soc|FortiAnalyzer 7.6 SOC Event Handlers, Correlation Filters, Playbooks & SIEM Syslog/CEF Forwarding|3 HTTP 200|No execution claim|validate lab and release|

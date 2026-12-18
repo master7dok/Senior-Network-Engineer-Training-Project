@@ -3999,8 +3999,8 @@
           detail: 'Правила L3/L4 працюють суто в eBPF у ядрі. Коли `CiliumNetworkPolicy` вказує шляхи HTTP, методи gRPC або топіки Kafka, Cilium прозоро перенаправляє відповідні сокети через eBPF (`tproxy`) до локального на вузлі проксі Envoy. `toFQDNs` перехоплює відповіді DNS, щоб динамічно додавати розв’язані IP до білого списку в BPF `ipcache`.'
         },
         {
-          term: 'Cilium BGP Control Plane (нативна маршрутизація та LB VIP)',
-          detail: '`CiliumBGPClusterConfig`, `CiliumBGPPeerConfig` та `CiliumBGPAdvertisement` запускають вбудованого GoBGP-спікера всередині `cilium-agent` на кожному вузлі, встановлюючи піринг із ToR leaf-комутаторами для оголошення Pod CIDR вузлів (без накладних витрат VXLAN/Geneve) та `LoadBalancerIPPool` VIP із ECMP.'
+          term: 'Cilium BGP Control Plane (вихідні оголошення та `v2alpha1` -> `v2` GA)',
+          detail: '`CiliumBGPClusterConfig`, `CiliumBGPPeerConfig` та `CiliumBGPAdvertisement` (`cilium.io/v2alpha1` у Cilium `1.16`, переведені в `cilium.io/v2` у `1.17+`; `CiliumLoadBalancerIPPool` залишається `v2alpha1`) запускають вбудованого GoBGP-спікера всередині `cilium-agent` для оголошення Pod CIDR вузлів і `LoadBalancerIPPool` VIP назовні на ToR-комутатори. Контролер НЕ програмує таблицю маршрутизації вузла отриманими BGP-маршрутами, а open-source Cilium не має нативного BFD.'
         },
         {
           term: 'Спостережуваність Hubble і телеметрія причин скидання',
@@ -4117,8 +4117,8 @@
           detail: 'Reguły L3/L4 działają wyłącznie w kernelowym eBPF. Gdy `CiliumNetworkPolicy` określa ścieżki HTTP, metody gRPC lub tematy Kafka, Cilium przezroczyście przekierowuje pasujące gniazda przez eBPF (`tproxy`) do lokalnego na węźle proxy Envoy. `toFQDNs` przechwytuje odpowiedzi DNS, by dynamicznie dodawać rozwiązane adresy IP do białej listy w BPF `ipcache`.'
         },
         {
-          term: 'Cilium BGP Control Plane (natywny routing i VIP-y LB)',
-          detail: '`CiliumBGPClusterConfig`, `CiliumBGPPeerConfig` i `CiliumBGPAdvertisement` uruchamiają wbudowanego mówcę GoBGP wewnątrz `cilium-agent` na każdym węźle, zestawiając peering z przełącznikami ToR leaf w celu ogłaszania podsieci Pod CIDR węzłów (bez narzutu VXLAN/Geneve) oraz VIP-ów `LoadBalancerIPPool` z ECMP.'
+          term: 'Cilium BGP Control Plane (wychodzące ogłoszenia i `v2alpha1` -> `v2` GA)',
+          detail: '`CiliumBGPClusterConfig`, `CiliumBGPPeerConfig` i `CiliumBGPAdvertisement` (`cilium.io/v2alpha1` w Cilium `1.16`, awansowane do `cilium.io/v2` w `1.17+`; `CiliumLoadBalancerIPPool` pozostaje `v2alpha1`) uruchamiają wbudowanego mówcę GoBGP wewnątrz `cilium-agent` do ogłaszania Pod CIDR węzłów oraz VIP-ów `LoadBalancerIPPool` na przełączniki ToR. Kontroler NIE programuje tablicy routingu węzła odebranymi trasami BGP, a open-source Cilium nie posiada natywnego BFD.'
         },
         {
           term: 'Obserwowalność Hubble i telemetria przyczyn odrzuceń',

@@ -1,0 +1,24 @@
+{
+  "corp_zone": "corp.example",
+  "internal_view": {
+    "msdcs_delegation": {
+      "present": true,
+      "targets": ["10.10.0.10", "10.10.0.11"]
+    },
+    "member_soa_serials": {
+      "ddi-eu-01": 2026121804,
+      "ddi-eu-02": 2026121804
+    }
+  },
+  "external_view": {
+    "records": {
+      "portal.corp.example": ["198.51.100.25"],
+      "api.corp.example": ["203.0.113.40"]
+    }
+  },
+  "api_paging_audit": {
+    "total_expected": 2400,
+    "fetched_count": 2400,
+    "next_page_id_remaining": false
+  }
+}

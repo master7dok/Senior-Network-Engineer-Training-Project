@@ -1033,8 +1033,8 @@ debug ip ospf hello`
                   detail: 'Idle (init/timer) -> Connect (TCP 179 SYN sent) -> Active (TCP failed, retrying connect/listening) -> OpenSent (TCP established, OPEN sent w/ ASN, HoldTime, Capabilities) -> OpenConfirm (KEEPALIVE swapped) -> Established (UPDATEs exchanged).'
                 },
                 {
-                  term: 'Graceful Restart (RFC 4724) vs BFD',
-                  detail: 'GR preserves forwarding state (FIB) in hardware ASICs while the BGP control plane restarts, instructing peers to keep routes marked "stale" for a Restart Time (e.g., 120s) instead of immediately withdrawing. Note: Pair GR carefully with BFD (`bfd` C-bit) so a control-plane restart doesn’t get mistakenly killed by a BFD timeout, while real physical link failures still drop in <150ms.'
+                  term: 'Graceful Restart (RFC 4724): When It Helps vs Blackholing Risk',
+                  detail: 'GR preserves forwarding state (FIB) in hardware ASICs ONLY when the BGP **control plane** restarts while the forwarding plane remains intact, instructing peers to retain routes marked "stale" up to `Restart Time`/`Stalepath Time` (e.g., `120s`/`360s`). It does **NOT guarantee zero packet loss**: during a **complete node crash, physical interface failure, or dataplane wedge**, stale routes remain active in peers’ RIB/ECMP and **prolong traffic blackholing** until timers expire! Use C-bit BFD for real link faults and RFC 8326 `graceful-shutdown` (`65535:0`) for planned drains.'
                 }
               ],
               architectureDetails: [

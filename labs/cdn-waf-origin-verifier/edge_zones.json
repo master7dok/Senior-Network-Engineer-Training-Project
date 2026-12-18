@@ -1,0 +1,24 @@
+{
+  "cloudflare_zones": [
+    {
+      "zone": "corp.example",
+      "ssl_mode": "full_strict",
+      "origin_forces_https_301": true,
+      "origin_ip_restricted": true,
+      "mtls_origin_pull": true,
+      "terraform_ruleset_managed": true,
+      "unimported_manual_waf_rules": 0,
+      "dns_records": [
+        {"name": "app.corp.example", "proxied": true, "spectrum": false},
+        {"name": "sftp.corp.example", "proxied": false, "spectrum": false}
+      ]
+    }
+  ],
+  "akamai_properties": [
+    {
+      "property": "shop.corp.example",
+      "tiered_distribution": true,
+      "cache_key_included_params": ["page", "category"]
+    }
+  ]
+}

@@ -222,7 +222,7 @@ show platform software stack-mgr switch active R0 sso-status`
                 },
                 {
                   term: 'ISSU (In-Service Software Upgrade)',
-                  detail: 'Zero packet loss (<200ms control plane switchover) upgrade on dual-Supervisor (C9400/C9600) or StackWise Virtual (C9500/C9600) by upgrading Standby first, performing SSO, and upgrading the old Active.'
+                  detail: 'Near-hitless upgrade with minimal control-plane switchover disruption (<200ms SSO; NOT absolute zero packet loss under dataplane/ASIC or interface transitions) on dual-Supervisor (C9400/C9600) or StackWise Virtual (C9500/C9600) by upgrading Standby first, performing SSO, and upgrading the old Active.'
                 },
                 {
                   term: 'xFSU (Extended Fast Software Upgrade)',

@@ -50,3 +50,23 @@
   - `data/batch2-cisco-services.js`: `39 / 39` HTTP 200 OK
   - `data/batch2-auto-k8s-core.js`: `67 / 67` HTTP 200 OK
   - **Combined Batch 2 Live URLs:** `204 / 204` (`100%` HTTP 200/3xx; vendor appliances & container runtimes explicitly marked `Simulated` / `Requires verification` / `Locally executed`).
+- Audited **Batch 3 reference & `officialDocs` URLs** (`184` distinct `url` entries across the 5 `data/batch3-*-mastery.js` modules; `181` initial unique URLs checked + replacements verified, `0` remaining `404`s):
+  - `fortinet`: `120 / 120` HTTP `200` confirmed via `fortinet-test.cjs --report` (`fortinet-links.txt`).
+  - `juniper`, `cloud-native`: live HTTP `200` confirmed across checked links; official Juniper, Kubernetes, Cilium, and Linux kernel docs verified.
+  - `arista`: replaced 2 `404` URLs with verified URLs (`https://aristanetworks.github.io/cloudvision-apis/` HTTP `200`, `https://labguides.testdrive.arista.com/` HTTP `200`, `https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp` HTTP `406` WAF); `15` `arista.com/en/um-eos/*` URLs return HTTP `406` automated-client WAF challenges (`Requires verification` in interactive browser).
+  - `extreme`: `2` `documentation.extremenetworks.com/FabricEngine/SW/940/` URLs return HTTP `403` Cloudflare bot challenges (`Requires verification` in interactive browser); Switch Engine / XIQ portal URLs verified HTTP `200`.
+
+---
+
+## 4. Batch 3.5 & Batch 4 Verified Documentation Sources (`2026-12-18`)
+
+| Vendor / Standard | Verified Topic Scope | Documentation Basis | Status |
+| :--- | :--- | :--- | :--- |
+| **Cilium / Isovalent** | BGP Control Plane (`v2alpha1` 1.16 vs `v2` 1.17+ GA), outbound-only route advertisement, OSS GoBGP BFD absence | `docs.cilium.io/en/stable/network/bgp-control-plane/` | `Documentation verified` |
+| **Juniper SRX** | Pre-route/pre-policy Destination NAT, Proxy-ARP & post-DNAT security policies | `juniper.net/documentation/` (`security nat destination`) | `Documentation verified` |
+| **F5 BIG-IP** | `tcpdump -s 0 -ni 0.0:nnnp` (`f5ethtrailer`, `tm.rstcause`), TMM CMP & AS3 partitions | `my.f5.com/manage/s/article/K13637` | `Documentation verified` |
+| **Check Point R82** | `SecureXL` (`KPPAK`/`UPPAK`, `F2F`), `CoreXL` (`SND`/`fwk`), `fw ctl chain`, Pre-NAT Policy | `sc1.checkpoint.com/documents/R82/` | `Documentation verified` |
+| **Zscaler / Netskope** | Z-Tunnel 2.0 `DTLS UDP/443`, `100.64.0.0/16` ZPA, NewEdge Steering, Instance Detection & NPA Publishers | `help.zscaler.com`, `docs.netskope.com` | `Documentation verified` |
+| **Infoblox / BlueCat** | WAPI `_paging`/`next_page_id`, BlueCat BAM `REST v2` (`/api/v2/sessions`, `nextAvailableAddresses`, OpenAPI) | `docs.infoblox.com`, `docs.bluecatnetworks.com` | `Documentation verified` |
+| **Cloudflare / Akamai** | Magic WAN GRE (`1436B`)/IPsec (`1360B`) MSS, `cloudflared`, Akamai PAPI Origin Shield, SureRoute, GTM, AAP WAF | `developers.cloudflare.com`, `techdocs.akamai.com` | `Documentation verified` |
+| **PKI / AD CS / Let’s Encrypt** | Two-Tier `CAPolicy.inf`, `KB5014754` SID, Let’s Encrypt OCSP shutdown -> CRLs, ACME RFC 8555 / EST RFC 7030, `47d` schedule | `learn.microsoft.com`, `letsencrypt.org`, `cabforum.org` | `Documentation verified` |

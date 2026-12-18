@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "cluster_name": "waw-prod-k8s-01",
+    "cni": "cilium",
+    "collected_utc": "2026-12-17T08:30:00Z"
+  },
+  "nodes": [
+    {
+      "name": "k8s-node-01",
+      "ready": true,
+      "schedulable": true,
+      "pod_cidr": "10.244.1.0/24",
+      "cni": "cilium",
+      "encap_mode": "vxlan",
+      "wireguard_enabled": false,
+      "nic_mtu": 1500,
+      "cni_mtu": 1450,
+      "conntrack": {"count": 48000, "max": 262144, "insert_failed_delta": 0, "drop_delta": 0},
+      "sysctl": {"rp_filter_all": 2, "rp_filter_default": 2, "rp_filter_cni": 0, "asymmetric_routing_expected": false, "martian_or_rpf_drops_delta": 0},
+      "ip_routes": [
+        "default via 192.0.2.1 dev eth0",
+        "10.244.1.0/24 dev cilium_host scope link",
+        "10.244.2.0/24 via 10.244.2.1 dev cilium_vxlan",
+        "10.244.3.0/24 via 10.244.3.1 dev cilium_vxlan"
+      ],
+      "verify_peer_pod_routes": true
+    },
+    {
+      "name": "k8s-node-02",
+      "ready": true,
+      "schedulable": true,
+      "pod_cidr": "10.244.2.0/24",
+      "cni": "cilium",
+      "encap_mode": "native",
+      "wireguard_enabled": false,
+      "nic_mtu": 1500,
+      "cni_mtu": 1500,
+      "conntrack": {"count": 252800, "max": 262144, "insert_failed_delta": 143, "drop_delta": 88},
+      "sysctl": {"rp_filter_all": 1, "rp_filter_default": 1, "rp_filter_cni": 1, "asymmetric_routing_expected": true, "martian_or_rpf_drops_delta": 512},
+      "ip_routes": [
+        "default via 192.0.2.1 dev eth0",
+        "10.244.1.0/24 via 192.0.2.21 dev eth0",
+        "10.244.2.0/24 dev cilium_host scope link",
+        "10.244.3.0/24 via 192.0.2.23 dev eth0"
+      ],
+      "verify_peer_pod_routes": true
+    },
+    {
+      "name": "k8s-node-03",
+      "ready": true,
+      "schedulable": true,
+      "pod_cidr": "10.244.3.0/24",
+      "cni": "calico",
+      "encap_mode": "vxlan",
+      "wireguard_enabled": true,
+      "nic_mtu": 1500,
+      "cni_mtu": 1450,
+      "conntrack": {"count": 115000, "max": 131072, "insert_failed_delta": 0, "drop_delta": 0},
+      "sysctl": {"rp_filter_all": 2, "rp_filter_default": 2, "rp_filter_cni": 0, "asymmetric_routing_expected": false, "martian_or_rpf_drops_delta": 0},
+      "ip_routes": [
+        "default via 192.0.2.1 dev eth0",
+        "10.244.1.0/24 via 10.244.1.1 dev vxlan.calico",
+        "blackhole 10.244.99.0/24 proto bird"
+      ],
+      "verify_peer_pod_routes": true
+    }
+  ],
+  "services": [
+    {
+      "namespace": "prod-core",
+      "name": "svc-clean-api",
+      "type": "ClusterIP",
+      "external_traffic_policy": "Cluster",
+      "selector": {"app": "clean-api"}
+    },
+    {
+      "namespace": "prod-checkout",
+      "name": "svc-checkout-api",
+      "type": "ClusterIP",
+      "external_traffic_policy": "Cluster",
+      "selector": {"app": "checkout-api"}
+    },
+    {
+      "namespace": "ingress",
+      "name": "svc-edge-gateway",
+      "type": "LoadBalancer",
+      "external_traffic_policy": "Local",
+      "lb_target_nodes": ["k8s-node-01", "k8s-node-02", "k8s-node-03"],
+      "selector": {"app": "edge-gw"}
+    },
+    {
+      "namespace": "prod-auth",
+      "name": "svc-auth-token",
+      "type": "ClusterIP",
+      "external_traffic_policy": "Cluster",
+      "selector": {"app": "auth-token"}
+    }
+  ],
+  "endpointslices": [
+    {
+      "namespace": "prod-core",
+      "service_name": "svc-clean-api",
+      "endpoints": [
+        {"address": "10.244.1.15", "node": "k8s-node-01", "ready": true, "terminating": false}
+      ]
+    },
+    {
+      "namespace": "prod-checkout",
+      "service_name": "svc-checkout-api",
+      "endpoints": []
+    },
+    {
+      "namespace": "ingress",
+      "service_name": "svc-edge-gateway",
+      "endpoints": [
+        {"address": "10.244.1.22", "node": "k8s-node-01", "ready": true, "terminating": false}
+      ]
+    },
+    {
+      "namespace": "prod-auth",
+      "service_name": "svc-auth-token",
+      "endpoints": [
+        {"address": "10.244.1.31", "node": "k8s-node-01", "ready": true, "terminating": false},
+        {"address": "10.244.2.32", "node": "k8s-node-02", "ready": false, "terminating": false}
+      ]
+    }
+  ],
+  "pods": [
+    {
+      "namespace": "prod-core",
+      "name": "clean-api-6d9f-abc",
+      "labels": {"app": "clean-api"},
+      "node": "k8s-node-01",
+      "phase": "Running",
+      "ready": true,
+      "dns_config": {"ndots": 2, "searches": ["prod-core.svc.cluster.local"]},
+      "external_fqdn_qps": 5.0
+    },
+    {
+      "namespace": "prod-checkout",
+      "name": "checkout-api-7f8b-xyz",
+      "labels": {"app": "checkout-api"},
+      "node": "k8s-node-02",
+      "phase": "Running",
+      "ready": false,
+      "reason": "CrashLoopBackOff",
+      "dns_config": {"ndots": 5, "searches": ["prod-checkout.svc.cluster.local", "svc.cluster.local", "cluster.local"]},
+      "external_fqdn_qps": 180.0
+    },
+    {
+      "namespace": "prod-auth",
+      "name": "auth-token-5c4d-222",
+      "labels": {"app": "auth-token"},
+      "node": "k8s-node-02",
+      "phase": "Running",
+      "ready": false,
+      "reason": "ReadinessProbeFailed",
+      "dns_config": {"ndots": 2, "searches": ["prod-auth.svc.cluster.local"]},
+      "external_fqdn_qps": 2.0
+    }
+  ],
+  "coredns": {
+    "nxdomain_ratio": 0.68,
+    "servfail_delta": 19,
+    "upstream_timeout_delta": 7
+  },
+  "hubble_flows": [
+    {
+      "namespace": "prod-core",
+      "src_pod": "edge-gw-1",
+      "dst_workload": "svc-clean-api",
+      "dst_port": 443,
+      "protocol": "TCP",
+      "verdict": "FORWARDED",
+      "count": 12400
+    },
+    {
+      "namespace": "prod-checkout",
+      "src_pod": "checkout-api-7f8b-xyz",
+      "dst_workload": "payment-ledger",
+      "dst_port": 8443,
+      "protocol": "TCP",
+      "verdict": "DROPPED",
+      "drop_reason": "POLICY_DENIED",
+      "count": 415
+    }
+  ]
+}

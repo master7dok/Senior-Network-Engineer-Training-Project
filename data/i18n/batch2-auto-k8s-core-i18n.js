@@ -4560,7 +4560,7 @@
         },
         {
           q: 'Чому сувора пріоритетна черга (`priority level 1`) ЗАВЖДИ мусить мати стелю швидкості допуску (`percent 15` / полісер)?',
-          a: 'Необмежена Strict Priority Queue завжди вичерпується до нуля, перш ніж нижчопріоритетні черги отримають бодай один таймслот передачі. Якщо несподіваний шторм відеотрафіку чи петля заллють пріоритетний клас на 100% лінка, необмежений LLQ повністю зупинить OSPF/BGP/SSH та розірве сеанси керування. Обмежена PQ гарантує нульовий джиттер голосу, захищаючи інші класи.',
+          a: 'Необмежена Strict Priority Queue вичерпує свою чергу, перш ніж нижчопріоритетні черги отримають слоти передачі. Якщо несподіваний шторм відеотрафіку чи петля заллють пріоритетний клас на 100% лінка, необмежений LLQ повністю зупинить OSPF/BGP/SSH та розірве сеанси керування. Обмежена PQ утримує мінімальний джиттер голосу, захищаючи інші класи.',
           difficulty: 'Senior'
         },
         {
@@ -4659,7 +4659,7 @@
         },
         {
           q: 'Dlaczego ścisła kolejka priorytetowa (`priority level 1`) MUSI zawsze posiadać pułap szybkości wpuszczania (`percent 15` / policer)?',
-          a: 'Nieograniczona Strict Priority Queue zawsze opróżnia się do zera zanim niższe kolejki dostaną choćby jeden slot nadawczy. Jeśli nieoczekiwana burza wideo lub pętla zaleje klasę priorytetową na 100% łącza, nielimitowane LLQ całkowicie zagłodzi OSPF/BGP/SSH i zerwie sesje zarządzania. Limitowane PQ gwarantuje zerowy jitter głosu przy ochronie pozostałych klas.',
+          a: 'Nieograniczona Strict Priority Queue opróżnia swoją kolejkę zanim niższe kolejki dostaną sloty nadawcze. Jeśli nieoczekiwana burza wideo lub pętla zaleje klasę priorytetową na 100% łącza, nielimitowane LLQ całkowicie zagłodzi OSPF/BGP/SSH i zerwie sesje zarządzania. Limitowane PQ utrzymuje niski jitter głosu przy ochronie pozostałych klas.',
           difficulty: 'Senior'
         },
         {

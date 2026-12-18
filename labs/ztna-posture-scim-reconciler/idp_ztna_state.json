@@ -1,0 +1,18 @@
+{
+  "idp_users": [
+    {"upn": "alice@corp.example", "idp_status": "active", "group_count": 42, "scoped_saml_filter": true},
+    {"upn": "bob@corp.example", "idp_status": "active", "group_count": 210, "scoped_saml_filter": true}
+  ],
+  "active_ztna_sessions": [
+    {"session_id": "sess-1001", "upn": "alice@corp.example"}
+  ],
+  "private_app_segments": [
+    {
+      "name": "erp.corp.internal",
+      "tier": "prod",
+      "edr_posture_required": true,
+      "publisher_dns_reachable": true,
+      "publisher_backend_fw_permitted": true
+    }
+  ]
+}

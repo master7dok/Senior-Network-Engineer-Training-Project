@@ -1,0 +1,39 @@
+{
+  "vendor": "panos",
+  "nat_entries": [
+    {
+      "id": "nat-dmz-web",
+      "type": "dnat",
+      "mode": "auto",
+      "orig_dst": "198.51.100.50/32",
+      "trans_dst": "172.16.40.25/32",
+      "post_nat_dst_zone": "DMZ"
+    }
+  ],
+  "security_rules": [
+    {
+      "id": "allow-portal-https",
+      "enabled": true,
+      "src_zone": "UNTRUST",
+      "dst_zone": "DMZ",
+      "src": "0.0.0.0/0",
+      "dst": "198.51.100.50/32",
+      "ports": [443],
+      "action": "allow",
+      "expects_external_vip": true,
+      "log": true
+    },
+    {
+      "id": "cleanup-explicit-drop",
+      "enabled": true,
+      "is_cleanup": true,
+      "src_zone": "any",
+      "dst_zone": "any",
+      "src": "0.0.0.0/0",
+      "dst": "0.0.0.0/0",
+      "ports": ["any"],
+      "action": "drop",
+      "log": true
+    }
+  ]
+}

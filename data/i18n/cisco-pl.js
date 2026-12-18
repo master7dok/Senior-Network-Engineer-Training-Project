@@ -196,7 +196,7 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
         },
         {
           term: 'ISSU (In-Service Software Upgrade)',
-          detail: 'Aktualizacja z zerową utratą pakietów (<200 ms przełączenia control plane) na podwójnych Supervisorach (C9400/C9600) lub StackWise Virtual (C9500/C9600) poprzez aktualizację najpierw Standby, przełączenie SSO i aktualizację dawnego Active.'
+          detail: 'Prawie bezprzerwowa aktualizacja z minimalnym przełączeniem płaszczyzny sterowania (<200 ms SSO; NIE bezwzględna zerowa utrata pakietów w przypadku awarii data plane/ASIC lub przełączania portów) na podwójnych Supervisorach (C9400/C9600) lub StackWise Virtual (C9500/C9600) poprzez aktualizację najpierw Standby, przełączenie SSO i aktualizację dawnego Active.'
         },
         {
           term: 'xFSU (Extended Fast Software Upgrade)',

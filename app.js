@@ -1631,6 +1631,11 @@
           ${['auto-netbox-graphql-webhooks','netbox-page-integrity','netbox-scope-filters'].includes(topic.id) ? '<p><a class="btn" href="labs/netbox-reconciliation/README.md" download>NetBox Reconciliation guide</a> <a class="btn" href="labs/netbox-reconciliation/reconcile_netbox.py" download>reconcile_netbox.py</a> <a class="btn" href="labs/netbox-reconciliation/mock_netbox_api.json" download>mock_netbox_api.json</a> <a class="btn" href="labs/netbox-reconciliation/discovered_lldp.json" download>discovered_lldp.json</a></p>' : ''}
           ${['auto-firmware-swim-orchestration','c9300-install-gate','aruba-cx-vsx-upgrade-splitbrain'].includes(topic.id) ? '<p><a class="btn" href="labs/firmware-lifecycle/README.md" download>Firmware Lifecycle Planner guide</a> <a class="btn" href="labs/firmware-lifecycle/firmware_planner.py" download>firmware_planner.py</a> <a class="btn" href="labs/firmware-lifecycle/fleet_inventory.json" download>fleet_inventory.json</a> <a class="btn" href="labs/firmware-lifecycle/eos_matrix.json" download>eos_matrix.json</a></p>' : ''}
           ${['sre-sli-slo-blameless-rca','auto-gnmi-openconfig-streaming','svc-infoblox-nios-grid-dnssec'].includes(topic.id) ? '<p><a class="btn" href="labs/health-compliance-reporting/README.md" download>Health &amp; Compliance Reporter guide</a> <a class="btn" href="labs/health-compliance-reporting/health_compliance.py" download>health_compliance.py</a> <a class="btn" href="labs/health-compliance-reporting/telemetry_feed.json" download>telemetry_feed.json</a> <a class="btn" href="labs/health-compliance-reporting/cis_policy.json" download>cis_policy.json</a></p>' : ''}
+          ${['arista-tcam-env-interface-tshoot','optical-transceivers-dom-link-budgets','junos-ex-dhcp-8021x-poe'].includes(topic.id) ? '<p><a class="btn" href="labs/interface-health-analyzer/README.md" download>Interface Health Analyzer guide</a> <a class="btn" href="labs/interface-health-analyzer/analyze_interfaces.py" download>analyze_interfaces.py</a> <a class="btn" href="labs/interface-health-analyzer/interface_snapshots.json" download>interface_snapshots.json</a></p>' : ''}
+          ${['junos-bgp-policies-rr-tshoot','arista-bgp-policies-peergroups','bgp-route-filtering-communities'].includes(topic.id) ? '<p><a class="btn" href="labs/bgp-policy-validator/README.md" download>BGP Policy Validator guide</a> <a class="btn" href="labs/bgp-policy-validator/validate_bgp_policy.py" download>validate_bgp_policy.py</a> <a class="btn" href="labs/bgp-policy-validator/bgp_intended.json" download>bgp_intended.json</a> <a class="btn" href="labs/bgp-policy-validator/bgp_live.json" download>bgp_live.json</a></p>' : ''}
+          ${['arista-evpn-vxlan-deep-tshoot','junos-qfx-evpn-anycast-dist-routing','arista-dc-2spine-4leaf-2border-blueprint'].includes(topic.id) ? '<p><a class="btn" href="labs/evpn-vxlan-consistency/README.md" download>EVPN-VXLAN Checker guide</a> <a class="btn" href="labs/evpn-vxlan-consistency/check_evpn_vxlan.py" download>check_evpn_vxlan.py</a> <a class="btn" href="labs/evpn-vxlan-consistency/fabric_state.json" download>fabric_state.json</a></p>' : ''}
+          ${['k8s-namespaces-veth-cni-paths','cn-k8s-endpointslices-topology-routing','cn-end-to-end-enterprise-k8s-packet-flow'].includes(topic.id) ? '<p><a class="btn" href="labs/k8s-connectivity-evidence/README.md" download>K8s Connectivity Analyzer guide</a> <a class="btn" href="labs/k8s-connectivity-evidence/analyze_k8s_evidence.py" download>analyze_k8s_evidence.py</a> <a class="btn" href="labs/k8s-connectivity-evidence/cluster_evidence.json" download>cluster_evidence.json</a></p>' : ''}
+          ${['forti-b3-sslvpn-ikev2-tcp443-migration','extreme-campus-to-fabric-migration','core-arch-change-window-rollback'].includes(topic.id) ? '<p><a class="btn" href="labs/migration-readiness-assessor/README.md" download>Migration Readiness Assessor guide</a> <a class="btn" href="labs/migration-readiness-assessor/assess_migration.py" download>assess_migration.py</a> <a class="btn" href="labs/migration-readiness-assessor/migration_plan.json" download>migration_plan.json</a></p>' : ''}
           <h2 class="topic-section-title"><span>${escapeHtml(t('secCli'))}</span></h2>
           <div class="cli-stack">
             ${topic.cliConfigs
@@ -1776,50 +1781,58 @@
 
     const phaseExtensions = (window.PHASE_CASES || []).slice(8).filter(c => c.topic === topic.id);
     if (phaseExtensions.length) {
-      tocLinks.push({ id: 'sec-phase-incidents', label: `Production Incidents (${phaseExtensions.length})` });
+      const langObj = (state.lang !== 'en' && window.LEARNING_I18N && window.LEARNING_I18N[state.lang]) || {};
+      const pcMap = langObj.phaseCases || {};
+      const pcByTitle = langObj.phaseCasesByTitle || {};
+      const pcUi = langObj.phaseIncidentUi || {};
+      const secHeading = (pcUi.sectionHeading || '🔬 Cross-Vendor Production Incident Investigation ({count})').replace('{count}', String(phaseExtensions.length));
+      const tocPcLabel = (pcUi.tocLabel || 'Production Incidents ({count})').replace('{count}', String(phaseExtensions.length));
+      tocLinks.push({ id: 'sec-phase-incidents', label: tocPcLabel });
       sectionsHtml.push(`
         <section id="sec-phase-incidents">
-          <h2 class="topic-section-title"><span>🔬 Cross-Vendor Production Incident Investigation (${phaseExtensions.length})</span></h2>
+          <h2 class="topic-section-title"><span>${escapeHtml(secHeading)}</span></h2>
           <div class="accordion-list">
-            ${phaseExtensions.map((pc, idx) => `
+            ${phaseExtensions.map((pc, idx) => {
+              const ov = pcMap[`${pc.topic}::${pc.title}`] || pcByTitle[pc.title] || pcMap[pc.topic] || {};
+              return `
               <article class="lab-card" style="margin-bottom:14px">
-                <div class="lab-title">${idx + 1}. ${escapeHtml(pc.title)}</div>
+                <div class="lab-title">${idx + 1}. ${escapeHtml(ov.title || pc.title)}</div>
                 <div class="meta-pills" style="margin-bottom:10px">
-                  <span class="meta-pill">${escapeHtml(pc.platform || '')}</span>
-                  <span class="meta-pill">${escapeHtml(pc.status || 'Simulated incident')}</span>
+                  <span class="meta-pill">${escapeHtml(ov.platform || pc.platform || '')}</span>
+                  <span class="meta-pill">${escapeHtml(ov.status || pc.status || 'Simulated incident')}</span>
                 </div>
-                <p class="overview-text"><strong>Business Impact:</strong> ${escapeHtml(pc.impact)}</p>
-                <p class="overview-text"><strong>Topology:</strong> ${escapeHtml(pc.topology)}</p>
-                <p class="overview-text"><strong>Initial Symptoms:</strong> ${escapeHtml(pc.symptoms)}</p>
-                <p class="overview-text"><strong>Operational Risk:</strong> ${escapeHtml(pc.risk)}</p>
+                <p class="overview-text"><strong>${escapeHtml(pcUi.businessImpact || 'Business Impact:')}</strong> ${escapeHtml(ov.impact || pc.impact)}</p>
+                <p class="overview-text"><strong>${escapeHtml(pcUi.topology || 'Topology:')}</strong> ${escapeHtml(ov.topology || pc.topology)}</p>
+                <p class="overview-text"><strong>${escapeHtml(pcUi.symptoms || 'Initial Symptoms:')}</strong> ${escapeHtml(ov.symptoms || pc.symptoms)}</p>
+                <p class="overview-text"><strong>${escapeHtml(pcUi.risk || 'Operational Risk:')}</strong> ${escapeHtml(ov.risk || pc.risk)}</p>
                 <div class="cli-block" style="margin:10px 0">
-                  <div class="cli-block-header"><strong>Configuration &amp; Scope</strong></div>
+                  <div class="cli-block-header"><strong>${escapeHtml(pcUi.configOutput || 'Configuration & Scope')}</strong></div>
                   <pre class="cli-pre"><code>${escapeHtml(pc.config)}</code></pre>
                 </div>
                 <div class="cli-block" style="margin:10px 0">
-                  <div class="cli-block-header"><strong>Representative Command Output (Simulated Evidence)</strong></div>
+                  <div class="cli-block-header"><strong>${escapeHtml(pcUi.evidenceOutput || 'Representative Command Output (Simulated Evidence)')}</strong></div>
                   <pre class="cli-pre"><code>${escapeHtml(pc.output)}</code></pre>
                 </div>
-                <p class="overview-text"><strong>Packet Flow:</strong> ${escapeHtml(pc.flow)}</p>
-                <p class="overview-text"><strong>Competing Hypotheses:</strong> ${escapeHtml(pc.hypotheses)}</p>
-                <p class="overview-text" style="white-space:pre-line"><strong>Investigation Workflow:</strong>\n${escapeHtml(pc.workflow)}</p>
+                <p class="overview-text"><strong>${escapeHtml(pcUi.packetFlow || 'Packet Flow:')}</strong> ${escapeHtml(ov.flow || pc.flow)}</p>
+                <p class="overview-text"><strong>${escapeHtml(pcUi.hypotheses || 'Competing Hypotheses:')}</strong> ${escapeHtml(ov.hypotheses || pc.hypotheses)}</p>
+                <p class="overview-text" style="white-space:pre-line"><strong>${escapeHtml(pcUi.workflow || 'Investigation Workflow:')}</strong>\n${escapeHtml(ov.workflow || pc.workflow)}</p>
                 <details class="accordion-item" style="margin-top:10px">
                   <summary class="accordion-summary">
-                    <span>Reveal Root Cause, Corrective Action, Rollback, Validation &amp; Interview Follow-Up</span>
-                    <span class="difficulty-badge">Investigate First</span>
+                    <span>${escapeHtml(pcUi.revealSummary || 'Reveal Root Cause, Corrective Action, Rollback, Validation & Interview Follow-Up')}</span>
+                    <span class="difficulty-badge">${escapeHtml(pcUi.investigateBadge || 'Investigate First')}</span>
                   </summary>
                   <div class="accordion-body">
-                    <p><strong>Root Cause:</strong> ${escapeHtml(pc.cause)}</p>
-                    <p><strong>Corrective Action:</strong> ${escapeHtml(pc.fix)}</p>
-                    <p><strong>Rollback Plan:</strong> ${escapeHtml(pc.rollback)}</p>
-                    <p><strong>Service Restoration Validation:</strong> ${escapeHtml(pc.validate)}</p>
-                    <p><strong>Preventive Measures:</strong> ${escapeHtml(pc.prevent)}</p>
-                    <p><strong>Interview Follow-Up Questions:</strong> ${escapeHtml(pc.questions)}</p>
-                    <p><a class="doc-link-chip" href="${escapeHtml(sanitizeUrl(pc.source))}" target="_blank" rel="noopener noreferrer">📄 Official Reference ↗</a></p>
+                    <p><strong>${escapeHtml(pcUi.rootCause || 'Root Cause:')}</strong> ${escapeHtml(ov.cause || pc.cause)}</p>
+                    <p><strong>${escapeHtml(pcUi.fix || 'Corrective Action:')}</strong> ${escapeHtml(ov.fix || pc.fix)}</p>
+                    <p><strong>${escapeHtml(pcUi.rollback || 'Rollback Plan:')}</strong> ${escapeHtml(ov.rollback || pc.rollback)}</p>
+                    <p><strong>${escapeHtml(pcUi.validate || 'Service Restoration Validation:')}</strong> ${escapeHtml(ov.validate || pc.validate)}</p>
+                    <p><strong>${escapeHtml(pcUi.prevent || 'Preventive Measures:')}</strong> ${escapeHtml(ov.prevent || pc.prevent)}</p>
+                    <p><strong>${escapeHtml(pcUi.followupQuestions || 'Interview Follow-Up Questions:')}</strong> ${escapeHtml(ov.questions || pc.questions)}</p>
+                    <p><a class="doc-link-chip" href="${escapeHtml(sanitizeUrl(pc.source))}" target="_blank" rel="noopener noreferrer">${escapeHtml(pcUi.officialRef || '📄 Official Reference ↗')}</a></p>
                   </div>
                 </details>
-              </article>
-            `).join('')}
+              </article>`;
+            }).join('')}
           </div>
         </section>
       `);

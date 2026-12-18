@@ -1,13 +1,13 @@
 // Usage: node inventory.cjs. Counts source records, not rendered screenshots.
 require('./validate.cjs')
 const fs=require('node:fs'), assert=require('node:assert/strict')
-const target={'core-engineering':60,cisco:60,aruba:40,'palo-alto':60,fortinet:80,juniper:35,arista:30,extreme:25,cloud:30,automation:30,services:40,'cloud-native':60}
+const target={'core-engineering':60,cisco:60,aruba:40,'palo-alto':60,fortinet:113,juniper:65,arista:60,extreme:45,cloud:30,automation:30,services:40,'cloud-native':35}
 const manifest={...require('./reference-review.json'),...require('./resume-references.json')}
 const encor=new Set(['cisco-cef-cam-tcam-paths','cisco-enterprise-arch-intervlan','cisco-iosxe-qos-mqc','cisco-eigrp-dual-wide-metrics','cisco-pbr-fhrp-nsf-sso','cisco-trustsec-sxp-sgacl','cisco-catcenter-assurance','cisco-c9800-ha-rrm','cisco-ipv6-fhs','cisco-aci-multipod-l3out','cisco-sdwan-appqoe-zbfw','pan-scm-prisma-access','pan-gp-hip-saml','pan-dp-resource-exhaustion','pan-expedition-hw-refresh','aruba-central-groups-templates','aruba-clearpass-ha-onguard','aruba-cisco-migration-playbook','aruba-aos10-gw-cluster','forti-advpn2-loopback','forti-ot-iec62443-nis2','k8s-namespaces-veth-cni-paths','k8s-cilium-ebpf-bgp-hubble','k8s-calico-mtu-encap-tshoot','sre-sli-slo-blameless-rca','core-tcp-state-congestion','core-quic-http3-tls13','core-ipv6-nat64-464xlat','core-ospfv3-ipv6-design','pan-policy-zone-nat-deep','pan-wildfire-dns-security','pan-ipsec-ikev2-routebased','pan-enterprise-firewall-migration','cloud-aws-tgw-gwlb-inspection','cloud-azure-vwan-expressroute','cloud-multicloud-hybrid-dns','aruba-edgeconnect-sdwan','aruba-ekahau-warehouse-rf','ot-purdue-iec62443-conduits'])
 const extension=t=>Boolean(t.reviewDate)||encor.has(t.id)
 const unique=a=>new Set(a).size
 const accessible=new Set(fs.readFileSync('fortinet-links.txt','utf8').trim().split(/\r?\n/).filter(l=>l.startsWith('200 ')).map(l=>l.split(' ')[1]))
-const report=['# Curriculum inventory • 2026-12-16','',
+const report=['# Curriculum inventory • 2026-12-17','',
 'Before and after counts use the 17469d4 checkout and the additive curriculum modules. Each cell shows baseline → current. Design counts separately tagged whiteboard briefs. Older architecture explanations are excluded from that count. Labs include worksheets and simulations. Blocks include verification commands, GUI instructions, configuration, code and fixtures. They are not all executable CLI examples. See FORTINET_BACKLOG.md for the dedicated comparison against 6fac746.','',
 '|Domain|Topics|Interview Q&A|Blocks|Troubleshooting|Labs|Design|PL / UK topic overlays|Remaining topics|',
 '|---|---:|---:|---:|---:|---:|---:|---:|---:|']

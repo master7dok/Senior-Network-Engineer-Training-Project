@@ -1,0 +1,16 @@
+{
+  "pac_routes": [
+    {"prefix": "10.0.0.0/8", "action": "DIRECT"},
+    {"prefix": "100.64.0.0/16", "action": "DIRECT"},
+    {"prefix": "0.0.0.0/0", "action": "PROXY edge-eu.zscloud.net:80"}
+  ],
+  "pac_raw": "function FindProxyForURL(url, host) { return \"DIRECT\"; }",
+  "legacy_vpn_headends": ["198.51.100.250"],
+  "tunnel2_bypass_ips": ["198.51.100.250"],
+  "udp_443_permitted": true,
+  "doh_canary_answer": "NXDOMAIN",
+  "browser_doh_gpo_disabled": true,
+  "split_tunnel_exclude_cidrs": ["192.168.100.0/24"],
+  "private_routed_cidrs": ["10.20.0.0/16"],
+  "ztna_app_segments": ["erp.corp.internal", "gitlab.corp.internal"]
+}

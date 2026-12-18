@@ -1,0 +1,118 @@
+{
+  "metadata": {
+    "collected_utc": "2026-12-17T08:15:00Z"
+  },
+  "devices": [
+    {
+      "hostname": "waw-edge-01",
+      "local_asn": 65100,
+      "peers": [
+        {
+          "peer_ip": "198.51.100.1",
+          "peer_asn": 65201,
+          "import_policy": "RM-TRANSIT-A-IN",
+          "export_policy": "RM-ENTERPRISE-OUT",
+          "advertised_prefixes": ["192.0.2.0/24", "2001:db8:100::/48"],
+          "default_originate": false,
+          "local_pref": 200,
+          "as_path_prepend": 0,
+          "received_as_paths": [[65201, 64496]],
+          "rpki_invalid_accepted": false,
+          "maximum_prefix": 50000,
+          "maximum_prefix_action": "teardown"
+        }
+      ]
+    },
+    {
+      "hostname": "waw-rr-01",
+      "local_asn": 65100,
+      "rr_cluster_id": "192.0.2.250",
+      "peers": [
+        {
+          "peer_ip": "192.0.2.11",
+          "peer_asn": 65100,
+          "import_policy": "RM-IBGP-CORE-IN",
+          "export_policy": "RM-IBGP-CORE-OUT"
+        }
+      ]
+    },
+    {
+      "hostname": "fra-edge-01",
+      "local_asn": 65100,
+      "peers": [
+        {
+          "peer_ip": "198.51.100.5",
+          "peer_asn": 65201,
+          "import_policy": "POL-TRANSIT-IN",
+          "export_policy": null,
+          "advertised_prefixes": ["192.0.2.0/24", "10.20.0.0/16", "198.51.100.0/24"],
+          "default_originate": false,
+          "local_pref": 200,
+          "as_path_prepend": 0,
+          "received_as_paths": [[65201, 65500]],
+          "rpki_invalid_accepted": false,
+          "maximum_prefix": null
+        }
+      ]
+    },
+    {
+      "hostname": "fra-edge-02",
+      "local_asn": 65100,
+      "peers": [
+        {
+          "peer_ip": "203.0.113.5",
+          "peer_asn": 65310,
+          "import_policy": "RM-TRANSIT-B-IN",
+          "export_policy": "RM-ENTERPRISE-BACKUP-OUT",
+          "advertised_prefixes": ["192.0.2.0/24"],
+          "default_originate": true,
+          "default_originate_route_map": null,
+          "local_pref": 250,
+          "as_path_prepend": 2,
+          "maximum_prefix": 50000,
+          "maximum_prefix_action": "teardown"
+        }
+      ]
+    },
+    {
+      "hostname": "ams-rr-02",
+      "local_asn": 65100,
+      "rr_cluster_id": "192.0.2.254",
+      "peers": [
+        {
+          "peer_ip": "192.0.2.12",
+          "peer_asn": 65100,
+          "import_policy": "RM-IBGP-CORE-IN",
+          "export_policy": "RM-IBGP-CORE-OUT"
+        },
+        {
+          "peer_ip": "203.0.113.21",
+          "peer_asn": 65202,
+          "import_policy": "RM-PARTNER-IN",
+          "export_policy": "RM-PARTNER-OUT",
+          "advertised_prefixes": ["192.0.2.0/24"],
+          "as_path_prepend": 3,
+          "maximum_prefix": 5000,
+          "maximum_prefix_action": "teardown"
+        }
+      ]
+    },
+    {
+      "hostname": "ber-br-01",
+      "local_asn": 65100,
+      "peers": [
+        {
+          "peer_ip": "203.0.113.9",
+          "peer_asn": 4200001001,
+          "import_policy": null,
+          "export_policy": "RM-PARTNER-OUT",
+          "advertised_prefixes": ["192.0.2.0/24"],
+          "default_originate": false,
+          "local_pref": 150,
+          "maximum_prefix": 500000,
+          "maximum_prefix_action": "warning_only"
+        }
+      ]
+    }
+  ]
+}

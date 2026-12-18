@@ -816,8 +816,8 @@
           detail: 'Заздалегідь обчислює і програмує ієрархічний запис FIB (`Primary Path` + `Backup/Repair Path`) в апаратному QFP/ASIC (`bgp additional-paths install`). При втраті основного eBGP next-hop CEF перемикає ВСІ 900 тис. префіксів за субсекундний час O(1), оновлюючи один вказівник замість перебору кожного префікса.'
         },
         {
-          term: 'Ризики Graceful Restart (RFC 4724), BFD і застарілого кешу RPKI',
-          detail: 'Якщо всі кеш-сервери RPKI відключаться, IOS-XE тимчасово кешує ROA, а після завершення терміну кешу префікси переходять у `NotFound` — тож відхилення `NotFound` обірве зв’язність з Інтернетом! Так само Graceful Restart вимагає апаратного BFD із C-bit (Control-Plane Independent) або `nsf` та обмеження `restart-time`/`stalepath-time`, щоб мертві маршрути не зависали назавжди.'
+          term: 'Graceful Restart (RFC 4724), BFD, застарілий кеш RPKI та сценарії відмови',
+          detail: 'GR НЕ гарантує нульової втрати пакетів! Він допомагає ЛИШЕ коли площина керування перезапускається при справному апаратному FIB (NSF/SSO): сусіди тримають застарілі маршрути до `restart-time`/`stalepath-time` (`120s`/`360s`). При **повному падінні вузла, лінку чи data plane** застарілі записи блокують переключення ECMP і **подовжують чорну діру**! Узгоджуйте GR із апаратним C-bit BFD і використовуйте RFC 8326 `graceful-shutdown` (`65535:0`) для планових робіт. Також за відсутності RPKI-серверів кеш ROA з часом стає `NotFound`.'
         }
       ],
       architectureDetails: [
@@ -838,7 +838,7 @@
           ['RPKI ROA (RFC 6811)', 'Випадковий перехват / помилкова AS джерела', 'Позначає `Valid`/`Invalid`/`NotFound` через RTR', 'Не блокувати `NotFound`; потрібно >=2 RTR-кешів'],
           ['BGP Add-Path (RFC 7911)', 'Приховування резервних виходів на RR', 'Додає 4-байтний Path-ID для передачі кількох шляхів', 'Зміна capability перезапускає BGP-сесію'],
           ['BGP PIC Edge', 'Лінійне O(N) перепрограмування FIB', 'Попередньо встановлює repair next-hop у CEF/QFP', 'Потрібен резервний шлях у Loc-RIB (Add-Path/eBGP)'],
-          ['Graceful Restart (RFC 4724)', 'Втрата трафіку під час перезапуску RP/SUP', 'Зберігає застарілі маршрути FIB до `stalepath-time`', 'Програмний BFD без C-bit рве сесію всупереч GR']
+          ['Graceful Restart (RFC 4724)', 'Зберігає форвардинг при перезапуску RP/SUP із цілим DP', 'Утримує застарілі маршрути FIB до `stalepath-time` (НЕ захищає від падіння вузла/лінку)', 'Застарілі маршрути створюють чорну діру в ECMP при падінні вузла; програмний BFD без C-bit рве GR']
         ]
       },
       troubleshooting: [
@@ -911,8 +911,8 @@
           detail: 'Wstępnie oblicza i programuje hierarchiczny wpis FIB (`Primary Path` + `Backup/Repair Path`) w sprzęcie QFP/ASIC (`bgp additional-paths install`). Po awarii głównego next-hopa eBGP CEF przełącza WSZYSTKIE 900 tys. prefiksów w czasie O(1), aktualizując pojedynczy wskaźnik zamiast iteracji po każdym prefiksie.'
         },
         {
-          term: 'Pułapki Graceful Restart (RFC 4724), BFD i wygasłego cache RPKI',
-          detail: 'Gdy wszystkie serwery RPKI stracą łączność, IOS-XE przechowuje ROA tymczasowo w cache, a po wygaśnięciu pamięci podręcznej prefiksy zmieniają status na `NotFound` — więc blokowanie `NotFound` odetnie ruch do Internetu! Podobnie Graceful Restart wymaga sprzętowego BFD z bitem C (Control-Plane Independent) lub `nsf` oraz limitów `restart-time`/`stalepath-time`.'
+          term: 'Pułapki Graceful Restart (RFC 4724), BFD, przestarzałego cache RPKI i awarii',
+          detail: 'GR NIE gwarantuje zerowej utraty pakietów! Pomaga WYŁĄCZNIE przy restarcie płaszczyzny sterowania z zachowanym sprzętowym FIB (NSF/SSO): sąsiedzi utrzymują trasy `stale` do `restart-time`/`stalepath-time` (`120s`/`360s`). Przy **pełnej awarii węzła, łącza lub data plane** przestarzałe wpisy blokują rehash ECMP i **wydłużają czarną dziurę**! Koordynuj GR ze sprzętowym BFD C-bit i stosuj RFC 8326 `graceful-shutdown` (`65535:0`) przy pracach planowych. Ponadto przy braku serwerów RPKI cache ROA wygasa do `NotFound`.'
         }
       ],
       architectureDetails: [
@@ -933,7 +933,7 @@
           ['RPKI ROA (RFC 6811)', 'Przypadkowy hijack / fałszywy Origin AS', 'Oznacza `Valid`/`Invalid`/`NotFound` przez RTR', 'Nie odrzucać `NotFound`; potrzeba >=2 cache RTR'],
           ['BGP Add-Path (RFC 7911)', 'Ukrywanie zapasowych wyjść na RR', 'Dodaje 4-bajtowy Path-ID do wysyłania wielu ścieżek', 'Zmiana capability resetuje aktywną sesję BGP'],
           ['BGP PIC Edge', 'Liniowe opóźnienie O(N) przebudowy FIB', 'Preinstaluje naprawczy next-hop w CEF/QFP', 'Wymaga zapasowej ścieżki w Loc-RIB (Add-Path/eBGP)'],
-          ['Graceful Restart (RFC 4724)', 'Czarna dziura podczas restartu RP/SUP', 'Zachowuje nieaktualne trasy FIB do `stalepath-time`', 'Programowy BFD bez C-bit zrywa sesję wbrew GR']
+          ['Graceful Restart (RFC 4724)', 'Zachowuje przekazywanie przy restarcie RP/SUP z całym DP', 'Utrzymuje trasy `stale` w FIB do `stalepath-time` (NIE chroni przed awarią węzła/łącza)', 'Przestarzałe trasy tworzą czarną dziurę ECMP po awarii węzła; programowy BFD bez C-bit zrywa GR']
         ]
       },
       troubleshooting: [
@@ -1613,7 +1613,7 @@
         title: 'Порівняння засобів масштабування та відмовостійкості Catalyst SD-WAN',
         headers: ['Механізм керування', 'Перевага для масштабу/доступності', 'Вплив на затримку/збіжність', 'Основний проєктний ризик'],
         rows: [
-          ['OMP Graceful Restart (`43200s`)', 'Площина даних переживає ізоляцію контролерів', 'Нуль втрат трафіку при падінні контролера', 'Зміна GR перезапускає OMP; застарілі маршрути тримаються до тайм-ауту'],
+          ['OMP Graceful Restart (`43200s`)', 'Площина даних утримує кешовані маршрути при ізоляції контролерів', 'Зберігає чинні шляхи до `43200s` (НЕ захищає від падіння WAN/вузла; нові політики/ключі на паузі)', 'Зміна GR перезапускає OMP; застарілі маршрути тримаються до тайм-ауту'],
           ['TLOC Extension (Dual-Router)', 'Active-active MPLS+INET на обох Edge', 'Нуль ізоляції при одиничному WAN-лінкові', 'Відсутній зворотний маршрут/NAT у сусіда ламає розширений тунель'],
           ['Hub-Spoke Control Policy', 'Зменшує кількість BFD/IPsec тунелів на >85%', 'Додає транзит через Hub для spoke-spoke', 'Помилковий `tloc-list` блокує регіональні зв’язки'],
           ['Розділені таймери BFD та AAR', 'Швидкий blackout (`~1.5–7с`) + стабільний brownout (`~3хв`)', 'Запобігає перестрибуванню TCP на broadband', 'BFD <300мс на LTE породжує хронічні хибні флапи']
@@ -1702,7 +1702,7 @@
         title: 'Porównanie mechanizmów skali i odporności Catalyst SD-WAN',
         headers: ['Mechanizm sterujący', 'Korzyść dla skali / dostępności', 'Wpływ na opóźnienia / konwergencję', 'Główne ryzyko projektowe'],
         rows: [
-          ['OMP Graceful Restart (`43200s`)', 'Płaszczyzna danych przetrwa utratę kontrolerów', 'Zero utraty ruchu przy awarii kontrolera', 'Zmiana GR resetuje OMP; stare trasy utrzymywane do timeoutu'],
+          ['OMP Graceful Restart (`43200s`)', 'Płaszczyzna danych utrzymuje trasy z cache przy izolacji kontrolerów', 'Zachowuje bieżące ścieżki do `43200s` (NIE chroni przed awarią WAN/węzła; nowe polityki/klucze wstrzymane)', 'Zmiana GR resetuje OMP; stare trasy utrzymywane do timeoutu'],
           ['TLOC Extension (Dual-Router)', 'Active-active MPLS+INET na obu Edge', 'Brak izolacji przy pojedynczym łączu WAN', 'Brak trasy powrotnej/NAT u partnera psuje rozszerzony tunel'],
           ['Hub-Spoke Control Policy', 'Redukuje liczbę tuneli BFD/IPsec o >85%', 'Dodaje skok przez Hub w ruchu spoke-spoke', 'Błędna `tloc-list` odcina komunikację regionalną'],
           ['Rozdzielone timery BFD i AAR', 'Szybki blackout (`~1.5–7s`) + stabilny brownout (`~3m`)', 'Zapobiega oscylacji TCP na broadbandzie', 'BFD <300ms na LTE powoduje chroniczne fałszywe flappy']

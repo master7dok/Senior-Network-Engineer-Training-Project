@@ -645,8 +645,8 @@ policy-map system-cpp-policy
           detail: 'Pre-computes and programs a hierarchical FIB entry (`Primary Path` + `Backup/Repair Path`) in QFP/ASIC hardware (`bgp additional-paths install`). When a primary eBGP next-hop dies, CEF switches ALL 900k prefixes in sub-second O(1) time by updating the single next-hop pointer rather than walking 900k prefix entries individually.'
         },
         {
-          term: 'Graceful Restart (RFC 4724) + BFD & Cache Stale Risks',
-          detail: 'If all RPKI cache servers disconnect (`bgp rpki server ...`), IOS-XE caches valid ROAs briefly; if cache connectivity stays down past validation cache expiry, prefixes turn `NotFound`—so dropping `NotFound` would blackhole the Internet! Likewise, Graceful Restart requires BFD C-bit (Control-Plane Independent) or `nsf` coordination, and `restart-time`/`stalepath-time` bounds so dead routes are not retained forever.'
+          term: 'Graceful Restart (RFC 4724) vs BFD, Stale Routes & Failure Modes',
+          detail: 'GR NEVER guarantees zero packet loss! It helps ONLY when the **control plane** restarts while the hardware datapath keeps forwarding (e.g., IOS-XE SSO/NSF or planned agent restart): peers mark routes **stale** up to `restart-time` / `stalepath-time` (`120s`/`360s`). On a **complete node crash, link failure, or forwarding-plane outage**, retained stale routes delay ECMP withdrawal and **extend blackholing**! Coordinate GR with hardware C-bit BFD (`control-plane independent`) for unexpected link loss, and prefer planned `graceful-shutdown` (`65535:0`) before maintenance instead of relying blindly on GR timers.'
         }
       ],
       architectureDetails: [
@@ -710,7 +710,7 @@ show bgp ipv4 unicast neighbors 198.51.100.1 | include Graceful|Restart|Add-Path
           ['RPKI ROA (RFC 6811)', 'Accidental hijack / wrong origin AS', 'Tags routes `Valid`/`Invalid`/`NotFound` via RTR cache', 'Never drop `NotFound`; need >=2 RTR caches'],
           ['BGP Add-Path (RFC 7911)', 'RR path hiding of backup exits', 'Appends 4-byte Path-ID to send multiple paths', 'Capability change resets active BGP session'],
           ['BGP PIC Edge', 'Linear O(N) FIB programming lag', 'Pre-installs repair next-hop in CEF/QFP', 'Requires backup path in Loc-RIB (Add-Path/eBGP)'],
-          ['Graceful Restart (RFC 4724)', 'Blackholing during RP/SUP switchover', 'Retains stale FIB routes up to `stalepath-time`', 'Software BFD without C-bit overrides & tears down GR']
+          ['Graceful Restart (RFC 4724)', 'Preserves forwarding during intact-DP RP/SUP restart', 'Retains stale FIB routes up to `stalepath-time` (`NO` protection vs node/link crash)', 'Stale routes blackhole ECMP traffic on node failure; software BFD without C-bit tears down GR']
         ]
       },
       troubleshooting: [
@@ -1392,7 +1392,7 @@ show platform hardware qfp active feature sdwan datapath statistics`
         title: 'Catalyst SD-WAN Topology & Resiliency Controls Compared',
         headers: ['Control Mechanism', 'Scale / Availability Benefit', 'Latency / Convergence Impact', 'Primary Design Risk'],
         rows: [
-          ['OMP Graceful Restart (`43200s`)', 'Data plane survives Controller blackout', 'Zero traffic drop on Controller loss', 'Changing GR config flaps OMP; stale routes persist if unhealed'],
+          ['OMP Graceful Restart (`43200s`)', 'Data plane keeps cached routes during Controller isolation', 'Preserves existing paths up to `43200s` (NO protection vs WAN/node crash; new policy/key updates pause)', 'Changing GR config flaps OMP; stale routes persist until expiry'],
           ['TLOC Extension (Dual-Router)', 'Active-active MPLS+INET on both Edges', 'Zero single-WAN router isolation', 'Missing return route on peer WAN/NAT breaks extended tunnel'],
           ['Hub-Spoke Control Policy', 'Cuts `O(N^2)` BFD/IPsec tunnels by >85%', 'Adds Hub hop latency for spoke-spoke', 'Misapplied TLOC list blackholes regional traffic'],
           ['Split BFD vs AAR Timers', 'Fast blackout (`~1.5–7s`) + stable brownout (`~3m`)', 'Prevents broadband flow ping-pong', 'Sub-300ms BFD over LTE causes chronic false flaps']
