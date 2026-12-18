@@ -1,0 +1,180 @@
+{
+  "metadata": {
+    "site": "lab-dc-wan-redist",
+    "collected_utc": "2026-12-18T12:30:00Z"
+  },
+  "topologies": [
+    {
+      "topology_name": "dual-asbr-clean-tagged",
+      "asbrs": [
+        {
+          "hostname": "asbr-01",
+          "router_id": "192.0.2.1",
+          "ad_overrides": {"ospf_external": 175},
+          "bgp_redistribute_internal": false,
+          "summary_metrics": [{"prefix": "10.10.0.0/16", "null0_ad": 5, "tagged_deny": true}],
+          "redistributions": [
+            {
+              "rule_id": "eigrp-to-ospf",
+              "source_protocol": "eigrp",
+              "target_protocol": "ospf",
+              "subnets_keyword": true,
+              "seed_metric_configured": true,
+              "route_map": {"name": "RM-E2O", "deny_tags": [110], "set_tag": 90}
+            },
+            {
+              "rule_id": "ospf-to-eigrp",
+              "source_protocol": "ospf",
+              "target_protocol": "eigrp",
+              "subnets_keyword": true,
+              "seed_metric_configured": true,
+              "route_map": {"name": "RM-O2E", "deny_tags": [90], "set_tag": 110}
+            }
+          ]
+        },
+        {
+          "hostname": "asbr-02",
+          "router_id": "192.0.2.2",
+          "ad_overrides": {"ospf_external": 175},
+          "bgp_redistribute_internal": false,
+          "summary_metrics": [{"prefix": "10.10.0.0/16", "null0_ad": 5, "tagged_deny": true}],
+          "redistributions": [
+            {
+              "rule_id": "eigrp-to-ospf",
+              "source_protocol": "eigrp",
+              "target_protocol": "ospf",
+              "subnets_keyword": true,
+              "seed_metric_configured": true,
+              "route_map": {"name": "RM-E2O", "deny_tags": [110], "set_tag": 90}
+            },
+            {
+              "rule_id": "ospf-to-eigrp",
+              "source_protocol": "ospf",
+              "target_protocol": "eigrp",
+              "subnets_keyword": true,
+              "seed_metric_configured": true,
+              "route_map": {"name": "RM-O2E", "deny_tags": [90], "set_tag": 110}
+            }
+          ]
+        }
+      ],
+      "tracked_prefixes": [
+        {"prefix": "10.10.1.0/24", "origin_domain": "eigrp", "origin_subtype": "eigrp_internal", "origin_asbr": "asbr-01", "primary_asbr_failure_test": true},
+        {"prefix": "10.10.99.0/24", "origin_domain": "eigrp", "origin_subtype": "eigrp_external", "origin_asbr": "asbr-01", "primary_asbr_failure_test": true}
+      ]
+    },
+    {
+      "topology_name": "dual-asbr-suboptimal-ad-warn",
+      "asbrs": [
+        {
+          "hostname": "wan-asbr-11",
+          "router_id": "192.0.2.11",
+          "ad_overrides": {},
+          "bgp_redistribute_internal": false,
+          "redistributions": [
+            {
+              "rule_id": "eigrp-to-ospf",
+              "source_protocol": "eigrp",
+              "target_protocol": "ospf",
+              "subnets_keyword": true,
+              "seed_metric_configured": true,
+              "route_map": {"name": "RM-E2O", "deny_tags": [110], "set_tag": 90}
+            },
+            {
+              "rule_id": "ospf-to-eigrp",
+              "source_protocol": "ospf",
+              "target_protocol": "eigrp",
+              "subnets_keyword": true,
+              "seed_metric_configured": true,
+              "route_map": {"name": "RM-O2E", "deny_tags": [90], "set_tag": 110}
+            }
+          ]
+        },
+        {
+          "hostname": "wan-asbr-12",
+          "router_id": "192.0.2.12",
+          "ad_overrides": {},
+          "bgp_redistribute_internal": false,
+          "redistributions": [
+            {
+              "rule_id": "eigrp-to-ospf",
+              "source_protocol": "eigrp",
+              "target_protocol": "ospf",
+              "subnets_keyword": true,
+              "seed_metric_configured": true,
+              "route_map": {"name": "RM-E2O", "deny_tags": [110], "set_tag": 90}
+            },
+            {
+              "rule_id": "ospf-to-eigrp",
+              "source_protocol": "ospf",
+              "target_protocol": "eigrp",
+              "subnets_keyword": true,
+              "seed_metric_configured": true,
+              "route_map": {"name": "RM-O2E", "deny_tags": [90], "set_tag": 110}
+            }
+          ]
+        }
+      ],
+      "tracked_prefixes": [
+        {"prefix": "10.20.50.0/24", "origin_domain": "eigrp", "origin_subtype": "eigrp_external", "origin_asbr": "wan-asbr-11", "primary_asbr_failure_test": true}
+      ]
+    },
+    {
+      "topology_name": "dual-asbr-loop-critical",
+      "asbrs": [
+        {
+          "hostname": "dc-asbr-21",
+          "router_id": "192.0.2.21",
+          "ad_overrides": {},
+          "bgp_redistribute_internal": false,
+          "redistributions": [
+            {
+              "rule_id": "eigrp-to-ospf",
+              "source_protocol": "eigrp",
+              "target_protocol": "ospf",
+              "subnets_keyword": true,
+              "seed_metric_configured": true,
+              "route_map": {"name": "RM-E2O", "deny_tags": [110], "set_tag": 90}
+            },
+            {
+              "rule_id": "ospf-to-eigrp",
+              "source_protocol": "ospf",
+              "target_protocol": "eigrp",
+              "subnets_keyword": true,
+              "seed_metric_configured": true,
+              "route_map": null
+            }
+          ]
+        },
+        {
+          "hostname": "dc-asbr-22",
+          "router_id": "192.0.2.22",
+          "ad_overrides": {},
+          "bgp_redistribute_internal": true,
+          "redistributions": [
+            {
+              "rule_id": "ospf-to-eigrp",
+              "source_protocol": "ospf",
+              "target_protocol": "eigrp",
+              "subnets_keyword": true,
+              "seed_metric_configured": false,
+              "route_map": {"name": "RM-O2E-BROKEN", "deny_tags": [999], "set_tag": 110}
+            },
+            {
+              "rule_id": "bgp-to-ospf",
+              "source_protocol": "bgp",
+              "target_protocol": "ospf",
+              "subnets_keyword": false,
+              "seed_metric_configured": true,
+              "route_map": {"name": "RM-BGP-TO-OSPF", "deny_tags": [], "set_tag": 200}
+            }
+          ]
+        }
+      ],
+      "tracked_prefixes": [
+        {"prefix": "10.30.1.0/24", "origin_domain": "eigrp", "origin_subtype": "eigrp_internal", "origin_asbr": "dc-asbr-21", "primary_asbr_failure_test": true},
+        {"prefix": "198.51.100.0/24", "origin_domain": "eigrp", "origin_subtype": "eigrp_external", "origin_asbr": "dc-asbr-21", "primary_asbr_failure_test": true}
+      ]
+    }
+  ]
+}

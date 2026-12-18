@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "site": "lab-ipv6-campus-edge",
+    "collected_utc": "2026-12-18T12:45:00Z"
+  },
+  "devices": [
+    {
+      "hostname": "edge-v6-clean",
+      "role": "edge_router",
+      "platform": "Catalyst 8300 IOS-XE 17.12.4",
+      "acls": [
+        {
+          "name": "ACL-V6-EDGE-IN",
+          "scope": "edge_transit",
+          "check_echo": true,
+          "rules": [
+            {"seq": 10, "action": "permit", "protocol": "icmpv6", "src": "::/0", "dst": "::/0", "icmp_types": [2, 128, 129]},
+            {"seq": 20, "action": "permit", "protocol": "icmpv6", "src": "fe80::/10", "dst": "::/0", "icmp_types": [133, 134, 135, 136]},
+            {"seq": 30, "action": "permit", "protocol": "tcp", "src": "::/0", "dst": "2001:db8:100::/48"},
+            {"seq": 999, "action": "deny", "protocol": "ipv6", "src": "::/0", "dst": "::/0"}
+          ]
+        }
+      ],
+      "interfaces": [
+        {
+          "name": "TenGigabitEthernet0/0/0",
+          "role": "p2p_link",
+          "ipv6_prefixes": ["2001:db8:10:1::/127"],
+          "slaac_enabled": false,
+          "ra_suppress_all": true,
+          "raguard_enabled": false,
+          "raguard_role": "none"
+        },
+        {
+          "name": "Port-channel1.100",
+          "role": "lan_gateway",
+          "ipv6_prefixes": ["2001:db8:100:100::/64"],
+          "slaac_enabled": true,
+          "ra_suppress_all": false,
+          "raguard_enabled": false,
+          "raguard_role": "none"
+        }
+      ],
+      "bgp_advertisements": [
+        {
+          "peer_name": "ISP-A-V6",
+          "peer_asn": 64496,
+          "peer_type": "ebgp_internet",
+          "private_ula_allowed": false,
+          "outbound_ula_filter_present": true,
+          "advertised_prefixes": ["2001:db8:100::/48"]
+        }
+      ]
+    },
+    {
+      "hostname": "dist-v6-warn",
+      "role": "edge_router",
+      "platform": "Catalyst 9500 IOS-XE 17.15.2",
+      "acls": [
+        {
+          "name": "ACL-V6-STRICT-ECHO-DENY",
+          "scope": "edge_transit",
+          "check_echo": true,
+          "rules": [
+            {"seq": 10, "action": "permit", "protocol": "icmpv6", "src": "::/0", "dst": "::/0", "icmp_types": [2]},
+            {"seq": 20, "action": "permit", "protocol": "icmpv6", "src": "fe80::/10", "dst": "::/0", "icmp_types": [133, 134, 135, 136]},
+            {"seq": 30, "action": "deny", "protocol": "icmpv6", "src": "::/0", "dst": "::/0", "icmp_types": [128, 129]},
+            {"seq": 999, "action": "deny", "protocol": "ipv6", "src": "::/0", "dst": "::/0"}
+          ]
+        }
+      ],
+      "interfaces": [
+        {
+          "name": "TwentyFiveGigE1/0/1",
+          "role": "p2p_link",
+          "ipv6_prefixes": ["2001:db8:20:1::/64"],
+          "slaac_enabled": false,
+          "ra_suppress_all": false,
+          "raguard_enabled": false,
+          "raguard_role": "none"
+        }
+      ],
+      "bgp_advertisements": [
+        {
+          "peer_name": "ISP-B-V6",
+          "peer_asn": 64497,
+          "peer_type": "ebgp_internet",
+          "private_ula_allowed": false,
+          "outbound_ula_filter_present": false,
+          "advertised_prefixes": ["2001:db8:200::/48"]
+        }
+      ]
+    },
+    {
+      "hostname": "access-fw-critical",
+      "role": "l2_access_switch",
+      "platform": "Catalyst 9300 IOS-XE 17.12.4",
+      "acls": [
+        {
+          "name": "ACL-V6-BROKEN-EDGE",
+          "scope": "firewall",
+          "check_echo": true,
+          "rules": [
+            {"seq": 10, "action": "deny", "protocol": "icmpv6", "src": "::/0", "dst": "::/0"},
+            {"seq": 20, "action": "permit", "protocol": "icmpv6", "src": "::/0", "dst": "::/0", "icmp_types": [2, 135, 136]},
+            {"seq": 999, "action": "deny", "protocol": "ipv6", "src": "::/0", "dst": "::/0"}
+          ]
+        }
+      ],
+      "interfaces": [
+        {
+          "name": "GigabitEthernet1/0/10",
+          "role": "access",
+          "ipv6_prefixes": [],
+          "slaac_enabled": false,
+          "ra_suppress_all": false,
+          "raguard_enabled": false,
+          "raguard_role": "none",
+          "dhcpv6_guard_enabled": false
+        },
+        {
+          "name": "TenGigabitEthernet1/1/1",
+          "role": "uplink_trunk",
+          "ipv6_prefixes": [],
+          "slaac_enabled": false,
+          "ra_suppress_all": false,
+          "raguard_enabled": true,
+          "raguard_role": "host"
+        },
+        {
+          "name": "Vlan200",
+          "role": "lan_gateway",
+          "ipv6_prefixes": ["2001:db8:300:200::/120"],
+          "slaac_enabled": true,
+          "ra_suppress_all": false,
+          "raguard_enabled": false,
+          "raguard_role": "none"
+        }
+      ],
+      "bgp_advertisements": [
+        {
+          "peer_name": "ISP-C-V6",
+          "peer_asn": 64498,
+          "peer_type": "ebgp_internet",
+          "private_ula_allowed": false,
+          "outbound_ula_filter_present": false,
+          "advertised_prefixes": ["2001:db8:300::/48", "fd00:dead:beef::/48"]
+        }
+      ]
+    }
+  ]
+}

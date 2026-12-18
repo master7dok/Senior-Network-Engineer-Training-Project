@@ -1,0 +1,161 @@
+{
+  "metadata": {
+    "site": "campus-mcast-core",
+    "collected_utc": "2026-12-18T19:00:00Z"
+  },
+  "routers": [
+    {
+      "router_name": "core-rp-01",
+      "platform": "C9500-48Y4C",
+      "anycast_rp": {
+        "rp_ip": "10.255.255.1",
+        "anycast_rp_rfc4610": false,
+        "msdp_peers": [
+          {
+            "peer_ip": "10.255.0.2",
+            "update_source_ip": "10.255.0.1",
+            "update_source_intf": "Loopback1",
+            "state": "established",
+            "mesh_group": "ANYCAST-RP-MESH"
+          }
+        ]
+      },
+      "rpf_entries": [
+        {
+          "source_ip": "10.10.20.15",
+          "group_ip": "232.10.10.1",
+          "pim_rpf_intf": "TwentyFiveGigE1/0/1",
+          "pim_rpf_nbr": "10.0.12.2",
+          "unicast_rib_intf": "TwentyFiveGigE1/0/1",
+          "unicast_rib_nbr": "10.0.12.2",
+          "mbgp_rib_intf": null,
+          "mbgp_rib_nbr": null,
+          "rpf_protocol": "ospf",
+          "ecmp_paths_count": 2,
+          "ecmp_multipath_enabled": true,
+          "pim_neighbor_up_on_rpf_intf": true
+        }
+      ],
+      "ssm_policy": {
+        "ssm_enabled": true,
+        "ssm_range": "232.0.0.0/8",
+        "configured_ssm_groups": ["232.10.10.1", "232.20.1.0/24"],
+        "asm_groups_in_ssm_range": [],
+        "igmpv3_enabled_on_receivers": true
+      }
+    },
+    {
+      "router_name": "dist-rtr-02",
+      "platform": "C9300-48UXM",
+      "anycast_rp": null,
+      "rpf_entries": [
+        {
+          "source_ip": "10.20.30.10",
+          "group_ip": "239.20.30.1",
+          "pim_rpf_intf": "TenGigabitEthernet1/1/1",
+          "pim_rpf_nbr": "10.0.24.1",
+          "unicast_rib_intf": "TenGigabitEthernet1/1/1",
+          "unicast_rib_nbr": "10.0.24.1",
+          "mbgp_rib_intf": null,
+          "mbgp_rib_nbr": null,
+          "rpf_protocol": "static_mroute",
+          "static_mroute_justified": false,
+          "ecmp_paths_count": 2,
+          "ecmp_multipath_enabled": false,
+          "pim_neighbor_up_on_rpf_intf": true
+        }
+      ],
+      "ssm_policy": {
+        "ssm_enabled": true,
+        "ssm_range": "232.0.0.0/8",
+        "configured_ssm_groups": ["232.50.1.10"],
+        "asm_groups_in_ssm_range": [],
+        "igmpv3_enabled_on_receivers": true
+      }
+    },
+    {
+      "router_name": "core-rp-02-faulty",
+      "platform": "C9500-48Y4C",
+      "anycast_rp": {
+        "rp_ip": "10.255.255.1",
+        "anycast_rp_rfc4610": false,
+        "msdp_peers": [
+          {
+            "peer_ip": "10.255.0.1",
+            "update_source_ip": "10.255.255.1",
+            "update_source_intf": "Loopback0",
+            "state": "connect",
+            "mesh_group": ""
+          }
+        ]
+      },
+      "rpf_entries": [
+        {
+          "source_ip": "198.51.100.25",
+          "group_ip": "239.100.1.1",
+          "pim_rpf_intf": "TenGigabitEthernet1/0/5",
+          "pim_rpf_nbr": "10.0.99.2",
+          "unicast_rib_intf": "TenGigabitEthernet1/0/6",
+          "unicast_rib_nbr": "10.0.98.2",
+          "mbgp_rib_intf": null,
+          "mbgp_rib_nbr": null,
+          "rpf_protocol": "bgp",
+          "ecmp_paths_count": 1,
+          "ecmp_multipath_enabled": true,
+          "pim_neighbor_up_on_rpf_intf": false
+        }
+      ],
+      "ssm_policy": {
+        "ssm_enabled": true,
+        "ssm_range": "232.0.0.0/8",
+        "configured_ssm_groups": ["239.10.10.50"],
+        "asm_groups_in_ssm_range": ["232.99.1.1"],
+        "igmpv3_enabled_on_receivers": false
+      }
+    }
+  ],
+  "igmp_segments": [
+    {
+      "vlan_id": 110,
+      "subnet": "10.110.0.0/24",
+      "igmp_version": 3,
+      "snooping_enabled": true,
+      "ssm_used_on_vlan": true,
+      "igmp_querier_enabled_svis": [
+        {"router": "core-rp-01", "ip": "10.110.0.2"},
+        {"router": "core-rp-02-faulty", "ip": "10.110.0.3"}
+      ],
+      "observed_active_querier_ip": "10.110.0.2",
+      "expected_primary_querier_ip": "10.110.0.2",
+      "querier_election_stable": true
+    },
+    {
+      "vlan_id": 120,
+      "subnet": "10.120.0.0/24",
+      "igmp_version": 2,
+      "snooping_enabled": true,
+      "ssm_used_on_vlan": true,
+      "igmp_querier_enabled_svis": [
+        {"router": "core-rp-01", "ip": "10.120.0.2"},
+        {"router": "dist-rtr-02", "ip": "10.120.0.3"}
+      ],
+      "observed_active_querier_ip": "10.120.0.2",
+      "expected_primary_querier_ip": "10.120.0.3",
+      "querier_election_stable": true
+    },
+    {
+      "vlan_id": 130,
+      "subnet": "10.130.0.0/24",
+      "igmp_version": 3,
+      "snooping_enabled": true,
+      "ssm_used_on_vlan": false,
+      "igmp_querier_enabled_svis": [
+        {"router": "core-rp-01", "ip": "10.130.0.2"},
+        {"router": "core-rp-02-faulty", "ip": "10.130.0.3"}
+      ],
+      "observed_active_querier_ip": "10.130.0.1",
+      "expected_primary_querier_ip": "10.130.0.2",
+      "querier_election_stable": false
+    }
+  ]
+}

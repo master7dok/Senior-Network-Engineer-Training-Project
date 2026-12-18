@@ -1,0 +1,105 @@
+{
+  "metadata": {
+    "site": "wan-dc-overlay-fabric",
+    "collected_utc": "2026-12-18T19:20:00Z"
+  },
+  "overlay_paths": [
+    {
+      "path_name": "wan-gre-ipsec-v4",
+      "encap_type": "GRE_OVER_IPSEC",
+      "outer_ip_version": 4,
+      "inner_ip_version": 4,
+      "nat_t_enabled": false,
+      "underlay_l3_mtu": 1500,
+      "underlay_min_hop_mtu": 1500,
+      "tunnel_ip_mtu": 1424,
+      "configured_tcp_mss": 1360,
+      "df_bit_set": true,
+      "icmp_ptb_blocked": false
+    },
+    {
+      "path_name": "dc-vxlan-jumbo-v4",
+      "encap_type": "VXLAN",
+      "outer_ip_version": 4,
+      "inner_ip_version": 4,
+      "nat_t_enabled": false,
+      "underlay_l3_mtu": 9000,
+      "underlay_min_hop_mtu": 9000,
+      "tunnel_ip_mtu": 1500,
+      "configured_tcp_mss": 1460,
+      "df_bit_set": true,
+      "icmp_ptb_blocked": false
+    },
+    {
+      "path_name": "branch-gre-tight-mss",
+      "encap_type": "GRE",
+      "outer_ip_version": 4,
+      "inner_ip_version": 4,
+      "nat_t_enabled": false,
+      "underlay_l3_mtu": 1500,
+      "underlay_min_hop_mtu": 1500,
+      "tunnel_ip_mtu": 1476,
+      "configured_tcp_mss": 1436,
+      "df_bit_set": true,
+      "icmp_ptb_blocked": false
+    },
+    {
+      "path_name": "ipv6-ipsec-faulty",
+      "encap_type": "IPSEC_AES_GCM",
+      "outer_ip_version": 6,
+      "inner_ip_version": 6,
+      "nat_t_enabled": false,
+      "underlay_l3_mtu": 1500,
+      "underlay_min_hop_mtu": 1500,
+      "tunnel_ip_mtu": 1444,
+      "configured_tcp_mss": 1380,
+      "df_bit_set": true,
+      "icmp_ptb_blocked": true
+    },
+    {
+      "path_name": "dc-vxlan-1500-underlay",
+      "encap_type": "VXLAN",
+      "outer_ip_version": 4,
+      "inner_ip_version": 4,
+      "nat_t_enabled": false,
+      "underlay_l3_mtu": 1500,
+      "underlay_min_hop_mtu": 1500,
+      "tunnel_ip_mtu": 1450,
+      "configured_tcp_mss": 1400,
+      "df_bit_set": true,
+      "icmp_ptb_blocked": false
+    }
+  ],
+  "ospf_links": [
+    {
+      "link_name": "spine-1-to-leaf-1",
+      "a_router": "spine-01",
+      "b_router": "leaf-01",
+      "a_l3_mtu": 9000,
+      "b_l3_mtu": 9000,
+      "a_mtu_ignore": false,
+      "b_mtu_ignore": false,
+      "ospf_state": "FULL"
+    },
+    {
+      "link_name": "spine-2-to-leaf-2",
+      "a_router": "spine-02",
+      "b_router": "leaf-02",
+      "a_l3_mtu": 9000,
+      "b_l3_mtu": 9000,
+      "a_mtu_ignore": true,
+      "b_mtu_ignore": false,
+      "ospf_state": "FULL"
+    },
+    {
+      "link_name": "core-r1-to-r2-faulty",
+      "a_router": "core-r1",
+      "b_router": "core-r2",
+      "a_l3_mtu": 9000,
+      "b_l3_mtu": 1500,
+      "a_mtu_ignore": false,
+      "b_mtu_ignore": false,
+      "ospf_state": "EXSTART"
+    }
+  ]
+}

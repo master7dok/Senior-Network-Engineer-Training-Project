@@ -138,3 +138,11 @@ Automated HTTP `200` checks NEVER guarantee semantic accuracy when external site
   - **`56 / 56` (`100%`) returned `HTTP 200 OK`**, `0` `404`s, `0` generic homepage URLs.
   - All IOS-XE CLI examples, `fed`/DOM/stack/PoE command outputs, and CML references remain explicitly classified as **`Simulated`** (`Device tested: 0`).
 
+---
+
+## 8. Batch 5B Cisco Enterprise Routing Live URL Audit (`2026-12-18`)
+
+- Pre-curated and verified **378 live `HTTP 200`** official references (`scratch/batch5b_verified_urls.txt` spanning Cisco Catalyst 9500 `IOS-XE 17.15` Routing/MPLS/QoS/Multicast/IP/HA guides, Catalyst 8000 `IOS-XE 17` IP Routing & IPv6 guides, IETF RFCs `rfc-editor.org`, and FRRouting `10.2` docs) BEFORE authoring Batch 5B topics, upgrades, and labs.
+- Audited all **149** distinct `https://` reference URLs cited across all `65` new Batch 5B topics (`batch5b-routing-core-ospf.js`, `batch5b-bgp-mastery.js`, `batch5b-igp-redist-mpls.js`, `batch5b-mcast-qos-ipv6-ha.js`) and `6` upgraded existing routing topics: **`149 / 149` (`100%`) matched HTTP `200 OK` verified URLs** (`0` `404`s, `0` generic portal links).
+- All IOS-XE routing CLI traces, `show ip bgp` / `show ip ospf` / `show ip cef` command outputs, `#/academy/routing` solver calculations, and `#/academy/tshoot` Scenarios `71–95` remain explicitly classified as **`Simulated`** (`Device tested: 0`), while `labs/frr-proxmox-routing-labs/` remains explicitly labeled **`Requires Linux VM / Proxmox Containerlab (Not Executed on Windows Host)`**.
+

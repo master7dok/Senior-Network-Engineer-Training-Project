@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "site": "backbone-isis-fabric",
+    "collected_utc": "2026-12-18T19:10:00Z"
+  },
+  "routers": [
+    {
+      "router_name": "p-core-01",
+      "net": "49.0001.1002.5500.0001.00",
+      "level_capability": "level-2",
+      "metric_style": "wide",
+      "overload_bit_set": false,
+      "overload_bit_mode": "none",
+      "uptime_sec": 864000,
+      "overload_on_startup_sec": 120,
+      "interfaces": [
+        {
+          "intf_name": "HundredGigE0/0/0/0",
+          "peer_router": "abr-area10-01",
+          "peer_intf": "HundredGigE0/0/0/0",
+          "circuit_type": "level-2",
+          "network_type": "point-to-point",
+          "clns_mtu": 9000,
+          "hello_interval_sec": 10,
+          "hello_multiplier": 3,
+          "adjacency_state": "Up"
+        }
+      ],
+      "route_leaking": []
+    },
+    {
+      "router_name": "abr-area10-01",
+      "net": "49.0010.1002.5500.0011.00",
+      "level_capability": "level-1-2",
+      "metric_style": "wide",
+      "overload_bit_set": true,
+      "overload_bit_mode": "on_startup",
+      "uptime_sec": 45,
+      "overload_on_startup_sec": 120,
+      "interfaces": [
+        {
+          "intf_name": "HundredGigE0/0/0/0",
+          "peer_router": "p-core-01",
+          "peer_intf": "HundredGigE0/0/0/0",
+          "circuit_type": "level-2",
+          "network_type": "point-to-point",
+          "clns_mtu": 9000,
+          "hello_interval_sec": 10,
+          "hello_multiplier": 3,
+          "adjacency_state": "Up"
+        },
+        {
+          "intf_name": "TenGigE0/0/0/1",
+          "peer_router": "l1-edge-faulty",
+          "peer_intf": "TenGigE0/0/0/1",
+          "circuit_type": "level-1",
+          "network_type": "point-to-point",
+          "clns_mtu": 9000,
+          "hello_interval_sec": 10,
+          "hello_multiplier": 3,
+          "adjacency_state": "Down"
+        }
+      ],
+      "route_leaking": [
+        {
+          "prefix": "10.255.0.0/24",
+          "source_level": "L2",
+          "target_level": "L1",
+          "up_down_bit_set": true,
+          "leaked_back_to_l2": false,
+          "filter_policy_name": ""
+        }
+      ]
+    },
+    {
+      "router_name": "l1-edge-faulty",
+      "net": "49.0010.1002.5500.0011.00",
+      "level_capability": "level-1-2",
+      "metric_style": "narrow",
+      "overload_bit_set": true,
+      "overload_bit_mode": "sticky_permanent",
+      "uptime_sec": 95000,
+      "overload_on_startup_sec": 0,
+      "interfaces": [
+        {
+          "intf_name": "TenGigE0/0/0/1",
+          "peer_router": "abr-area10-01",
+          "peer_intf": "TenGigE0/0/0/1",
+          "circuit_type": "level-1",
+          "network_type": "broadcast",
+          "clns_mtu": 1500,
+          "hello_interval_sec": 10,
+          "hello_multiplier": 3,
+          "is_dis": true,
+          "adjacency_state": "Init"
+        }
+      ],
+      "route_leaking": [
+        {
+          "prefix": "198.51.100.0/24",
+          "source_level": "L2",
+          "target_level": "L1",
+          "up_down_bit_set": false,
+          "leaked_back_to_l2": true,
+          "filter_policy_name": ""
+        }
+      ]
+    }
+  ]
+}

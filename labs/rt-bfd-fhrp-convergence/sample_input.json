@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "site": "dc-edge-convergence",
+    "collected_utc": "2026-12-18T19:05:00Z"
+  },
+  "bfd_sessions": [
+    {
+      "session_name": "wan-core-a-to-b",
+      "platform": "ASR1002-HX",
+      "offload_mode": "hardware_offload",
+      "state": "Up",
+      "local_desired_min_tx_ms": 50,
+      "local_required_min_rx_ms": 50,
+      "local_detect_mult": 3,
+      "remote_desired_min_tx_ms": 50,
+      "remote_required_min_rx_ms": 50,
+      "remote_detect_mult": 3,
+      "c_bit_set": true,
+      "peer_c_bit_set": true,
+      "graceful_restart_or_xfsu_enabled": true,
+      "igp_dead_timer_ms": 40000
+    },
+    {
+      "session_name": "branch-c8k-asym",
+      "platform": "C8500-12X",
+      "offload_mode": "software_punted",
+      "state": "Up",
+      "local_desired_min_tx_ms": 75,
+      "local_required_min_rx_ms": 75,
+      "local_detect_mult": 3,
+      "remote_desired_min_tx_ms": 250,
+      "remote_required_min_rx_ms": 75,
+      "remote_detect_mult": 4,
+      "c_bit_set": false,
+      "peer_c_bit_set": false,
+      "graceful_restart_or_xfsu_enabled": false,
+      "igp_dead_timer_ms": 40000
+    },
+    {
+      "session_name": "c9300-svi-sub50ms-fault",
+      "platform": "C9300-48P",
+      "offload_mode": "software_punted",
+      "state": "Up",
+      "local_desired_min_tx_ms": 15,
+      "local_required_min_rx_ms": 15,
+      "local_detect_mult": 3,
+      "remote_desired_min_tx_ms": 50,
+      "remote_required_min_rx_ms": 15,
+      "remote_detect_mult": 3,
+      "c_bit_set": false,
+      "peer_c_bit_set": true,
+      "graceful_restart_or_xfsu_enabled": true,
+      "igp_dead_timer_ms": 40000
+    }
+  ],
+  "fhrp_groups": [
+    {
+      "router_name": "dist-01",
+      "interface": "Vlan100",
+      "protocol": "HSRPv2",
+      "group_id": 100,
+      "vip_version": "ipv4",
+      "role": "Active",
+      "intended_primary": true,
+      "preempt": true,
+      "preempt_delay_min_sec": 180,
+      "igp_bgp_convergence_sec": 45,
+      "hello_ms": 1000,
+      "hold_ms": 3000,
+      "tracked_uplinks_configured": true,
+      "fhrp_offloaded": true
+    },
+    {
+      "router_name": "dist-02",
+      "interface": "Vlan200",
+      "protocol": "VRRPv3",
+      "group_id": 200,
+      "vip_version": "ipv6",
+      "role": "Master",
+      "intended_primary": true,
+      "preempt": true,
+      "preempt_delay_min_sec": 50,
+      "igp_bgp_convergence_sec": 45,
+      "hello_ms": 1000,
+      "hold_ms": 3000,
+      "tracked_uplinks_configured": true,
+      "fhrp_offloaded": true
+    },
+    {
+      "router_name": "edge-gw-03-faulty",
+      "interface": "Vlan300",
+      "protocol": "HSRPv2",
+      "group_id": 300,
+      "vip_version": "ipv4",
+      "role": "Active",
+      "intended_primary": true,
+      "preempt": true,
+      "preempt_delay_min_sec": 10,
+      "igp_bgp_convergence_sec": 60,
+      "hello_ms": 1000,
+      "hold_ms": 3000,
+      "tracked_uplinks_configured": false,
+      "fhrp_offloaded": false
+    }
+  ]
+}

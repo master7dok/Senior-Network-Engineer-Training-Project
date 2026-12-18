@@ -1,0 +1,46 @@
+name: bgp-dual-isp-rr-communities
+
+topology:
+  defaults:
+    kind: linux
+    image: frrouting/frr:v10.2.1
+    sysctls:
+      net.ipv4.ip_forward: 1
+      net.ipv4.conf.all.rp_filter: 0
+      net.ipv4.conf.default.rp_filter: 0
+
+  nodes:
+    isp1:
+      binds:
+        - daemons:/etc/frr/daemons
+        - isp1.conf:/etc/frr/frr.conf
+    isp2:
+      binds:
+        - daemons:/etc/frr/daemons
+        - isp2.conf:/etc/frr/frr.conf
+    edge1:
+      binds:
+        - daemons:/etc/frr/daemons
+        - edge1.conf:/etc/frr/frr.conf
+    edge2:
+      binds:
+        - daemons:/etc/frr/daemons
+        - edge2.conf:/etc/frr/frr.conf
+    rr1:
+      binds:
+        - daemons:/etc/frr/daemons
+        - rr1.conf:/etc/frr/frr.conf
+
+  links:
+    - endpoints: ["isp1:eth1", "edge1:eth1"]
+      mtu: 1500
+    - endpoints: ["isp2:eth1", "edge2:eth1"]
+      mtu: 1500
+    - endpoints: ["isp1:eth2", "isp2:eth2"]
+      mtu: 1500
+    - endpoints: ["edge1:eth2", "rr1:eth1"]
+      mtu: 1500
+    - endpoints: ["edge2:eth2", "rr1:eth2"]
+      mtu: 1500
+    - endpoints: ["edge1:eth3", "edge2:eth3"]
+      mtu: 1500

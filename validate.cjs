@@ -128,7 +128,7 @@ for(const r of window.ENGINEERING_ROLES){
  for(const field of ['name','question','short','expanded','example','followup'])checkText(r[field],r.name)
  assert(Array.isArray(r.groups)&&r.groups.length&&Array.isArray(r.criteria)&&r.criteria.length,r.name)
 }
-assert.equal((window.TSHOOT_SIM_SCENARIOS||[]).length,70,'TSHOOT_SIM_SCENARIOS expected 70')
+assert.equal((window.TSHOOT_SIM_SCENARIOS||[]).length,95,'TSHOOT_SIM_SCENARIOS expected 95')
 for(const lang of ['uk','pl']){
   const ts=window.LEARNING_I18N[lang].tshootSim||{}
   for(const sc of window.TSHOOT_SIM_SCENARIOS)assert(ts[sc.id],'Missing tshootSim '+lang+' overlay for '+sc.id)
@@ -148,10 +148,10 @@ for(const [idx,m] of window.PAN_ADVANCED_EXERCISES.entries()){
  assert(ids.has('palo-alto/'+m.targetTopicId),'Missing PAN_ADVANCED_EXERCISES topic '+m.targetTopicId)
  for(const lang of ['uk','pl'])assert(LEARNING_I18N[lang]?.panAdvancedExercises?.[idx]?.title,'Missing '+lang+' panAdvancedExercises['+idx+']')
 }
-assert.equal((window.ARCHITECTURE_ASSIGNMENTS||[]).length,9,'ARCHITECTURE_ASSIGNMENTS expected 9')
+assert.equal((window.ARCHITECTURE_ASSIGNMENTS||[]).length,14,'ARCHITECTURE_ASSIGNMENTS expected 14')
 assert.equal((window.MIGRATION_PROJECTS||[]).length,9,'MIGRATION_PROJECTS expected 9')
 assert.equal((window.CONFIG_REVIEWS||[]).length,6,'CONFIG_REVIEWS expected 6')
-assert((window.INTERVIEW_PANELS||[]).length>=45,'INTERVIEW_PANELS expected >=45')
+assert((window.INTERVIEW_PANELS||[]).length>=51,'INTERVIEW_PANELS expected >=51')
 assert.equal((window.ENGLISH_LEADERSHIP_PHRASEBOOK||[]).length,6,'ENGLISH_LEADERSHIP_PHRASEBOOK expected 6')
 for(const lang of ['uk','pl']){
   const ap=window.LEARNING_I18N[lang].academyProjects||{}

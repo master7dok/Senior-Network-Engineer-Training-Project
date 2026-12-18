@@ -484,6 +484,8 @@ show ap dot11 5ghz cleanair device all`
       title: 'IOS-XE IPv6 First-Hop Security: RA Guard, DHCPv6 Guard, ND Inspection & Source Guard',
       level: 'Senior',
       studyTime: '2.5 hrs',
+      reviewDate: '2026-12-18',
+      designBrief: 'Deploy hardware-enforced IOS-XE IPv6 First-Hop Security (RA Guard, DHCPv6 Guard, ND Inspection, and Source Guard backed by `ipv6 snooping` / `device-tracking`) on Catalyst 9000 access VLANs—even in IPv4-only networks vulnerable to mitm6—while sizing UADP binding tables against Privacy Extensions and trusting router uplinks.',
       tags: ['IPv6', 'FHS', 'RA Guard', 'DHCPv6 Guard', 'NDP', 'SAVi', 'IOS-XE 17.15'],
       overview: 'Dual-stack campus networks are vulnerable to Layer 2 IPv6 attacks—such as rogue Router Advertisements (RAs), rogue DHCPv6 servers, Neighbor Discovery (ND) spoofing, and DAD DoS—even when IPv4 DHCP Snooping and DAI are enabled. IOS-XE IPv6 First-Hop Security (FHS) provides hardware-enforced RA Guard, DHCPv6 Guard, ND Inspection, and IPv6 Source Guard backed by a unified Binding Table.',
       keyConcepts: [
@@ -512,8 +514,9 @@ show ap dot11 5ghz cleanair device all`
         'Unlike IPv4 (where DHCP Snooping and DAI are separate features), IOS-XE IPv6 FHS uses a unified `device-tracking` / `ipv6 snooping` binding database. Enabling `ipv6 nd raguard` alone blocks rogue RAs, while `ipv6 snooping` + `ipv6 nd inspection` + `ipv6 source-guard` provides full SAVi (Source Address Validation Improvement).',
         'Always configure `device-role router` (or `trusted-port`) on uplinks toward legitimate IPv6 default gateways and `device-role server` on DHCPv6 server ports. Forgetting `trusted-port` on trunk uplinks silently drops legitimate RAs and breaks SLAAC/DHCPv6 across the entire VLAN.',
         'On Catalyst 9000 switches, IPv6 FHS policies can be attached per-interface or per-VLAN (`vlan configuration <id>`), making campus-wide deployment consistent across hundreds of access ports.',
-        'Precondition & Risk Warning: Enabling `ipv6 source-guard` on ports with hosts using IPv6 Privacy Extensions (RFC 4941) or multiple temporary addresses can drop traffic if `device-tracking` max-entries per port is set too low (default is often 4–10 addresses).',
-        'Deterministic Rollback: Detach the FHS policy from the affected VLAN (`no ipv6 nd raguard attach-policy ...`) or access interface immediately to restore IPv6 connectivity while preserving IPv4 forwarding.'
+        'Preconditions & Operational Risk Warning: Before attaching `ipv6 source-guard` or `ipv6 nd raguard`, inventory every router-facing uplink trunk and DHCPv6 server port to bind `trusted-port` (`device-role router` / `server`), and confirm host OS count per port; enabling `ipv6 source-guard` on ports with hosts using IPv6 Privacy Extensions (RFC 4941) or multiple temporary addresses silently drops traffic if `device-tracking` / `ipv6 snooping` per-port limits remain at small defaults (often 4–10 addresses).',
+        'Platform Limits: Catalyst 9200 (`UADP 2.0 Mini`) supports lower `device-tracking` / FHS binding table scale (~2K–4K entries) and fewer security ACL TCAM entries for `ipv6 source-guard` than Catalyst 9300/9500 (`UADP 2.0/3.0`, ~16K–32K+ bindings depending on `sdm prefer`), whereas Catalyst 8300/ASR 1000 (`QFP`) handles router-side L3 NDP cache scaling, DHCPv6 relay guard, and `ipv6 nd raguard` on bridged/BDI interfaces rather than high-density access-port SAVi.',
+        'Deterministic Rollback: Export `show ipv6 snooping bindings` and running VLAN/interface FHS attachments before rollout. Detach the FHS policy from the affected VLAN (`no ipv6 nd raguard attach-policy ...` / `no ipv6 source-guard attach-policy ...`) or access interface immediately to restore IPv6 connectivity while preserving IPv4 forwarding.'
       ],
       cliConfigs: [
         {
@@ -559,14 +562,42 @@ interface TwentyFiveGigE1/0/1
         },
         {
           title: 'IPv6 FHS Binding Table & Drop Verification',
-          platform: 'Cisco IOS-XE 17.15',
+          platform: 'Cisco IOS-XE 17.15 (Catalyst 9300 / 9500)',
           code: `show ipv6 snooping bindings
 show ipv6 nd raguard policy
 show ipv6 dhcp guard policy
 show ipv6 source-guard policy
-show device-tracking database`
+show device-tracking database
+!
+! === Simulated IOS-XE CLI Output (offline model) ===
+! IDF1-C9300# show ipv6 snooping bindings
+! Binding Table has 2 entries, 2 dynamic (limit 4096)
+! Codes: L - Local, S - Static, ND - Neighbor Discovery, DH - DHCP, PKT - Other Packet
+! Pref: Preference level, State: INCOMPLETE, REACHABLE, STALE, DOWN, VERIFY, TENTATIVE
+!   Network Layer Address                    Link Layer Address  Interface   Vlan  Pref State     Time left
+!   FE80::20C:29FF:FE4A:1102                 000c.294a.1102      Gi1/0/10    20    0005 REACHABLE 284 s
+!   2001:DB8:20::104                         000c.294a.1102      Gi1/0/10    20    0005 REACHABLE 284 s
+!
+! IDF1-C9300# show ipv6 nd raguard policy FHS_RA_HOST
+! Policy FHS_RA_HOST configuration:
+!   device-role host
+! Policy FHS_RA_HOST is applied on the following Targets:
+! Target               Type  Policy               Feature        Target range
+! vlan 20              VLAN  FHS_RA_HOST          RA guard       vlan all
+!   Drops: 3 (Rogue RA Type 134 on Gi1/0/12)`
         }
       ],
+      expected: 'Simulated evidence: `show ipv6 snooping bindings` confirms `REACHABLE` NDP/DHCPv6 bindings (`FE80::20C:29FF:FE4A:1102` and `2001:DB8:20::104`) on `Gi1/0/10`, while `show ipv6 nd raguard policy FHS_RA_HOST` proves `Drops: 3` on rogue RAs from untrusted host ports without disrupting `FHS_RA_TRUSTED` on `TwentyFiveGigE1/0/1`.',
+      comparisonTable: {
+        title: 'IOS-XE IPv6 First-Hop Security Mechanisms & Platform Roles',
+        headers: ['FHS Control', 'Protected Protocol / Threat', 'Trust Model Required', 'Platform Caveat (Cat9K UADP vs Cat8K QFP)'],
+        rows: [
+          ['IPv6 RA Guard (RFC 6105)', 'ICMPv6 Type 134/137 Rogue Gateway & DNS Spoofing', '`device-role host` on access; `trusted-port` on router trunks', 'UADP enforces deep extension-header parsing in hardware; Cat8K QFP supports BDI/bridge RA guard'],
+          ['DHCPv6 Guard (RFC 7610)', 'Rogue DHCPv6 Server Advertise/Reply (`UDP 546/547`)', '`device-role client` on access; `device-role server` on uplinks', 'Applied per-VLAN or per-port on Catalyst 9000; Cat8K handles DHCPv6 relay guard at L3'],
+          ['IPv6 Snooping / ND Inspection', 'NDP (`NS`/`NA`) Spoofing & DAD DoS (`device-tracking`)', 'Populates unified `MAC + IPv6 + VLAN + Port` binding table', 'Tune `limit address-count` on UADP for RFC 4941 Privacy Extensions & multi-MAC ports'],
+          ['IPv6 Source Guard / Prefix Guard', 'Data-plane spoofed source IPv6 packets from access ports', 'Requires `ipv6 snooping` binding state on ingress port', 'Consumes ingress ACL TCAM & binding table slots on Catalyst 9200/9300 UADP']
+        ]
+      },
       troubleshooting: [
         {
           symptom: 'Dual-stack clients obtain IPv4 addresses but fail to learn an IPv6 default gateway or SLAAC prefix',
@@ -606,6 +637,11 @@ show device-tracking database`
           q: 'In a dual-stack campus where IPv6 is not yet deployed on user VLANs, should you still enable IPv6 FHS?',
           a: 'Yes. Modern OSes (Windows, macOS, Linux) have IPv6 enabled by default and listen for RAs even on IPv4-only networks. Without RA Guard, a rogue device can send a fake RA, assign itself as the IPv6 default gateway and DNS server, and intercept dual-stack/DNS traffic (mitm6 attack).',
           difficulty: 'Principal'
+        },
+        {
+          q: 'When deploying `ipv6 snooping` and `ipv6 source-guard` on Catalyst 9300 ports connected to hypervisors or multi-MAC IP-phone daisy-chains, why must you explicitly tune tracking limits and trust policies?',
+          a: 'Each VM or IP-phone+workstation daisy-chain generates multiple link-local (`fe80::`), SLAAC, and RFC 4941 temporary IPv6 addresses across multiple MACs on a single switchport. Leaving low default per-port/per-MAC `device-tracking` limits drops new legitimate addresses at the `ipv6 source-guard` filter, and silent endpoints may require `data-glean` recovery or higher `limit address-count` values (while verifying UADP binding table capacity).',
+          difficulty: 'Principal'
         }
       ],
       labExercise: {
@@ -625,6 +661,18 @@ show device-tracking database`
         {
           label: 'Cisco Catalyst 9300 IPv6 First-Hop Security Configuration Guide (IOS-XE 17.15)',
           url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ipv6_first_hop_security.html'
+        },
+        {
+          label: 'Catalyst 9500 IOS-XE 17.15 IP Addressing — Enhanced IPv6 ND Cache Management',
+          url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/ip/b_1715_ip_9500_cg/enhanced_ipv6_neighbor_discovery_cache_management.html'
+        },
+        {
+          label: 'Catalyst 9500 IOS-XE 17.15 IP Addressing — IPv6 Client IP Address Learning',
+          url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/ip/b_1715_ip_9500_cg/configuring_ipv6_client_ip_address_learning.html'
+        },
+        {
+          label: 'Catalyst 8000 IOS-XE 17 IPv6 Configuration Guide — Basic IPv6 & FHS Foundations',
+          url: 'https://www.cisco.com/c/en/us/td/docs/ios/ipv6/configuration/guide/xe-17/ipv6-xe-17-book-cat8000/m_ip6-addrg-bsc-con.html'
         }
       ]
     }

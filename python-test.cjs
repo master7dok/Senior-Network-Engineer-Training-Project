@@ -72,7 +72,17 @@ for(const labTest of [
  'labs/cisco-optical-budget-calc/test_optical_budget.py',
  'labs/cisco-poe-budget-planner/test_poe_budget.py',
  'labs/cisco-iosxe-upgrade-readiness/test_upgrade_readiness.py',
- 'labs/cisco-hardware-lifecycle-report/test_lifecycle_report.py'
+ 'labs/cisco-hardware-lifecycle-report/test_lifecycle_report.py',
+ 'labs/rt-bgp-bestpath-auditor/test_bgp_bestpath_auditor.py',
+ 'labs/rt-ospf-lsdb-analyzer/test_ospf_lsdb_analyzer.py',
+ 'labs/rt-redist-loop-detector/test_redist_loop_detector.py',
+ 'labs/rt-ipv6-ndp-acl-auditor/test_ipv6_ndp_acl_auditor.py',
+ 'labs/rt-qos-policy-validator/test_qos_policy_validator.py',
+ 'labs/rt-mcast-rpf-auditor/test_mcast_rpf_auditor.py',
+ 'labs/rt-bfd-fhrp-convergence/test_bfd_fhrp_convergence.py',
+ 'labs/rt-isis-area-leak-checker/test_isis_area_leak_checker.py',
+ 'labs/rt-vrf-mpls-leak-auditor/test_vrf_mpls_leak_auditor.py',
+ 'labs/rt-mtu-mss-pmtud-calc/test_mtu_mss_pmtud.py'
 ]){
  execFileSync(process.env.PYTHON||'python3',['-B',require('node:path').join(__dirname,labTest)],{cwd:__dirname,encoding:'utf8',timeout:15000})
  console.log('PASS',labTest)

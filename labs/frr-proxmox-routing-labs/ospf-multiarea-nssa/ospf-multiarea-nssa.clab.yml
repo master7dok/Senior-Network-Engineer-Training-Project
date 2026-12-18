@@ -1,0 +1,30 @@
+name: ospf-multiarea-nssa
+
+topology:
+  defaults:
+    kind: linux
+    image: frrouting/frr:v10.2.1
+    sysctls:
+      net.ipv4.ip_forward: 1
+      net.ipv4.conf.all.rp_filter: 0
+      net.ipv4.conf.default.rp_filter: 0
+
+  nodes:
+    r1-abr:
+      binds:
+        - daemons:/etc/frr/daemons
+        - r1-abr.conf:/etc/frr/frr.conf
+    r2-asbr-nssa:
+      binds:
+        - daemons:/etc/frr/daemons
+        - r2-asbr-nssa.conf:/etc/frr/frr.conf
+    r3-stub:
+      binds:
+        - daemons:/etc/frr/daemons
+        - r3-stub.conf:/etc/frr/frr.conf
+
+  links:
+    - endpoints: ["r1-abr:eth1", "r2-asbr-nssa:eth1"]
+      mtu: 1500
+    - endpoints: ["r1-abr:eth2", "r3-stub:eth1"]
+      mtu: 1500

@@ -1,0 +1,172 @@
+{
+  "metadata": {
+    "site": "lab-campus-wan-qos",
+    "collected_utc": "2026-12-18T13:00:00Z"
+  },
+  "policies": [
+    {
+      "policy_id": "cat9300-2p6q3t-clean",
+      "platform_profile": "catalyst_2p6q3t",
+      "interface_name": "TenGigabitEthernet1/1/1",
+      "physical_link_bps": 10000000000,
+      "carrier_cir_bps": null,
+      "parent_shaper": null,
+      "require_ecn": true,
+      "mtu_bytes": 1500,
+      "voice_packet_bytes": 218,
+      "classes": [
+        {
+          "name": "VOICE-P1",
+          "dscps": ["EF"],
+          "queue_mode": "priority",
+          "priority_level": 1,
+          "percent": 15.0,
+          "wred": null
+        },
+        {
+          "name": "VIDEO-P2",
+          "dscps": ["AF41", "AF42", "CS4"],
+          "queue_mode": "priority",
+          "priority_level": 2,
+          "percent": 18.0,
+          "wred": null
+        },
+        {
+          "name": "CTRL-SIGNALING",
+          "dscps": ["CS6", "CS3"],
+          "queue_mode": "bandwidth",
+          "percent": 10.0,
+          "wred": null
+        },
+        {
+          "name": "TRANS-DATA-AF2",
+          "dscps": ["AF21", "AF22", "AF23"],
+          "queue_mode": "bandwidth",
+          "percent": 30.0,
+          "wred": {
+            "ecn": true,
+            "thresholds": [
+              {"dscp": "AF21", "min_threshold": 60, "max_threshold": 90, "mark_prob_denom": 10},
+              {"dscp": "AF22", "min_threshold": 40, "max_threshold": 75, "mark_prob_denom": 10},
+              {"dscp": "AF23", "min_threshold": 20, "max_threshold": 60, "mark_prob_denom": 10}
+            ]
+          }
+        },
+        {
+          "name": "SCAVENGER-CS1",
+          "dscps": ["CS1"],
+          "queue_mode": "bandwidth",
+          "percent": 5.0,
+          "wred": null
+        },
+        {
+          "name": "class-default",
+          "dscps": ["DF"],
+          "queue_mode": "default",
+          "percent": 22.0,
+          "wred": {
+            "ecn": true,
+            "thresholds": [
+              {"dscp": "DF", "min_threshold": 30, "max_threshold": 80, "mark_prob_denom": 10}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy_id": "cat8300-hqos-wan-warn",
+      "platform_profile": "hqos_wan",
+      "interface_name": "GigabitEthernet0/0/0",
+      "physical_link_bps": 1000000000,
+      "carrier_cir_bps": 100000000,
+      "parent_shaper": {"shape_average_bps": 95000000, "bc_bits": 1900000},
+      "require_ecn": true,
+      "mtu_bytes": 1500,
+      "voice_packet_bytes": 218,
+      "classes": [
+        {
+          "name": "VOICE-EF",
+          "dscps": ["EF"],
+          "queue_mode": "priority",
+          "priority_level": 1,
+          "percent": 20.0,
+          "wred": null
+        },
+        {
+          "name": "CTRL-CS6-CS3",
+          "dscps": ["CS6", "CS3"],
+          "queue_mode": "bandwidth",
+          "percent": 10.0,
+          "wred": null
+        },
+        {
+          "name": "BULK-AF2",
+          "dscps": ["AF21", "AF22", "AF23"],
+          "queue_mode": "bandwidth",
+          "percent": 50.0,
+          "wred": {
+            "ecn": false,
+            "thresholds": [
+              {"dscp": "AF21", "min_threshold": 60, "max_threshold": 90, "mark_prob_denom": 10},
+              {"dscp": "AF22", "min_threshold": 40, "max_threshold": 75, "mark_prob_denom": 10},
+              {"dscp": "AF23", "min_threshold": 20, "max_threshold": 60, "mark_prob_denom": 10}
+            ]
+          }
+        },
+        {
+          "name": "class-default",
+          "dscps": ["DF"],
+          "queue_mode": "default",
+          "percent": 20.0,
+          "wred": null
+        }
+      ]
+    },
+    {
+      "policy_id": "branch-wan-broken-critical",
+      "platform_profile": "hqos_wan",
+      "interface_name": "Serial0/1/0",
+      "physical_link_bps": 512000,
+      "carrier_cir_bps": 256000,
+      "parent_shaper": null,
+      "require_ecn": true,
+      "mtu_bytes": 1500,
+      "voice_packet_bytes": 218,
+      "classes": [
+        {
+          "name": "VOICE-AND-VIDEO-MIXED",
+          "dscps": ["EF", "AF41"],
+          "queue_mode": "priority",
+          "priority_level": 1,
+          "percent": 45.0,
+          "wred": {
+            "ecn": false,
+            "thresholds": [
+              {"dscp": "AF41", "min_threshold": 50, "max_threshold": 50, "mark_prob_denom": 10}
+            ]
+          }
+        },
+        {
+          "name": "BULK-AF2-INVERTED",
+          "dscps": ["AF21", "AF23"],
+          "queue_mode": "bandwidth",
+          "percent": 40.0,
+          "wred": {
+            "ecn": true,
+            "thresholds": [
+              {"dscp": "AF21", "min_threshold": 20, "max_threshold": 50, "mark_prob_denom": 10},
+              {"dscp": "AF23", "min_threshold": 60, "max_threshold": 90, "mark_prob_denom": 10}
+            ]
+          }
+        },
+        {
+          "name": "class-default",
+          "dscps": ["DF", "CS3", "CS6", "CS1"],
+          "queue_mode": "default",
+          "percent": 25.0,
+          "wred": null
+        }
+      ]
+    }
+  ]
+}

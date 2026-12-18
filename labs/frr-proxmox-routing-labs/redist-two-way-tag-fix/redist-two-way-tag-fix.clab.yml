@@ -1,0 +1,38 @@
+name: redist-two-way-tag-fix
+
+topology:
+  defaults:
+    kind: linux
+    image: frrouting/frr:v10.2.1
+    sysctls:
+      net.ipv4.ip_forward: 1
+      net.ipv4.conf.all.rp_filter: 0
+      net.ipv4.conf.default.rp_filter: 0
+
+  nodes:
+    domain-a:
+      binds:
+        - daemons:/etc/frr/daemons
+        - domain-a.conf:/etc/frr/frr.conf
+    domain-b:
+      binds:
+        - daemons:/etc/frr/daemons
+        - domain-b.conf:/etc/frr/frr.conf
+    asbr1:
+      binds:
+        - daemons:/etc/frr/daemons
+        - asbr1.conf:/etc/frr/frr.conf
+    asbr2:
+      binds:
+        - daemons:/etc/frr/daemons
+        - asbr2.conf:/etc/frr/frr.conf
+
+  links:
+    - endpoints: ["domain-a:eth1", "asbr1:eth1"]
+      mtu: 1500
+    - endpoints: ["domain-a:eth2", "asbr2:eth1"]
+      mtu: 1500
+    - endpoints: ["domain-b:eth1", "asbr1:eth2"]
+      mtu: 1500
+    - endpoints: ["domain-b:eth2", "asbr2:eth2"]
+      mtu: 1500

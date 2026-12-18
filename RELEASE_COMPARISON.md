@@ -5,7 +5,7 @@ Measured against the Git tree at 6fac746 before the Fortinet phase. The subseque
 |Domain|Topics|Embedded questions|Incidents|Mixed blocks|Exercises|Design briefs|PL|UK|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 |Core & Cross-Vendor Engineering|60 → 70|103 → 138|61 → 81|109 → 129|60 → 70|1 → 11|27 → 70|27 → 70|
-|Cisco Systems|37 → 127|65 → 334|48 → 198|61 → 241|37 → 127|6 → 68|17 → 127|17 → 127|
+|Cisco Systems|37 → 192|65 → 608|48 → 329|61 → 376|37 → 192|6 → 139|17 → 192|17 → 192|
 |HPE Aruba Networking|40 → 54|83 → 117|49 → 77|73 → 101|40 → 54|3 → 13|14 → 54|14 → 54|
 |Palo Alto Networks|60 → 83|117 → 186|61 → 107|106 → 152|60 → 83|5 → 24|15 → 83|15 → 83|
 |Fortinet|22 → 113|41 → 351|22 → 146|37 → 338|22 → 113|2 → 40|7 → 113|7 → 113|
@@ -16,6 +16,6 @@ Measured against the Git tree at 6fac746 before the Fortinet phase. The subseque
 |Application and Security Services|13 → 108|28 → 278|13 → 176|26 → 218|13 → 108|2 → 75|0 → 108|0 → 108|
 |Network Automation|30 → 42|62 → 110|30 → 54|60 → 84|30 → 42|2 → 14|0 → 42|0 → 42|
 |Kubernetes, Cilium & Network SRE|0 → 35|0 → 111|0 → 70|0 → 70|0 → 35|0 → 35|0 → 35|0 → 35|
-|Total|338 → 847|650 → 2070|366 → 1225|602 → 1745|338 → 847|30 → 391|106 → 847|106 → 847|
+|Total|338 → 912|650 → 2344|366 → 1356|602 → 1880|338 → 912|30 → 462|106 → 912|106 → 912|
 
 Exercises count topic records including design worksheets and simulations. Mixed blocks include CLI, GUI steps, scripts and synthetic data. PL and UK count topic overlays. CLI bodies come from English. The historical inventory and source coverage are in [INVENTORY.md](INVENTORY.md). See [FORTINET_BACKLOG.md](FORTINET_BACKLOG.md) for Fortinet lab modes, timing and execution evidence.

@@ -664,6 +664,7 @@
           <a class="btn" href="#/academy/tshoot">${esc(t.nav[5])}</a>
           <a class="btn" href="#/academy/projects">${esc(t.nav[6])}</a>
           <a class="btn" href="#/academy/panels">${esc(t.nav[7])}</a>
+          <a class="btn" href="#/academy/routing">${esc({ en: 'Routing & BGP/OSPF Simulators →', uk: 'Симулятори BGP / OSPF / LPM →', pl: 'Symulatory BGP / OSPF / LPM →' }[lang])}</a>
         </p>
       </article>
 

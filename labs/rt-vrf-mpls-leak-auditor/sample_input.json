@@ -1,0 +1,114 @@
+{
+  "metadata": {
+    "site": "mpls-pe-core",
+    "collected_utc": "2026-12-18T19:15:00Z"
+  },
+  "vrfs": [
+    {
+      "pe_router": "pe-01",
+      "vrf_name": "PCI-PROD",
+      "security_zone": "PCI",
+      "rd": "10.255.0.1:101",
+      "export_rts": ["65100:101"],
+      "import_rts": ["65100:101"],
+      "max_routes": 5000,
+      "current_routes": 840
+    },
+    {
+      "pe_router": "pe-02",
+      "vrf_name": "CORP-LAN",
+      "security_zone": "CORP",
+      "rd": "65100:200",
+      "export_rts": ["65100:200"],
+      "import_rts": ["65100:200"],
+      "max_routes": 10000,
+      "current_routes": 4100
+    },
+    {
+      "pe_router": "pe-01",
+      "vrf_name": "CORP-LAN",
+      "security_zone": "CORP",
+      "rd": "65100:200",
+      "export_rts": ["65100:200"],
+      "import_rts": ["65100:200"],
+      "max_routes": 10000,
+      "current_routes": 8800
+    },
+    {
+      "pe_router": "pe-03-faulty",
+      "vrf_name": "GUEST-WIFI",
+      "security_zone": "GUEST",
+      "rd": "10.255.0.3:300",
+      "export_rts": ["65100:300"],
+      "import_rts": ["65100:300", "65100:101"],
+      "approved_firewall_leak": false,
+      "max_routes": 2000,
+      "current_routes": 450
+    },
+    {
+      "pe_router": "pe-03-faulty",
+      "vrf_name": "IOT-CAMERAS",
+      "security_zone": "IOT",
+      "rd": "10.255.0.3:300",
+      "export_rts": ["65100:301"],
+      "import_rts": ["65100:301"],
+      "max_routes": 2000,
+      "current_routes": 300
+    }
+  ],
+  "mpls_php_qos": [
+    {
+      "pe_router": "pe-01",
+      "php_mode": "explicit-null",
+      "qos_exp_preservation_required": true,
+      "pipe_or_short_pipe_qos_mode": "short-pipe"
+    },
+    {
+      "pe_router": "pe-03-faulty",
+      "php_mode": "implicit-null",
+      "qos_exp_preservation_required": true,
+      "pipe_or_short_pipe_qos_mode": "short-pipe"
+    }
+  ],
+  "ldp_sessions": [
+    {
+      "local_router": "pe-01",
+      "peer_router": "pe-02",
+      "local_lsr_id": "10.255.0.1",
+      "peer_lsr_id": "10.255.0.2",
+      "session_type": "targeted",
+      "ldp_state": "Operational",
+      "igp_rib_prefix": "10.255.0.2/32",
+      "igp_prefix_length": 32,
+      "igp_reachable": true,
+      "ldp_igp_sync_enabled": true,
+      "session_protection_enabled": true
+    },
+    {
+      "local_router": "pe-02",
+      "peer_router": "pe-04",
+      "local_lsr_id": "10.255.0.2",
+      "peer_lsr_id": "10.255.0.4",
+      "session_type": "direct",
+      "ldp_state": "Operational",
+      "igp_rib_prefix": "10.255.0.4/32",
+      "igp_prefix_length": 32,
+      "igp_reachable": true,
+      "ldp_igp_sync_enabled": false,
+      "session_protection_enabled": true
+    },
+    {
+      "local_router": "pe-01",
+      "peer_router": "pe-03-faulty",
+      "local_lsr_id": "10.255.0.1",
+      "peer_lsr_id": "10.255.0.3",
+      "session_type": "targeted",
+      "ldp_state": "NonExistent",
+      "igp_rib_prefix": "10.255.0.0/24",
+      "igp_prefix_length": 24,
+      "igp_reachable": true,
+      "ldp_igp_sync_enabled": false,
+      "session_protection_enabled": false
+    }
+  ]
+}

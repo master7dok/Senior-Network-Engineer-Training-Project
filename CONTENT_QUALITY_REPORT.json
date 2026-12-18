@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-18T19:06:15.680Z",
-  "topicsAudited": 847,
+  "generatedAt": "2026-12-18T20:24:37.495Z",
+  "topicsAudited": 912,
   "vendorsAudited": 12,
   "counts": {
     "confirmedErrors": 0,
     "potentialInconsistencies": 0,
     "manualReviewRequired": 0,
-    "missingInformation": 579,
-    "informationalWarnings": 994
+    "missingInformation": 567,
+    "informationalWarnings": 992
   },
   "categoryBreakdown": {
     "confirmedErrors": {},
     "potentialInconsistencies": {},
     "manualReviewRequired": {},
     "missingInformation": {
-      "MISSING_DESIGN_BRIEF": 456,
-      "MISSING_EXPECTED_OUTPUT": 123
+      "MISSING_DESIGN_BRIEF": 450,
+      "MISSING_EXPECTED_OUTPUT": 117
     },
     "informationalWarnings": {
       "MISSING_PLATFORM_VERSION": 283,
       "MISSING_RISK_OR_PREREQ": 472,
-      "MISSING_ROLLBACK_NOTE": 124,
+      "MISSING_ROLLBACK_NOTE": 122,
       "VAGUE_CLI_PLATFORM": 112,
       "MISSING_LAB_PREREQUISITES": 3
     }
@@ -34,7 +34,7 @@
   ],
   "desktopExportCheck": {
     "exists": true,
-    "bytes": 8022461,
+    "bytes": 9294746,
     "missingTopicsCount": 0,
     "missingSample": [],
     "suspiciousUndefined": true
@@ -486,26 +486,6 @@
       },
       {
         "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/campus-switching/campus-l2-l3-design/routed-access-vs-l2-access",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/campus-switching/campus-l2-l3-design/routed-access-vs-l2-access",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/campus-switching/campus-l2-l3-design/cisco-ipv6-fhs",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/campus-switching/campus-l2-l3-design/cisco-ipv6-fhs",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
         "location": "cisco/campus-switching/sd-access-fabric/sda-lisp-vxlan-architecture",
         "detail": "Topic has no structured designBrief."
       },
@@ -532,16 +512,6 @@
       {
         "code": "MISSING_EXPECTED_OUTPUT",
         "location": "cisco/campus-switching/cisco-enterprise-campus-qos/cisco-enterprise-arch-intervlan",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/campus-switching/cisco-enterprise-campus-qos/cisco-iosxe-qos-mqc",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/campus-switching/cisco-enterprise-campus-qos/cisco-iosxe-qos-mqc",
         "detail": "Topic has CLI configurations but lacks expected verification summary."
       },
       {
@@ -606,16 +576,6 @@
       },
       {
         "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/routing-sdwan/iosxe-routing-hardening/iosxe-bgp-ospf-bfd-nsf",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/routing-sdwan/iosxe-routing-hardening/iosxe-bgp-ospf-bfd-nsf",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
         "location": "cisco/routing-sdwan/catalyst-sdwan/sdwan-control-plane-omp",
         "detail": "Topic has no structured designBrief."
       },
@@ -642,26 +602,6 @@
       {
         "code": "MISSING_EXPECTED_OUTPUT",
         "location": "cisco/routing-sdwan/catalyst-sdwan/cisco-sdwan-appqoe-zbfw",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/routing-sdwan/eigrp-pbr-redundancy/cisco-eigrp-dual-wide-metrics",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/routing-sdwan/eigrp-pbr-redundancy/cisco-eigrp-dual-wide-metrics",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/routing-sdwan/eigrp-pbr-redundancy/cisco-pbr-fhrp-nsf-sso",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/routing-sdwan/eigrp-pbr-redundancy/cisco-pbr-fhrp-nsf-sso",
         "detail": "Topic has CLI configurations but lacks expected verification summary."
       },
       {
@@ -3527,11 +3467,6 @@
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
       },
       {
-        "code": "MISSING_ROLLBACK_NOTE",
-        "location": "cisco/campus-switching/cisco-enterprise-campus-qos/cisco-iosxe-qos-mqc",
-        "detail": "Configuration examples lack explicit rollback guidance."
-      },
-      {
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "cisco/datacenter-nxos/nxos-vpc-mastery/vpc-architecture-failure-modes",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
@@ -3579,11 +3514,6 @@
       {
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "cisco/routing-sdwan/catalyst-sdwan/sdwan-bfd-aar-policies",
-        "detail": "Configuration examples lack explicit rollback guidance."
-      },
-      {
-        "code": "MISSING_ROLLBACK_NOTE",
-        "location": "cisco/routing-sdwan/eigrp-pbr-redundancy/cisco-pbr-fhrp-nsf-sso",
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {

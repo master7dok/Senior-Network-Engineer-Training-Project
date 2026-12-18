@@ -1,0 +1,224 @@
+{
+  "metadata": {
+    "site": "lab-ospf-backbone",
+    "collected_utc": "2026-12-18T12:15:00Z"
+  },
+  "domains": [
+    {
+      "domain_name": "ospf-core-clean",
+      "spf_source_router": "192.0.2.1",
+      "target_reference_bandwidth_mbps": 100000,
+      "routers": [
+        {"router_id": "192.0.2.1", "hostname": "core-01", "reference_bandwidth_mbps": 100000, "areas": ["0.0.0.0"]},
+        {"router_id": "192.0.2.2", "hostname": "core-02", "reference_bandwidth_mbps": 100000, "areas": ["0.0.0.0"]},
+        {"router_id": "192.0.2.3", "hostname": "abr-03", "reference_bandwidth_mbps": 100000, "areas": ["0.0.0.0", "0.0.0.10"]},
+        {"router_id": "192.0.2.4", "hostname": "asbr-04", "reference_bandwidth_mbps": 100000, "areas": ["0.0.0.10"]}
+      ],
+      "areas": [
+        {"area_id": "0.0.0.0", "area_type": "normal"},
+        {"area_id": "0.0.0.10", "area_type": "nssa"}
+      ],
+      "virtual_links": [],
+      "links": [
+        {
+          "link_id": "core01-core02-100g",
+          "area_id": "0.0.0.0",
+          "src_router_id": "192.0.2.1",
+          "dst_router_id": "192.0.2.2",
+          "speed_mbps": 100000,
+          "src_mtu": 9198,
+          "dst_mtu": 9198,
+          "src_network_type": "point-to-point",
+          "dst_network_type": "point-to-point",
+          "src_area_type": "normal",
+          "dst_area_type": "normal",
+          "is_p2p_subnet": true,
+          "bidirectional_lsa": true,
+          "status": "up"
+        },
+        {
+          "link_id": "core02-abr03-10g",
+          "area_id": "0.0.0.0",
+          "src_router_id": "192.0.2.2",
+          "dst_router_id": "192.0.2.3",
+          "speed_mbps": 10000,
+          "src_mtu": 9198,
+          "dst_mtu": 9198,
+          "src_network_type": "point-to-point",
+          "dst_network_type": "point-to-point",
+          "src_area_type": "normal",
+          "dst_area_type": "normal",
+          "is_p2p_subnet": true,
+          "bidirectional_lsa": true,
+          "status": "up"
+        },
+        {
+          "link_id": "core01-abr03-1g-backup",
+          "area_id": "0.0.0.0",
+          "src_router_id": "192.0.2.1",
+          "dst_router_id": "192.0.2.3",
+          "speed_mbps": 1000,
+          "src_mtu": 9198,
+          "dst_mtu": 9198,
+          "src_network_type": "point-to-point",
+          "dst_network_type": "point-to-point",
+          "src_area_type": "normal",
+          "dst_area_type": "normal",
+          "is_p2p_subnet": true,
+          "bidirectional_lsa": true,
+          "status": "up"
+        },
+        {
+          "link_id": "abr03-asbr04-10g",
+          "area_id": "0.0.0.10",
+          "src_router_id": "192.0.2.3",
+          "dst_router_id": "192.0.2.4",
+          "speed_mbps": 10000,
+          "src_mtu": 9198,
+          "dst_mtu": 9198,
+          "src_network_type": "point-to-point",
+          "dst_network_type": "point-to-point",
+          "src_area_type": "nssa",
+          "dst_area_type": "nssa",
+          "is_p2p_subnet": true,
+          "bidirectional_lsa": true,
+          "status": "up"
+        }
+      ],
+      "internal_prefixes": [
+        {"prefix": "10.10.10.0/24", "area_id": "0.0.0.10", "lsa_type": "intra_area"}
+      ],
+      "external_lsas": [
+        {
+          "prefix": "198.51.100.0/24",
+          "lsa_type": 7,
+          "advertising_router": "192.0.2.4",
+          "forwarding_address": "10.10.10.4",
+          "p_bit": true
+        }
+      ]
+    },
+    {
+      "domain_name": "ospf-campus-warn",
+      "spf_source_router": "192.0.2.11",
+      "target_reference_bandwidth_mbps": 100000,
+      "routers": [
+        {"router_id": "192.0.2.11", "hostname": "dist-11", "reference_bandwidth_mbps": 100, "areas": ["0.0.0.0"]},
+        {"router_id": "192.0.2.12", "hostname": "dist-12", "reference_bandwidth_mbps": 100, "areas": ["0.0.0.0"]}
+      ],
+      "areas": [{"area_id": "0.0.0.0", "area_type": "normal"}],
+      "links": [
+        {
+          "link_id": "dist11-dist12-10g",
+          "area_id": "0.0.0.0",
+          "src_router_id": "192.0.2.11",
+          "dst_router_id": "192.0.2.12",
+          "speed_mbps": 10000,
+          "src_mtu": 1500,
+          "dst_mtu": 9000,
+          "src_mtu_ignore": true,
+          "dst_mtu_ignore": true,
+          "src_network_type": "broadcast",
+          "dst_network_type": "broadcast",
+          "is_p2p_subnet": true,
+          "bidirectional_lsa": true,
+          "status": "up"
+        }
+      ],
+      "internal_prefixes": [
+        {"prefix": "10.20.0.0/24", "area_id": "0.0.0.0", "lsa_type": "intra_area"}
+      ],
+      "external_lsas": []
+    },
+    {
+      "domain_name": "ospf-broken-critical",
+      "spf_source_router": "192.0.2.21",
+      "target_reference_bandwidth_mbps": 100000,
+      "routers": [
+        {"router_id": "192.0.2.21", "hostname": "br-21", "reference_bandwidth_mbps": 100, "areas": ["0.0.0.0"]},
+        {"router_id": "192.0.2.22", "hostname": "br-22", "reference_bandwidth_mbps": 100, "areas": ["0.0.0.0"]},
+        {"router_id": "192.0.2.23", "hostname": "br-23", "reference_bandwidth_mbps": 100, "areas": ["0.0.0.0"]},
+        {"router_id": "192.0.2.24", "hostname": "br-24", "reference_bandwidth_mbps": 100, "areas": ["0.0.0.0", "0.0.0.20"]}
+      ],
+      "areas": [
+        {"area_id": "0.0.0.0", "area_type": "normal"},
+        {"area_id": "0.0.0.20", "area_type": "stub"}
+      ],
+      "virtual_links": [
+        {"router_a": "192.0.2.23", "router_b": "192.0.2.24", "transit_area": "0.0.0.20"}
+      ],
+      "links": [
+        {
+          "link_id": "br21-br22-100g",
+          "area_id": "0.0.0.0",
+          "src_router_id": "192.0.2.21",
+          "dst_router_id": "192.0.2.22",
+          "speed_mbps": 100000,
+          "src_mtu": 1500,
+          "dst_mtu": 1500,
+          "src_network_type": "point-to-point",
+          "dst_network_type": "point-to-point",
+          "is_p2p_subnet": true,
+          "bidirectional_lsa": true,
+          "status": "up"
+        },
+        {
+          "link_id": "br22-br23-10g",
+          "area_id": "0.0.0.0",
+          "src_router_id": "192.0.2.22",
+          "dst_router_id": "192.0.2.23",
+          "speed_mbps": 10000,
+          "src_mtu": 1500,
+          "dst_mtu": 1500,
+          "src_network_type": "point-to-point",
+          "dst_network_type": "point-to-point",
+          "is_p2p_subnet": true,
+          "bidirectional_lsa": true,
+          "status": "up"
+        },
+        {
+          "link_id": "br21-br23-1g-compressed",
+          "area_id": "0.0.0.0",
+          "src_router_id": "192.0.2.21",
+          "dst_router_id": "192.0.2.23",
+          "speed_mbps": 1000,
+          "src_mtu": 1500,
+          "dst_mtu": 1500,
+          "src_network_type": "point-to-point",
+          "dst_network_type": "point-to-point",
+          "is_p2p_subnet": true,
+          "bidirectional_lsa": true,
+          "status": "up"
+        },
+        {
+          "link_id": "br23-br24-mtu-exstart",
+          "area_id": "0.0.0.0",
+          "src_router_id": "192.0.2.23",
+          "dst_router_id": "192.0.2.24",
+          "speed_mbps": 10000,
+          "src_mtu": 1500,
+          "dst_mtu": 9198,
+          "src_mtu_ignore": false,
+          "dst_mtu_ignore": false,
+          "src_network_type": "broadcast",
+          "dst_network_type": "point-to-point",
+          "is_p2p_subnet": true,
+          "bidirectional_lsa": true,
+          "status": "up"
+        }
+      ],
+      "internal_prefixes": [
+        {"prefix": "10.30.0.0/24", "area_id": "0.0.0.0", "lsa_type": "intra_area"}
+      ],
+      "external_lsas": [
+        {
+          "prefix": "203.0.113.0/24",
+          "lsa_type": 5,
+          "advertising_router": "192.0.2.24",
+          "forwarding_address": "10.99.99.254",
+          "p_bit": true
+        }
+      ]
+    }
+  ]
+}

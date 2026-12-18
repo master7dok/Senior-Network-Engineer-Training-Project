@@ -12,6 +12,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     library:['Practice library','Biblioteka ćwiczeń','Бібліотека вправ'],
     fortinet:['Fortinet engineering','Inżynieria Fortinet','Інженерія Fortinet'],
     cisco:['Cisco Expert Hub','Ekspert Cisco i Narzędzia','Експертний хаб Cisco'],
+    routing:['Routing & BGP/OSPF Simulators','Symulatory Routing & BGP/OSPF','Симулятори маршрутизації BGP/OSPF'],
     cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],
     projects:['Architecture & Migrations','Architektura i migracje','Архітектура та міграції'],
     panels:['Mock interviews','Rozmowy próbne','Пробні співбесіди'],
@@ -74,6 +75,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   if(track==='library')return window.renderLibrary(work,state,esc)
   if(track==='fortinet')return window.fortinetStudy(work,state,esc,note)
   if(track==='cisco'&&typeof window.renderCiscoTools==='function')return window.renderCiscoTools(work,state,esc,note)
+  if(track==='routing'&&typeof window.renderRoutingTools==='function')return window.renderRoutingTools(work,state,esc,note)
   if(track==='projects'){
     const projI18n=(window.LEARNING_I18N&&window.LEARNING_I18N[state.lang]&&window.LEARNING_I18N[state.lang].academyProjects)||{}
     const sec=projI18n.sections||{}
@@ -183,7 +185,17 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
       ['labs/cisco-optical-budget-calc/','Cisco Optical Link Budget & Overload Calc','calc_optical_budget.py','sample_input.json'],
       ['labs/cisco-poe-budget-planner/','Cisco C9300 PoE & StackPower N+1 Planner','plan_poe_budget.py','sample_input.json'],
       ['labs/cisco-iosxe-upgrade-readiness/','Cisco IOS-XE Upgrade Readiness Checker','check_upgrade_readiness.py','sample_input.json'],
-      ['labs/cisco-hardware-lifecycle-report/','Cisco 50-Site Hardware Lifecycle Auditor','audit_lifecycle_report.py','sample_input.json']
+      ['labs/cisco-hardware-lifecycle-report/','Cisco 50-Site Hardware Lifecycle Auditor','audit_lifecycle_report.py','sample_input.json'],
+      ['labs/rt-bgp-bestpath-auditor/','BGP Best-Path & Policy Auditor','audit_bgp_bestpath.py','sample_input.json'],
+      ['labs/rt-ospf-lsdb-analyzer/','OSPF LSDB SPF & FA Analyzer','analyze_ospf_lsdb.py','sample_input.json'],
+      ['labs/rt-redist-loop-detector/','Redistribution AD & Loop Detector','detect_redist_loops.py','sample_input.json'],
+      ['labs/rt-ipv6-ndp-acl-auditor/','IPv6 ICMPv6 & RA-Guard Auditor','audit_ipv6_ndp_acl.py','sample_input.json'],
+      ['labs/rt-qos-policy-validator/','IOS-XE MQC QoS & 2P6Q3T Validator','validate_qos_policy.py','sample_input.json'],
+      ['labs/rt-mcast-rpf-auditor/','Multicast RPF & Anycast-RP Auditor','audit_mcast_rpf.py','sample_input.json'],
+      ['labs/rt-bfd-fhrp-convergence/','Asymmetric BFD & FHRP Preempt Auditor','audit_bfd_fhrp.py','sample_input.json'],
+      ['labs/rt-isis-area-leak-checker/','IS-IS NET, Wide-Metric & Leak Checker','check_isis_area_leak.py','sample_input.json'],
+      ['labs/rt-vrf-mpls-leak-auditor/','VRF RD/RT & MPLS LDP Leak Auditor','audit_vrf_mpls_leak.py','sample_input.json'],
+      ['labs/rt-mtu-mss-pmtud-calc/','Tunnel Overhead, MTU & MSS Auditor','audit_mtu_mss.py','sample_input.json']
     ]
     const archTitle=sec.architecture?`${sec.architecture} (${archList.length})`:`Enterprise Architecture Assignments (${archList.length})`
     const migTitle=sec.migrations?`${sec.migrations} (${migList.length})`:`Multi-Wave Migration Projects (${migList.length})`

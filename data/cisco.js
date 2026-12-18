@@ -491,6 +491,7 @@ interface Vlan110
               title: 'Routed Access (L3 to the Edge) vs Traditional L2 Access',
               level: 'Senior',
               studyTime: '2 hrs',
+              designBrief: 'Terminate VLAN SVIs locally on Catalyst 9300 access stacks with /31 OSPF/BGP uplinks and hardware BFD to eliminate access-to-distribution STP blocking, unlock full ECMP bandwidth, and isolate broadcast domains—while honoring Network Essentials route limits and L2-adjacency constraints.',
               tags: ['Routed Access', 'L3 Edge', 'ECMP', 'OSPF', 'BGP', 'Campus Design'],
               overview: 'Routed Access pushes Layer 3 routing all the way down to the Catalyst 9300 access switch stack, terminating VLANs locally at the access layer. This eliminates Spanning Tree between access and distribution, unlocks full Equal-Cost Multi-Path (ECMP) uplink bandwidth, and achieves sub-second BFD convergence.',
               keyConcepts: [
@@ -514,7 +515,12 @@ interface Vlan110
               architectureDetails: [
                 'In Routed Access, use `/31` (RFC 3021) point-to-point subnets on uplinks with `ip ospf network point-to-point` (skips DR/BDR election, cutting adjacency convergence time) paired with `bfd interval 50 min_rx 50 multiplier 3`.',
                 'Catalyst 9300 requires Network Advantage licensing (or Essentials for basic OSPF with route limits—verify 1000-route limit on Essentials vs full OSPF/BGP/VRF on Network Advantage!).',
-                'Limitation of pure Routed Access: you cannot stretch a single VLAN/subnet across multiple closets for legacy OT/BMS controllers, wired printers requiring static L2 adjacency, or legacy NAC designs expecting centralized L3 gateways—which is precisely the problem SD-Access (VXLAN overlay over a routed underlay) solves.'
+                'Limitation of pure Routed Access: you cannot stretch a single VLAN/subnet across multiple closets for legacy OT/BMS controllers, wired printers requiring static L2 adjacency, or legacy NAC designs expecting centralized L3 gateways—which is precisely the problem SD-Access (VXLAN overlay over a routed underlay) solves.',
+                'Architecture & Interview Explanation: Routed Access collapses the STP boundary down to individual access ports (`PortFast` + `BPDU Guard`), while distribution-facing uplinks operate as `no switchport` L3 ECMP links (`ip cef load-sharing algorithm include-ports source destination` mitigates flow polarization). Interviewers distinguish pure L3 Routed Access from EVPN/SD-Access by whether seamless subnet mobility across closets is required.',
+                'Preconditions: Confirm `ip routing` and `ip cef` globally, align `auto-cost reference-bandwidth 100000` (or `1000000` for 400G cores) identically on every OSPF speaker, configure `ip helper-address` on every local IDF SVI, and verify DHCP scopes and ISE/NAC policies support per-closet subnets.',
+                'Platform Limits: Catalyst 9300 (`UADP 2.0`) scales ~32K–64K IPv4 FIB routes depending on `sdm prefer` (`Network Essentials` caps OSPF/EIGRP to 1,000 routes / stub operation; full OSPF/BGP/VRF-Lite demands `Network Advantage`) and ~128–256 hardware BFD sessions, whereas Catalyst 9500/9500X distribution cores (`UADP 3.0` / `Silicon One Q200`) scale 256K–2M+ FIB routes and higher BFD density, and Catalyst 8300/ASR1000 (`QFP`) extends to multi-million route WAN aggregation with deep HQoS/crypto.',
+                'Operational Risk Warning: Converting uplinks to `no switchport` immediately breaks any VLAN stretched across IDFs for BMS/OT controllers or legacy wired appliances; mismatched `/31` vs `/30` masks prevent OSPF adjacency, and inconsistent `auto-cost reference-bandwidth` silently strands traffic onto a single uplink or mis-balances 1G vs 25G paths.',
+                'Deterministic Rollback: Export pre-change uplink trunk configs and distribution HSRP SVI templates before cutover. To roll back a closet deterministically, shut down the local `interface Vlan` SVIs on the access stack, convert both uplinks back to `switchport mode trunk` with the baseline VLAN list, and re-activate the centralized distribution HSRP SVI gateways.'
               ],
               cliConfigs: [
                 {
@@ -551,8 +557,39 @@ router ospf 10
  no passive-interface TwentyFiveGigE1/1/1
  no passive-interface TwentyFiveGigE2/1/1
  bfd all-interfaces`
+                },
+                {
+                  title: 'Routed Access OSPF ECMP, BFD & CEF Verification',
+                  platform: 'Cisco IOS-XE 17.15 (Catalyst 9300 / 9500)',
+                  code: `show ip ospf neighbor
+show bfd neighbors details
+show ip route 0.0.0.0
+show ip cef 0.0.0.0 internal
+!
+! === Simulated IOS-XE CLI Output (offline model) ===
+! IDF1-C9300# show ip ospf neighbor
+! Neighbor ID     Pri   State           Dead Time   Address         Interface
+! 10.255.0.1        0   FULL/  -        00:00:36    10.255.1.0      TwentyFiveGigE1/1/1
+! 10.255.0.2        0   FULL/  -        00:00:38    10.255.1.2      TwentyFiveGigE2/1/1
+!
+! IDF1-C9300# show bfd neighbors details
+! NeighAddr       LD/RD    RH/RS     State     Int
+! 10.255.1.0       1/5     Up        Up        Twe1/1/1
+!   MinTxInt: 50000, MinRxInt: 50000, Multiplier: 3, Registered protocols: OSPF
+! 10.255.1.2       2/8     Up        Up        Twe2/1/1
+!   MinTxInt: 50000, MinRxInt: 50000, Multiplier: 3, Registered protocols: OSPF
+!
+! IDF1-C9300# show ip route 0.0.0.0
+! Routing entry for 0.0.0.0/0, supernet
+!   Known via "ospf 10", distance 110, metric 5, candidate default path
+!   Routing Descriptor Blocks:
+!   * 10.255.1.0, from 10.255.0.1, via TwentyFiveGigE1/1/1
+!       Route metric is 5, traffic share count is 1
+!     10.255.1.2, from 10.255.0.2, via TwentyFiveGigE2/1/1
+!       Route metric is 5, traffic share count is 1`
                 }
               ],
+              expected: 'Simulated evidence: `show ip ospf neighbor` confirms both `/31` uplinks in `FULL/  -` without DR/BDR election, `show bfd neighbors details` verifies hardware `Up` sessions (`50 ms x 3`) registered to OSPF, and `show ip route 0.0.0.0` installs equal-cost paths across `TwentyFiveGigE1/1/1` and `TwentyFiveGigE2/1/1`.',
               comparisonTable: {
                 title: 'Campus Architecture Trade-Offs',
                 headers: ['Design Criteria', 'Traditional L2 Access (STP + HSRP)', 'Routed Access (L3 ECMP)', 'Cisco SD-Access (LISP/VXLAN)'],
@@ -574,6 +611,16 @@ router ospf 10
                     'Set `auto-cost reference-bandwidth 100000` (100 Gbps) consistently across ALL routers and switches.',
                     'Verify equal-cost paths via `show ip route 0.0.0.0` and `show ip cef 0.0.0.0`.'
                   ]
+                },
+                {
+                  symptom: 'OSPF uplink stalls for 40 seconds in `2WAY`/`EXSTART` or BFD never registers on a newly converted `/31` port',
+                  causes: [
+                    'One end of the link omitted `ip ospf network point-to-point` (leaving Broadcast mode waiting on a 40s DR/BDR Wait Timer and causing a network-type mismatch), or one side was configured with a `/30` mask against `/31`.'
+                  ],
+                  resolution: [
+                    'Verify `show ip ospf interface TwentyFiveGigE1/1/1` shows `Network Type POINT_TO_POINT` and matching `/31` subnet masks (`255.255.255.254`) on both peers.',
+                    'Confirm `bfd interval 50 min_rx 50 multiplier 3` is applied directly on the physical `no switchport` interface and `show bfd neighbors` reports `Up`.'
+                  ]
                 }
               ],
               interviewQA: [
@@ -581,6 +628,21 @@ router ospf 10
                   q: 'Why does default OSPF reference bandwidth (100 Mbps) break ECMP engineering in modern 10G/25G/100G campuses?',
                   a: 'With default reference bandwidth of 100 Mbps, 1G, 10G, 25G, and 100G interfaces all compute an OSPF cost of 1 (`100/bandwidth`, minimum 1). OSPF will falsely load-balance equally across a 1G backup link and a 100G primary link. Setting `auto-cost reference-bandwidth 100000` (or `1000000` for 400G/800G cores) ensures accurate link-speed differentiation.',
                   difficulty: 'Senior'
+                },
+                {
+                  q: 'How does Catalyst 9300 Network Essentials licensing constrain an OSPF/EIGRP Routed Access rollout compared to Network Advantage, and when does distribution-layer route summarization rescue Essentials?',
+                  a: 'On Catalyst 9300, `Network Essentials` limits dynamic routing to stub/basic OSPF and EIGRP with a strict 1,000-route ceiling and excludes full BGP, VRF-Lite, and multi-VRF routing. If an enterprise campus injects thousands of remote branch or SD-WAN prefixes into Area 0, Essentials stacks drop or hit license limits. Configuring distribution switches as ABRs (`area <id> range` or `totally stubby` areas) keeps the access switch RIB compact under 1,000 routes, while full enterprise L3/VRF/BGP requires `Network Advantage`.',
+                  difficulty: 'Senior'
+                },
+                {
+                  q: 'Why should Routed Access uplinks on Catalyst 9300 pair /31 (RFC 3021) subnetting with ip ospf network point-to-point instead of leaving default /30 Broadcast Ethernet mode?',
+                  a: 'Default Broadcast mode forces a 40-second DR/BDR Wait Timer before forming full adjacencies on startup and floods extra Type-2 Network LSAs into the LSDB for every transit link. Switching to `ip ospf network point-to-point` eliminates DR/BDR elections and Type-2 LSAs cleanly, while `/31` addressing doubles point-to-point IP efficiency with zero broadcast domain overhead.',
+                  difficulty: 'Senior'
+                },
+                {
+                  q: 'When migrating a building to Routed Access, how do you safely handle legacy OT/BMS controllers or static-IP printers that require L2 subnet continuity across closets without reverting to Spanning Tree?',
+                  a: 'Pure Routed Access localizes each subnet per IDF stack and cannot span one L2 broadcast domain across routed uplinks. For legacy OT/BMS or static-IP endpoints requiring mobility across closets, deploy a selective VXLAN/EVPN or Cisco SD-Access fabric overlay atop the routed underlay (allowing an Anycast Gateway across closets), or isolate those specific devices into a dedicated legacy VRF/VLAN bridge group rather than rolling the entire campus back to STP.',
+                  difficulty: 'Principal'
                 }
               ],
               labExercise: {
@@ -598,6 +660,14 @@ router ospf 10
                 {
                   label: 'Cisco Campus LAN and Wireless LAN Solution Design Guide',
                   url: 'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html'
+                },
+                {
+                  label: 'Catalyst 9500 IOS-XE 17.15 IP Routing — Configuring OSPF',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/rtng/b_1715_rtng_9500_cg/configuring_ospf.html'
+                },
+                {
+                  label: 'Catalyst 9500 IOS-XE 17.15 IP Routing — Configuring BFD',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/rtng/b_1715_rtng_9500_cg/configuring_bidirectional_forwarding_detection.html'
                 }
               ]
             }
@@ -1000,6 +1070,8 @@ test etherchannel load-balance interface port-channel 10 ip 10.10.110.50 10.20.3
               title: 'Cisco IOS-XE QoS Architecture: DSCP/CoS, Trust Boundaries, MQC, LLQ/CBWFQ & WRED',
               level: 'Principal',
               studyTime: '3 hrs',
+              reviewDate: '2026-12-18',
+              designBrief: 'Enforce ingress Trust Boundaries on Catalyst 9000 access ports, apply RFC 4594 DSCP/CoS PHB markings across UADP 2P6Q3T egress queues, and wrap WAN LLQ/CBWFQ/WRED policies inside a sub-rate HQoS parent shaper on Catalyst 8000 QFP routers before carrier policers drop real-time voice.',
               tags: ['IOS-XE 17.15', 'QoS', 'MQC', 'DSCP', 'CoS', 'Trust Boundary', 'LLQ', 'CBWFQ', 'WRED', 'Policing', 'Shaping'],
               overview: 'Throwing raw bandwidth at a link never prevents VoIP/video jitter during micro-bursts or WAN speed mismatches (e.g., 10G LAN feeding a 500M DIA circuit). Principal engineers design end-to-end QoS using strict Ingress Trust Boundaries, RFC 4594 DSCP/CoS markings, Modular QoS CLI (MQC), Low Latency Queuing (LLQ) + CBWFQ, WRED congestion avoidance, and egress Shaping vs ingress Policing.',
               keyConcepts: [
@@ -1032,7 +1104,12 @@ test etherchannel load-balance interface port-channel 10 ip 10.10.110.50 10.20.3
                 'Never configure `priority` (LLQ) without an explicit ceiling (`priority percent 20` or `priority <kbps>`)—an unpoliced strict priority queue can completely starve BGP/OSPF/SSH (`CS6`) and bulk traffic during a burst or loop.',
                 'Hierarchical QoS (HQoS) on WAN Edges: Because sub-rate Metro-Ethernet / DIA WAN handoffs run physically at 1G/10G Ethernet while the ISP enforces a 200 Mbps CIR policer, the router interface NEVER sees hardware backpressure! You MUST apply a parent `policy-map` with `shape average 200000000` and nest your child LLQ/CBWFQ/WRED `service-policy` inside it so congestion queues fire on YOUR router before the ISP policer blindly drops EF voice packets.',
                 'Legacy `mls qos` (Catalyst 2960/3750) is obsolete on Catalyst 9000 IOS-XE! Catalyst 9000 uses native MQC (`class-map` / `policy-map` / `table-map`) in UADP ASICs with `auto qos` generating standard MQC templates you can inspect and customize.',
-                'In enterprise campuses, classify and mark ONCE at the access-switch ingress Trust Boundary, trust DSCP across core/distribution trunks (`trust dscp`), and perform queueing/scheduling ONLY at congestion points (uplink oversubscription or WAN egress).'
+                'In enterprise campuses, classify and mark ONCE at the access-switch ingress Trust Boundary, trust DSCP across core/distribution trunks (`trust dscp`), and perform queueing/scheduling ONLY at congestion points (uplink oversubscription or WAN egress).',
+                'Architecture & Interview Explanation: Enterprise IOS-XE QoS splits cleanly into edge marking (`table-map` / ingress MQC) and congestion-point scheduling (`2P6Q3T` WTD on campus UADP ports vs 2/3-level HQoS shaping on WAN QFP interfaces). Interviewers test whether you know why parent shaping must sit slightly below carrier CIR (`~95%`) to absorb L2/FCS/QinQ/IPsec overhead before carrier policers fire.',
+                'Preconditions: Measure or contractually confirm the carrier CIR, L2 encapsulation overhead (QinQ, PPPoE, IPsec), and voice/video concurrency before sizing `shape average` and `priority percent`; confirm whether access ports attach IP phones (`cdp`/`lldp` trust) or untrusted PCs only, and enable `qos pre-classify` on GRE/IPsec tunnel templates if inner 5-tuples must be matched.',
+                'Platform Limits: Catalyst 9200/9300/9500 `UADP` ASICs enforce port-level `2P6Q3T` (or `1P3Q3T` on smaller SKUs) hardware egress queues with shared buffers (`~6–36 MB`) and cannot execute multi-tier per-subinterface HQoS shaping, while Catalyst 9500X (`Silicon One Q200`) shifts to `VoQ` (`80 MB` SRAM + `8 GB` HBM) to eliminate head-of-line blocking; by contrast, Catalyst 8300/8500 and ASR 1000 `QFP` platforms run thousands of hierarchical virtual queues in packet memory for sub-rate CIR and per-tunnel SD-WAN/DMVPN shaping.',
+                'Operational Risk Warning: Setting parent `shape average` at `100%` of carrier CIR without overhead headroom leaves burst edges exposed to silent carrier policing drops; leaving `priority` uncapped starves control traffic (`CS6`); and attaching `ACCESS_UNTRUSTED_IN` to a dual-device phone+PC port strips IP phone `EF` markings unless explicit phone trust or voice-VLAN matching is configured.',
+                'Deterministic Rollback: Export `show policy-map interface` and running `class-map`/`policy-map` stanzas before applying changes. Roll back cleanly at the interface level via `no service-policy input ACCESS_UNTRUSTED_IN` or `no service-policy output WAN_PARENT_200M`—traffic immediately returns to default pass-through/FIFO behavior with zero link flap.'
               ],
               cliConfigs: [
                 {
@@ -1077,8 +1154,33 @@ interface GigabitEthernet0/0/0
 !
 ! === Verify Queue Drops, Priority Hits & WRED ===
 show policy-map interface GigabitEthernet0/0/0`
+                },
+                {
+                  title: 'IOS-XE QoS Policy Statistics, UADP Queue Counters & HQoS Verification',
+                  platform: 'Cisco IOS-XE 17.15 (Catalyst 9300 / Catalyst 8300)',
+                  code: `show policy-map interface GigabitEthernet0/0/0 output
+show platform hardware fed switch active qos queue stats interface TwentyFiveGigE1/0/1
+show platform hardware qfp active feature qos interface GigabitEthernet0/0/0
+!
+! === Simulated IOS-XE CLI Output (offline model) ===
+! WAN-C8300# show policy-map interface GigabitEthernet0/0/0 output
+!  GigabitEthernet0/0/0
+!   Service-policy output: WAN_PARENT_200M
+!     Class-map: class-default (match-any)
+!       Traffic Shaping
+!            Target/Average   Byte   Sustain   Excess    Interval  Increment
+!              Rate           Limit  bits/int  bits/int  (ms)      (bytes)
+!            200000000/200000000 100000 800000 0         4         100000
+!       Service-policy : WAN_CHILD_QUEUING
+!         Class-map: VOICE_EF (match-any)
+!           Priority: 20% (40000 kbps), burst bytes 100000, (total drops) 0
+!         Class-map: VIDEO_AF41 (match-any)
+!           Bandwidth remaining 30%, random-detect dscp-based, (total drops) 0
+!         Class-map: class-default (match-any)
+!           Bandwidth remaining 50%, random-detect dscp-based, (total drops) 2419`
                 }
               ],
+              expected: 'Simulated evidence: `show policy-map interface GigabitEthernet0/0/0 output` proves `WAN_PARENT_200M` shaping active at `200000000 bps` so `WAN_CHILD_QUEUING` drops `2419` packets cleanly via `random-detect dscp-based` in `class-default` while preserving `0` drops on `VOICE_EF` (`priority percent 20`).',
               comparisonTable: {
                 title: 'Policing vs Shaping & Queuing Mechanisms',
                 headers: ['Tool', 'Behavior on Excess Traffic', 'Buffer / Latency Impact', 'Where to Deploy'],
@@ -1115,6 +1217,21 @@ show policy-map interface GigabitEthernet0/0/0`
                   q: 'Why do you NEVER configure WRED on a Low Latency Queuing (LLQ) Voice (`EF`) class, and why is HQoS Shaping required on sub-rate WAN circuits?',
                   a: 'First, WRED targets TCP flows so individual senders halve their congestion windows before tail-drop occurs; VoIP uses UDP (which does not back off on random drops), so WRED simply degrades voice audio needlessly. Second, on a 1G/10G physical interface with a 200 Mbps ISP CIR, the router\'s NIC never sees physical backpressure and bypasses queuing completely unless a parent `shape average 200M` policy artificially triggers the child LLQ/CBWFQ scheduler.',
                   difficulty: 'Principal'
+                },
+                {
+                  q: 'What breaks on a Catalyst 9300 access switch if an engineer applies an untrusted ingress `set dscp default` policy directly on a port serving both a Cisco IP phone and a PC?',
+                  a: 'Attaching `class class-default / set dscp default` unconditionally overwrites `DSCP EF (46)` and `CS3 (24)` packets arriving from the IP phone\'s voice VLAN before they reach the uplink, flattening voice priority to best-effort. On shared phone+PC access ports, use `auto qos voip cisco-phone` (or match the voice VLAN / `trust device cisco-phone` via CDP/LLDP) so only the untrusted PC data VLAN is remarked to `DSCP 0`.',
+                  difficulty: 'Senior'
+                },
+                {
+                  q: 'Why does IOS-XE reject `service-policy output` with hierarchical shaping on a Catalyst 9300/9500 L3 subinterface while executing it cleanly on a Catalyst 8300 QFP WAN router?',
+                  a: 'Catalyst 9300/9500 UADP ASICs schedule traffic through fixed `2P6Q3T` physical port egress queues (`8` hardware queues per port) and lack arbitrary per-VLAN/per-subinterface hierarchical shapers (aside from specific C9500 subinterface queuing modes). Catalyst 8300/8500 QFP microcode maintains thousands of software-scheduled virtual queues in packet DRAM, supporting 2- and 3-level HQoS trees per subinterface, VRF, or SD-WAN/DMVPN tunnel.',
+                  difficulty: 'Senior'
+                },
+                {
+                  q: 'Why is `qos pre-classify` mandatory on GRE/IPsec WAN tunnels when an MQC `policy-map` matches inner TCP/UDP ports or source subnets instead of the outer DSCP header?',
+                  a: 'By default, IOS-XE applies egress QoS classification AFTER tunnel encapsulation and IPsec ESP encryption, at which point inner IP addresses and L4 ports are encrypted and unreadable. Enabling `qos pre-classify` on the `interface Tunnel` caches an internal copy of the inner header metadata prior to encryption so the physical egress MQC policy can match inner applications accurately alongside the copied outer ToS/DSCP byte.',
+                  difficulty: 'Principal'
                 }
               ],
               labExercise: {
@@ -1136,6 +1253,18 @@ show policy-map interface GigabitEthernet0/0/0`
                 {
                   label: 'Cisco IOS XE · router LLQ concepts, historical guide. Verify target support.',
                   url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conmgt/configuration/xe-3s/qos-conmgt-xe-3s-book.pdf'
+                },
+                {
+                  label: 'Catalyst 9500 IOS-XE 17.15 QoS — Configuring QoS',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/qos/b_1715_qos_9500_cg/configuring_qos.html'
+                },
+                {
+                  label: 'Catalyst 9500 IOS-XE 17.15 QoS — Configuring WRED',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/qos/b_1715_qos_9500_cg/configuring_weighted_random_early_detection.html'
+                },
+                {
+                  label: 'Catalyst 9500X Silicon One Q200 IOS-XE 17.15 QoS Guide',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/qos/b_1715_qos_9500_cg/configuring_qos_c9500x.html'
                 }
               ]
             }
@@ -1710,6 +1839,7 @@ show bgp l2vpn evpn route-type 5`
               title: 'IOS-XE BGP & OSPF Production Hardening: BFD, NSF/Graceful Restart, Route-Maps & VRF-Lite',
               level: 'Senior',
               studyTime: '3 hrs',
+              designBrief: 'Harden production IOS-XE BGP and OSPF edges using hardware-offloaded BFD, NSF/Graceful Restart coordination, strict anti-transit prefix-lists and AS-path filters, GTSM (ttl-security), maximum-prefix protection, and VRF-Lite segmentation across Catalyst 8300 QFP and Catalyst 9500 UADP cores.',
               tags: ['IOS-XE 17.15', 'BGP', 'OSPF', 'BFD', 'Graceful Restart', 'VRF-Lite', 'RPKI'],
               overview: 'Default BGP and OSPF configurations are fragile in production: BGP waits 180 seconds by default to detect a dead peer over an L2 transport, accepts unrestricted prefixes, and leaks routes unintentionally. Hardening IOS-XE routing with BFD, NSF/Graceful Restart, strict Prefix-Lists/Route-Maps, `maximum-prefix`, and VRF-Lite is mandatory for core WAN and enterprise edge routers.',
               keyConcepts: [
@@ -1738,7 +1868,12 @@ show bgp l2vpn evpn route-type 5`
                 'Always apply `bgp log-neighbor-changes`, `bgp deterministic-med`, and `no bgp default ipv4-unicast` on IOS-XE BGP routers so IPv4 unicast neighbors must be explicitly activated inside `address-family ipv4` (preventing accidental route advertisement when adding IPv6 or VPNv4 peers).',
                 'On eBGP peers to ISPs, filter BOTH inbound (reject bogons, RFC 1918, default/own prefixes) and outbound (strictly permit ONLY your exact owned PI/PA aggregate blocks via `prefix-list` + `as-path access-list ^$` so you never become a transit AS!).',
                 'For OSPF hardening: configure `passive-interface default` and explicitly enable `no passive-interface` only on routed P2P links, set `ip ospf network point-to-point` on `/30`/`/31` Ethernet links to eliminate unnecessary DR/BDR elections, and enable SHA-256 HMAC authentication (`ip ospf authentication key-chain`).',
-                'VRF-Lite route leaking without an external firewall can be performed cleanly using BGP `import map` / `export map` with Route Targets (`rd` + `route-target`), avoiding static `ip route vrf A ... global` loops.'
+                'VRF-Lite route leaking without an external firewall can be performed cleanly using BGP `import map` / `export map` with Route Targets (`rd` + `route-target`), avoiding static `ip route vrf A ... global` loops.',
+                'Architecture & Interview Explanation: Hardware-offloaded BFD decouples sub-second forwarding liveness (`100 ms x 3 = 300 ms`) from slow BGP (`60/180s`) and OSPF (`10/40s`) timers, while `no bgp default ipv4-unicast`, GTSM (`ttl-security hops 1`), `maximum-prefix`, and symmetric inbound/outbound route-maps contain blast radius. Interviewers probe whether you recognize that software-CPU BFD without C-bit support overrides and aborts Graceful Restart during SSO.',
+                'Preconditions: Confirm ISP prefix ownership (`PL_OUTBOUND_CORP`), expected ISP received-prefix scale before activating `maximum-prefix`, peer BFD interval minimums and C-bit capability before coupling BFD with `bgp graceful-restart` or OSPF `nsf`, and globally unique VRF Route Distinguishers (`rd`) across multi-tenant cores.',
+                'Platform Limits: Catalyst 9500 (`UADP 3.0`, `256K–512K` IPv4 FIB routes depending on model/SDM; `Network Advantage` required for BGP/VRF-Lite; ~256–512 hardware BFD sessions) cannot safely hold multiple ~950K-route full Internet DFZ tables (except `C9500X` Q200 up to ~2M FIB), whereas Catalyst 8300/8500 and ASR 1000 (`QFP`) scale multi-million route DRAM/FIB tables, deep hardware BFD/TCP-AO sessions, and high VRF-Lite/IPsec scale.',
+                'Operational Risk Warning: Enabling `maximum-prefix 50000` without `warning-only` on an ISP session that suddenly sends a full ~950K DFZ feed tears down the peer into `Idle (PfxCt)`; omitting outbound `PL_OUTBOUND_*` + `^$` filtering turns a dual-homed enterprise into an accidental Internet transit AS; and pairing un-offloaded BFD with NSF/GR turns a planned supervisor switchover into a hard adjacency reset.',
+                'Deterministic Rollback: Archive `show bgp vrf CORP summary`, `show ip ospf neighbor`, and `show bfd neighbors` before applying filters. Stage policy changes using Route Refresh (`clear bgp ... soft out/in`); roll back immediately by restoring the previous `route-map` bindings or issuing `no neighbor <ip> fall-over bfd` without rebuilding the entire BGP process.'
               ],
               cliConfigs: [
                 {
@@ -1792,8 +1927,43 @@ router bgp 65100
   neighbor 198.51.100.1 route-map RM_ISP_IN in
   neighbor 198.51.100.1 route-map RM_ISP_OUT out
   neighbor 198.51.100.1 soft-reconfiguration inbound`
+                },
+                {
+                  title: 'Hardened BGP, BFD, Graceful Restart & VRF-Lite Operational Verification',
+                  platform: 'Cisco IOS-XE 17.15 (Catalyst 8300 / 9500)',
+                  code: `show bgp vrf CORP summary
+show bgp vrf CORP neighbors 198.51.100.1 | include Graceful|BFD|Prefix|TTL
+show bgp vrf CORP neighbors 198.51.100.1 advertised-routes
+show bfd neighbors details
+!
+! === Simulated IOS-XE CLI Output (offline model) ===
+! WAN-C8300# show bgp vrf CORP summary
+! Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+! 198.51.100.1    4        64512     842     119       45    0    0 04:12:19        1
+!
+! WAN-C8300# show bgp vrf CORP neighbors 198.51.100.1 | include Graceful|BFD|Prefix|TTL
+!   Graceful Restart Capability: advertised and received
+!   BFD is configured. BFD peer is Up. Using BFD to detect fast fallover (C-bit enabled)
+!   Maximum prefixes allowed 50000 (warning-threshold 80%, restart 10 min)
+!   External BGP neighbor may be up to 1 hop away (GTSM enabled, min TTL 254).
+!
+! WAN-C8300# show bgp vrf CORP neighbors 198.51.100.1 advertised-routes
+!      Network          Next Hop            Metric LocPrf Weight Path
+!  *>  203.0.113.0/24   0.0.0.0                  0         32768 i`
                 }
               ],
+              expected: 'Simulated evidence: `show bgp vrf CORP summary` reports `198.51.100.1` `Established` (`PfxRcd: 1`), `show bgp vrf CORP neighbors` confirms `BFD peer is Up (C-bit enabled)`, `Graceful Restart` negotiated, and `GTSM` (`min TTL 254`) active, while `advertised-routes` proves only `203.0.113.0/24` is exported.',
+              comparisonTable: {
+                title: 'IOS-XE BGP & OSPF Production Hardening Controls',
+                headers: ['Hardening Control', 'Threat / Failure Mitigated', 'IOS-XE Mechanism', 'Operational Caveat'],
+                rows: [
+                  ['Hardware BFD (`fall-over bfd`)', '180s BGP / 40s OSPF slow L2-path detection', '`bfd interval 100 min_rx 100 multiplier 3`', 'Requires C-bit / hardware offload when paired with NSF/GR'],
+                  ['GTSM (`ttl-security hops 1`)', 'Off-path remote TCP RST / BGP hijack attempts', 'Requires incoming IP TTL >= `255 - hops` (`254`)', 'Both eBGP peers MUST configure GTSM symmetrically'],
+                  ['Anti-Transit Filtering', 'Accidental ISP transit AS or bogon/private route leak', 'Inbound `prefix-list` + outbound own aggregate/`^$`', 'Verify `advertised-routes` after every `route-map` edit'],
+                  ['`maximum-prefix` Protection', 'ISP accidental full-DFZ leak exhausting RIB/FIB', '`maximum-prefix 50000 80 restart 10`', 'Test expected route count first or use `warning-only` initially'],
+                  ['VRF-Lite Segmentation', 'Cross-tenant/zone route leakage without MPLS', '`vrf definition` + `.1q` subifs + BGP RT import', 'Requires `Network Advantage` on Catalyst 9000 switches']
+                ]
+              },
               troubleshooting: [
                 {
                   symptom: 'BGP peering establishes (`Established`) then immediately drops with `%BGP-5-ADJCHANGE: ... Maximum Prefix exceeded`',
@@ -1820,6 +1990,21 @@ router bgp 65100
                   q: 'Why can enabling BFD actually break BGP Graceful Restart / xFSU during a control plane reload?',
                   a: 'BFD packets are tracked at millisecond intervals. If BFD is not hardware-offloaded or fails to set the Control-Plane Independent (C) bit, the peer stops receiving BFD hellos during a reload/switchover and immediately declares the link dead—tearing down the BGP/OSPF session and purging Graceful Restart stale routes. Proper hardware BFD or `nsf` integration is required.',
                   difficulty: 'Principal'
+                },
+                {
+                  q: 'In a dual-homed enterprise eBGP edge running IOS-XE, why must you pair `no bgp default ipv4-unicast` with both an explicit outbound `prefix-list` and an `^$` AS-path filter?',
+                  a: '`no bgp default ipv4-unicast` ensures newly defined neighbors (such as IPv6, VPNv4, or L2VPN EVPN peers) do not automatically activate in the IPv4 unicast address family and inherit unintended route advertisements. Pairing an explicit outbound `prefix-list` (matching only your owned PA/PI prefixes) with `ip as-path access-list 10 permit ^$` provides defense-in-depth so routes learned from ISP-A can never be re-advertised to ISP-B—preventing your enterprise from becoming an Internet transit AS.',
+                  difficulty: 'Senior'
+                },
+                {
+                  q: 'Why does OSPF `passive-interface default` combined with `ip ospf network point-to-point` and HMAC-SHA-256 key-chains harden a Catalyst 9500/8300 routing core far better than plain area authentication?',
+                  a: '`passive-interface default` blocks rogue OSPF adjacencies on all user/server SVIs by default unless explicitly opted in on routed links, preventing route-injection attacks from access ports. `ip ospf network point-to-point` removes unnecessary DR/BDR elections on `/30`/`/31` links, while `key-chain` with `hmac-sha-256` replaces weak legacy MD5 with cryptographic SHA-256 and supports hitless timed key rollover.',
+                  difficulty: 'Senior'
+                },
+                {
+                  q: 'Compare Catalyst 9500 UADP versus Catalyst 8300 QFP hardware suitability when designing a dual-ISP eBGP edge that also enforces VRF-Lite segmentation and hardware BFD.',
+                  a: 'Catalyst 9500 (`UADP 3.0`) switches excel as high-density campus cores running VRF-Lite, OSPF, hardware BFD, and default-only/partial BGP (`<= 256K–512K` FIB routes depending on model/SDM), whereas ingesting two full ~950K Internet DFZ tables exhausts UADP FIB/TCAM unless upgraded to `C9500X` Q200 (`~2M` routes). Catalyst 8300/8500 (`QFP`) edge routers store multi-million routes in packet DRAM, enforce deep HQoS shaping and IPsec, and serve as the dedicated WAN eBGP border.',
+                  difficulty: 'Principal'
                 }
               ],
               labExercise: {
@@ -1837,6 +2022,22 @@ router bgp 65100
                 {
                   label: 'Cisco IOS XE 17 IP Routing: BGP Configuration Guide',
                   url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/xe-17/irg-xe-17-book/configuring-a-basic-bgp-network.html'
+                },
+                {
+                  label: 'Catalyst 9500 IOS-XE 17.15 IP Routing — Configuring BGP',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/rtng/b_1715_rtng_9500_cg/configuring_bgp.html'
+                },
+                {
+                  label: 'Catalyst 9500 IOS-XE 17.15 IP Routing — Configuring BFD',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/rtng/b_1715_rtng_9500_cg/configuring_bidirectional_forwarding_detection.html'
+                },
+                {
+                  label: 'Catalyst 9500 IOS-XE 17.15 IP Routing — Configuring VRF-Lite',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/rtng/b_1715_rtng_9500_cg/configuring_vrf_lite.html'
+                },
+                {
+                  label: 'Cisco IOS-XE 17 IP Routing — BGP Nonstop Forwarding (NSF) Awareness',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-nsf-awareness.html'
                 }
               ]
             }
@@ -2080,6 +2281,8 @@ show platform hardware qfp active feature sdwan datapath statistics`
               title: 'EIGRP Architecture: DUAL Mathematics, Classic vs Wide Metrics, Named Mode & RTP',
               level: 'Principal',
               studyTime: '3 hrs',
+              reviewDate: '2026-12-18',
+              designBrief: 'Engineer deterministic EIGRP Named Mode routing with 64-bit Wide Metrics (`metric rib-scale`), strict DUAL Feasibility Condition (`RD < FD`) verification, `variance` unequal-cost multipath, HMAC-SHA-256 neighbor authentication, and stub/summary SIA query boundaries across Catalyst 9500 and Catalyst 8300 topologies.',
               tags: ['IOS-XE 17.15', 'EIGRP', 'DUAL', 'Wide Metrics', 'Named Mode', 'RTP', 'SIA', 'Variance'],
               overview: 'In a large EIGRP network, test the DUAL feasibility condition before assuming that variance provides a backup. Compare the resolution of classic and wide metrics, distinguish the topology metric from its scaled RIB value and bound the query domain during failure.',
               keyConcepts: [
@@ -2112,7 +2315,12 @@ show platform hardware qfp active feature sdwan datapath statistics`
                 'Why Delay Manipulation Beats Bandwidth Manipulation: EIGRP uses the MINIMUM bandwidth along the path and the CUMULATIVE delay. Changing `bandwidth` can break QoS/telemetry percentage calculations and may be ignored if a downstream link is slower; changing `delay` (or `offset-list`) deterministically steers EIGRP without side effects.',
                 'Classic vs Named Mode: `router eigrp <NAME>` (Named Mode) consolidates IPv4 and IPv6 address-families under one process, activates 64-bit Wide Metrics automatically, supports SHA-256 HMAC authentication (`af-interface default`), and decouples interface-level timers/passive/summary settings cleanly.',
                 'Bounding EIGRP Query Scope (Preventing SIA Storms): Always configure `eigrp stub connected summary` on remote branch/spoke routers so Hub routers NEVER send Queries toward spokes during WAN flaps, and summarize routes at distribution boundaries (`summary-address`)—a Query stops immediately at a router whose summary covers a prefix missing its component route.',
-                'MTU & Hop Count in EIGRP: Although MTU is carried in EIGRP updates, it is NOT part of the metric formula (`K5=0` by default); it acts only as a last-resort tiebreaker when equal-cost paths exceed `maximum-paths`.'
+                'MTU & Hop Count in EIGRP: Although MTU is carried in EIGRP updates, it is NOT part of the metric formula (`K5=0` by default); it acts only as a last-resort tiebreaker when equal-cost paths exceed `maximum-paths`.',
+                'Architecture & Interview Explanation: EIGRP Named Mode computes 64-bit Wide Metrics in picosecond throughput and accumulated latency units (`65536` scale factor) before dividing by `metric rib-scale 128` for 32-bit RIB storage. In principal interviews, always prove `RD < FD` FIRST before applying `variance`—and remember that Classic `delay` is tens of microseconds (`10 µs`) while Wide Metrics tracks picoseconds.',
+                'Preconditions: Standardize K-values (`K1=1, K2=0, K3=1, K4=0, K5=0, K6=0`) and `metric rib-scale 128` across every router in the AS, pre-stage identical HMAC-SHA-256 secrets or key-chains on both neighbors, and confirm any router receiving `eigrp stub` is a true leaf spoke with zero downstream transit peers.',
+                'Platform Limits: Catalyst 9300 (`Network Essentials` restricts EIGRP to Stub-only routing; `Network Advantage` unlocks full Named Mode/transit/VRF) and Catalyst 9500 (`UADP`) program up to 4–32 ECMP/UCMP CEF next-hops depending on `maximum-paths` and `sdm prefer`, whereas Catalyst 8300/8500 and ASR 1000 (`QFP`) scale large DMVPN / EIGRP Over-the-Top (OTP) WAN hubs with thousands of adjacencies and wide-metric FRR/LFA.',
+                'Operational Risk Warning: Altering `metric rib-scale` on live devices recalculates and reinstalls EIGRP RIB entries abruptly; mixing Classic 32-bit and Named 64-bit routers with non-default `rib-scale` skews cross-border path selection; and applying `eigrp stub` on a dual-homed hub or transit router suppresses transit advertisements and blackholes remote subnets.',
+                'Deterministic Rollback: Export `show eigrp address-family ipv4 topology` and `show ip route eigrp` prior to change. Revert `variance`, `delay`, or `metric rib-scale` changes directly inside `topology base` / `af-interface`, or restore the pre-change Classic/Named stanza via `configure replace` from flash if path shifts occur.'
               ],
               cliConfigs: [
                 {
@@ -2154,8 +2362,35 @@ router eigrp CORE_FABRIC
 show eigrp address-family ipv4 neighbors detail
 show eigrp address-family ipv4 topology all-links
 show ip route eigrp`
+                },
+                {
+                  title: 'EIGRP Named Mode Wide Metrics, DUAL FD/RD & Stub Boundary Verification',
+                  platform: 'Cisco IOS-XE 17.15 (Catalyst 8300 / 9500)',
+                  code: `show eigrp address-family ipv4 neighbors detail
+show eigrp address-family ipv4 topology 10.20.0.0/16
+show ip route 10.20.0.0
+!
+! === Simulated IOS-XE CLI Output (offline model) ===
+! CORE-C9500# show eigrp address-family ipv4 neighbors detail
+! EIGRP-IPv4 VR(CORE_FABRIC) Address-Family Neighbors for AS(65100)
+! H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
+!                                                    (sec)         (ms)       Cnt Num
+! 0   10.255.1.2              Twe1/0/1                 12 03:18:40   4   100  0  48
+!    Version 23.0/2.0, Retrans: 0, Retries: 0
+!    Stub Peer Advertising (CONNECTED SUMMARY ) Routes
+!    Suppressing queries
+!
+! CORE-C9500# show eigrp address-family ipv4 topology 10.20.0.0/16
+! EIGRP-IPv4 VR(CORE_FABRIC) Topology Entry for 10.20.0.0/16
+!   State is Passive, Query origin flag is 1, 2 Successor(s), FD is 1638400, RIB is 12800
+!   Descriptor Blocks:
+!   10.255.1.2 (TwentyFiveGigE1/0/1), from 10.255.1.2, Send flag is 0x0
+!       Composite metric is (1310720/655360), route is Internal
+!   10.255.1.6 (TwentyFiveGigE1/0/2), from 10.255.1.6, Send flag is 0x0
+!       Composite metric is (2293760/983040), route is Internal`
                 }
               ],
+              expected: 'Simulated evidence: `show eigrp address-family ipv4 neighbors detail` confirms `Stub Peer Advertising (CONNECTED SUMMARY)` with `Suppressing queries`, while `topology 10.20.0.0/16` verifies `State is Passive`, `FD is 1638400` (`RIB is 12800`), and a Feasible Successor (`RD 983040 < FD 1638400`) eligible for `variance 2`.',
               comparisonTable: {
                 title: 'EIGRP Classic Mode vs Named Mode (Wide Metrics)',
                 headers: ['Feature', 'Classic Mode (`router eigrp <AS>`)', 'Named Mode (`router eigrp <NAME>`)'],
@@ -2198,6 +2433,16 @@ show ip route eigrp`
                   q: 'Explain the DUAL Feasibility Condition and why `variance` refuses to load-balance across a path whose metric is within `2 * FD`.',
                   a: 'A route is only a Feasible Successor if the neighbor\'s Advertised/Reported Distance (`RD`) is strictly less than the local router\'s current Feasible Distance (`FD`)—guaranteeing that the neighbor is closer to the destination and cannot loop back through us. The `variance` command ONLY evaluates Feasible Successors; if a path fails `RD < FD`, `variance` ignores it regardless of its total metric.',
                   difficulty: 'Senior'
+                },
+                {
+                  q: 'What immediate routing outage occurs if an engineer applies `eigrp stub connected summary` to a dual-homed regional transit router rather than a leaf branch spoke?',
+                  a: 'A router configured as `eigrp stub connected summary` signals the Stub peer flag in its Hello packets and refuses to advertise dynamic routes learned from other neighbors. Hubs immediately stop sending Queries to it AND the stub router stops relaying remote prefixes between its two WAN/LAN interfaces—instantly blackholing downstream subnets that depend on that router for transit.',
+                  difficulty: 'Senior'
+                },
+                {
+                  q: 'How does `metric rib-scale 128` bridge 64-bit EIGRP Wide Metrics into the 32-bit IOS-XE RIB, and why can changing it asymmetrically across a mixed Classic/Named campus distort path selection?',
+                  a: 'Wide Metrics computes 64-bit composite values up to `65536` times larger than Classic metrics so high-speed links retain picosecond resolution. Before installing routes into the 32-bit IPv4/IPv6 RIB, Named Mode divides the 64-bit topology metric by `metric rib-scale` (default `128`). Raising or lowering `rib-scale` on only a subset of routers shifts how EIGRP compares RIB metrics during redistribution or mixed Classic/Named border tie-breaking.',
+                  difficulty: 'Principal'
                 }
               ],
               labExercise: {
@@ -2223,6 +2468,14 @@ show ip route eigrp`
                 {
                   label: 'Cisco EIGRP · metric rib-scale',
                   url: 'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-i1.html?dtid=osscdc000283'
+                },
+                {
+                  label: 'Catalyst 9500 IOS-XE 17.15 IP Routing — Configuring EIGRP Wide Metrics',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/rtng/b_1715_rtng_9500_cg/configuring_eigrp_wide_metrics.html'
+                },
+                {
+                  label: 'Cisco IOS-XE 17 IP Routing — EIGRP Stub Routing',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ire-eigrp-stub-rtg.html'
                 }
               ]
             },
@@ -2231,6 +2484,8 @@ show ip route eigrp`
               title: 'Policy-Based Routing (PBR), HSRPv1/v2 & GLBP Tuning, and Switch HA (RPR / SSO / NSF)',
               level: 'Principal',
               studyTime: '3 hrs',
+              reviewDate: '2026-12-18',
+              designBrief: 'Combine health-aware CEF-switched Policy-Based Routing (IP SLA verify-availability), deterministic HSRPv2/VRRPv3/GLBP gateway preemption delays, and SSO/NSF supervisor high availability—distinguishing UADP TCAM PBR limits on Catalyst 9000 from QFP PBR and dual-RP NSF/SSO behavior on Catalyst 8000 / ASR 1000.',
               tags: ['IOS-XE 17.15', 'PBR', 'Route-Map', 'HSRP', 'VRRP', 'GLBP', 'RPR', 'SSO', 'NSF'],
               overview: 'PBR can select an upstream by source. FHRP elects the gateway, while SSO and NSF address control-plane recovery. Test each failure separately. Measure packet loss and successful transactions before promising a recovery time.',
               keyConcepts: [
@@ -2259,7 +2514,11 @@ show ip route eigrp`
                 'Preempt Delay Math on HSRP/VRRP: Never enable `standby <g> preempt` without `delay minimum` (set ~50% longer than boot/IGP convergence time, e.g., `preempt delay minimum 180`). Without `preempt delay`, a rebooting distribution switch immediately reclaims HSRP Active as soon as its SVI comes up—before OSPF/BGP learns core routes—blackholing 100% of VLAN egress traffic!',
                 'CEF-Switched PBR vs Process-Switched PBR: On modern IOS-XE Catalyst 9000/8000, standard `match ip address` + `set ip next-hop` PBR runs in CEF hardware/QFP (`show ip policy`). However, complex `set ip next-hop recursive` or `match length` can fall back to slower CPU handling depending on ASIC—always verify TCAM/QFP stats in lab before production rollout.',
                 'HSRP State Machine & Gratuitous ARP: Routers transition `Initial -> Listen -> Speak -> Standby -> Active`. Upon failover, the newly promoted Active router broadcasts 3 Gratuitous ARP (GARP) frames for the Virtual IP/MAC so downstream L2 switches immediately re-learn the new port in their CAM tables.',
-                'Why GLBP Cannot Span Looped L2 Topologies: GLBP relies on a single AVG replying to client ARPs with different AVF MAC addresses. On looped STP topologies or vPC/SVL, asymmetric return paths and STP blocked links break GLBP; reserve GLBP for non-looped router-to-WAN-aggregation edges.'
+                'Why GLBP Cannot Span Looped L2 Topologies: GLBP relies on a single AVG replying to client ARPs with different AVF MAC addresses. On looped STP topologies or vPC/SVL, asymmetric return paths and STP blocked links break GLBP; reserve GLBP for non-looped router-to-WAN-aggregation edges.',
+                'Preconditions: Confirm `ip cef` globally, validate Security/Routing ACL TCAM headroom before attaching `ip policy route-map` on Catalyst 9000 SVIs, use `standby version 2` for VLAN IDs above 255, and verify `show redundancy states` confirms `STANDBY HOT` (`sso`) plus peer NSF Helper capability before relying on `nsf`.',
+                'Platform Limits: Catalyst 9300/9500 (`UADP`) programs standard PBR (`match ip address` + `set ip next-hop`) in ingress TCAM—unsupported clauses (`match length`, high-fan-out recursive next-hops, or exhausted TCAM; `Network Advantage` required for VRF-aware PBR) punt to CPU; Catalyst 8300/8500 and ASR 1000 (`QFP`) execute complex PBR, IP SLA tracking, and dual-RP NSF/SSO inside QFP packet DRAM without switch TCAM exhaustion, whereas Catalyst 9200 / single-SUP switches lack dual-supervisor SSO/NSF entirely.',
+                'Operational Risk Warning: Bare `set ip next-hop` without `verify-availability ... track` silently blackholes subnet traffic whenever the ISP upstream fails while the CPE Ethernet link stays `up/up`; omitting `preempt delay minimum` breaks outbound VLAN traffic during switch boot; and SSO and NSF do not guarantee `"zero packet loss"`—always benchmark real data-plane outage (`50 ms–2s`) and verify peer NSF Helper mode.',
+                'Deterministic Rollback: Record `show ip policy`, `show standby brief`, `show track`, and `show redundancy states` before changes. Remove PBR instantaneously via `no ip policy route-map RM_PBR_GUEST` on `Vlan99`, revert HSRP priority/preemption on the SVI without dropping active links, and modify `nsf` / `redundancy mode` only inside a planned maintenance window.'
               ],
               cliConfigs: [
                 {
@@ -2302,8 +2561,40 @@ show ip policy
 show route-map RM_PBR_GUEST
 show standby brief
 show redundancy states`
+                },
+                {
+                  title: 'PBR Policy-Hit, IP SLA Track, HSRP State & SSO/NSF Verification',
+                  platform: 'Cisco IOS-XE 17.15 (Catalyst 9500 / Catalyst 8300)',
+                  code: `show ip policy
+show route-map RM_PBR_GUEST
+show track 10
+show standby brief
+show redundancy states
+!
+! === Simulated IOS-XE CLI Output (offline model) ===
+! CORE-C9500# show ip policy
+! Interface      Route map
+! Vlan99         RM_PBR_GUEST
+!
+! CORE-C9500# show route-map RM_PBR_GUEST
+! route-map RM_PBR_GUEST, permit, sequence 10
+!   Match clauses:
+!     ip address (access-lists): ACL_GUEST_SRC
+!   Set clauses:
+!     ip next-hop verify-availability 198.51.100.1 10 track 10  [up]
+!   Policy routing matches: 148920 packets, 129418040 bytes
+!
+! CORE-C9500# show standby brief
+! Interface   Grp  Pri P State   Active          Standby         Virtual IP
+! Vl10        10   110 P Active  local           10.10.10.3      10.10.10.1
+!
+! CORE-C9500# show redundancy states
+!        my state = 13 -ACTIVE
+!      peer state = 8  -STANDBY HOT
+!   Redundancy Mode (Operational) = sso`
                 }
               ],
+              expected: 'Simulated evidence: `show route-map RM_PBR_GUEST` confirms `verify-availability 198.51.100.1 10 track 10 [up]` with `148920` hardware PBR hits, `show standby brief` verifies `Vl10 Grp 10` `Active` (`Standby 10.10.10.3`), and `show redundancy states` confirms `peer state = 8 -STANDBY HOT` in `sso` mode.',
               comparisonTable: {
                 title: 'Catalyst Switch Supervisor Redundancy Modes',
                 headers: ['Redundancy Mode', 'Standby Supervisor State', 'Line Card Behavior', 'Failover Outage'],
@@ -2344,6 +2635,16 @@ show redundancy states`
                   q: 'Why does NSF require SSO, and why must you pair HSRP `preempt` with `delay minimum`?',
                   a: 'SSO maintains supported state during supervisor takeover. NSF depends on protocol and peer support to preserve forwarding while routes recover. Delay HSRP preemption until upstream reachability is proven. Measure the failover interval on the actual platform and monitor for stale next hops.',
                   difficulty: 'Senior'
+                },
+                {
+                  q: 'Why does Policy-Based Routing with `ip policy route-map` silently bypass router-originated control packets (such as SNMP, TACACS+, or IP SLA), and what distinct command intercepts them?',
+                  a: 'Interface-level `ip policy route-map` evaluates ONLY transit packets entering that interface, never traffic originated locally by the router\'s own CPU. To policy-route locally generated packets (e.g., steering IP SLA probes or management out a secondary ISP), you must configure `ip local policy route-map <name>` in global configuration mode.',
+                  difficulty: 'Senior'
+                },
+                {
+                  q: 'Contrast PBR execution inside Catalyst 9500 UADP TCAM versus Catalyst 8300 QFP packet memory when engineers match non-standard fields like packet `length` or set recursive next-hops.',
+                  a: 'Catalyst 9500 UADP ASICs rely on finite ingress Security/PBR TCAM entries (`show platform hardware fed switch active fwd-asic resource tcam utilization`); adding `match length` or exhausting TCAM forces PBR packets to punt to CPU (`iosd`), crippling throughput. Catalyst 8300 QFP routers execute flexible PBR and multi-hop tracking inside packet DRAM/PPE threads without switch TCAM limits, making QFP routers far safer for complex WAN PBR.',
+                  difficulty: 'Principal'
                 }
               ],
               labExercise: {
@@ -2361,6 +2662,22 @@ show redundancy states`
                 {
                   label: 'Cisco IOS XE 17 First Hop Redundancy & High Availability Configuration Guide',
                   url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/ha/b_1715_ha_9500_cg.html'
+                },
+                {
+                  label: 'Catalyst 9500 IOS-XE 17.15 IP Routing — Configuring VRF-Aware PBR',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/rtng/b_1715_rtng_9500_cg/configuring_vrf_aware_pbr.html'
+                },
+                {
+                  label: 'Catalyst 9500 IOS-XE 17.15 IP Addressing — Configuring HSRP',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/ip/b_1715_ip_9500_cg/configuring___hsrp.html'
+                },
+                {
+                  label: 'Catalyst 9500 IOS-XE 17.15 High Availability — Configuring NSF with SSO',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/ha/b_1715_ha_9500_cg/configuring_nsf_with_sso.html'
+                },
+                {
+                  label: 'Cisco IOS-XE 17 IP Routing — PBR Match Track Object',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-pbr-match-track-object.html'
                 }
               ]
             }

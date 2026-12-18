@@ -354,6 +354,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'routed-access-vs-l2-access': {
       title: 'Routed Access (L3 до краю) проти традиційного L2 Access',
+      designBrief: 'Термінуйте VLAN SVI локально на стеках доступу Catalyst 9300 з аплінками /31 OSPF/BGP та апаратним BFD, щоб прибрати блокування STP між доступом і розподілом, задіяти повну смугу ECMP та ізолювати широкомовні домени — з урахуванням ліміту маршрутів Network Essentials і вимог L2-суміжності.',
       overview: 'Підхід Routed Access опускає маршрутизацію Layer 3 безпосередньо на стек доступу Catalyst 9300, термінуючи VLAN локально на рівні доступу. Це усуває Spanning Tree між доступом і розподілом, відкриває повну смугу Equal-Cost Multi-Path (ECMP) на аплінках та забезпечує субсекундну збіжність BFD.',
       keyConcepts: [
         {
@@ -376,11 +377,18 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
       architectureDetails: [
         'У Routed Access використовуйте мережі `/31` (RFC 3021) на аплінках з `ip ospf network point-to-point` (пропускає вибори DR/BDR, прискорюючи збіжність сусідства) у парі з `bfd interval 50 min_rx 50 multiplier 3`.',
         'Catalyst 9300 потребує ліцензії Network Advantage (або Essentials для базового OSPF з обмеженням маршрутів — завжди перевіряйте ліміт у 1000 маршрутів на Essentials проти повного OSPF/BGP/VRF на Network Advantage!).',
-        'Обмеження чистого Routed Access: неможливо розтягнути один VLAN/підмережу між кількома шафами для застарілих контролерів OT/BMS, мережевих принтерів із фіксованою L2-суміжністю або старих схем NAC із централізованим шлюзом — саме цю проблему вирішує SD-Access (оверлей VXLAN поверх маршрутизованого андерлею).'
+        'Обмеження чистого Routed Access: неможливо розтягнути один VLAN/підмережу між кількома шафами для застарілих контролерів OT/BMS, мережевих принтерів із фіксованою L2-суміжністю або старих схем NAC із централізованим шлюзом — саме цю проблему вирішує SD-Access (оверлей VXLAN поверх маршрутизованого андерлею).',
+        'Архітектура та пояснення для співбесіди: Routed Access переносить межу STP безпосередньо на порти доступу (`PortFast` + `BPDU Guard`), тоді як аплінки в бік розподілу працюють як маршрутизовані лінки L3 ECMP `no switchport` (`ip cef load-sharing algorithm include-ports source destination` усуває поляризацію потоків). На співбесідах розрізняють чистий L3 Routed Access та EVPN/SD-Access за критерієм потреби мобільності підмереж між шафами.',
+        'Передумови: перевірте глобально `ip routing` та `ip cef`, узгодьте однаковий `auto-cost reference-bandwidth 100000` (або `1000000` для ядер 400G) на кожному вузлі OSPF, налаштуйте `ip helper-address` на кожному локальному SVI в IDF і переконайтеся, що пули DHCP та політики ISE/NAC підтримують окремі підмережі на шафу.',
+        'Платформні обмеження: Catalyst 9300 (`UADP 2.0`) масштабується до ~32K–64K маршрутів IPv4 FIB залежно від `sdm prefer` (`Network Essentials` обмежує OSPF/EIGRP до 1000 маршрутів / stub-режиму; повний OSPF/BGP/VRF-Lite потребує `Network Advantage`) і ~128–256 апаратних сесій BFD, тоді як ядра розподілу Catalyst 9500/9500X (`UADP 3.0` / `Silicon One Q200`) тримають 256K–2M+ маршрутів FIB і вищу щільність BFD, а Catalyst 8300/ASR1000 (`QFP`) обслуговують багатомільйонні таблиці агрегації WAN із глибоким HQoS/шифруванням.',
+        'Попередження про операційний ризик: переведення аплінків у `no switchport` миттєво розриває будь-які VLAN, розтягнуті між шафами IDF для контролерів BMS/OT чи старих пристроїв; невідповідність масок `/31` проти `/30` блокує сусідство OSPF, а неузгоджений `auto-cost reference-bandwidth` непомітно скеровує трафік через один аплінк або нерівно балансує 1G та 25G.',
+        'Детермінований відкат: до перемикання збережіть шаблони транкових аплінків і HSRP SVI на рівні розподілу. Для детермінованого відкату шафи вимкніть локальні `interface Vlan` SVI на стеку доступу, поверніть обидва аплінки у `switchport mode trunk` із базовим списком VLAN і знову активуйте централізовані шлюзи HSRP SVI на комутаторах розподілу.'
       ],
       cliTitles: [
-        'Шаблон Routed Access аплінка та локального SVI на Catalyst 9300'
+        'Шаблон Routed Access аплінка та локального SVI на Catalyst 9300',
+        'Верифікація Routed Access OSPF ECMP, BFD та CEF'
       ],
+      expected: 'Simulated evidence: `show ip ospf neighbor` підтверджує обидва аплінки `/31` у стані `FULL/  -` без виборів DR/BDR, `show bfd neighbors details` перевіряє апаратні сесії `Up` (`50 ms x 3`) для OSPF, а `show ip route 0.0.0.0` встановлює рівноцінні маршрути через `TwentyFiveGigE1/1/1` і `TwentyFiveGigE2/1/1`.',
       comparisonTable: {
         title: 'Компроміси архітектур кампусу',
         headers: ['Критерій проєктування', 'Традиційний L2 Access (STP + HSRP)', 'Routed Access (L3 ECMP)', 'Cisco SD-Access (LISP/VXLAN)'],
@@ -402,6 +410,16 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
             'Задайте `auto-cost reference-bandwidth 100000` (100 Gbps) узгоджено на ВСІХ маршрутизаторах і комутаторах.',
             'Перевірте рівноцінні шляхи через `show ip route 0.0.0.0` та `show ip cef 0.0.0.0`.'
           ]
+        },
+        {
+          symptom: 'Аплінк OSPF затримується на 40 секунд у `2WAY`/`EXSTART` або BFD не реєструється на щойно переведеному порту `/31`',
+          causes: [
+            'На одному боці лінку пропущено `ip ospf network point-to-point` (режим Broadcast запускає 40-секундний Wait Timer DR/BDR і створює невідповідність типу мережі) або з іншого боку задано маску `/30` замість `/31`.'
+          ],
+          resolution: [
+            'Перевірте через `show ip ospf interface TwentyFiveGigE1/1/1`, що встановлено `Network Type POINT_TO_POINT` та узгоджені маски `/31` (`255.255.255.254`) з обох боків.',
+            'Підтвердьте, що `bfd interval 50 min_rx 50 multiplier 3` задано безпосередньо на фізичному порту `no switchport` і `show bfd neighbors` показує `Up`.'
+          ]
         }
       ],
       interviewQA: [
@@ -409,6 +427,21 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
           q: 'Чому стандартний OSPF reference bandwidth (100 Mbps) ламає інженерію ECMP у сучасних кампусах 10G/25G/100G?',
           a: 'За стандартного reference bandwidth 100 Mbps інтерфейси 1G, 10G, 25G та 100G обчислюють однакову вартість OSPF, рівну 1 (`100/bandwidth`, мінімум 1). OSPF помилково балансуватиме трафік порівну між резервним лінком 1G і основним 100G. Налаштування `auto-cost reference-bandwidth 100000` (або `1000000` для ядер 400G/800G) гарантує точну диференціацію швидкостей.',
           difficulty: 'Senior'
+        },
+        {
+          q: 'Як ліцензія Catalyst 9300 Network Essentials обмежує розгортання OSPF/EIGRP Routed Access порівняно з Network Advantage і коли виручає сумаризація на рівні розподілу?',
+          a: 'На Catalyst 9300 ліцензія `Network Essentials` обмежує динамічну маршрутизацію до stub/базового OSPF та EIGRP із жорстким лімітом у 1000 маршрутів і виключає повний BGP, VRF-Lite та мульти-VRF маршрутизацію. Якщо кампус інжектить тисячі філіальних або SD-WAN префіксів в Area 0, стеки Essentials упираються в ліміт ліцензії. Сумаризація на ABR розподілу (`area <id> range` або `totally stubby` області) втримує RIB доступу нижче 1000 маршрутів, тоді як повноцінний L3/VRF/BGP потребує `Network Advantage`.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Чому аплінки Routed Access на Catalyst 9300 мають поєднувати підмережі /31 (RFC 3021) із `ip ospf network point-to-point` замість стандартного режиму /30 Broadcast Ethernet?',
+          a: 'Стандартний режим Broadcast змушує чекати 40-секундний Wait Timer виборів DR/BDR під час старту та наповнює LSDB зайвими Type-2 Network LSA для кожного транзитного лінку. Перехід на `ip ospf network point-to-point` повністю прибирає вибори DR/BDR і Type-2 LSA, а адресація `/31` подвоює ефективність використання транзитних IP-адрес без широкомовного домену.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Як під час переходу будівлі на Routed Access безпечно обслуговувати застарілі контролери OT/BMS або принтери зі статичними IP, що вимагають L2-зв’язності між шафами, не відкочуючи кампус до Spanning Tree?',
+          a: 'Чистий Routed Access локалізує кожну підмережу на своєму стеку IDF і не може розтягнути один L2-домен через маршрутизовані аплінки. Для систем OT/BMS чи фіксованих пристроїв із потребою мобільності між шафами розгортайте вибірковий оверлей VXLAN/EVPN або фабрику Cisco SD-Access поверх маршрутизованого андерлею (із Anycast Gateway між шафами) або ізолюйте ці пристрої в окремий VRF/VLAN без повернення всього кампусу до STP.',
+          difficulty: 'Principal'
         }
       ],
       labExercise: {
@@ -798,6 +831,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'iosxe-bgp-ospf-bfd-nsf': {
       title: 'Промислове зміцнення BGP та OSPF на IOS-XE: BFD, NSF/Graceful Restart, Route-Maps та VRF-Lite',
+      designBrief: 'Зміцнюйте промислові граничні маршрутизатори IOS-XE BGP та OSPF за допомогою апаратного BFD, координації NSF/Graceful Restart, суворих антитранзитних prefix-list та фільтрів AS-path, GTSM (ttl-security), обмеження maximum-prefix і сегментації VRF-Lite на платформах Catalyst 8300 QFP і Catalyst 9500 UADP.',
       overview: 'Стандартні конфігурації BGP та OSPF є крихкими в продакшні: за замовчуванням BGP чекає 180 секунд для виявлення мертвого сусіда поверх L2-транспорту, приймає необмежені префікси та може випадково анонсувати зайві маршрути. Зміцнення маршрутизації IOS-XE за допомогою BFD, NSF/Graceful Restart, суворих Prefix-Lists/Route-Maps, `maximum-prefix` та VRF-Lite є обов’язковим для граничних та WAN-маршрутизаторів.',
       keyConcepts: [
         {
@@ -825,11 +859,29 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         'На BGP-маршрутизаторах IOS-XE завжди застосовуйте `bgp log-neighbor-changes`, `bgp deterministic-med` та `no bgp default ipv4-unicast`, щоб сусіди IPv4 unicast активувалися явно всередині `address-family ipv4` (запобігає випадковому анонсу при додаванні IPv6 або VPNv4).',
         'На eBGP до ISP фільтруйте ЯК вхід (відкидайте bogons, RFC 1918, власні/дефолтні префікси), ТАК і вихід (суворо дозволяйте ЛИШЕ ваші власні агрегатні блоки PI/PA через `prefix-list` + `as-path access-list ^$`, щоб ніколи не стати транзитним AS!).',
         'Для зміцнення OSPF: задавайте `passive-interface default` і вмикайте `no passive-interface` лише на маршрутизованих P2P-лінках, ставте `ip ospf network point-to-point` на `/30`/`/31` Ethernet-лінках (прибирає зайві вибори DR/BDR) та активуйте HMAC SHA-256 (`ip ospf authentication key-chain`).',
-        'Перетік маршрутів між VRF у VRF-Lite без зовнішнього фаєрвола чисто виконується через BGP `import map` / `export map` з Route Target (`rd` + `route-target`), уникаючи петель статичних маршрутів `ip route vrf A ... global`.'
+        'Перетік маршрутів між VRF у VRF-Lite без зовнішнього фаєрвола чисто виконується через BGP `import map` / `export map` з Route Target (`rd` + `route-target`), уникаючи петель статичних маршрутів `ip route vrf A ... global`.',
+        'Архітектура та пояснення для співбесіди: апаратно розвантажений BFD відокремлює субсекундну перевірку живості (`100 ms x 3 = 300 ms`) від повільних таймерів BGP (`60/180s`) та OSPF (`10/40s`), тоді як `no bgp default ipv4-unicast`, GTSM (`ttl-security hops 1`), `maximum-prefix` і симетричні вхідні/вихідні `route-map` обмежують радіус ураження. На співбесідах перевіряють розуміння того, що програмний BFD без C-bit скасовує Graceful Restart під час SSO.',
+        'Передумови: підтвердьте власність префіксів (`PL_OUTBOUND_CORP`) і очікувану кількість отриманих маршрутів ISP перед активацією `maximum-prefix`, перевірте мінімальні інтервали BFD та підтримку C-bit у сусіда перед поєднанням BFD із `bgp graceful-restart` чи OSPF `nsf`, а також забезпечте унікальність Route Distinguisher (`rd`) у межах мультитенантних ядер.',
+        'Платформні обмеження: Catalyst 9500 (`UADP 3.0`, `256K–512K` маршрутів IPv4 FIB залежно від моделі/SDM; для BGP/VRF-Lite потрібна ліцензія `Network Advantage`; ~256–512 апаратних сесій BFD) не призначений для утримання кількох повних таблиць Інтернету DFZ ~950K+ (окрім `C9500X` Q200 до ~2M FIB), тоді як Catalyst 8300/8500 та ASR 1000 (`QFP`) масштабуються на багатомільйонні таблиці в DRAM/FIB, велику щільність апаратного BFD/TCP-AO та численні VRF-Lite/IPsec тунелі.',
+        'Попередження про операційний ризик: увімкнення `maximum-prefix 50000` без `warning-only` на сесії ISP, яка раптово надішле повну таблицю ~950K DFZ, миттєво переведе піринг у `Idle (PfxCt)`; відсутність вихідного фільтра `PL_OUTBOUND_*` + `^$` перетворює підприємство з двома ISP на транзитний AS; а поєднання програмного BFD із NSF/GR перетворює планове перемикання супервізора на жорсткий розрив сусідства.',
+        'Детермінований відкат: до зміни фільтрів збережіть `show bgp vrf CORP summary`, `show ip ospf neighbor` та `show bfd neighbors`. Застосовуйте правки політик через Route Refresh (`clear bgp ... soft out/in`); миттєво відкотіть зміни, повернувши попередні `route-map` або виконавши `no neighbor <ip> fall-over bfd` без перезапуску процесу BGP.'
       ],
       cliTitles: [
-        'Шаблон зміцненого IOS-XE eBGP + OSPF + BFD + VRF-Lite'
+        'Шаблон зміцненого IOS-XE eBGP + OSPF + BFD + VRF-Lite',
+        'Операційна верифікація зміцненого BGP, BFD, Graceful Restart і VRF-Lite'
       ],
+      expected: 'Simulated evidence: `show bgp vrf CORP summary` показує `198.51.100.1` у стані `Established` (`PfxRcd: 1`), `show bgp vrf CORP neighbors` підтверджує `BFD peer is Up (C-bit enabled)`, узгоджений `Graceful Restart` та активний `GTSM` (`min TTL 254`), а `advertised-routes` доводить анонс лише `203.0.113.0/24`.',
+      comparisonTable: {
+        title: 'Заходи промислового зміцнення BGP та OSPF на IOS-XE',
+        headers: ['Контроль зміцнення', 'Яку загрозу / відмову усуває', 'Механізм IOS-XE', 'Операційне застереження'],
+        rows: [
+          ['Апаратний BFD (`fall-over bfd`)', 'Повільне виявлення збою L2-шляху (180s BGP / 40s OSPF)', '`bfd interval 100 min_rx 100 multiplier 3`', 'Потребує C-bit / апаратного розвантаження при поєднанні з NSF/GR'],
+          ['GTSM (`ttl-security hops 1`)', 'Дистанційні спуфінгові атаки TCP RST / перехоплення BGP', 'Вимагає вхідний IP TTL >= `255 - hops` (`254`)', 'Обидва піри eBGP МАЮТЬ налаштувати GTSM симетрично'],
+          ['Антитранзитна фільтрація', 'Випадковий транзит ISP або витік приватних/bogon префіксів', 'Вхідний `prefix-list` + вихідний власний агрегат/`^$`', 'Перевіряйте `advertised-routes` після кожної правки `route-map`'],
+          ['Захист `maximum-prefix`', 'Випадковий злив повної DFZ провайдером із вичерпанням RIB/FIB', '`maximum-prefix 50000 80 restart 10`', 'Спершу оцініть очікувану кількість маршрутів або використайте `warning-only`'],
+          ['Сегментація VRF-Lite', 'Перетік маршрутів між сегментами без MPLS', '`vrf definition` + сабінтерфейси `.1q` + BGP RT import', 'Вимагає ліцензії `Network Advantage` на комутаторах Catalyst 9000']
+        ]
+      },
       troubleshooting: [
         {
           symptom: 'Піринг BGP піднімається (`Established`), але миттєво падає з `%BGP-5-ADJCHANGE: ... Maximum Prefix exceeded`',
@@ -855,6 +907,21 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         {
           q: 'Чому увімкнення BFD може фактично зламати BGP Graceful Restart / xFSU під час перезапуску площини керування?',
           a: 'BFD обмінюється пакетами на мілісекундних інтервалах. Якщо BFD не винесено в апаратне прискорення або не встановлено біт Control-Plane Independent (C-bit), сусід перестає отримувати BFD hello під час перемикання і миттєво оголошує лінк мертвим — розриваючи сесію BGP/OSPF і стираючи застарілі маршрути Graceful Restart. Потрібен апаратний BFD або коректна інтеграція `nsf`.',
+          difficulty: 'Principal'
+        },
+        {
+          q: 'Чому на межі підприємства з двома ISP під керуванням IOS-XE необхідно поєднувати `no bgp default ipv4-unicast` із вихідним `prefix-list` і фільтром AS-path `^$`?',
+          a: '`no bgp default ipv4-unicast` гарантує, що нові сусіди (IPv6, VPNv4, EVPN) не активуються автоматично в address-family IPv4 unicast і не успадкують небажаних анонсів. Поєднання вихідного `prefix-list` (тільки ваші власні блоки PA/PI) з `ip as-path access-list 10 permit ^$` створює ешелонований захист, щоб маршрути від ISP-A ніколи не потрапили до ISP-B і підприємство не стало транзитним AS.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Чому OSPF `passive-interface default` у парі з `ip ospf network point-to-point` та `key-chain` HMAC-SHA-256 зміцнює ядро Catalyst 9500/8300 краще за просту автентифікацію області?',
+          a: '`passive-interface default` блокує несанкціоноване встановлення сусідства OSPF на всіх користувацьких/серверних SVI за замовчуванням, пропускаючи лише явно вказані маршрутизовані лінки. `ip ospf network point-to-point` виключає вибори DR/BDR на `/30`/`/31`, а `key-chain` із `hmac-sha-256` замінює застарілий MD5 на криптографічний SHA-256 із безперебійною ротацією ключів за розкладом.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Порівняйте придатність апаратного забезпечення Catalyst 9500 UADP та Catalyst 8300 QFP при проєктуванні подвійного кордону eBGP з VRF-Lite і апаратним BFD.',
+          a: 'Комутатори Catalyst 9500 (`UADP 3.0`) оптимальні для кампусних ядер із VRF-Lite, OSPF, апаратним BFD і дефолтними/частковими маршрутами BGP (`<= 256K–512K` FIB залежно від моделі та SDM), тоді як приймання двох повних таблиць Інтернету DFZ (~950K маршрутів) переповнює UADP FIB/TCAM (окрім `C9500X` Q200 із ~2M маршрутів). Маршрутизатори Catalyst 8300/8500 (`QFP`) зберігають мільйони маршрутів у пакетній DRAM і поєднують повний DFZ із глибоким HQoS та IPsec.',
           difficulty: 'Principal'
         }
       ],
@@ -1576,6 +1643,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'cisco-iosxe-qos-mqc': {
       title: 'Архітектура IOS-XE QoS: DSCP/CoS, межі довіри, MQC, LLQ/CBWFQ та WRED',
+      designBrief: 'Застосовуйте вхідні межі довіри (Trust Boundaries) на портах доступу Catalyst 9000, використовуйте маркування RFC 4594 DSCP/CoS у чергах UADP 2P6Q3T та обгортайте політики WAN LLQ/CBWFQ/WRED у батьківський шейпер HQoS на маршрутизаторах Catalyst 8000 QFP до того, як полісер оператора почне скидати голос.',
       overview: 'Просте нарощування пропускної здатності ніколи не рятує VoIP/відео від джиттеру під час мікровсплесків або розбіжності швидкостей LAN/WAN (наприклад, порт 10G на канал 500M DIA). Principal-інженери проєктують наскрізний QoS із жорсткими вхідними Trust Boundaries, маркуванням RFC 4594 DSCP/CoS, Modular QoS CLI (MQC), чергами Low Latency Queuing (LLQ) + CBWFQ, уникненням перевантажень WRED та вихідним Shaping проти вхідного Policing.',
       keyConcepts: [
         {
@@ -1607,11 +1675,18 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         'Ніколи не налаштовуйте `priority` (LLQ) без явної стелі (`priority percent 20` або `priority <kbps>`) — необмежена пріоритетна черга може повністю задушити BGP/OSPF/SSH (`CS6`) та бізнес-трафік під час сплеску чи петлі.',
         'Hierarchical QoS (HQoS) на межі WAN: оскільки канали Metro-Ethernet / DIA фізично підключаються на 1G/10G Ethernet при контрактній швидкості ISP 200 Mbps CIR, інтерфейс маршрутизатора НІКОЛИ не бачить фізичного перевантаження! Потрібно накласти батьківську `policy-map` із `shape average 200000000` і вкласти дочірню `service-policy` LLQ/CBWFQ/WRED, щоб черги спрацьовували на ВАШОМУ маршрутизаторі до сліпого полісера провайдера.',
         'Застарілий `mls qos` (Catalyst 2960/3750) не існує на Catalyst 9000 IOS-XE! Catalyst 9000 використовує нативний MQC (`class-map` / `policy-map` / `table-map`) в ASIC UADP, а `auto qos` генерує стандартні шаблони MQC.',
-        'У корпоративних кампусах класифікуйте та маркуйте ОДИН РАЗ на вхідній Trust Boundary комутатора доступу, довіряйте DSCP на магістральних транках (`trust dscp`), а чергування застосовуйте ЛИШЕ у точках перепідписки/перевантаження (аплінки або вихід WAN).'
+        'У корпоративних кампусах класифікуйте та маркуйте ОДИН РАЗ на вхідній Trust Boundary комутатора доступу, довіряйте DSCP на магістральних транках (`trust dscp`), а чергування застосовуйте ЛИШЕ у точках перепідписки/перевантаження (аплінки або вихід WAN).',
+        'Архітектура та пояснення для співбесіди: корпоративний IOS-XE QoS чітко розділяє крайове маркування (`table-map` / вхідний MQC) та планування черг у точках затору (`2P6Q3T` WTD на портах кампусу UADP проти 2/3-рівневого шейпінгу HQoS на інтерфейсах WAN QFP). На співбесідах перевіряють розуміння того, чому батьківський шейпінг ставлять трохи нижче CIR провайдера (~95%), щоб поглинути оверхед L2/FCS/QinQ/IPsec до спрацювання полісера оператора.',
+        'Передумови: виміряйте або підтвердіть за договором точний CIR оператора, накладні витрати L2 (QinQ, PPPoE, IPsec) та одночасність голосу/відео перед розрахунком `shape average` і `priority percent`; з’ясуйте, чи підключені до портів IP-телефони (довіра CDP/LLDP) чи лише недовірені ПК, і ввімкніть `qos pre-classify` на шаблонах тунелів GRE/IPsec за потреби зіставлення внутрішнього 5-tuple.',
+        'Платформні обмеження: ASIC `UADP` у Catalyst 9200/9300/9500 виконують апаратне вихідне чергування `2P6Q3T` (або `1P3Q3T` на молодших SKU) на рівні фізичного порту зі спільними буферами (`~6–36 MB`) і не підтримують багаторівневий HQoS-шейпінг на сабінтерфейсах, тоді як Catalyst 9500X (`Silicon One Q200`) переходить на `VoQ` (`80 MB` SRAM + `8 GB` HBM) без блокування черг; натомість платформи Catalyst 8300/8500 і ASR 1000 (`QFP`) керують тисячами віртуальних ієрархічних черг у пам’яті пакетів для sub-rate CIR та шейпінгу окремих тунелів SD-WAN/DMVPN.',
+        'Попередження про операційний ризик: виставлення батьківського `shape average` рівно на `100%` CIR без запасу під L2-оверхед спричиняє тихі скиди голосoвого трафіку полісером ISP; необмежена черга `priority` може задушити маршрутизацію (`CS6`); а приєднання `ACCESS_UNTRUSTED_IN` на порт зі спільним IP-телефоном і ПК зіб’є маркування `EF` телефону без окремої класифікації Voice VLAN.',
+        'Детермінований відкат: до змін збережіть `show policy-map interface` та секції `class-map`/`policy-map`. Швидко відкочуйте на рівні інтерфейсу через `no service-policy input ACCESS_UNTRUSTED_IN` або `no service-policy output WAN_PARENT_200M` — трафік миттєво повертається до стандартної черги FIFO без флапу лінка.'
       ],
       cliTitles: [
-        'IOS-XE 17.15 Trust Boundary у кампусі та WAN HQoS (Shaper + LLQ + CBWFQ + WRED)'
+        'IOS-XE 17.15 Trust Boundary у кампусі та WAN HQoS (Shaper + LLQ + CBWFQ + WRED)',
+        'Статистика політик QoS, лічильники черг UADP та верифікація HQoS'
       ],
+      expected: 'Simulated evidence: `show policy-map interface GigabitEthernet0/0/0 output` підтверджує активний шейпер `WAN_PARENT_200M` на `200000000 bps`, завдяки чому `WAN_CHILD_QUEUING` контрольовано скидає `2419` пакетів через `random-detect dscp-based` у `class-default` і зберігає `0` втрат на `VOICE_EF` (`priority percent 20`).',
       comparisonTable: {
         title: 'Порівняння механізмів Policing, Shaping та чергування',
         headers: ['Інструмент', 'Поведінка при перевищенні', 'Вплив на буфер / затримку', 'Де застосовувати'],
@@ -1648,6 +1723,21 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
           q: 'Чому на класі голосу LLQ (`EF`) НІКОЛИ не вмикають WRED і навіщо потрібен HQoS Shaping на sub-rate WAN-каналах?',
           a: 'По-перше, WRED розрахований на TCP-потоки, щоб відправники зменшували вікно перевантаження до настання tail-drop; VoIP використовує UDP (який не реагує на дропи зменшенням швидкості), тому WRED лише псуватиме якість звуку. По-друге, на фізичному порту 1G/10G із лімітом провайдера 200 Mbps CIR мережева карта не бачить фізичного заповнення і не запускає чергування, якщо батьківський `shape average 200M` штучно не активує дочірній планувальник LLQ/CBWFQ.',
           difficulty: 'Principal'
+        },
+        {
+          q: 'Що зламається на комутаторі доступу Catalyst 9300, якщо застосувати вхідну політику скидання `set dscp default` безпосередньо на порті зі спільним підключенням IP-телефона Cisco та ПК?',
+          a: 'Прив’язка `class class-default / set dscp default` безумовно переписує пакети `DSCP EF (46)` і `CS3 (24)`, що надходять із Voice VLAN телефона, знижуючи пріоритет голосу до Best Effort. На спільних портах телефон+ПК використовуйте `auto qos voip cisco-phone` (або довіру `trust device cisco-phone` через CDP/LLDP чи явне розділення Voice/Data VLAN), щоб перемарковувався лише недовірений трафік ПК.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Чому IOS-XE відхиляє `service-policy output` з ієрархічним шейпінгом на L3-сабінтерфейсі Catalyst 9300/9500, але чисто виконує його на маршрутизаторі Catalyst 8300 QFP?',
+          a: 'ASIC UADP у Catalyst 9300/9500 планують трафік через фіксовані вихідні черги фізичного порту `2P6Q3T` (`8` апаратних черг на порт) і не підтримують довільний по-VLAN/по-сабінтерфейсний ієрархічний шейпінг (за винятком окремих режимів C9500). Мікрокод Catalyst 8300/8500 QFP підтримує тисячі програмно-планованих віртуальних черг у пакетній DRAM для 2- і 3-рівневих дерев HQoS на кожен сабінтерфейс, VRF або тунель.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Чому `qos pre-classify` є обов’язковим на тунелях WAN GRE/IPsec, коли `policy-map` MQC зіставляє внутрішні порти TCP/UDP або підмережі джерела замість зовнішнього заголовка DSCP?',
+          a: 'За замовчуванням IOS-XE застосовує вихідну класифікацію QoS ПІСЛЯ інкапсуляції та шифрування IPsec ESP, коли внутрішні IP-адреси та порти L4 уже зашифровані. Увімкнення `qos pre-classify` на `interface Tunnel` зберігає метадані внутрішніх заголовків до шифрування, щоб вихідна політика MQC на фізичному інтерфейсі могла точно класифікувати застосунки на додачу до скопійованого зовнішнього байта DSCP.',
+          difficulty: 'Principal'
         }
       ],
       labExercise: {
@@ -1664,6 +1754,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'cisco-eigrp-dual-wide-metrics': {
       title: 'Архітектура EIGRP: математика DUAL, Classic проти Wide Metrics, Named Mode та RTP',
+      designBrief: 'Проєктуйте детерміновану маршрутизацію EIGRP Named Mode із 64-бітними Wide Metrics (`metric rib-scale`), точною перевіркою умови досяжності DUAL (`RD < FD`), нерівноцінним балансуванням `variance`, автентифікацією HMAC-SHA-256 та межами ізоляції запитів SIA через stub/summary на платформах Catalyst 9500 і Catalyst 8300.',
       overview: 'У великій мережі EIGRP перевірте умову здійсненності DUAL, перш ніж вважати шлях резервним. Порівняйте точність класичної та широкої метрик, відрізняйте метрику топології від масштабованого значення в RIB й обмежте поширення запитів під час відмови.',
       keyConcepts: [
         {
@@ -1695,11 +1786,18 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         'Чому зміна Delay краща за зміну Bandwidth: EIGRP бере МІНІМАЛЬНУ смугу пропускання на шляху та СУМАРНУ затримку. Зміна `bandwidth` здатна зламати відсоткові розрахунки QoS/телеметрії або бути проігнорованою через вужчий лінк далі; зміна `delay` (або `offset-list`) детерміновано керує вибором шляху EIGRP без побічних ефектів.',
         'Classic проти Named Mode: `router eigrp <NAME>` (Named Mode) об’єднує address-family IPv4 та IPv6 в одному процесі, автоматично активує 64-бітні Wide Metrics, підтримує HMAC-SHA-256 (`af-interface default`) та чисто групує інтерфейсні таймери/passive/summary.',
         'Обмеження зони запитів EIGRP (запобігання SIA-штормам): завжди налаштовуйте `eigrp stub connected summary` на віддалених філіях/spokes, щоб Hub НІКОЛИ не слав Query у філії при флапах WAN, і сумаризуйте маршрути на межах розподілу (`summary-address`) — запит Query миттєво зупиняється на маршрутизаторі, чия сумаризація покриває префікс без активного компонентного маршруту.',
-        'MTU і Hop Count в EIGRP: хоча MTU передається в оновленнях EIGRP, воно НЕ входить у формулу метрики (`K5=0` за замовчуванням), а слугує лише останнім тай-брейком при перевищенні `maximum-paths`.'
+        'MTU і Hop Count в EIGRP: хоча MTU передається в оновленнях EIGRP, воно НЕ входить у формулу метрики (`K5=0` за замовчуванням), а слугує лише останнім тай-брейком при перевищенні `maximum-paths`.',
+        'Архітектура та пояснення для співбесіди: EIGRP Named Mode обчислює 64-бітні Wide Metrics у пікосекундній пропускній здатності та сумарній затримці (коефіцієнт `65536`) перед діленням на `metric rib-scale 128` для 32-бітної RIB. На співбесідах завжди спершу доводьте `RD < FD`, перш ніж застосовувати `variance`, і пам’ятайте: Classic `delay` вимірюється в десятках мікросекунд (`10 µs`), тоді як Wide Metrics рахує пікосекунди.',
+        'Передумови: уніфікуйте K-коефіцієнти (`K1=1, K2=0, K3=1, K4=0, K5=0, K6=0`) і `metric rib-scale 128` на всіх маршрутизаторах в AS, заздалегідь узгодьте ідентичні секрети або `key-chain` HMAC-SHA-256 на обох сусідах і переконайтеся, що маршрутизатори з `eigrp stub` є кінцевими філіями без транзиту між ядрами.',
+        'Платформні обмеження: Catalyst 9300 (`Network Essentials` обмежує EIGRP лише stub-режимом; `Network Advantage` відкриває повний Named Mode/транзит/VRF) і Catalyst 9500 (`UADP`) програмують до 4–32 ECMP/UCMP next-hop у CEF залежно від `maximum-paths` і `sdm prefer`, тоді як Catalyst 8300/8500 та ASR 1000 (`QFP`) масштабують великі хаби DMVPN / EIGRP Over-the-Top (OTP) із тисячами сусідств і FRR/LFA на Wide Metrics.',
+        'Попередження про операційний ризик: зміна `metric rib-scale` на робочих пристроях різко перераховує та перевстановлює маршрути EIGRP у RIB; змішування Classic 32-bit і Named 64-bit із нестандартним `rib-scale` спотворює вибір шляху на стиках; а ввімкнення `eigrp stub` на транзитному або подвійному вузлі пригнічує транзитні анонси й відрізає віддалені підмережі.',
+        'Детермінований відкат: збережіть `show eigrp address-family ipv4 topology` і `show ip route eigrp` до змін. Відкочуйте правки `variance`, `delay` чи `metric rib-scale` безпосередньо в `topology base` / `af-interface` або відновлюйте збережену конфігурацію через `configure replace` із flash.'
       ],
       cliTitles: [
-        'EIGRP Named Mode в IOS-XE 17.15 (64-bit Wide Metrics, SHA-256, Stub та Variance)'
+        'EIGRP Named Mode в IOS-XE 17.15 (64-bit Wide Metrics, SHA-256, Stub та Variance)',
+        'Верифікація Wide Metrics, DUAL FD/RD та межі запитів Stub'
       ],
+      expected: 'Simulated evidence: `show eigrp address-family ipv4 neighbors detail` підтверджує `Stub Peer Advertising (CONNECTED SUMMARY)` із `Suppressing queries`, а `topology 10.20.0.0/16` показує `State is Passive`, `FD is 1638400` (`RIB is 12800`) і Feasible Successor (`RD 983040 < FD 1638400`) для `variance 2`.',
       comparisonTable: {
         title: 'EIGRP Classic Mode проти Named Mode (Wide Metrics)',
         headers: ['Функція', 'Classic Mode (`router eigrp <AS>`)', 'Named Mode (`router eigrp <NAME>`)'],
@@ -1742,6 +1840,16 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
           q: 'Поясніть DUAL Feasibility Condition і чому `variance` відмовляється балансувати шлях, метрика якого менша за `2 * FD`.',
           a: 'Шлях стає Feasible Successor лише тоді, коли Advertised/Reported Distance сусіда (`RD`) строго менша за поточну Feasible Distance локального маршрутизатора (`RD < FD`) — це гарантує, що сусід ближчий до цілі й не заверне петлю через нас. Команда `variance` оцінює ВИКЛЮЧНО Feasible Successors; якщо `RD >= FD`, `variance` ігнорує такий шлях незалежно від його загальної метрики.',
           difficulty: 'Senior'
+        },
+        {
+          q: 'Який миттєвий збій маршрутизації станеться, якщо інженер помилково застосує `eigrp stub connected summary` на регіональному транзитному маршрутизаторі з двома аплінками замість кінцевої філії?',
+          a: 'Маршрутизатор із `eigrp stub connected summary` виставляє прапор Stub у Hello-пакетах і припиняє анонсувати динамічні маршрути, вивчені від інших сусідів. Хаби перестають надсилати йому Query, а сам вузол перестає транслювати віддалені префікси між своїми інтерфейсами WAN/LAN — миттєво ізолюючи всі підмережі за цим транзитним маршрутизатором.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Як `metric rib-scale 128` перетворює 64-бітні Wide Metrics EIGRP у 32-бітну RIB IOS-XE і чому його асиметрична зміна в змішаній мережі Classic/Named спотворює вибір шляху?',
+          a: 'Wide Metrics обчислює 64-бітні композитні значення до `65536` разів більші за Classic, щоб швидкі канали не втрачали точність. Перед встановленням у 32-бітну RIB Named Mode ділить 64-бітну метрику на `metric rib-scale` (за замовчуванням `128`). Зміна `rib-scale` лише на частині маршрутизаторів спотворює порівняння метрик RIB при редистрибуції та на межі між Classic 32-bit і Named 64-bit вузлами.',
+          difficulty: 'Principal'
         }
       ],
       labExercise: {
@@ -1758,6 +1866,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'cisco-pbr-fhrp-nsf-sso': {
       title: 'Policy-Based Routing (PBR), тюнінг HSRPv1/v2 і GLBP та HA комутаторів (RPR / SSO / NSF)',
+      designBrief: 'Поєднуйте апаратний Policy-Based Routing із перевіркою доступності (IP SLA verify-availability), детерміновані затримки витіснення HSRPv2/VRRPv3/GLBP та високу доступність супервізорів SSO/NSF — чітко розрізняючи ліміти TCAM PBR на Catalyst 9000 UADP і поведінку QFP PBR та NSF/SSO на Catalyst 8000 / ASR 1000.',
       overview: 'PBR дає змогу вибрати вихід за джерелом. FHRP обирає шлюз, а SSO та NSF підтримують відновлення площини керування. Окремо випробуйте кожен тип відмови. Перш ніж прогнозувати час відновлення, виміряйте втрати пакетів і час до першої успішної транзакції.',
       keyConcepts: [
         {
@@ -1785,11 +1894,17 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         'Математика Preempt Delay у HSRP/VRRP: ніколи не вмикайте `standby <g> preempt` без `delay minimum` (приблизно на 50% довше за час завантаження і збіжності IGP, наприклад `preempt delay minimum 180`). Без затримки перезавантажений комутатор розподілу перехоплює роль HSRP Active одразу після підняття SVI — ще до вивчення маршрутів OSPF/BGP — створюючи 100% blackhole для всього VLAN!',
         'CEF-комутований проти Process-комутованого PBR: на сучасних IOS-XE Catalyst 9000/8000 стандартний PBR (`match ip address` + `set ip next-hop`) працює апаратно в CEF/QFP (`show ip policy`). Проте складні `set ip next-hop recursive` чи `match length` можуть переходити на CPU залежно від ASIC — завжди перевіряйте статистику TCAM/QFP.',
         'Стан-машина HSRP та Gratuitous ARP: маршрутизатори проходять `Initial -> Listen -> Speak -> Standby -> Active`. Під час перемикання новий Active розсилає 3 кадри Gratuitous ARP (GARP) для Virtual IP/MAC, щоб L2-комутатори миттєво оновили свої таблиці CAM.',
-        'Чому GLBP не працює у петльових L2-топологіях: GLBP покладається на єдиний AVG, що відповідає клієнтам різними MAC-адресами AVF. У петльових STP-топологіях або vPC/SVL асиметричні зворотні шляхи та заблоковані лінки STP ламають GLBP; використовуйте його лише на безпетльових агрегаціях.'
+        'Чому GLBP не працює у петльових L2-топологіях: GLBP покладається на єдиний AVG, що відповідає клієнтам різними MAC-адресами AVF. У петльових STP-топологіях або vPC/SVL асиметричні зворотні шляхи та заблоковані лінки STP ламають GLBP; використовуйте його лише на безпетльових агрегаціях.',
+        'Передумови: перевірте глобально `ip cef`, підтвердьте запас ACL/PBR TCAM перед прив’язкою `ip policy route-map` на SVI Catalyst 9000, увімкніть `standby version 2` для VLAN > 255 та переконайтеся, що `show redundancy states` показує `STANDBY HOT` (`sso`), а сусіди підтримують NSF Helper перед налаштуванням `nsf`.',
+        'Платформні обмеження: Catalyst 9300/9500 (`UADP`) виконують стандартний PBR (`match ip address` + `set ip next-hop`) у вхідному TCAM — непідтримувані правила (`match length`, масивні рекурсивні next-hop або переповнення TCAM; для VRF-aware PBR потрібна `Network Advantage`) скидають пакети на CPU; Catalyst 8300/8500 та ASR 1000 (`QFP`) обробляють складний PBR, відстеження IP SLA і подвійний RP NSF/SSO в пакетній DRAM без вичерпання TCAM комутатора, тоді як Catalyst 9200 / односупервізорні шасі взагалі не мають SSO/NSF.',
+        'Попередження про операційний ризик: звичайний `set ip next-hop` без `verify-availability ... track` створює тихі blackhole-провали при збої всередині провайдера за активного лінку до CPE; пропуск `preempt delay minimum` рве вихідний трафік VLAN при перезавантаженні комутатора; і ані SSO, ані NSF не дають абсолютної нульової втрати пакетів — завжди заміряйте реальну втрату транзиту (`50 ms–2s`) та перевіряйте підтримку NSF Helper у сусідів.',
+        'Детермінований відкат: до змін зафіксуйте `show ip policy`, `show standby brief`, `show track` і `show redundancy states`. Миттєво зніміть PBR командою `no ip policy route-map RM_PBR_GUEST` на `Vlan99`, скоригуйте пріоритет/витіснення HSRP на SVI без обриву лінків, а параметри `nsf` / `redundancy mode` змінюйте лише у плановому вікні робіт.'
       ],
       cliTitles: [
-        'PBR із перевіркою IP SLA (Verify-Availability), MHSRP та NSF/SSO'
+        'PBR із перевіркою IP SLA (Verify-Availability), MHSRP та NSF/SSO',
+        'Верифікація спрацювань PBR, IP SLA Track, стану HSRP та SSO/NSF'
       ],
+      expected: 'Simulated evidence: `show route-map RM_PBR_GUEST` підтверджує `verify-availability 198.51.100.1 10 track 10 [up]` із `148920` апаратними збігами PBR, `show standby brief` фіксує `Vl10 Grp 10` у стані `Active` (`Standby 10.10.10.3`), а `show redundancy states` підтверджує `peer state = 8 -STANDBY HOT` у режимі `sso`.',
       comparisonTable: {
         title: 'Режими резервування супервізорів Catalyst',
         headers: ['Режим резервування', 'Стан Standby Supervisor', 'Поведінка лінійних карт', 'Час простою при відмові'],
@@ -1830,6 +1945,16 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
           q: 'Чому NSF потребує SSO і навіщо поєднувати HSRP `preempt` із `delay minimum`?',
           a: 'SSO зберігає підтримуваний стан під час перемикання супервізора. NSF залежить від підтримки протоколів і сусідів. Відкладіть витіснення HSRP до підтвердження доступності висхідних маршрутів. Виміряйте час перерви й перевірте актуальність наступних переходів.',
           difficulty: 'Senior'
+        },
+        {
+          q: 'Чому інтерфейсна команда `ip policy route-map` не перехоплює контрольний трафік, згенерований самим маршрутизатором (SNMP, TACACS+, IP SLA), і яка окрема команда для цього потрібна?',
+          a: 'Інтерфейсний `ip policy route-map` перевіряє ВИКЛЮЧНО транзитні пакети, що надходять у цей інтерфейс, і не торкається трафіку з локального CPU маршрутизатора. Щоб застосувати PBR до локально згенерованих пакетів (наприклад, спрямувати проби IP SLA або моніторинг через резервного ISP), потрібно налаштувати `ip local policy route-map <name>` у глобальній конфігурації.',
+          difficulty: 'Senior'
+        },
+        {
+          q: 'Порівняйте виконання PBR у TCAM Catalyst 9500 UADP та пакетній пам’яті Catalyst 8300 QFP, коли правила містять нестандартні критерії на кшталт довжини пакета (`match length`) або рекурсивних next-hop.',
+          a: 'ASIC UADP на Catalyst 9500 покладаються на обмежену таблицю вхідного Security/PBR TCAM (`show platform hardware fed switch active fwd-asic resource tcam utilization`); додавання `match length` або вичерпання TCAM змушує пакети PBR підніматися на CPU (`iosd`), обвалюючи пропускну здатність. Маршрутизатори Catalyst 8300 QFP виконують гнучкий PBR і багатокроковий tracking у пакетній DRAM без лімітів TCAM комутатора, тому краще підходять для складного WAN PBR.',
+          difficulty: 'Principal'
         }
       ],
       labExercise: {

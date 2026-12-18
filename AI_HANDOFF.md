@@ -1,11 +1,20 @@
 # AI Session Handoff (`AI_HANDOFF.md`)
 
-- **Current Git Branch:** `main` (Local Batch 5A checkpoint atop published `839043a` — **DO NOT commit/push yet**)
-- **Published Base Checkpoints:** `0242f5a` (Batch 2), `bd17a9d` (Batch 3 + 3.5 + 4), `839043a` (Batch 4.5); external pre-Batch-5A backup `<EXTERNAL_BACKUPS>/pre-batch5a-807.tar` (`23,527,936` bytes)
-- **Active Environment:** Batch 5A Cisco Enterprise Expert Engineering (Hardware/ASICs, StackWise/SVL, L2/Optics/PoE/OT, Lifecycle & C9500 Capstone) — **Local Validated Checkpoint**
-- **Companion Summary:** See [CISCO_5A_PROGRESS.md](CISCO_5A_PROGRESS.md), [HANDOVER.md](HANDOVER.md), [CONTENT_QUALITY_REPORT.md](CONTENT_QUALITY_REPORT.md), [TECHNICAL_CORRECTIONS.md](TECHNICAL_CORRECTIONS.md), [TECHNICAL_SAMPLE_REVIEW.md](TECHNICAL_SAMPLE_REVIEW.md), [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md), and [CISCO_EXPERT_BACKLOG.md](CISCO_EXPERT_BACKLOG.md).
+- **Current Git Branch:** `main` (Batch 5B Phase A QA Release prepared atop `985d7e0` Batch 5A — ready for `origin/main` publication prior to Batch 5C.1)
+- **Published Base Checkpoints:** `0242f5a` (Batch 2), `bd17a9d` (Batch 3 + 3.5 + 4), `839043a` (Batch 4.5), `985d7e0` (Batch 5A); external pre-Batch-5B backup `<EXTERNAL_BACKUPS>/pre-batch5b-847.tar`
+- **Active Environment:** Batch 5B Cisco Advanced Enterprise Routing Masterclass (Forwarding/CEF, OSPF, BGP, EIGRP, IS-IS, Redistribution, MPLS/SR, Multicast, QoS, IPv6, Routing HA + `#/academy/routing`) — **Local Validated Checkpoint**
+- **Companion Summary:** See [CISCO_5B_PROGRESS.md](CISCO_5B_PROGRESS.md), [CISCO_5A_PROGRESS.md](CISCO_5A_PROGRESS.md), [HANDOVER.md](HANDOVER.md), [CONTENT_QUALITY_REPORT.md](CONTENT_QUALITY_REPORT.md), [TECHNICAL_CORRECTIONS.md](TECHNICAL_CORRECTIONS.md), [TECHNICAL_SAMPLE_REVIEW.md](TECHNICAL_SAMPLE_REVIEW.md), [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md), and [CISCO_EXPERT_BACKLOG.md](CISCO_EXPERT_BACKLOG.md).
 
-## 1. Content & Features Completed Through Batch 5A (`2026-12-18`)
+## 1. Content & Features Completed Through Batch 5B (`2026-12-18`)
+
+- **Batch 5B Cisco Advanced Enterprise Routing Masterclass (`cisco: 127 → 192`, Total: `847 → 912` Topics, Phase A Published at `985d7e0`):**
+  - **Phase A Release Hardening (`c9k-ha-svl-c9500-48y4c-blueprint` & Calculators):** Separated C9500-48Y4C standalone pre-formation setup vs logical merged SVL (`6` labeled A–F blocks across EN/UK/PL + `cfg-rev-cisco-xfsu-svl-fhs` fix) and hardened all `7` calculators (`15/15` boundary & negative tests), committing & pushing Batch 5A cleanly (`985d7e0`).
+  - **+65 Deep Cisco Routing Topics (`gaps: 0` EN/UK/PL) & 6 Existing Topic Upgrades:** [data/batch5b-routing-core-ospf.js](data/batch5b-routing-core-ospf.js) (`16`), [data/batch5b-bgp-mastery.js](data/batch5b-bgp-mastery.js) (`16`), [data/batch5b-igp-redist-mpls.js](data/batch5b-igp-redist-mpls.js) (`16`), [data/batch5b-mcast-qos-ipv6-ha.js](data/batch5b-mcast-qos-ipv6-ha.js) (`17`) + 4 `batch5b-*-i18n.js` files (`+260` new unique Q&As, `+130` fault playbooks, `+130` CLI/evidence blocks; `149` unique live-verified URLs), plus upgraded `routed-access-vs-l2-access`, `cisco-iosxe-qos-mqc`, `iosxe-bgp-ospf-bfd-nsf`, `cisco-eigrp-dual-wide-metrics`, `cisco-pbr-fhrp-nsf-sso`, and `cisco-ipv6-fhs` across EN/UK/PL.
+  - **+25 Routing Triage Scenarios (`70 → 95`), +5 Capstones (`9 → 14`), +6 Panels (`45 → 51`):** [data/batch5b-routing-sims.js](data/batch5b-routing-sims.js), [data/batch5b-routing-capstone-panels.js](data/batch5b-routing-capstone-panels.js) + full EN/UK/PL overlays.
+  - **Interactive Routing Workbench (`routing-tools.js`, `routing-tools.test.cjs`, `#/academy/routing`):** 8 pure-JS simulators & calculators (`38/38` Node tests PASS including 10 independent OSPF RFC 2328/3101 cases, RFC 5880 asymmetric BFD `1500/300` ms & BGP `RIB-Failure` regression; Playwright `390px`/`1440px` verified).
+  - **10 Offline Stdlib Python 3.11+ Labs (`labs/rt-*`) + FRR Containerlab Suite:** `73` unit tests PASS across `10` tools (`46` `labs/` dirs total; `41` `unittest` files in `python-test.cjs`, `0` `__pycache__`) + `labs/frr-proxmox-routing-labs/` (`3` Containerlab FRR 10.2 topologies explicitly marked `Requires Linux VM / Proxmox Containerlab`).
+
+## 2. Historical Batch 5A–4 Summary (`985d7e0` & Prior)
 
 - **Batch 5A Cisco Enterprise Campus, Hardware/ASIC, StackWise/SVL, L2/Optics/PoE/OT & Lifecycle Expansion (`cisco: 87 → 127`, Total: `807 → 847` Topics):**
   - **Existing Cisco Technical Repairs:** Remediated `stackwise-svl-dad`, `cisco-c9500-c9600-svl-dad`, and `issu-xfsu-upgrades` across EN/UK/PL (removed unsupported Cat 9K BFD DAD and intermediate-L2-switch DAD patterns; separated 1-member SVL vs full-bundle loss; documented default Recovery Reload vs `dual-active recovery-reload-disable`, `1G`/breakout/`SFP-10G-T-X` SVL limits, VLAN `4094`, and `activate xfsu commit` / `show xfsu eligibility`).
@@ -31,11 +40,11 @@
   - Shipped **8 new stdlib-only Python 3.11+ suites** (`41` new unit tests PASS; `27` total `labs/` dirs, `23` `unittest` files / `126` unit tests passing in `python-test.cjs`, `0` `__pycache__`), wired into `#academy-python-projects` in [academy.js](academy.js) (`54` download links verified in `browser-test.cjs`).
   - Exported updated Desktop English Markdown (`%USERPROFILE%\Desktop\Senior_Network_Engineer_Knowledge_Base_EN.md`, `73,512` lines, `6.88` MB).
 
-## 2. Current Verified Inventory (`validate.cjs` / `inventory.cjs`)
+## 3. Current Verified Inventory (`validate.cjs` / `inventory.cjs`)
 
-- **Domains / Topics:** `12` domains, `151` categories, `254` subcategories, **`847 / 847`** topics genuinely translated across EN, UK, and PL (`gaps: 0`, `cyrillicPl: 0`, `missing: 0`).
-- **Content Totals:** `1,741` CLI/config blocks, `2,069` topic interview Q&As (plus `100` `ROLE_DECK` + `40` `DIAGNOSTICS` + `45` `INTERVIEW_PANELS`), `847` labs/exercises, `1,224` troubleshooting playbooks, `391` design briefs, `48` `PHASE_CASES`, `9` `ENGINEERING_ROLES`, `70` `TSHOOT_SIM_SCENARIOS`, `15` `PAN_ADVANCED_EXERCISES`, `9` `ARCHITECTURE_ASSIGNMENTS`, `9` `MIGRATION_PROJECTS`, `6` `CONFIG_REVIEWS`, `6` `ENGLISH_LEADERSHIP_PHRASEBOOK` items, `86/86` roadmap items, `35` `labs/` directories (`31` `unittest` files in `python-test.cjs` + `ospf-mtu` + `phase3`).
+- **Domains / Topics:** `12` domains, `151` categories, `259` subcategories, **`912 / 912`** topics genuinely translated across EN, UK, and PL (`gaps: 0`, `cyrillicPl: 0`, `missing: 0`).
+- **Content Totals:** `1,880` CLI/config blocks, `2,344` topic interview Q&As (plus `100` `ROLE_DECK` + `40` `DIAGNOSTICS` + `51` `INTERVIEW_PANELS`), `912` labs/exercises, `1,356` troubleshooting playbooks, `462` design briefs, `48` `PHASE_CASES`, `9` `ENGINEERING_ROLES`, `95` `TSHOOT_SIM_SCENARIOS`, `15` `PAN_ADVANCED_EXERCISES`, `14` `ARCHITECTURE_ASSIGNMENTS`, `9` `MIGRATION_PROJECTS`, `6` `CONFIG_REVIEWS`, `6` `ENGLISH_LEADERSHIP_PHRASEBOOK` items, `86/86` roadmap items, `46` `labs/` directories (`41` `unittest` files in `python-test.cjs` + `ospf-mtu` + `phase3`).
 
-## 3. Exact Next Continuation Point
+## 4. Exact Next Continuation Point
 
-- **Next Queue Item:** Review & publish Batch 5A (`CISCO_5A_PROGRESS.md`), then begin **Batch 5B** remaining Cisco topics (OSPF/BGP/Redistribution/IS-IS/Multicast/VRF-Lite, QoS/IPv6/MACsec, ISE Closed Mode/TrustSec/SD-Access/SD-WAN/C9800, NX-OS EVPN Multi-Site/ACI), continue remaining [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md) tracks (~105 topics) in Batch 6+, and execute Linux/Containerlab bundles (`labs/ospf-mtu/mtu.clab.yml`, `labs/bgp-leak/bgp-leak.clab.yml`, `labs/linux/link.sh`) on a Linux VM with Docker + Containerlab.
+- **Next Queue Item:** Independently review & publish Batch 5B (`CISCO_5B_PROGRESS.md`), then begin **Batch 5C** remaining Cisco tracks (MACsec, ISE Closed Mode, TrustSec SXP/SGACL, Catalyst Center SWIM/DR, SD-Access, SD-WAN UX 2.0 Config Groups, C9800 Wireless, NX-OS EVPN Multi-Site/ACI), continue remaining [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md) tracks (~105 topics) in Batch 6+, and execute Linux/Containerlab bundles (`labs/frr-proxmox-routing-labs/`, `labs/ospf-mtu/mtu.clab.yml`, `labs/bgp-leak/bgp-leak.clab.yml`, `labs/linux/link.sh`) on a Linux VM / Proxmox host with Docker + Containerlab.

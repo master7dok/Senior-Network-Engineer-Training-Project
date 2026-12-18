@@ -616,6 +616,7 @@
   // ===========================================================================
   reg('uk', 'cisco', 'cisco-ipv6-fhs', {
     title: 'IOS-XE IPv6 First-Hop Security: RA Guard, DHCPv6 Guard, ND Inspection та Source Guard',
+    designBrief: 'Розгортайте апаратний IOS-XE IPv6 First-Hop Security (RA Guard, DHCPv6 Guard, ND Inspection і Source Guard на базі `ipv6 snooping` / `device-tracking`) на VLAN доступу Catalyst 9000 — навіть у мережах лише з IPv4, вразливих до mitm6 — із правильним лімітом таблиць прив’язок UADP під Privacy Extensions та довірою на аплінках маршрутизаторів.',
     overview: 'Двостекові (dual-stack) кампусні мережі вразливі до атак IPv6 рівня L2 — підроблених Router Advertisements (RA), нелегітимних серверів DHCPv6, спуфінгу Neighbor Discovery (ND) та DAD DoS — навіть якщо увімкнені IPv4 DHCP Snooping і DAI. IOS-XE IPv6 First-Hop Security (FHS) забезпечує апаратний RA Guard, DHCPv6 Guard, ND Inspection та IPv6 Source Guard на базі єдиної таблиці прив’язок Binding Table.',
     keyConcepts: [
       {
@@ -643,13 +644,25 @@
       'На відміну від IPv4 (де DHCP Snooping і DAI є окремими функціями), IOS-XE IPv6 FHS використовує єдину базу даних `device-tracking` / `ipv6 snooping`. Самого `ipv6 nd raguard` достатньо для блокування підроблених RA, тоді як поєднання `ipv6 snooping` + `ipv6 nd inspection` + `ipv6 source-guard` забезпечує повний SAVi (Source Address Validation Improvement).',
       'Завжди налаштовуйте `device-role router` (або `trusted-port`) на аплінках до легітимних шлюзів IPv6 та `device-role server` на портах серверів DHCPv6. Забутий `trusted-port` на транкових аплінках мовчки відкидає легітимні RA та порушує SLAAC/DHCPv6 у всьому VLAN.',
       'На комутаторах Catalyst 9000 політики IPv6 FHS можна прив’язувати до інтерфейсу або до VLAN (`vlan configuration <id>`), що робить розгортання в масштабі кампусу послідовним на сотнях портів доступу.',
-      'Передумова та попередження про ризик: увімкнення `ipv6 source-guard` на портах із хостами, що використовують IPv6 Privacy Extensions (RFC 4941) або кілька тимчасових адрес, може відкидати трафік, якщо ліміт `device-tracking` на порт встановлено занадто низько (за замовчуванням часто 4–10 адрес).',
-      'Детермінований відкат: від’єднайте політику FHS від ураженого VLAN (`no ipv6 nd raguard attach-policy ...`) або інтерфейсу доступу, щоб негайно відновити IPv6-зв’язність без впливу на IPv4.'
+      'Передумови та попередження про операційний ризик: перед увімкненням `ipv6 source-guard` або `ipv6 nd raguard` інвентаризуйте всі транкові аплінки до маршрутизаторів і порти серверів DHCPv6, щоб призначити `trusted-port` (`device-role router` / `server`), і перевірте кількість адрес на порт; увімкнення `ipv6 source-guard` на портах із хостами, що використовують IPv6 Privacy Extensions (RFC 4941) або кілька тимчасових адрес, мовчки відкидає трафік, якщо ліміт `device-tracking` / `ipv6 snooping` на порт залишено замалим (за замовчуванням 4–10 адрес).',
+      'Платформні обмеження: Catalyst 9200 (`UADP 2.0 Mini`) має менший масштаб таблиці прив’язок `device-tracking` / FHS (~2K–4K записів) та менше записів ACL TCAM для `ipv6 source-guard`, ніж Catalyst 9300/9500 (`UADP 2.0/3.0`, ~16K–32K+ прив’язок залежно від `sdm prefer`), тоді як Catalyst 8300/ASR 1000 (`QFP`) обробляють маршрутизаторний кеш NDP, захист ретранслятора DHCPv6 та `ipv6 nd raguard` на інтерфейсах bridge/BDI, а не високощільний SAVi на портах доступу.',
+      'Детермінований відкат: до розгортання збережіть `show ipv6 snooping bindings` і чинні прив’язки політик FHS на VLAN/інтерфейсах. Від’єднайте політику FHS від ураженого VLAN (`no ipv6 nd raguard attach-policy ...` / `no ipv6 source-guard attach-policy ...`) або інтерфейсу доступу, щоб негайно відновити IPv6-зв’язність без впливу на IPv4.'
     ],
     cliTitles: [
       'IPv6 First-Hop Security на Catalyst 9300 (RA Guard, DHCPv6 Guard, Source Guard)',
       'Верифікація таблиці прив’язок IPv6 FHS та відкидань'
     ],
+    expected: 'Simulated evidence: `show ipv6 snooping bindings` підтверджує `REACHABLE` прив’язки NDP/DHCPv6 (`FE80::20C:29FF:FE4A:1102` і `2001:DB8:20::104`) на `Gi1/0/10`, а `show ipv6 nd raguard policy FHS_RA_HOST` фіксує `Drops: 3` підроблених RA з недовірених хост-портів без впливу на `FHS_RA_TRUSTED` на `TwentyFiveGigE1/0/1`.',
+    comparisonTable: {
+      title: 'Механізми IOS-XE IPv6 First-Hop Security та платформні ролі',
+      headers: ['Контроль FHS', 'Захищений протокол / Загроза', 'Необхідна модель довіри', 'Платформні нюанси (Cat9K UADP проти Cat8K QFP)'],
+      rows: [
+        ['IPv6 RA Guard (RFC 6105)', 'Підроблений шлюз і DNS через ICMPv6 Type 134/137', '`device-role host` на доступі; `trusted-port` на транках до маршрутизаторів', 'UADP перевіряє ланцюжки заголовків розширення апаратно; Cat8K QFP підтримує BDI/bridge RA guard'],
+        ['DHCPv6 Guard (RFC 7610)', 'Нелегітимний сервер DHCPv6 Advertise/Reply (`UDP 546/547`)', '`device-role client` на доступі; `device-role server` на аплінках', 'Призначається на VLAN або порт у Catalyst 9000; Cat8K виконує захист ретранслятора DHCPv6 на L3'],
+        ['IPv6 Snooping / ND Inspection', 'Спуфінг NDP (`NS`/`NA`) та DAD DoS (`device-tracking`)', 'Наповнює єдину таблицю прив’язок `MAC + IPv6 + VLAN + Port`', 'Збільшуйте `limit address-count` на UADP для RFC 4941 Privacy Extensions і multi-MAC портів'],
+        ['IPv6 Source Guard / Prefix Guard', 'Підміна вихідної IPv6-адреси в площині даних на портах доступу', 'Потребує активного стану прив’язок `ipv6 snooping` на вході порту', 'Споживає записи вхідного ACL TCAM і слоти прив’язок на Catalyst 9200/9300 UADP']
+      ]
+    },
     troubleshooting: [
       {
         symptom: 'Двостекові клієнти отримують адреси IPv4, але не вивчають шлюз IPv6 за замовчуванням або префікс SLAAC',
@@ -686,6 +699,10 @@
       {
         q: 'Чи варто вмикати IPv6 FHS у кампусі, де IPv6 ще не розгорнуто на користувацьких VLAN?',
         a: 'Так. Сучасні ОС (Windows, macOS, Linux) мають увімкнений IPv6 за замовчуванням і слухають RA навіть у мережах лише з IPv4. Без RA Guard нелегітимний пристрій може надіслати фальшивий RA, призначити себе шлюзом IPv6 і DNS-сервером та перехоплювати двостековий/DNS-трафік (атака mitm6).'
+      },
+      {
+        q: 'Чому при розгортанні `ipv6 snooping` і `ipv6 source-guard` на портах Catalyst 9300 із гіпервізорами або ланцюжками IP-телефон+ПК потрібно явно налаштовувати ліміти відстеження та політики довіри?',
+        a: 'Кожна ВМ або зв’язка IP-телефон+робоча станція генерує кілька link-local (`fe80::`), SLAAC та тимчасових адрес RFC 4941 поверх різних MAC на одному порту. Низькі стандартні ліміти `device-tracking` на порт/MAC блокують нові легітимні адреси фільтром `ipv6 source-guard`, а тихим хостам потрібне відновлення `data-glean` або підвищений `limit address-count` із перевіркою ємності таблиці UADP.'
       }
     ],
     labExercise: {
@@ -705,6 +722,7 @@
 
   reg('pl', 'cisco', 'cisco-ipv6-fhs', {
     title: 'IOS-XE IPv6 First-Hop Security: RA Guard, DHCPv6 Guard, ND Inspection i Source Guard',
+    designBrief: 'Wdrażaj sprzętowe mechanizmy IOS-XE IPv6 First-Hop Security (RA Guard, DHCPv6 Guard, ND Inspection oraz Source Guard oparte na `ipv6 snooping` / `device-tracking`) w VLAN-ach dostępowych Catalyst 9000 — nawet w sieciach wyłącznie IPv4 podatnych na mitm6 — właściwie wymiarując limity tabeli powiązań UADP pod Privacy Extensions oraz konfigurując zaufane uplinki routerów.',
     overview: 'Sieci kampusowe dual-stack są podatne na ataki IPv6 w warstwie L2 — takie jak fałszywe Router Advertisements (RA), nieautoryzowane serwery DHCPv6, podszywanie się pod Neighbor Discovery (ND) oraz DAD DoS — nawet gdy włączone są IPv4 DHCP Snooping i DAI. IOS-XE IPv6 First-Hop Security (FHS) zapewnia sprzętowe mechanizmy RA Guard, DHCPv6 Guard, ND Inspection oraz IPv6 Source Guard oparte na wspólnej tabeli Binding Table.',
     keyConcepts: [
       {
@@ -732,13 +750,25 @@
       'W przeciwieństwie do IPv4 (gdzie DHCP Snooping i DAI są osobnymi funkcjami), IOS-XE IPv6 FHS używa ujednoliconej bazy `device-tracking` / `ipv6 snooping`. Samo `ipv6 nd raguard` blokuje fałszywe RA, natomiast `ipv6 snooping` + `ipv6 nd inspection` + `ipv6 source-guard` zapewnia pełne SAVi (Source Address Validation Improvement).',
       'Zawsze konfiguruj `device-role router` (lub `trusted-port`) na uplinkach do legalnych bram domyślnych IPv6 oraz `device-role server` na portach serwerów DHCPv6. Pominięcie `trusted-port` na łączach trunk po cichu odrzuca legalne RA i psuje SLAAC/DHCPv6 w całym VLAN-ie.',
       'Na przełącznikach Catalyst 9000 polityki IPv6 FHS można przypinać do interfejsu lub do VLAN (`vlan configuration <id>`), co zapewnia spójne wdrożenie w całym kampusie na setkach portów dostępowych.',
-      'Warunek wstępny i ostrzeżenie o ryzyku: włączenie `ipv6 source-guard` na portach z hostami używającymi IPv6 Privacy Extensions (RFC 4941) lub wielu adresów tymczasowych może odrzucać ruch, jeśli limit `device-tracking` na port jest ustawiony zbyt nisko (domyślnie często 4–10 adresów).',
-      'Deterministyczne wycofanie: odepnij politykę FHS od dotkniętego VLAN (`no ipv6 nd raguard attach-policy ...`) lub interfejsu dostępowego, aby natychmiast przywrócić łączność IPv6 bez wpływu na IPv4.'
+      'Warunki wstępne i ostrzeżenie o ryzyku operacyjnym: przed przypięciem `ipv6 source-guard` lub `ipv6 nd raguard` zinwentaryzuj wszystkie trunki uplinkowe do routerów i porty serwerów DHCPv6, aby nadać im `trusted-port` (`device-role router` / `server`), oraz zweryfikuj liczbę adresów na port; włączenie `ipv6 source-guard` na portach z hostami używającymi IPv6 Privacy Extensions (RFC 4941) lub wielu adresów tymczasowych po cichu odrzuca ruch, jeśli limit `device-tracking` / `ipv6 snooping` na port pozostał niski (domyślnie 4–10 adresów).',
+      'Limity platformowe: Catalyst 9200 (`UADP 2.0 Mini`) oferuje mniejszą pojemność tabeli powiązań `device-tracking` / FHS (~2K–4K wpisów) i mniej wpisów ACL TCAM dla `ipv6 source-guard` niż Catalyst 9300/9500 (`UADP 2.0/3.0`, ~16K–32K+ powiązań zależnie od `sdm prefer`), natomiast Catalyst 8300/ASR 1000 (`QFP`) obsługuje pamięć podręczną NDP po stronie routera, ochronę przekaźnika DHCPv6 oraz `ipv6 nd raguard` na interfejsach bridge/BDI zamiast wysokogęstościowego SAVi na portach dostępowych.',
+      'Deterministyczne wycofanie: przed wdrożeniem wyeksportuj `show ipv6 snooping bindings` oraz aktywne powiązania polityk FHS na VLAN-ach/interfejsach. Odepnij politykę FHS od dotkniętego VLAN (`no ipv6 nd raguard attach-policy ...` / `no ipv6 source-guard attach-policy ...`) lub interfejsu dostępowego, aby natychmiast przywrócić łączność IPv6 bez wpływu na IPv4.'
     ],
     cliTitles: [
       'IPv6 First-Hop Security na Catalyst 9300 (RA Guard, DHCPv6 Guard, Source Guard)',
       'Weryfikacja tabeli powiązań IPv6 FHS i odrzuceń'
     ],
+    expected: 'Simulated evidence: `show ipv6 snooping bindings` potwierdza wpisy `REACHABLE` NDP/DHCPv6 (`FE80::20C:29FF:FE4A:1102` i `2001:DB8:20::104`) na `Gi1/0/10`, natomiast `show ipv6 nd raguard policy FHS_RA_HOST` rejestruje `Drops: 3` fałszywych RA z niezaufanych portów hostów bez zakłócania `FHS_RA_TRUSTED` na `TwentyFiveGigE1/0/1`.',
+    comparisonTable: {
+      title: 'Mechanizmy IOS-XE IPv6 First-Hop Security i role platformowe',
+      headers: ['Mechanizm FHS', 'Chroniony protokół / Zagrożenie', 'Wymagany model zaufania', 'Uwarunkowania platformowe (Cat9K UADP vs Cat8K QFP)'],
+      rows: [
+        ['IPv6 RA Guard (RFC 6105)', 'Fałszywa brama i DNS przez ICMPv6 Type 134/137', '`device-role host` na dostępie; `trusted-port` na trunkach routerów', 'UADP sprzętowo analizuje łańcuchy nagłówków rozszerzeń; Cat8K QFP obsługuje BDI/bridge RA guard'],
+        ['DHCPv6 Guard (RFC 7610)', 'Nieautoryzowany serwer DHCPv6 Advertise/Reply (`UDP 546/547`)', '`device-role client` na dostępie; `device-role server` na uplinkach', 'Przypisywany per VLAN lub port na Catalyst 9000; Cat8K obsługuje ochronę przekaźnika DHCPv6 w L3'],
+        ['IPv6 Snooping / ND Inspection', 'Spoofing NDP (`NS`/`NA`) i DAD DoS (`device-tracking`)', 'Zasila wspólną tabelę powiązań `MAC + IPv6 + VLAN + Port`', 'Dostrój `limit address-count` na UADP dla RFC 4941 Privacy Extensions i portów multi-MAC'],
+        ['IPv6 Source Guard / Prefix Guard', 'Sfałszowane źródłowe pakiety IPv6 w płaszczyźnie danych na porcie dostępowym', 'Wymaga wpisu powiązania `ipv6 snooping` na porcie wejściowym', 'Zużywa wpisy wejściowego ACL TCAM i sloty powiązań na Catalyst 9200/9300 UADP']
+      ]
+    },
     troubleshooting: [
       {
         symptom: 'Klienci dual-stack otrzymują adresy IPv4, ale nie uczą się bramy domyślnej IPv6 ani prefiksu SLAAC',
@@ -775,6 +805,10 @@
       {
         q: 'Czy w sieci kampusowej, w której IPv6 nie jest jeszcze wdrożone w VLAN-ach użytkowników, nadal należy włączyć IPv6 FHS?',
         a: 'Tak. Nowoczesne systemy operacyjne (Windows, macOS, Linux) mają domyślnie włączone IPv6 i nasłuchują na RA nawet w sieciach wyłącznie IPv4. Bez RA Guard złośliwe urządzenie może wysłać fałszywe RA, ogłosić się bramą IPv6 i serwerem DNS oraz przechwytywać ruch dual-stack/DNS (atak mitm6).'
+      },
+      {
+        q: 'Dlaczego przy wdrażaniu `ipv6 snooping` i `ipv6 source-guard` na portach Catalyst 9300 podłączonych do hiperwizorów lub łańcuchów telefon IP+PC należy jawnie dostroić limity śledzenia i polityki zaufania?',
+        a: 'Każda maszyna wirtualna lub zestaw telefon IP+stacja robocza generuje wiele adresów link-local (`fe80::`), SLAAC i tymczasowych RFC 4941 na wielu adresach MAC na jednym porcie. Pozostawienie niskich domyślnych limitów `device-tracking` na port/MAC blokuje nowe poprawne adresy filtrem `ipv6 source-guard`, a ciche hosty mogą wymagać odzyskiwania `data-glean` lub wyższego `limit address-count` z kontrolą pojemności tabeli UADP.'
       }
     ],
     labExercise: {

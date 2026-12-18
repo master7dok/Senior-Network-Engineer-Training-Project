@@ -2,18 +2,20 @@
 
 Structured continuation ledger per **Master Development Directive**.
 
-- **Active Phase / Batch:** `Batch 5A (Cisco Enterprise Expert Engineering — Campus Hardware, StackWise/SVL, L2/Optics/PoE, Lifecycle & C9500 Capstone)` — **Local Uncommitted Checkpoint (`NO` Git commit/push executed)**
-- **Queued Continuation Batches:** `Batch 5B` (**Remaining Cisco Routing/IS-IS/Multicast/ISE/SD-Access/NX-OS/ACI**, scoped in `CISCO_5A_PROGRESS.md` Section 4 & `CISCO_EXPERT_BACKLOG.md`), followed by `Batch 6+` remaining Services/PKI tracks (`SERVICES_EXPANSION_BACKLOG.md`) and Containerlab / Linux VM lab execution (`labs/linux/`, `labs/frr/`, `labs/ospf-mtu/mtu.clab.yml`, `labs/bgp-leak/bgp-leak.clab.yml`).
-- **Published Git Base Checkpoints:** `0242f5a` (Batch 2), `bd17a9d` (Batch 3 + 3.5 + 4 baseline), `839043a` (Batch 4.5); external pre-Batch-5A backup `<EXTERNAL_BACKUPS>/pre-batch5a-807.tar` (`23,527,936` bytes).
-- **Last Completed Task (`2026-12-18` — Batch 5A Cisco Enterprise Campus & Lifecycle Mastery, `807 → 847` Topics, `cisco: 87 → 127`):**
-  - Audited & repaired `stackwise-svl-dad`, `cisco-c9500-c9600-svl-dad`, and `issu-xfsu-upgrades` across EN/UK/PL (removed unsupported Cat 9K BFD DAD & intermediate-L2 DAD claims, aligned default Recovery Reload vs `recovery-reload-disable`, aligned `activate xfsu commit` + `show xfsu eligibility`).
-  - Added `+40` deep Cisco topics across 4 modules (`batch5a-cisco-hw-internals.js`, `batch5a-cisco-stack-svl.js`, `batch5a-cisco-l2-phys-poe.js`, `batch5a-cisco-lifecycle-ops.js`) + full EN/UK/PL overlays (`127/127` Cisco parity, `+160` unique Q&As, `+80` fault scenarios, `56/56` live `HTTP 200` official docs URLs).
-  - Added `+20` Cisco Simulator scenarios (`50 → 70`), `ARCH #9` (`2x C9500-48Y4C` Modernization w/ Routed L3 ECMP Option), `MIG #9` (`50-Site / 2,000-Switch` Lifecycle Campaign), `REV #6` (SVL/xFSU/FHS 6-defect audit), `+6` Cisco Expert `INTERVIEW_PANELS` (`39 → 45`), `cisco-tools.js` (`#/academy/cisco` Hub + `7` offline calculators & STP drill, `10/10` Node tests), and `8` stdlib Python 3.11+ labs under `labs/cisco-*` (`57` new `unittest` cases).
-- **Exact Next Continuation Point (`Batch 5B`):**
-  1. Independently review & commit/push Batch 5A checkpoint (`CISCO_5A_PROGRESS.md`), then begin **Batch 5B** covering Advanced OSPF/BGP/Redistribution/IS-IS/Multicast/VRF-Lite, QoS/IPv6/MACsec, ISE Closed Mode/TrustSec/SD-Access/SD-WAN/C9800, and NX-OS EVPN Multi-Site/ACI.
-  2. Verify `node cisco-tools.test.cjs`, `node validate.cjs`, `node inventory.cjs`, `node content-quality-audit.cjs`, `node python-test.cjs`, `node fortinet-test.cjs --report`, and `node browser-test.cjs`.
+- **Active Phase / Batch:** `Batch 5B (Cisco Enterprise Routing Masterclass — Forwarding/CEF, OSPF, BGP, EIGRP/IS-IS, Redistribution, MPLS/SR, Multicast, QoS, IPv6 & Routing HA)` — **Local Uncommitted Checkpoint (`NO` Git commit/push executed)**
+- **Queued Continuation Batches:** `Batch 5C` (**Remaining Cisco Identity/MACsec/ISE/SD-Access/SD-WAN UX2.0/C9800/NX-OS EVPN/ACI**, scoped in `CISCO_5B_PROGRESS.md` Section 4 & `CISCO_EXPERT_BACKLOG.md`), followed by `Batch 6+` remaining Services/PKI tracks (`SERVICES_EXPANSION_BACKLOG.md`) and Linux VM / Containerlab lab execution (`labs/linux/`, `labs/frr/`, `labs/frr-proxmox-routing-labs/`, `labs/ospf-mtu/mtu.clab.yml`, `labs/bgp-leak/bgp-leak.clab.yml`).
+- **Published Git Base Checkpoints:** `0242f5a` (Batch 2), `bd17a9d` (Batch 3 + 3.5 + 4), `839043a` (Batch 4.5), **`985d7e0` (Batch 5A — Phase A Published)**; external pre-Batch-5B backup `<EXTERNAL_BACKUPS>/pre-batch5b-847.tar`.
+- **Last Completed Tasks (`2026-12-18` — Phase A Publish `985d7e0` + Batch 5B Routing Masterclass, `847 → 912` Topics, `cisco: 127 → 192`):**
+  - **Phase A Published (`985d7e0`):** Separated `c9k-ha-svl-c9500-48y4c-blueprint` pre-formation standalone vs logical SVL config (`A`–`F`), hardened all `7` interactive calculators in `cisco-tools.js` (`15/15` boundary & negative tests), validated & pushed Batch 5A cleanly to `origin/main`.
+  - **Batch 5B Local Expansion (`+65` Topics + `6` Upgraded Routing Topics):** Added [data/batch5b-routing-core-ospf.js](data/batch5b-routing-core-ospf.js) (`16`), [data/batch5b-bgp-mastery.js](data/batch5b-bgp-mastery.js) (`16`), [data/batch5b-igp-redist-mpls.js](data/batch5b-igp-redist-mpls.js) (`16`), and [data/batch5b-mcast-qos-ipv6-ha.js](data/batch5b-mcast-qos-ipv6-ha.js) (`17`) + full UK/PL overlays (`192/192` Cisco parity, `+260` new unique Q&As, `149` verified `https://` docs URLs) + upgraded `6` existing routing topics.
+  - **Routing Simulators, Sims, Capstones & 10 Python + FRR Labs:** Added `routing-tools.js` (`#/academy/routing`, `8` pure engines + `15` challenges, `37/37` Node tests PASS), `+25` Routing Simulator scenarios (`70 → 95`), `ARCH #10–#14` (`9 → 14`), `+6` Panels (`45 → 51`), `10` stdlib Python 3.11+ labs under `labs/rt-*` (`72` unit tests PASS; `41` `python-test.cjs` unittest suites), and `labs/frr-proxmox-routing-labs/` (`3` FRR 10.2 / Containerlab topologies explicitly marked `Requires Linux VM / Proxmox Containerlab`).
+- **Exact Next Continuation Point (`Batch 5C`):**
+  1. Independently review & publish Batch 5B checkpoint (`CISCO_5B_PROGRESS.md`), then begin **Batch 5C** covering MACsec, ISE Closed Mode, TrustSec SXP/SGACL, Catalyst Center SWIM/DR, SD-Access, SD-WAN UX 2.0 Config Groups, C9800 Wireless, and NX-OS EVPN Multi-Site/ACI (`192 → ~225`).
+  2. Verify `node routing-tools.test.cjs`, `node cisco-tools.test.cjs`, `node validate.cjs`, `node inventory.cjs`, `node content-quality-audit.cjs`, `node content-quality-audit.test.cjs`, `node python-test.cjs`, `node fortinet-test.cjs --report`, and `node browser-test.cjs`.
 - **Mandatory Validation Commands (Windows PowerShell):**
   ```powershell
+  node routing-tools.test.cjs
+  node cisco-tools.test.cjs
   node validate.cjs
   node inventory.cjs
   node content-quality-audit.cjs
