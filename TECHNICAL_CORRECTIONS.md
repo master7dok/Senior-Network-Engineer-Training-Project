@@ -66,3 +66,26 @@
   - Fixed all `404`s and generic root links across 109 Batch 4 URLs, plus **5 additional version/URL mismatches** caught in our 60-topic manual sample (`issu-xfsu-upgrades` 17-12 label alignment, `vxlan-evpn-underlay-control-plane` NX-OS 10.4x URL, `aruba-vsx-vs-vsf` AOS-CX 10.15 `vsx.pdf`+`vsf.pdf`, `aws-azure-directconnect-expressroute` `virtual-wan-about`, `vr-bgp-ospf-asymmetric` `ngfw/networking/bgp`).
 - **Auditor Regex Fixes & 20-Case Synthetic Regression Suite (`content-quality-audit.test.cjs`):**
   - Fixed `INVALID_CIDR` false positives on FortiOS dotted masks (`/255.255.255.255`) and Junos `flowd` `IP/port;proto` session lines, fixed dead `\1` backreference in `INCONSISTENT_IP_ADDRESSING`, fixed self-matching `lab`/`containerlab` token in `MISSING_LAB_PREREQUISITES`, and verified `20/20` automated synthetic regression tests.
+
+---
+
+## 7. Batch 5A Cisco Audit Corrections (`2026-12-18`) — Resolved Across EN / UK / PL
+
+- **StackWise Virtual Single-Member vs Full-Bundle & Unsupported DAD (`stackwise-svl-dad`, `cisco-c9500-c9600-svl-dad` EN/UK/PL):**
+  - Corrected misleading statements implying a single physical SVL link failure causes Standby promotion (losing 1 member in a `>=2`-link SVL bundle keeps SVL and SSO running; ONLY losing ALL SVL links triggers Standby promotion and Recovery Mode).
+  - Removed inaccurate claims that Catalyst 9400/9500/9600 SVL supports **BFD DAD** or **Fast Hello DAD via an intermediate Layer 2 switch in an isolated VLAN**. Verified against Cisco IOS-XE 17.15 High Availability Configuration Guide: only direct L2 Fast Hello (up to 4 ports) and Enhanced PAgP (`ePAgP`) on a downstream Cisco MEC are supported; `1G`, breakout ports, and `SFP-10G-T-X` are unsupported for SVL, and VLAN `4094` is reserved for IPC on non-9500X models.
+  - Corrected Recovery Mode restoration semantics: **Recovery Reload is Enabled by default** (isolated chassis auto-reloads once SVL restores unless `dual-active recovery-reload-disable` is set).
+- **xFSU vs ISSU Platform Scope (`issu-xfsu-upgrades` EN/UK/PL):**
+  - Replaced legacy `reloadfast` wording with `activate xfsu commit` (`17.8.1+`–`17.15`) gated by `show xfsu eligibility` (`RSTP/MSTP`, matching FPGA; `802.1D` STP blocks xFSU) on Catalyst 9300/9300L/9300X only, separating clearly from C9200 cold reload and Dual-SUP/SVL ISSU (`C9400/9500/9600`).
+- **Overclaim Remediation (`c9k-ha-campus-decision-matrix`):** Softened `"zero traffic drop"` phrase caught by `content-quality-audit.cjs` to `"forwarding remains uninterrupted"`, restoring `manualReviewRequired: 0`.
+
+---
+
+## 8. Batch 5A Phase A Release Corrections (`2026-12-18`) — Verified Against Cisco 17.15 HA Guide
+
+- **C9500-48Y4C Standalone Pre-Formation vs Merged Logical SVL Separation (`c9k-ha-svl-c9500-48y4c-blueprint` EN/UK/PL, `batch2-cisco-services.js`, `batch5a-cisco-capstone-panels.js`, `labs/cisco-svl-redundancy-validator/validate_svl.py`):**
+  - **Root Defect:** Combined standalone Chassis B pre-formation preparation (`switch 2 priority 14`, `Hu2/0/49,51`) with already-formed logical SVL interfaces in a single config block — invalid on unstacked C9500-48Y4C switches where both units boot as Switch `1` (`1/0/*`), `switch <id> priority` / `renumber` are Privileged EXEC (`#`) commands rather than `(config)#`, and SVL/DAD directives live in CONFD/ROMMON DB until `write memory` + `reload`.
+  - **Fix Applied:** Replaced the single combined stanza with **6 explicitly labeled operational blocks (`A`–`F`)** across English, Ukrainian, and Polish (`cliConfigs` + `cliTitles`), detailing Chassis A (`switch 1 priority 15`, `Hu1/0/49,51`, `Twe1/0/47–48`), Chassis B (`switch 1 priority 14`, explicit EXEC `switch 1 renumber 2` vs auto-conflict resolution, local `1/0/*` config pre-reload), cold reload sequencing (`write memory` -> Chassis A first -> Chassis B second), post-formation verification (noting Fast Hello DAD disappears from `show running-config` post-reload and is verified via `show stackwise-virtual dual-active-detection`), unified logical `2/0/*` + `Po10`/`Po11` MEC (`shutdown`/`no shutdown` before ePAgP trust, `stack-mac persistent timer 0`), and decommission rollback.
+  - Also removed accidental `vlan 4094` creation from `cfg-rev-cisco-xfsu-svl-fhs` `correctedConfig` (`batch5a-cisco-capstone-panels.js`) so VLAN 4094 remains globally unconfigured for IPC.
+- **Interactive Calculator & STP Drill Hardening (`cisco-tools.js`, `cisco-tools.test.cjs` — `15/15` boundary & negative tests):**
+  - Extended Optical Power Budget (`txMinDbm`/`txMaxDbm`, `850/1310/1550 nm` wavelengths, explicit negative margin deficit + simultaneous low-RX/overload detection), PoE Budget (`circuitAFailed`/`circuitBFailed`, `static-class` vs `lldp-med` nominal draw, platform reserved overhead + port-count bounds), EtherChannel (`memberSpeedsGbps` mixed-speed rejection, `failedMembers`, `hashSkewFactor`), Upgrade Wave Planner (canary window split, `rollbackMinutesPerWave`, concurrent redundant pair reboot guard, `maxFailureDomainPct`, multi-timezone UTC anchoring), STP Trainer (`5` drills covering Root, Long/Short cost, Sender Port-ID, Designated vs Alternate on shared segment, and upstream `port-priority` under RPVST+ vs MSTP), and bilingual EN/UK/PL simplified-model engineering disclaimers.

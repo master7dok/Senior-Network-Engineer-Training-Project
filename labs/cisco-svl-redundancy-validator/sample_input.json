@@ -1,0 +1,240 @@
+{
+  "metadata": {
+    "site": "campus-core-mdf",
+    "collected_utc": "2026-12-18T08:05:00Z"
+  },
+  "svl_pairs": [
+    {
+      "pair_name": "core-svl-01",
+      "recovery_reload_disabled": false,
+      "recovery_runbook_acknowledged": true,
+      "user_vlans": [10, 20, 110, 120, 999],
+      "switches": [
+        {
+          "switch_id": 1,
+          "role": "Active",
+          "model": "C9606R-SUP1",
+          "priority": 15,
+          "svl_domain": 20,
+          "ios_xe_version": "17.15.2",
+          "boot_mode": "INSTALL",
+          "license_level": "network-advantage",
+          "sdm_template": "core",
+          "system_mtu": 9198,
+          "in_dual_active_recovery": false
+        },
+        {
+          "switch_id": 2,
+          "role": "Standby",
+          "model": "C9606R-SUP1",
+          "priority": 14,
+          "svl_domain": 20,
+          "ios_xe_version": "17.15.2",
+          "boot_mode": "INSTALL",
+          "license_level": "network-advantage",
+          "sdm_template": "core",
+          "system_mtu": 9198,
+          "in_dual_active_recovery": false
+        }
+      ],
+      "svl_links": [
+        {
+          "sw1_port": "HundredGigE1/1/0/1",
+          "sw2_port": "HundredGigE2/1/0/1",
+          "sw1_slot": "slot1",
+          "sw1_asic": "asic0",
+          "sw2_slot": "slot1",
+          "sw2_asic": "asic0",
+          "fiber_path": "conduit-north",
+          "speed_gbps": 100,
+          "optic": "QSFP-100G-SR4-S",
+          "is_breakout": false,
+          "direct_link": true,
+          "status": "up"
+        },
+        {
+          "sw1_port": "HundredGigE1/2/0/1",
+          "sw2_port": "HundredGigE2/2/0/1",
+          "sw1_slot": "slot2",
+          "sw1_asic": "asic1",
+          "sw2_slot": "slot2",
+          "sw2_asic": "asic1",
+          "fiber_path": "conduit-south",
+          "speed_gbps": 100,
+          "optic": "QSFP-100G-SR4-S",
+          "is_breakout": false,
+          "direct_link": true,
+          "status": "up"
+        }
+      ],
+      "dad": {
+        "bfd_dad_enabled": false,
+        "fast_hello_links": [
+          {"sw1_port": "TwentyFiveGigE1/1/0/47", "sw2_port": "TwentyFiveGigE2/1/0/47", "direct_l2": true, "carries_user_data": false, "status": "up"},
+          {"sw1_port": "TwentyFiveGigE1/2/0/47", "sw2_port": "TwentyFiveGigE2/2/0/47", "direct_l2": true, "carries_user_data": false, "status": "up"}
+        ],
+        "epagp": {
+          "enabled": true,
+          "peer_pagp_capable": true,
+          "channel_mode": "desirable",
+          "pagp_trust_configured": true,
+          "status": "up"
+        }
+      },
+      "traffic_profile": {
+        "single_chassis_uplink_gbps": 200,
+        "orphan_port_gbps": 40
+      }
+    },
+    {
+      "pair_name": "dist-svl-02",
+      "recovery_reload_disabled": true,
+      "recovery_runbook_acknowledged": false,
+      "user_vlans": [10, 20, 30],
+      "switches": [
+        {
+          "switch_id": 1,
+          "role": "Active",
+          "model": "C9500-48Y4C",
+          "priority": 1,
+          "svl_domain": 21,
+          "ios_xe_version": "17.15.2",
+          "boot_mode": "INSTALL",
+          "license_level": "network-advantage",
+          "sdm_template": "core",
+          "system_mtu": 9198,
+          "in_dual_active_recovery": false
+        },
+        {
+          "switch_id": 2,
+          "role": "Standby",
+          "model": "C9500-48Y4C",
+          "priority": 1,
+          "svl_domain": 21,
+          "ios_xe_version": "17.15.2",
+          "boot_mode": "INSTALL",
+          "license_level": "network-advantage",
+          "sdm_template": "core",
+          "system_mtu": 9198,
+          "in_dual_active_recovery": false
+        }
+      ],
+      "svl_links": [
+        {
+          "sw1_port": "TwentyFiveGigE1/0/47",
+          "sw2_port": "TwentyFiveGigE2/0/47",
+          "sw1_slot": "slot0",
+          "sw1_asic": "asic0",
+          "sw2_slot": "slot0",
+          "sw2_asic": "asic0",
+          "fiber_path": "conduit-east",
+          "speed_gbps": 25,
+          "optic": "SFP-25G-SR-S",
+          "is_breakout": false,
+          "direct_link": true,
+          "status": "up"
+        },
+        {
+          "sw1_port": "TwentyFiveGigE1/0/48",
+          "sw2_port": "TwentyFiveGigE2/0/48",
+          "sw1_slot": "slot0",
+          "sw1_asic": "asic0",
+          "sw2_slot": "slot0",
+          "sw2_asic": "asic0",
+          "fiber_path": "conduit-east",
+          "speed_gbps": 25,
+          "optic": "SFP-25G-SR-S",
+          "is_breakout": false,
+          "direct_link": true,
+          "status": "up"
+        }
+      ],
+      "dad": {
+        "bfd_dad_enabled": false,
+        "fast_hello_links": [
+          {"sw1_port": "TenGigabitEthernet1/0/45", "sw2_port": "TenGigabitEthernet2/0/45", "direct_l2": true, "carries_user_data": false, "status": "up"}
+        ],
+        "epagp": {"enabled": false}
+      },
+      "traffic_profile": {
+        "single_chassis_uplink_gbps": 150,
+        "orphan_port_gbps": 30
+      }
+    },
+    {
+      "pair_name": "core-svl-03",
+      "recovery_reload_disabled": false,
+      "recovery_runbook_acknowledged": false,
+      "user_vlans": [10, 4094],
+      "switches": [
+        {
+          "switch_id": 1,
+          "role": "Active",
+          "model": "C9500-24Y4C",
+          "priority": 15,
+          "svl_domain": 30,
+          "ios_xe_version": "17.15.2",
+          "boot_mode": "INSTALL",
+          "license_level": "network-advantage",
+          "sdm_template": "core",
+          "system_mtu": 9198,
+          "in_dual_active_recovery": false
+        },
+        {
+          "switch_id": 2,
+          "role": "Standby",
+          "model": "C9500-24Y4C",
+          "priority": 14,
+          "svl_domain": 30,
+          "ios_xe_version": "17.12.4",
+          "boot_mode": "INSTALL",
+          "license_level": "network-essentials",
+          "sdm_template": "nat",
+          "system_mtu": 1500,
+          "in_dual_active_recovery": false
+        }
+      ],
+      "svl_links": [
+        {
+          "sw1_port": "TenGigabitEthernet1/0/10",
+          "sw2_port": "TenGigabitEthernet2/0/10",
+          "sw1_slot": "slot0",
+          "sw1_asic": "asic0",
+          "sw2_slot": "slot0",
+          "sw2_asic": "asic0",
+          "fiber_path": "conduit-a",
+          "speed_gbps": 10,
+          "optic": "SFP-10G-T-X",
+          "is_breakout": false,
+          "direct_link": true,
+          "status": "up"
+        },
+        {
+          "sw1_port": "HundredGigE1/0/25:1",
+          "sw2_port": "HundredGigE2/0/25:1",
+          "sw1_slot": "slot0",
+          "sw1_asic": "asic1",
+          "sw2_slot": "slot0",
+          "sw2_asic": "asic1",
+          "fiber_path": "conduit-b",
+          "speed_gbps": 25,
+          "optic": "QSFP-100G-SR4-S",
+          "is_breakout": true,
+          "direct_link": true,
+          "status": "up"
+        }
+      ],
+      "dad": {
+        "bfd_dad_enabled": true,
+        "fast_hello_links": [
+          {"sw1_port": "TenGigabitEthernet1/0/20", "sw2_port": "TenGigabitEthernet2/0/20", "direct_l2": false, "carries_user_data": false, "status": "up"}
+        ],
+        "epagp": {"enabled": false}
+      },
+      "traffic_profile": {
+        "single_chassis_uplink_gbps": 100,
+        "orphan_port_gbps": 60
+      }
+    }
+  ]
+}

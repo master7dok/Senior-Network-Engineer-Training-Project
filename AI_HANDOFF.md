@@ -1,11 +1,18 @@
 # AI Session Handoff (`AI_HANDOFF.md`)
 
-- **Current Git Branch:** `main` (Batch 4.5 release checkpoint built atop `bd17a9d`)
-- **Published Base Checkpoints:** `0242f5a` (Batch 2), `bd17a9d` (Batch 3 + 3.5 + 4); external non-repo backup `<EXTERNAL_BACKUP_DIR>/pre-batch45-807.tar` (`23,270,912` bytes)
-- **Active Environment:** Batch 4.5 Independent Quality Corrections & Verified Release Checkpoint — **Validated & Prepared for Publication**
-- **Companion Summary:** See [HANDOVER.md](HANDOVER.md), [CONTENT_QUALITY_REPORT.md](CONTENT_QUALITY_REPORT.md), [TECHNICAL_CORRECTIONS.md](TECHNICAL_CORRECTIONS.md), [TECHNICAL_SAMPLE_REVIEW.md](TECHNICAL_SAMPLE_REVIEW.md), [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md), and [CISCO_EXPERT_BACKLOG.md](CISCO_EXPERT_BACKLOG.md).
+- **Current Git Branch:** `main` (Local Batch 5A checkpoint atop published `839043a` — **DO NOT commit/push yet**)
+- **Published Base Checkpoints:** `0242f5a` (Batch 2), `bd17a9d` (Batch 3 + 3.5 + 4), `839043a` (Batch 4.5); external pre-Batch-5A backup `<EXTERNAL_BACKUPS>/pre-batch5a-807.tar` (`23,527,936` bytes)
+- **Active Environment:** Batch 5A Cisco Enterprise Expert Engineering (Hardware/ASICs, StackWise/SVL, L2/Optics/PoE/OT, Lifecycle & C9500 Capstone) — **Local Validated Checkpoint**
+- **Companion Summary:** See [CISCO_5A_PROGRESS.md](CISCO_5A_PROGRESS.md), [HANDOVER.md](HANDOVER.md), [CONTENT_QUALITY_REPORT.md](CONTENT_QUALITY_REPORT.md), [TECHNICAL_CORRECTIONS.md](TECHNICAL_CORRECTIONS.md), [TECHNICAL_SAMPLE_REVIEW.md](TECHNICAL_SAMPLE_REVIEW.md), [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md), and [CISCO_EXPERT_BACKLOG.md](CISCO_EXPERT_BACKLOG.md).
 
-## 1. Content & Features Completed Through Batch 4.5 (`2026-12-18`)
+## 1. Content & Features Completed Through Batch 5A (`2026-12-18`)
+
+- **Batch 5A Cisco Enterprise Campus, Hardware/ASIC, StackWise/SVL, L2/Optics/PoE/OT & Lifecycle Expansion (`cisco: 87 → 127`, Total: `807 → 847` Topics):**
+  - **Existing Cisco Technical Repairs:** Remediated `stackwise-svl-dad`, `cisco-c9500-c9600-svl-dad`, and `issu-xfsu-upgrades` across EN/UK/PL (removed unsupported Cat 9K BFD DAD and intermediate-L2-switch DAD patterns; separated 1-member SVL vs full-bundle loss; documented default Recovery Reload vs `dual-active recovery-reload-disable`, `1G`/breakout/`SFP-10G-T-X` SVL limits, VLAN `4094`, and `activate xfsu commit` / `show xfsu eligibility`).
+  - **+40 Deep Cisco Topics (`gaps: 0` EN/UK/PL):** [data/batch5a-cisco-hw-internals.js](data/batch5a-cisco-hw-internals.js), [data/batch5a-cisco-stack-svl.js](data/batch5a-cisco-stack-svl.js), [data/batch5a-cisco-l2-phys-poe.js](data/batch5a-cisco-l2-phys-poe.js), [data/batch5a-cisco-lifecycle-ops.js](data/batch5a-cisco-lifecycle-ops.js) + 4 `batch5a-*-i18n.js` files (`+160` unique Q&As, `+80` fault playbooks, `+80` CLI/evidence blocks; `56/56` live `HTTP 200` official URLs verified).
+  - **+20 Cisco Triage Simulator Scenarios (`50 → 70`), Capstone/Campaign/Review (`9 / 9 / 6`) & +6 Panels (`39 → 45`):** [data/batch5a-cisco-sims.js](data/batch5a-cisco-sims.js), [data/batch5a-cisco-capstone-panels.js](data/batch5a-cisco-capstone-panels.js) + full EN/UK/PL overlays.
+  - **Interactive Calculators, STP Drill & `#/academy/cisco` Hub (`cisco-tools.js`, `cisco-tools.test.cjs`):** 7 tested offline engineering calculators + 3-topology STP tiebreaker drill (`10/10` unit tests PASS).
+  - **8 Offline Stdlib Python 3.11+ Labs (`labs/cisco-*`):** `cisco-stack-health-analyzer`, `cisco-svl-redundancy-validator`, `cisco-etherchannel-analyzer`, `cisco-stp-root-validator`, `cisco-optical-budget-calc`, `cisco-poe-budget-planner`, `cisco-iosxe-upgrade-readiness`, `cisco-hardware-lifecycle-report` (`57` new unit tests PASS; `35` `labs/` dirs total; `31` `unittest` files in `python-test.cjs`, `0` `__pycache__`).
 
 - **Batch 4.5 Technical Quality & Honest Scope Accounting:**
   - Corrected CA/B Forum Ballot `SC-081v3` exact validity & DCV reuse dates (`200d/200d` -> `100d/100d` -> `47d/10d`) in `svc-pki-short-lived-47day-governance` (EN/UK/PL).
@@ -26,9 +33,9 @@
 
 ## 2. Current Verified Inventory (`validate.cjs` / `inventory.cjs`)
 
-- **Domains / Topics:** `12` domains, `148` categories, `247` subcategories, **`807 / 807`** topics genuinely translated across EN, UK, and PL (`gaps: 0`, `cyrillicPl: 0`, `missing: 0`).
-- **Content Totals:** `1,661` CLI/config blocks, `1,909` topic interview Q&As (plus `100` `ROLE_DECK` + `40` `DIAGNOSTICS` + `39` `INTERVIEW_PANELS`), `807` labs/exercises, `1,144` troubleshooting playbooks, `349` design briefs, `48` `PHASE_CASES`, `9` `ENGINEERING_ROLES`, `50` `TSHOOT_SIM_SCENARIOS`, `15` `PAN_ADVANCED_EXERCISES`, `8` `ARCHITECTURE_ASSIGNMENTS`, `8` `MIGRATION_PROJECTS`, `5` `CONFIG_REVIEWS`, `6` `ENGLISH_LEADERSHIP_PHRASEBOOK` items, `86/86` roadmap items, `27` `labs/` directories (`25` executable Python test suites).
+- **Domains / Topics:** `12` domains, `151` categories, `254` subcategories, **`847 / 847`** topics genuinely translated across EN, UK, and PL (`gaps: 0`, `cyrillicPl: 0`, `missing: 0`).
+- **Content Totals:** `1,741` CLI/config blocks, `2,069` topic interview Q&As (plus `100` `ROLE_DECK` + `40` `DIAGNOSTICS` + `45` `INTERVIEW_PANELS`), `847` labs/exercises, `1,224` troubleshooting playbooks, `391` design briefs, `48` `PHASE_CASES`, `9` `ENGINEERING_ROLES`, `70` `TSHOOT_SIM_SCENARIOS`, `15` `PAN_ADVANCED_EXERCISES`, `9` `ARCHITECTURE_ASSIGNMENTS`, `9` `MIGRATION_PROJECTS`, `6` `CONFIG_REVIEWS`, `6` `ENGLISH_LEADERSHIP_PHRASEBOOK` items, `86/86` roadmap items, `35` `labs/` directories (`31` `unittest` files in `python-test.cjs` + `ospf-mtu` + `phase3`).
 
 ## 3. Exact Next Continuation Point
 
-- **Next Queue Item:** Begin **Batch 5 (Cisco Enterprise Mastery)** using [CISCO_EXPERT_BACKLOG.md](CISCO_EXPERT_BACKLOG.md) P0/P1 priorities, continue remaining [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md) tracks (~105 topics) in Batch 6+, and execute Linux/Containerlab bundles (`labs/ospf-mtu/mtu.clab.yml`, `labs/bgp-leak/bgp-leak.clab.yml`, `labs/linux/link.sh`) on a Linux VM with Docker + Containerlab.
+- **Next Queue Item:** Review & publish Batch 5A (`CISCO_5A_PROGRESS.md`), then begin **Batch 5B** remaining Cisco topics (OSPF/BGP/Redistribution/IS-IS/Multicast/VRF-Lite, QoS/IPv6/MACsec, ISE Closed Mode/TrustSec/SD-Access/SD-WAN/C9800, NX-OS EVPN Multi-Site/ACI), continue remaining [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md) tracks (~105 topics) in Batch 6+, and execute Linux/Containerlab bundles (`labs/ospf-mtu/mtu.clab.yml`, `labs/bgp-leak/bgp-leak.clab.yml`, `labs/linux/link.sh`) on a Linux VM with Docker + Containerlab.

@@ -1,0 +1,25 @@
+idf-c9300-cli-01#show switch
+Switch/Stack Mac Address : 0200.0010.0100 - Local Mac Address
+Mac persistency wait time: Indefinite
+                                             H/W   Current
+Switch#   Role    Mac Address     Priority Version  State
+------------------------------------------------------------
+*1       Active   0200.0010.0100     15     V02     Ready
+ 2       Standby  0200.0010.0200     14     V02     Ready
+ 3       Member   0200.0010.0300     1      V02     Ready
+
+idf-c9300-cli-01#show switch stack-ports summary
+Sw#  Port#  Port Status  Neighbor/Port  Cable Length   Link OK  Link Active  Sync OK  #Changes to LinkOK  In Loopback
+--------------------------------------------------------------------------------------------------------------------
+1    1      OK           3/2            1m             Yes      Yes          Yes      1                   No
+1    2      OK           2/1            50cm           Yes      Yes          Yes      1                   No
+2    1      OK           1/2            50cm           Yes      Yes          Yes      1                   No
+2    2      DOWN         None           No Cable       No       No           No       0                   No
+3    1      OK           1/1            1m             Yes      Yes          Yes      1                   No
+3    2      DOWN         None           No Cable       No       No           No       0                   No
+
+idf-c9300-cli-01#show stack-power
+Power Stack           Stack   Stack    Total   Rsvd    Alloc   Sw_Avail  Num  Num
+Name                  Mode    Topolgy  Pwr(W)  Pwr(W)  Pwr(W)  Pwr(W)    Sw   PS
+--------------------  ------  -------  ------  ------  ------  --------  ---  ---
+PowerStack-CLI        SP-PS   Ring     3300    450     1420    1430      3    6

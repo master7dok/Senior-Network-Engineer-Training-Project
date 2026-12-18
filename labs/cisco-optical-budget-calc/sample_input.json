@@ -1,0 +1,173 @@
+{
+  "project_id": "campus-optical-audit-2026",
+  "defaults": {
+    "safety_margin_db": 3.0,
+    "asymmetry_warn_db": 2.0,
+    "asymmetry_crit_db": 4.0
+  },
+  "links": [
+    {
+      "link_id": "campus-core-to-dc-lr",
+      "description": "Campus Core to DC1 10GBASE-LR multi-span trunk",
+      "a_end": {
+        "device": "core-sw-01",
+        "transceiver": "10GBASE-LR",
+        "dom": {
+          "tx_dbm": -2.1,
+          "rx_dbm": -5.2
+        }
+      },
+      "b_end": {
+        "device": "dc-dist-01",
+        "transceiver": "10GBASE-LR",
+        "dom": {
+          "tx_dbm": -2.2,
+          "rx_dbm": -5.1
+        }
+      },
+      "spans": [
+        {
+          "name": "mdf-riser",
+          "fiber_type": "SMF_1310",
+          "distance_km": 0.2,
+          "connector_pairs": 2,
+          "patch_panels": 1
+        },
+        {
+          "name": "osp-campus-trunk",
+          "fiber_type": "SMF_1310",
+          "distance_km": 2.2,
+          "connector_pairs": 1,
+          "fusion_splices": 2
+        }
+      ]
+    },
+    {
+      "link_id": "metro-short-patch-zr-overload",
+      "description": "Short lab/metro patch using 10GBASE-ZR without inline attenuator",
+      "a_end": {
+        "device": "edge-gw-01",
+        "transceiver": "10GBASE-ZR"
+      },
+      "b_end": {
+        "device": "edge-gw-02",
+        "transceiver": "10GBASE-ZR"
+      },
+      "spans": [
+        {
+          "name": "cross-rack-patch",
+          "fiber_type": "SMF_1550",
+          "distance_km": 0.02,
+          "connector_pairs": 2
+        }
+      ]
+    },
+    {
+      "link_id": "warehouse-om3-sr-excess-loss",
+      "description": "Multi-hop OM3 MMF link exceeding both reach and 10GBASE-SR optical budget",
+      "a_end": {
+        "device": "wh-dist-01",
+        "transceiver": "10GBASE-SR"
+      },
+      "b_end": {
+        "device": "wh-acc-09",
+        "transceiver": "10GBASE-SR"
+      },
+      "spans": [
+        {
+          "name": "idf-a-patch",
+          "fiber_type": "MMF_OM3",
+          "distance_km": 0.15,
+          "connector_pairs": 2,
+          "patch_panels": 1
+        },
+        {
+          "name": "warehouse-overhead",
+          "fiber_type": "MMF_OM3",
+          "distance_km": 0.22,
+          "connector_pairs": 2,
+          "patch_panels": 1
+        }
+      ]
+    },
+    {
+      "link_id": "campus-east-lr-dirty-strand",
+      "description": "Healthy passive budget with severe asymmetric B->A fiber strand loss in DOM",
+      "a_end": {
+        "device": "core-sw-02",
+        "transceiver": "10GBASE-LR",
+        "dom": {
+          "tx_dbm": -2.0,
+          "rx_dbm": -10.2
+        }
+      },
+      "b_end": {
+        "device": "east-bldg-01",
+        "transceiver": "10GBASE-LR",
+        "dom": {
+          "tx_dbm": -2.1,
+          "rx_dbm": -4.9
+        }
+      },
+      "spans": [
+        {
+          "name": "east-osp-duct",
+          "fiber_type": "SMF_1310",
+          "distance_km": 4.0,
+          "connector_pairs": 2,
+          "fusion_splices": 4
+        }
+      ]
+    },
+    {
+      "link_id": "spine-100g-lr4-healthy",
+      "description": "100GBASE-LR4 inter-building fabric link with 4-lane DOM telemetry",
+      "a_end": {
+        "device": "spine-01",
+        "transceiver": "100GBASE-LR4",
+        "dom": {
+          "tx_lanes_dbm": [0.2, 0.4, 0.1, 0.3],
+          "rx_lanes_dbm": [-2.8, -2.6, -2.9, -2.7]
+        }
+      },
+      "b_end": {
+        "device": "spine-02",
+        "transceiver": "100GBASE-LR4",
+        "dom": {
+          "tx_lanes_dbm": [0.1, 0.3, 0.2, 0.2],
+          "rx_lanes_dbm": [-2.9, -2.7, -2.8, -2.8]
+        }
+      },
+      "spans": [
+        {
+          "name": "metro-dark-fiber",
+          "fiber_type": "SMF_1310",
+          "distance_km": 5.0,
+          "connector_pairs": 2,
+          "fusion_splices": 2
+        }
+      ]
+    },
+    {
+      "link_id": "er-with-attenuator-fixed",
+      "description": "Short 10GBASE-ER link properly padded with 7 dB inline optical attenuator",
+      "a_end": {
+        "device": "dc-edge-01",
+        "transceiver": "10GBASE-ER"
+      },
+      "b_end": {
+        "device": "dc-edge-02",
+        "transceiver": "10GBASE-ER"
+      },
+      "spans": [
+        {
+          "name": "short-er-span",
+          "fiber_type": "SMF_1550",
+          "distance_km": 0.15,
+          "connector_pairs": 2,
+          "external_attenuator_db": 7.0
+        }
+      ]
+    }
+  ]
+}

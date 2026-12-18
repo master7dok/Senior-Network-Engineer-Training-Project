@@ -192,26 +192,26 @@
           detail: 'ASIC UADP на Catalyst 9500/9600 віддають перевагу локальному пересиланню трафіку Multi-Chassis EtherChannel (MEC) через порти приймального шасі, доки локальний лінк активний. SVL переносить IPC площини керування (синхронізацію SSO, оновлення маршрутизації), реплікацію multicast, потоки одиночних orphan-портів та асиметричний аварійний трафік при втраті аплінків одного шасі. Розраховуйте SVL щонайменше як 1:2–1:1 до пікового попиту аплінків/orphan одного шасі (мінімум 2x 25G/40G/100G на різних лінійних картах або ядрах ASIC).'
         },
         {
-          term: 'Dual-Active Detection: Fast Hello проти Enhanced PAgP (ePAgP)',
-          detail: 'Fast Hello DAD надсилає субсекундні пакети підтримки SVL через виділені L2-інтерфейси точка-точка (до 4 лінків; ніколи не переносять трафік користувачів). Enhanced PAgP (ePAgP) вбудовує TLV-ідентифікатори активного шасі у кадри PAgP поверх низхідного MEC (`channel-group mode desirable` із `pagp trust`). Fast Hello не залежить від сусіда, але потребує вільного прямого волокна; ePAgP потребує сумісного комутатора Cisco на MEC.'
+          term: 'Dual-Active Detection: Fast Hello проти Enhanced PAgP (прямий L2 / без BFD DAD на Cat 9K)',
+          detail: 'SVL на Catalyst 9400/9500/9600 підтримує ЛИШЕ два механізми DAD: (1) Fast Hello DAD, що надсилає субсекундні серцебиття через прямі L2 Ethernet-лінки точка-точка (до 4 лінків; проміжні L2-комутатори НЕ підтримуються, а трафік користувачів заборонено), і (2) Enhanced PAgP (ePAgP) усередині кадрів PAgP поверх низхідного Cisco MEC (`channel-group mode desirable` із `pagp trust`). BFD НЕ підтримується для SVL DAD на Catalyst 9000.'
         },
         {
           term: 'Обмеження лінків SVL та апаратні вимоги',
-          detail: 'Усі порти-учасники SVL повинні мати однакову швидкість/дуплекс (10G/25G/40G/100G — не можна змішувати швидкості чи використовувати breakout-порти на непідтримуваних моделях), належати одному пучку (`stackwise-virtual link 1`, макс. 8 портів) і не можуть обслуговувати VLAN-транки, SPAN чи L3-інтерфейси. Зміна домену чи прив’язки SVL потребує `write memory` та перезавантаження.'
+          detail: 'Усі порти-учасники SVL повинні мати однакову швидкість/дуплекс (10G/25G/40G/100G або 400G на 9500X/9600X — ніколи не 1G-інтерфейси, breakout-порти, SFP-10G-T-X чи змішані швидкості), належати одному пучку (`stackwise-virtual link 1`, макс. 8 портів) і резервувати VLAN 4094 на моделях, окрім 9500X, для IPC. Зміна домену чи прив’язки SVL потребує `write memory` та перезавантаження.'
         },
         {
           term: 'Ізоляція в режимі відновлення (Dual-Active Recovery Mode)',
-          detail: 'Коли всі лінки SVL падають, але DAD залишається доступним, попереднє Active-шасі переходить у Recovery Mode (`%STACKMGR-1-DUAL_ACTIVE_RECOVERY`) і переводить усі не-SVL/не-DAD інтерфейси у стан `Recovery` (err-disable), запобігаючи дублюванню MAC/IP SVI, а Standby стає єдиним Active (або зберігається Active залежно від політики релізу IOS-XE).'
+          detail: 'Втрата ОДНОГО фізичного лінка SVL у пучку з >=2 учасників зберігає роботу SVL та SSO без підвищення Standby. Лише коли падають УСІ фізичні лінки SVL, поки DAD виявляє партнера, попереднє Active-шасі переходить у Recovery Mode (`%STACKMGR-1-DUAL_ACTIVE_RECOVERY`) і переводить усі не-SVL/не-DAD інтерфейси у стан `Recovery` (err-disable).'
         },
         {
-          term: 'Швидке відновлення Dual-Active та послідовність перезавантаження',
-          detail: 'Після відновлення фізичних лінків SVL ізольований комутатор залишається в Recovery Mode до перезавантаження (`reload` або `redundancy reload shelf` з Active), щоб завантажитися чисто як `STANDBY HOT` із повною синхронізацією стану SSO — ніколи не виконуйте `no shutdown` вручну на портах у стані Recovery.'
+          term: 'Автоперезавантаження відновлення (Recovery Reload: типово увімкнено проти вимкненого)',
+          detail: 'Після відновлення фізичних лінків SVL за замовчуванням (`Recovery Reload: Enabled`) ізольоване шасі в Recovery Mode автоматично перезавантажується для чистого повернення як `STANDBY HOT`. Лише коли явно налаштовано `dual-active recovery-reload-disable`, воно лишається в Recovery Mode до ручного `reload` — ніколи не виконуйте `no shutdown` вручну на портах у стані Recovery.'
         }
       ],
       architectureDetails: [
         'Фізична диверсифікація волокон SVL та ядер ASIC: на Catalyst 9600 (SUP-1/SUP-2 + C9600-LC-48YL/24C) та Catalyst 9500X/9500H термінуйте 2–4 лінки SVL на різних лінійних картах або окремих зрізах UADP ASIC і в різних оптичних трасах. Розміщення обох лінків SVL у сусідніх портах одного модуля чи спільної кабельної каналізації перетворює єдиний інцидент із патч-кордом на миттєве розділення dual-active.',
         'Глибокий захист ePAgP + Fast Hello: якщо єдиний кабель Fast Hello DAD буде від’єднаний одночасно з обривом SVL, DAD не виявить розділення, і ОБИДВА комутатори працюватимуть як Active з ідентичними системними MAC та SVI! Виробничі кампусні ядра поєднують щонайменше два виділені порти Fast Hello DAD (різні траси) ІЗ ePAgP DAD на довіреному низхідному MEC, де це підтримується.',
-        'Передумови та попередження про операційний ризик: перед розгортанням або розширенням SVL на Catalyst 9500/9600 переконайтеся в ідентичності апаратних PID, наявності ліцензії Network Advantage, збігу версії IOS-XE 17.x у режимі Install та однакових шаблонів `system mtu` / SDM. Зміна `stackwise-virtual link` чи портів DAD на робочій парі перериває IPC або вимагає перезавантаження шасі; не прокладайте `stackwise-virtual link` через проміжні L2-комутатори (згідно з Cisco CVD необхідне пряме з’єднання точка-точка).',
+        'Передумови та попередження про операційний ризик: перед розгортанням або розширенням SVL на Catalyst 9500/9600 переконайтеся в ідентичності апаратних PID, наявності ліцензії Network Advantage, збігу версії IOS-XE 17.x у режимі Install та однакових шаблонів `system mtu` / SDM. І лінки SVL, і лінки Fast Hello DAD МАЮТЬ бути прямими фізичними Ethernet-з’єднаннями між двома шасі (документація Cisco вимагає прямого підключення — ніколи не маршрутизуйте Fast Hello DAD через проміжний L2-комутатор і не використовуйте breakout / SFP-10G-T-X / 1G для SVL).',
         'Детермінований відкат (Rollback): збережіть поточні конфігурації (`copy running-config flash:pre-svl-baseline.cfg`) перед зміною SVL або DAD. Якщо новий лінк SVL дестабілізує пучок або дає помилки CRC, вимкніть лише доданий порт (`shutdown`), перевірте, що `show stackwise-virtual link` показує `Up` на наявних портах, і видаліть `stackwise-virtual link 1` з проблемного порту. Після аварійного Dual-Active спочатку відновіть фізичні лінки SVL, підтвердьте стабільність Active-шасі й перезавантажте ЛИШЕ шасі в Recovery Mode (`redundancy reload peer`).'
       ],
       cliTitles: [
@@ -238,7 +238,7 @@
           ],
           resolution: [
             'Перевірте через консольний порт / mgmt0 команди `show switch` і `show stackwise-virtual link` на обох комутаторах, щоб визначити Active-шасі й підтвердити відновлення SVL.',
-            'Переконайтеся, що `show interfaces transceiver detail` показує нормальний рівень RX на всіх портах SVL, і виконайте `reload` ЛИШЕ на шасі у Dual-Active Recovery Mode для повернення як `STANDBY HOT`.'
+            'Переконайтеся, що `show interfaces transceiver detail` показує нормальний рівень RX на всіх портах SVL. За стандартного Recovery Reload відновлення SVL автоматично перезавантажує ізольований комутатор; якщо активно `dual-active recovery-reload-disable`, виконайте `reload` ЛИШЕ на шасі у Dual-Active Recovery Mode для повернення як `STANDBY HOT`.'
           ]
         },
         {
@@ -266,7 +266,7 @@
         },
         {
           q: 'Чому після обриву SVL та входу шасі в Dual-Active Recovery Mode не можна вручну вмикати порти командою `no shut` після ремонту волокна?',
-          a: 'Після переходу в Dual-Active Recovery Mode площина керування ізольованого шасі розійшлася з Active-комутатором. Примусове підняття портів миттєво створює конфлікти MAC/IP. Потрібно спершу переконатися у справності фізичних лінків SVL, не чіпати Active-вузол і перезавантажити ЛИШЕ комутатор у Recovery Mode, щоб він виконав повну синхронізацію конфігурації та таблиць SSO як Standby Hot.',
+          a: 'Після переходу в Dual-Active Recovery Mode площина керування ізольованого шасі розійшлася з Active-комутатором. Примусове підняття портів миттєво створює конфлікти MAC/IP. Потрібно спершу переконатися у справності фізичних лінків SVL і не чіпати Active-вузол: за стандартного Recovery Reload ізольоване шасі перезавантажиться автоматично (або перезавантажте ЛИШЕ шасі в Recovery Mode вручну, якщо увімкнено `dual-active recovery-reload-disable`), щоб воно виконала повну синхронізацію таблиць SSO як Standby Hot.',
           difficulty: 'Senior'
         }
       ],
@@ -294,26 +294,26 @@
           detail: 'Układy ASIC UADP w Catalyst 9500/9600 preferują lokalne przekazywanie ruchu Multi-Chassis EtherChannel (MEC) przez porty przełącznika odbierającego, dopóki lokalne łącze działa. SVL przenosi ruch sterujący IPC (synchronizacja SSO, aktualizacje routingu), replikację multicast, przepływy portów orphan oraz ruch awaryjny przy utracie uplinków jednej obudowy. Wymiaruj SVL na co najmniej 1:2–1:1 szczytowego ruchu uplink/orphan jednej obudowy (minimum 2x 25G/40G/100G na różnych kartach liniowych lub rdzeniach ASIC).'
         },
         {
-          term: 'Dual-Active Detection: Fast Hello vs Enhanced PAgP (ePAgP)',
-          detail: 'Fast Hello DAD wysyła subsekundowe komunikaty podtrzymania SVL przez dedykowane łącza L2 punkt-punkt (do 4 łączy; nigdy nie przenoszą ruchu użytkowników). Enhanced PAgP (ePAgP) osadza identyfikatory aktywnej obudowy w ramkach PAgP na MEC w dół (`channel-group mode desirable` z `pagp trust`). Fast Hello jest niezależny od urządzenia sąsiedniego, ale wymaga osobnych włókien; ePAgP wymaga wspierającego partnera Cisco na MEC.'
+          term: 'Dual-Active Detection: Fast Hello vs Enhanced PAgP (bezpośrednie L2 / brak BFD DAD na Cat 9K)',
+          detail: 'SVL na Catalyst 9400/9500/9600 wspiera WYŁĄCZNIE dwie metody DAD: (1) Fast Hello DAD wysyłające subsekundowe pakiety podtrzymania przez bezpośrednie łącza L2 punkt-punkt (do 4 łączy; pośrednie przełączniki L2 NIE są obsługiwane, a ruch użytkowników jest zabroniony) oraz (2) Enhanced PAgP (ePAgP) wewnątrz ramek PAgP na dolnym Cisco MEC (`channel-group mode desirable` z `pagp trust`). BFD NIE jest wspieraną metodą SVL DAD na Catalyst 9000.'
         },
         {
           term: 'Ograniczenia łączy SVL i zasady sprzętowe',
-          detail: 'Wszystkie porty członkowskie SVL muszą mieć identyczną prędkość/dupleks (10G/25G/40G/100G — bez mieszania prędkości ani portów breakout na niewspieranych modelach), należeć do tej samej wiązki (`stackwise-virtual link 1`, maks. 8 portów) i nie mogą obsługiwać trunków VLAN, SPAN ani interfejsów routowanych L3. Zmiana domeny lub portów SVL wymaga `write memory` i restartu.'
+          detail: 'Wszystkie porty członkowskie SVL muszą mieć identyczną prędkość/dupleks (10G/25G/40G/100G lub 400G na 9500X/9600X — nigdy porty 1G, breakout ani SFP-10G-T-X i bez mieszania prędkości), należeć do tej samej wiązki (`stackwise-virtual link 1`, maks. 8 portów) i rezerwować VLAN 4094 na modelach innych niż 9500X dla IPC. Zmiana domeny lub portów SVL wymaga `write memory` i restartu.'
         },
         {
           term: 'Izolacja w trybie Dual-Active Recovery Mode',
-          detail: 'Gdy wszystkie łącza SVL padną, lecz DAD pozostaje osiągalny, poprzedni Active przechodzi w Recovery Mode (`%STACKMGR-1-DUAL_ACTIVE_RECOVERY`) i wprowadza wszystkie interfejsy poza SVL/DAD w stan `Recovery` (err-disable), aby zapobiec duplikacji MAC/IP SVI, pozostawiając Standby jako jedyny Active (lub zachowując Active zgodnie z polityką wersji IOS-XE).'
+          detail: 'Utrata JEDNEGO fizycznego łącza SVL w wiązce >=2 członków podtrzymuje działanie SVL i SSO bez promocji Standby. Dopiero gdy padną WSZYSTKIE fizyczne łącza SVL przy aktywnym DAD, poprzedni Active przechodzi w Recovery Mode (`%STACKMGR-1-DUAL_ACTIVE_RECOVERY`) i wprowadza wszystkie interfejsy poza SVL/DAD w stan `Recovery` (err-disable).'
         },
         {
-          term: 'Szybkie odtwarzanie Dual-Active i kolejność restartu',
-          detail: 'Po naprawie fizycznych łączy SVL odizolowany przełącznik pozostaje w Recovery Mode aż do restartu (`reload` lub `redundancy reload shelf` z poziomu Active), aby uruchomił się czysto jako `STANDBY HOT` z pełną synchronizacją stanu SSO — nigdy nie wykonuj ręcznie `no shutdown` na portach w stanie Recovery.'
+          term: 'Dual-Active Recovery Reload (domyślny auto-restart vs wyłączony)',
+          detail: 'Po naprawie fizycznych łączy SVL domyślnie (`Recovery Reload: Enabled`) odizolowana obudowa w Recovery Mode automatycznie restartuje się, aby wrócić czysto jako `STANDBY HOT`. Dopiero jawna konfiguracja `dual-active recovery-reload-disable` zatrzymuje ją w Recovery Mode do ręcznego `reload` — nigdy nie wykonuj ręcznie `no shutdown` na portach w stanie Recovery.'
         }
       ],
       architectureDetails: [
         'Dywersyfikacja włókien SVL i rdzeni ASIC: na Catalyst 9600 (SUP-1/SUP-2 + C9600-LC-48YL/24C) oraz Catalyst 9500X/9500H umieszczaj 2–4 łącza SVL na różnych kartach liniowych lub osobnych blokach UADP ASIC oraz w oddzielnych trasach światłowodowych. Umieszczenie obu łączy SVL w sąsiednich portach jednej klatki lub w jednym peszlu powoduje, że pojedyncze uszkodzenie kabla natychmiast wywołuje podział dual-active.',
         'Obrona warstwowa ePAgP + Fast Hello: jeśli dedykowany kabel Fast Hello DAD zostanie odłączony równocześnie z awarią SVL, DAD nie wykryje podziału i OBIE obudowy przejmą rolę Active z identycznymi MAC i SVI! Produkcyjne rdzenie kampusowe łączą co najmniej dwa dedykowane porty Fast Hello DAD (różne trasy) Z mechanizmem ePAgP DAD na zaufanym MEC dostępowym w dół, tam gdzie jest obsługiwany.',
-        'Warunki wstępne i ostrzeżenie o ryzyku operacyjnym: przed wdrożeniem lub rozbudową SVL na Catalyst 9500/9600 potwierdź identyczne PID sprzętowe, licencje Network Advantage, zgodne wersje IOS-XE 17.x w trybie Install oraz dopasowane szablony `system mtu` / SDM. Modyfikacja `stackwise-virtual link` lub portów DAD na działającej parze przerywa IPC lub wymaga restartów; nigdy nie prowadź `stackwise-virtual link` przez pośredni przełącznik L2 (wytyczne Cisco CVD wymagają bezpośredniego połączenia punkt-punkt).',
+        'Warunki wstępne i ostrzeżenie o ryzyku operacyjnym: przed wdrożeniem lub rozbudową SVL na Catalyst 9500/9600 potwierdź identyczne PID sprzętowe, licencje Network Advantage, zgodne wersje IOS-XE 17.x w trybie Install oraz dopasowane szablony `system mtu` / SDM. Zarówno łącza SVL, jak i Fast Hello DAD MUSZĄ być bezpośrednimi fizycznymi połączeniami Ethernet między dwoma przełącznikami (dokumentacja Cisco wymaga bezpośrednich łączy — nigdy nie prowadź Fast Hello DAD przez pośredni przełącznik L2 ani nie używaj portów breakout / SFP-10G-T-X / 1G w SVL).',
         'Deterministyczny rollback: przed zmianą łączy SVL lub DAD wykonaj kopię zapasową (`copy running-config flash:pre-svl-baseline.cfg`). Jeśli dodane łącze SVL destabilizuje wiązkę lub generuje błędy CRC, wyłącz wyłącznie nowo dodany port (`shutdown`), upewnij się, że `show stackwise-virtual link` pokazuje `Up` na działających portach i usuń `stackwise-virtual link 1` z wadliwego portu. Po niezamierzonym podziale Dual-Active najpierw przywróć fizyczne łącza SVL, potwierdź stabilność Active i zrestartuj WYŁĄCZNIE obudowę w trybie Recovery (`redundancy reload peer`).'
       ],
       cliTitles: [
@@ -340,7 +340,7 @@
           ],
           resolution: [
             'Sprawdź z portu konsolowego / mgmt0 polecenia `show switch` oraz `show stackwise-virtual link` na obu przełącznikach, aby ustalić Active i potwierdzić przywrócenie łączy SVL.',
-            'Potwierdź prawidłowy poziom mocy RX w `show interfaces transceiver detail`, a następnie wykonaj `reload` WYŁĄCZNIE na przełączniku w Recovery Mode, aby powrócił jako `STANDBY HOT`.'
+            'Potwierdź prawidłowy poziom mocy RX w `show interfaces transceiver detail` na wszystkich portach SVL. Przy domyślnym Recovery Reload przywrócenie SVL automatycznie przeładowuje odizolowany przełącznik; jeśli aktywne jest `dual-active recovery-reload-disable`, wykonaj `reload` WYŁĄCZNIE na przełączniku w Recovery Mode, aby powrócił jako `STANDBY HOT`.'
           ]
         },
         {
@@ -368,7 +368,7 @@
         },
         {
           q: 'Dlaczego po naprawie światłowodu SVL nie wolno ręcznie wykonywać `no shut` na portach przełącznika, który przeszedł w Dual-Active Recovery Mode?',
-          a: 'Po wejściu w Dual-Active Recovery Mode płaszczyzna sterowania odizolowanej obudowy rozeszła się ze stanem ocalałego Active. Ręczne podniesienie portów natychmiast powoduje konflikty adresów MAC/IP. Należy najpierw potwierdzić stabilność fizycznych łączy SVL, nie ingerować w ocalały Active i zrestartować WYŁĄCZNIE przełącznik w Recovery Mode, aby odtworzył pełny stan SSO jako Standby Hot.',
+          a: 'Po wejściu w Dual-Active Recovery Mode płaszczyzna sterowania odizolowanej obudowy rozeszła się ze stanem ocalałego Active. Ręczne podniesienie portów natychmiast powoduje konflikty adresów MAC/IP. Należy najpierw potwierdzić stabilność fizycznych łączy SVL i nie ingerować w ocalały Active: przy domyślnym Recovery Reload odtworzenie SVL automatycznie przeładuje odizolowany przełącznik (lub zrestartuj WYŁĄCZNIE obudowę w Recovery Mode ręcznie, jeśli ustawiono `dual-active recovery-reload-disable`), aby ukończył pełną synchronizację SSO jako Standby Hot.',
           difficulty: 'Senior'
         }
       ],

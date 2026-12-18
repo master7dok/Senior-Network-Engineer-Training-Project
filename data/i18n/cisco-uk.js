@@ -88,36 +88,37 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
   topics: {
     'stackwise-svl-dad': {
       title: 'StackWise-480/1T, StackWise Virtual (SVL) та Dual-Active Detection',
-      overview: 'Сучасні кампусні архітектури Cisco об’єднують площини керування на рівні доступу (StackWise-480/1T на C9300/C9300X) та рівні розподілу/ядра (StackWise Virtual на C9500/C9600/C9400). Розуміння кільцевої механіки StackWise, вимог до лінків SVL і Dual-Active Detection (DAD) запобігає критичним збоям split-brain під час пошкодження оптики чи відмови трансиверів.',
+      designBrief: 'Розрізняйте відмовостійкість кільця StackWise і поведінку StackWise Virtual (SVL) при втраті одного лінка проти всього пучка, впроваджуйте прямий Fast Hello або ePAgP DAD без непідтримуваних обхідних рішень і керуйте детермінованим відновленням.',
+      overview: 'Сучасні кампусні архітектури Cisco об’єднують площини керування на рівні доступу (StackWise-480/1T на C9300/C9300X) та рівні розподілу/ядра (StackWise Virtual на C9500/C9600/C9400). Розуміння кільцевої механіки StackWise, поведінки при втраті одного учасника SVL проти всього логічного пучка, підтримуваних механізмів Dual-Active Detection (DAD) і дій Recovery Reload запобігає критичним збоям split-brain під час пошкодження оптики чи відмови трансиверів.',
       keyConcepts: [
         {
           term: 'StackWise-480 / StackWise-1T',
           detail: 'Апаратне стекування через фірмові кабелі StackWise на Catalyst 9300 (480 Gbps) і 9300X (1 Tbps) зі спільним живленням StackPower та Stateful Switchover (SSO) між комутаторами Active і Standby.'
         },
         {
-          term: 'StackWise Virtual (SVL)',
-          detail: 'Віртуалізує два фізичні комутатори Catalyst 9400, 9500 або 9600 в єдину логічну площину керування через стандартні Ethernet-аплінки 10G/25G/40G/100G (до 8 лінків SVL в агрегованому каналі EtherChannel).'
+          term: 'Логічний пучок StackWise Virtual (SVL)',
+          detail: 'Віртуалізує два ідентичні комутатори Catalyst 9400, 9500 або 9600 у єдину логічну площину керування через прямі Ethernet-аплінки 10G/25G/40G/100G (і 400G на 9500X/9600X; до 8 лінків SVL в одному логічному пучку; порти 1G та breakout-порти для SVL НЕ підтримуються).'
         },
         {
           term: 'Dual-Active Detection (DAD)',
-          detail: 'Механізм, що виявляє ситуацію, коли всі лінки SVL впали, але обидва комутатори залишаються увімкненими. Без DAD обидва переходять у роль Active з однаковими IP/MAC, спричиняючи масштабну деградацію ARP і маршрутизації.'
+          detail: 'Механізм, що виявляє ситуацію, коли УСІ фізичні лінки SVL у логічному пучку впали, поки обидва комутатори залишаються увімкненими. Без DAD (або при одночасній втраті DAD) обидва переходять у роль Active з однаковими SVI IP та системними MAC, спричиняючи тяжкий split-brain.'
         },
         {
-          term: 'Enhanced PAgP проти Fast Hello DAD',
-          detail: 'Enhanced PAgP передає ідентифікатори шасі всередині кадрів PAgP через нижчий Port-Channel (вимагає обладнання Cisco на іншому боці). Fast Hello DAD використовує виділений лінк L2 точка-точка (1G/10G) із субсекундними hello-пакетами і не залежить від вендора.'
+          term: 'Enhanced PAgP (ePAgP) проти прямого Fast Hello DAD (без BFD DAD на Cat 9K)',
+          detail: 'SVL на Catalyst 9400/9500/9600 підтримує ЛИШЕ два методи DAD: (1) прямий Fast Hello DAD точка-точка (до 4 прямих L2-лінків; не можна пускати через проміжний комутатор або нести трафік користувачів) і (2) Enhanced PAgP (ePAgP) через нижчий Cisco MEC. BFD НЕ є підтримуваним методом SVL DAD на Catalyst 9000.'
         },
         {
-          term: 'Поведінка Recovery Mode',
-          detail: 'Після виявлення dual-active попередній Active-комутатор переходить у Recovery Mode (вимикає всі не-SVL/не-DAD інтерфейси для самоізоляції), тоді як Standby стає Active — або навпаки залежно від політики перезавантаження.'
+          term: 'Recovery Mode та стандартна поведінка Recovery Reload',
+          detail: 'Після виявлення dual-active попередній Active-комутатор переходить у Recovery Mode (вимикає всі не-SVL/не-DAD інтерфейси для самоізоляції), тоді як Standby підвищується до Active. Після фізичного відновлення SVL за замовчуванням (Recovery Reload увімкнено) ізольований комутатор автоматично перезавантажується для повернення як Standby, якщо не налаштовано `dual-active recovery-reload-disable`.'
         }
       ],
       architectureDetails: [
         'У кільці StackWise-480/1T при відмові одного кабелю стеку кільце працює на половинній пропускній здатності (240 Gbps / 500 Gbps) без переривання площини керування; розрив двох кабелів розділяє стек.',
-        'Catalyst 9300 підтримує до 8 комутаторів у стеку (C9200 підтримує StackWise-160/80 до 8 комутаторів, C9200L має фіксований StackWise-80). Завжди вимикайте непередбачуваність автовиборів, явно задаючи switch priority 15 на Switch 1 і priority 14 на Switch 2.',
-        'StackWise Virtual (SVL) вимагає ідентичних моделей шасі, однакових версій IOS-XE у режимі Install та збігу шаблонів SDM. SVL використовує виділений транк Layer 2 (протоколи маршрутизації на самих SVL-інтерфейсах не запускаються — площина керування працює через внутрішній IPC поверх SVL).',
-        'У SVL завжди налаштовуйте щонайменше ДВА фізично рознесені лінки SVL (різні лінійні карти чи оптика) ПЛЮС виділений лінк Fast Hello DAD (і/або ePAgP DAD), щоб відмова одного SFP/кабелю ніколи не призвела до dual-active recovery.',
-        'В IOS-XE 17.x SVL підтримує DAD на базі BFD (або Fast Hello на портах 1G/10G/25G). Порти Fast Hello DAD не можуть переносити трафік користувачів і мають бути прямими L2-лінками (без проміжних L2-комутаторів, якщо не виділено ізольований VLAN).',
-        'Коли несправний лінк SVL відновлюється, комутатор у Recovery Mode залишається ізольованим до ручного перезавантаження (`reload` або автоматичного recovery-reload, якщо увімкнено) для детермінованого повторного вибору ролей та синхронізації конфігурації.'
+        'Розділення відмов у SVL: втрата ЛИШЕ ОДНОГО фізичного учасника в багатолінковому пучку SVL зменшує смугу SVL без підвищення Standby та без split-brain; втрата ВСЬОГО логічного пучка SVL (усі лінки SVL впали) запускає підвищення SSO Standby->Active + DAD Recovery; втрата ЛИШЕ лінка DAD за справного SVL піднімає тривогу без втрати форвардингу; одночасна втрата І SVL, І DAD спричиняє невиявлений split-brain.',
+        'Catalyst 9300 підтримує до 8 комутаторів у стеку (модульний C9200 підтримує StackWise-160; фіксований C9200L — StackWise-80). Завжди усувайте випадковість автовиборів, явно задаючи `switch priority 15` на Switch 1 і `priority 14` на Switch 2.',
+        'StackWise Virtual (SVL) вимагає безпосередньо з’єднаних однотипних шасі/супервізорів, однакового рівня ліцензії Network Advantage, збігу версій IOS-XE у режимі Install та узгоджених шаблонів SDM. Глобально резервуйте VLAN 4094 на моделях, окрім 9500X (використовується для міжшасійного IPC).',
+        'Офіційне обмеження IOS-XE 17.15 (без проміжних комутаторів / без BFD DAD): і лінки Fast Hello DAD, і лінки SVL МАЮТЬ бути прямими Ethernet-з’єднаннями між двома шасі SVL (`stackwise-virtual dual-active-detection`, до 4 портів; для SVL заборонено `1G`, breakout-порти та `SFP-10G-T-X`). НЕ прокладайте Fast Hello DAD через проміжний L2-комутатор (навіть в ізольованому VLAN) і не плутайте IP BFD (OSPF/BGP/HSRP) чи старий Catalyst 6500 VSS L3 BFD із Catalyst 9000 SVL DAD.',
+        'Операційний ризик та відкат: перед зміною портів SVL/DAD або параметра `dual-active recovery-reload-disable` збережіть startup-конфіг (`write memory` обов’язковий, бо прив’язки SVL записуються в ROMMON/системну БД і діють після reload). За стандартного Recovery Reload відновлення SVL автоматично перезавантажить ізольоване шасі; якщо налаштовано `dual-active recovery-reload-disable`, після перевірки оптики перезавантажте вручну ЛИШЕ шасі в Recovery Mode.'
       ],
       cliTitles: [
         'Catalyst 9500/9600 StackWise Virtual (SVL) та Fast Hello DAD',
@@ -145,7 +146,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
           resolution: [
             'Перевірте фізичний рівень портів SVL через `show stackwise-virtual link` та `show interfaces transceiver detail`.',
             'Переконайтеся, який комутатор залишився Active (`show switch`), і перевірте, що трафік нормально проходить через робоче шасі.',
-            'Спершу відновіть фізичне з’єднання SVL, а потім перезавантажте ЛИШЕ комутатор у Recovery Mode (`redundancy reload peer` або консольний `reload`), щоб він повернувся як Standby.'
+            'Відновіть фізичну зв’язність SVL. Якщо діє стандартний Recovery Reload, ізольований комутатор перезавантажиться автоматично після підняття SVL; якщо встановлено `dual-active recovery-reload-disable`, перезавантажте вручну ЛИШЕ шасі в Recovery Mode, щоб воно повернулося як `STANDBY HOT`.'
           ]
         },
         {
@@ -160,10 +161,11 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
           ]
         }
       ],
+      expected: 'Simulated evidence: `show stackwise-virtual link` показує всіх учасників пучка SVL у стані `Up`/`Ready`, а `show stackwise-virtual dual-active-detection` підтверджує прямий Fast Hello `Up` без `In dual-active recovery mode: Yes`.',
       interviewQA: [
         {
           q: 'Чому в StackWise Virtual ніколи не можна покладатися на єдиний лінк SVL без Dual-Active Detection?',
-          a: 'Якщо єдиний лінк SVL відмовить, комутатор Standby припинить отримувати keepalive і підвищить себе до ролі Active. Обидва комутатори почнуть анонсувати ідентичні SVI, ідентифікатори HSRP/маршрутизації та системні MAC-адреси в мережу, спричиняючи асиметричне втрачання трафіку (blackholing) і шторми ARP. DAD миттєво виявляє цей розкол через позасмуговий лінк Fast Hello або Enhanced PAgP і вимикає не-SVL порти на програвшому шасі.',
+          a: 'Коли в `stackwise-virtual link 1` з’єднано два або більше фізичних лінків SVL, втрата ОДНОГО учасника НЕ викликає підвищення Standby, оскільки IPC продовжує працювати через уцілілі лінки. Проте якщо налаштовано ЛИШЕ один лінк SVL (або одночасно впали УСІ лінки SVL), комутатор Standby припиняє отримувати keepalive через SVL і підвищує себе до ролі Active. Обидва комутатори мають ідентичні SVI, ідентифікатори маршрутизації та системні MAC. Підтримуваний DAD (прямий Fast Hello або Enhanced PAgP на низхідному MEC — на Cat 9K BFD DAD не існує) виявляє цей розкол і ізолює старий Active у Recovery Mode.',
           difficulty: 'Senior'
         },
         {
@@ -188,7 +190,8 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'issu-xfsu-upgrades': {
       title: 'Режим Install в IOS-XE, ISSU та Extended Fast Software Upgrade (xFSU)',
-      overview: 'Застарілий режим Bundle Mode (завантаження напряму з .bin) не рекомендований на сучасних платформах Catalyst 9000 у продакшні. Старші інженери повинні досконало володіти режимом Install (`packages.conf`), безперервним ISSU на шасі з двома SUP/SVL та Extended Fast Software Upgrade (xFSU) на автономних чи стекових C9300/C9500 для збереження трафіку під час перезапуску менше ніж за 30 секунд.',
+      designBrief: 'Розрізняйте платформоспецифічні методи оновлення IOS-XE 17.15 (холодний перезапуск C9200, xFSU на C9300, ISSU на C9400/9500/9600) і перед вікном робіт перевіряйте `show xfsu eligibility` та точки відкату.',
+      overview: 'Застарілий режим Bundle Mode (завантаження напряму з .bin) не рекомендований у продакшні на сучасних платформах Catalyst 9000. Старші інженери повинні володіти режимом Install (`packages.conf`), апаратною сумісністю оновлень (ISSU застосовується на подвійних SUP C9400/C9600 або парах SVL C9400/C9500/C9600, тоді як xFSU `activate xfsu` призначений саме для Catalyst 9300/9300L/9300X, а НЕ для автономних C9500 чи C9200) і детермінованим відкатом.',
       keyConcepts: [
         {
           term: 'Install Mode (packages.conf)',
@@ -196,11 +199,11 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         },
         {
           term: 'ISSU (In-Service Software Upgrade)',
-          detail: 'Майже безперервне оновлення з мінімальним переключенням площини керування (<200 мс SSO; НЕ абсолютна нульова втрата пакетів при збоях data plane/ASIC або переході інтерфейсів) на подвійних Supervisor (C9400/C9600) або StackWise Virtual (C9500/C9600) шляхом оновлення спочатку Standby, перемикання SSO і оновлення старого Active.'
+          detail: 'Майже безперервне оновлення з мінімальним перемиканням площини керування (<200 мс SSO; НЕ абсолютна нульова втрата пакетів при переходах data plane/ASIC або інтерфейсів) на подвійних Supervisor (C9400/C9600) або StackWise Virtual (C9400/C9500/C9600) шляхом оновлення спочатку Standby, SSO і старого Active. НЕ підтримується на Catalyst 9200 та 9300.'
         },
         {
           term: 'xFSU (Extended Fast Software Upgrade)',
-          detail: 'Апаратно-підтримане оновлення з перезавантаженням (NSF) на Catalyst 9300/9300X/9500, де ASIC/площина даних продовжує форвардити наявні L2/L3 потоки, поки площина керування IOS-XE перезавантажується менш ніж за 30 секунд.'
+          detail: 'Оновлення з перезавантаженням за підтримки апаратного форвардингу/NSF (`activate xfsu` в IOS-XE 17.8.1+, що замінив старий синтаксис `reloadfast`) саме на автономних (Network Essentials+) і стекових (Network Advantage) комутаторах Catalyst 9300/9300L/9300X за умови проходження `show xfsu eligibility` (RSTP/MSTP, сумісна FPGA, режим Install).'
         },
         {
           term: 'SMU (Software Maintenance Upgrade)',
@@ -212,14 +215,13 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         }
       ],
       architectureDetails: [
-        'У режимі Install має бути налаштована команда `boot system flash:packages.conf` — у продакшні ніколи не вказуйте `boot system` напряму на файл `.bin`.',
-        'Сучасний 3-кроковий або 1-кроковий CLI Install (`install add file flash:cat9k_iosxe.17.15.02.SPA.bin activate commit`) замінює застарілий синтаксис `request platform software package install` (який вилучено/не рекомендовано в IOS-XE 17.x).',
-        'ISSU використовує поетапний процес: `install add file ... activate issu` оновлює резервний SUP/вузол SVL, виконує перемикання SSO та оновлює другий вузол. Якщо перевірка перед `install commit` виявила проблему, `install abort issu` безпечно відкотить систему.',
-        'xFSU (`install add file ... activate reloadfast commit`) покладається на Non-Stop Forwarding (NSF) / Graceful Restart (GR) із сусідніми маршрутизаторами (OSPF/BGP), щоб сусіди не відкликали маршрути під час 30-секундного перезавантаження площини керування.',
-        'Перед завантаженням нових образів завжди запускайте `install remove inactive`, щоб уникнути переповнення `flash:` (кожен розпакований образ займає ~1.2–1.6 ГБ на кожному учаснику стеку).'
+        'Платформні обмеження: ніколи не вважайте, що xFSU або ISSU працюють усюди. Catalyst 9200/9200L виконують лише холодне перезавантаження в режимі Install; Catalyst 9300/9300L/9300X використовують xFSU (`activate xfsu`, блокується при 802.1D STP на лінках до Root або при обов’язковому оновленні FPGA); Catalyst 9500/9600/9400 виконують ISSU ЛИШЕ за двох SUP або в парі SVL.',
+        'Передумови та попередження про операційний ризик: перевіряйте `show xfsu eligibility` (для C9300 17.8+ до 17.15) та `show install summary` перед плануванням коротких вікон, підтверджуйте `boot system flash:packages.conf` і запускайте `install remove inactive` на всіх учасниках стеку (`1.2–1.6 ГБ` вільного flash).',
+        'Сучасний CLI Install використовує `install add file ... activate xfsu commit` (C9300 IOS-XE 17.8+) або 3-кроковий `install add file ...` -> `install activate issu` -> `install commit` (SVL/Dual-SUP), замінюючи застарілий синтаксис `request platform software package`.',
+        'Детермінований відкат: для двоетапних/триетапних ISSU чи Install-оновлень до `install commit` переривайте процес командою `install abort issu` або `install rollback to base`; перед стартом завжди експортуйте running-config і фіксуйте `show boot`.'
       ],
       cliTitles: [
-        'Сценарії чистого Install Mode, xFSU та ISSU в IOS-XE 17.15'
+        'Процедури чистого Install Mode, перевірки xFSU Eligibility та SVL ISSU в IOS-XE 17.15'
       ],
       troubleshooting: [
         {
@@ -244,10 +246,11 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
           ]
         }
       ],
+      expected: 'Simulated evidence: `show xfsu eligibility` підтверджує `Install Mode: Yes`, `Supported FPGA: Yes` і `Spanning Tree: Eligible` перед `activate xfsu commit`, а `show install summary` після оновлення показує `IMG | C` (`Committed`).',
       interviewQA: [
         {
           q: 'У чому різниця між ISSU та xFSU на комутаторах Catalyst 9000 і коли застосовується кожен метод?',
-          a: 'ISSU вимагає резервованих площин керування (подвійні Supervisor у C9400/C9600 або два шасі у StackWise Virtual) і забезпечує майже нульову (<200 мс) втрату пакетів через почергове оновлення та SSO. xFSU (`reloadfast`) працює на платформах з однією площиною керування (стеки C9300 або автономні C9500), заморожуючи таблиці форвардингу ASIC і покладаючись на NSF/Graceful Restart сусідів, поки CPU перезавантажується менш ніж за 30 секунд.',
+          a: 'ISSU вимагає резервованих площин керування (подвійні Supervisor у C9400/C9600 або StackWise Virtual на C9400/C9500/C9600) і забезпечує перемикання керування <200 мс через SSO під час почергового оновлення вузлів (із урахуванням обмежень ASIC/інтерфейсів). xFSU (`activate xfsu` в IOS-XE 17.8+) застосовується саме на Catalyst 9300/9300L/9300X (автономні з Network Essentials+, стеки з Network Advantage), зберігаючи форвардинг UADP під час швидкого перезавантаження CPU за умови проходження `show xfsu eligibility` (RSTP/MSTP, сумісна FPGA). Автономні C9500 і всі C9200 виконують звичайне холодне перезавантаження в режимі Install.',
           difficulty: 'Senior'
         }
       ],
@@ -255,11 +258,11 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         title: 'Лабораторна робота: Поетапне оновлення Install Mode та відпрацювання відкату',
         objectives: [
           'Перевірити роботу Catalyst 9000 у режимі Install Mode (`packages.conf`).',
-          'Підготувати образ IOS-XE командами `install add` + `activate` без `commit`, перевірити точки відкату та протестувати rollback.'
+          'Порівняти критерії `show xfsu eligibility` та SVL ISSU, підготувати образ без `commit`, перевірити точки відкату і скасувати зміни.'
         ],
         steps: [
-          'Виконайте `show install summary`, щоб зафіксувати поточну версію та змінну `boot system`.',
-          'Запустіть `install remove inactive` для звільнення місця у flash.',
+          'Виконайте `show install summary`, щоб зафіксувати поточну зафіксовану версію та змінну `boot system`.',
+          'Запустіть `install remove inactive` та (на C9300) `show xfsu eligibility` для перевірки обмежень FPGA та STP.',
           'Виконайте `install add file flash:<target>.bin activate` (без `commit`) і простежте таймер auto-abort у `show install summary`.',
           'Запустіть `install rollback to base` (або `install abort`), щоб перевірити автоматичне детерміноване повернення до початкового образу.'
         ]

@@ -69,40 +69,43 @@
           detail: 'Catalyst 9500/9600 UADP ASICs prefer forwarding Multi-Chassis EtherChannel (MEC) traffic locally out ports on the receiving chassis whenever a local link is up. SVL carries control-plane IPC (SSO sync, routing updates), multicast replication, single-homed orphan-port flows, and asymmetric failover traffic when one chassis loses uplinks. Size SVL at >= 1:2 to 1:1 against single-chassis uplink/orphan peak demand (minimum 2x 25G/40G/100G across diverse line cards or ASIC cores).'
         },
         {
-          term: 'Dual-Active Detection: Fast Hello vs Enhanced PAgP (ePAgP)',
-          detail: 'Fast Hello DAD sends sub-second SVL keepalives over dedicated point-to-point L2 interfaces (up to 4 links; never carries user data). Enhanced PAgP (ePAgP) embeds active-chassis TLV identifiers inside PAgP frames over a downstream MEC (`channel-group mode desirable` with `pagp trust`). Fast Hello is peer-agnostic and requires spare direct fiber; ePAgP requires a Cisco peer supporting ePAgP on a MEC.'
+          term: 'Dual-Active Detection: Fast Hello vs Enhanced PAgP (Direct L2 / No BFD DAD on Cat 9K)',
+          detail: 'Catalyst 9400/9500/9600 SVL supports ONLY two DAD mechanisms: (1) Fast Hello DAD sending sub-second heartbeats over direct point-to-point L2 Ethernet links (up to 4 links; intermediate L2 switches are NOT supported and user data is disallowed) and (2) Enhanced PAgP (ePAgP) inside PAgP frames over a downstream Cisco MEC (`channel-group mode desirable` with `pagp trust`). BFD is NOT a supported SVL DAD method on Catalyst 9000.'
         },
         {
           term: 'SVL Link Constraints & Hardware Rules',
-          detail: 'All SVL member ports must share identical speed/duplex (10G/25G/40G/100G—never mix speeds or use breakout ports on unsupported SKUs), reside in the same SVL bundle (`stackwise-virtual link 1`, max 8 ports), and cannot participate in user VLAN trunks, SPAN, or L3 routed interfaces. Changing `stackwise-virtual` domain or link assignments requires `write memory` and reload.'
+          detail: 'All SVL member ports must share identical speed/duplex (10G/25G/40G/100G, or 400G on 9500X/9600X—never 1G interfaces, breakout ports, SFP-10G-T-X, or mixed speeds), reside in the same SVL bundle (`stackwise-virtual link 1`, max 8 ports), and reserve VLAN 4094 on non-9500X models for IPC. Changing `stackwise-virtual` domain or link assignments requires `write memory` and reload.'
         },
         {
           term: 'Dual-Active Recovery Mode Isolation',
-          detail: 'When all SVL links drop while DAD remains reachable, the previously Active chassis enters Recovery Mode (`%STACKMGR-1-DUAL_ACTIVE_RECOVERY`) and err-disables every non-SVL/non-DAD interface (`Recovery` state) to prevent duplicate SVI MAC/IP advertisement, leaving the Standby chassis as sole Active (or retaining Active if `dual-active recovery-reload-disable` / priority policy differs by IOS-XE behavior).'
+          detail: 'Losing ONE physical SVL link inside a >=2-member SVL bundle keeps SVL and SSO running normally without Standby promotion. Only when ALL physical SVL links drop while DAD detects the peer does the previously Active switch enter Recovery Mode (`%STACKMGR-1-DUAL_ACTIVE_RECOVERY`) and err-disable every non-SVL/non-DAD interface.'
         },
         {
-          term: 'Dual-Active Fast Recovery & Reload Sequencing',
-          detail: 'Once physical SVL links heal, the isolated switch stays in Recovery Mode until reloaded (`reload` or `redundancy reload shelf` from Active, or automatic reload when configured) so it boots cleanly as `STANDBY HOT` with full SSO state resynchronization—never manually `no shutdown` recovery-disabled ports.'
+          term: 'Dual-Active Recovery Reload (Default Auto-Reload vs Disabled)',
+          detail: 'Once physical SVL links heal, by default (`Recovery Reload: Enabled`) the isolated Recovery-Mode chassis automatically reloads to rejoin cleanly as `STANDBY HOT`. Only when `dual-active recovery-reload-disable` is explicitly configured does it remain in Recovery Mode until manually reloaded—never manually `no shutdown` recovery-disabled ports.'
         }
       ],
       architectureDetails: [
         'SVL Fiber Diversity & ASIC Core Placement: On Catalyst 9600 (SUP-1/SUP-2 + C9600-LC-48YL/24C) and Catalyst 9500X/9500H, terminate the 2–4 SVL member links across different physical line cards or distinct UADP ASIC slices and diverse dark-fiber ducts. Placing both SVL links on adjacent ports sharing a single QSFP cage or common fiber conduit turns one maintenance mistake into an immediate dual-active event.',
         'ePAgP + Fast Hello Defense-in-Depth: If the dedicated Fast Hello DAD cable is disconnected at the same moment SVL fails, DAD cannot see the split and BOTH switches act as Active with identical system MACs and SVIs! Production campus cores pair at least two dedicated Fast Hello DAD ports (different paths/ports) WITH ePAgP DAD on a trusted downstream distribution MEC where supported.',
-        'Preconditions & Operational Risk Warning: Before deploying or expanding SVL on Catalyst 9500/9600, verify identical hardware PIDs, matching Network Advantage licensing, identical IOS-XE 17.x Install mode versions, and matching `system mtu` / SDM templates. Modifying `stackwise-virtual link` or DAD ports on a live Active/Standby pair disrupts active SVL IPC or requires chassis reloads; never configure `stackwise-virtual link` on ports connected through an intermediate L2 switch unless SVL packet-drop/keepalive risks are explicitly validated (direct point-to-point dark fiber/DAC is mandatory in Cisco CVD).',
+        'Preconditions & Operational Risk Warning: Before deploying or expanding SVL on Catalyst 9500/9600, verify identical hardware PIDs, matching Network Advantage licensing, identical IOS-XE 17.x Install mode versions, and matching `system mtu` / SDM templates. Both SVL and Fast Hello DAD links MUST be direct physical Ethernet connections between the two peers (Cisco documentation mandates direct links—never route Fast Hello DAD through an intermediate L2 switch or reuse breakout / SFP-10G-T-X / 1G SVL ports).',
         'Deterministic Rollback: Save running/startup configs (`copy running-config flash:pre-svl-baseline.cfg`) before altering SVL or DAD links. If an added SVL link destabilizes the bundle or causes optic CRC errors, shut down only the newly added member port (`shutdown`), verify `show stackwise-virtual link` remains `Up` on surviving members, and remove `stackwise-virtual link 1` from that port before committing. After an unintended Dual-Active split, restore SVL physical links FIRST, confirm surviving Active stability, and reload ONLY the Recovery-Mode chassis (`redundancy reload peer`).'
       ],
       cliConfigs: [
         {
           title: 'Catalyst 9500/9600 Redundant SVL Bundle, Fast Hello DAD & ePAgP Configuration',
           platform: 'Cisco IOS-XE 17.15 (Catalyst 9500 / 9600)',
-          code: `! === Step 1: Global SVL Domain & Deterministic Switch Priority ===
-switch 1 priority 15
-switch 2 priority 14
+          code: `! === Step 1: Pre-Formation Standalone Prep (PRIVILEGED EXEC + local 1/0/* FIRST!) ===
+! Both standalone switches start as Switch 1 with 1/0/* ports:
+!   Chassis A (EXEC): switch 1 priority 15
+!   Chassis B (EXEC): switch 1 priority 14  &  switch 1 renumber 2
+! Configure stackwise-virtual domain 20, SVL (1/0/*) & Fast Hello DAD (1/0/*) on EACH standalone unit,
+! write memory (updates CONFD/ROMMON), reload Switch 1 first then Switch 2 -> merged 2/0/* state below:
 !
 stackwise-virtual
  domain 20
 !
-! === Step 2: Redundant 100G SVL Links Across Diverse Slots/Modules ===
+! === Step 2: Post-Merge Logical Redundant 100G SVL Links (Hu1/0/* & Hu2/0/* now unified) ===
 interface range HundredGigE1/0/49 - 50
  description SVL-CORE-BUNDLE-SW1
  stackwise-virtual link 1
@@ -111,7 +114,7 @@ interface range HundredGigE2/0/49 - 50
  description SVL-CORE-BUNDLE-SW2
  stackwise-virtual link 1
 !
-! === Step 3: Dedicated Fast Hello DAD Links (Non-Data, Vendor-Agnostic) ===
+! === Step 3: Dedicated Fast Hello DAD Links (Hidden in running-config post-reload; check show cmd) ===
 interface TwentyFiveGigE1/0/47
  description DAD-FAST-HELLO-PATH-A
  stackwise-virtual dual-active-detection
@@ -120,7 +123,7 @@ interface TwentyFiveGigE2/0/47
  description DAD-FAST-HELLO-PATH-A
  stackwise-virtual dual-active-detection
 !
-! === Step 4: Optional Enhanced PAgP DAD on Downstream Cisco Access MEC ===
+! === Step 4: Optional Enhanced PAgP DAD on Downstream Cisco Access MEC (shut Po before trust) ===
 stackwise-virtual
  dual-active detection pagp
  dual-active detection pagp trust channel-group 10
@@ -134,9 +137,7 @@ interface TwentyFiveGigE1/0/1
 interface TwentyFiveGigE2/0/1
  channel-group 10 mode desirable non-silent
 !
-! Save and reload both chassis sequentially during staged maintenance
-! write memory
-! reload`
+! Run standalone pre-merge config with local 1/0/* first -> write memory -> cold reload -> apply Po10 MEC`
         },
         {
           title: 'SVL Bandwidth, DAD Health, Recovery State & Transceiver Diagnostics',
@@ -172,7 +173,7 @@ show logging | include DUAL_ACTIVE|STACKMGR|PAGP`
           ],
           resolution: [
             'Run `show switch` and `show stackwise-virtual link` via out-of-band console/mgmt0 on both switches to identify which chassis owns `Active` and verify physical SVL link restoration.',
-            'Confirm `show interfaces transceiver detail` shows clean RX optical power on all SVL ports, then run `reload` ONLY on the chassis in Dual-Active Recovery Mode so it rejoins cleanly as `STANDBY HOT`.'
+            'Verify `show interfaces transceiver detail` shows clean RX optical power on all SVL ports. With default Recovery Reload enabled, restoring physical SVL automatically reloads the isolated switch; if `dual-active recovery-reload-disable` is active, manually run `reload` ONLY on the Recovery-Mode chassis so it rejoins cleanly as `STANDBY HOT`.'
           ]
         },
         {
@@ -200,7 +201,7 @@ show logging | include DUAL_ACTIVE|STACKMGR|PAGP`
         },
         {
           q: 'After an SVL fiber cut triggers Dual-Active Recovery Mode and the fiber is spliced back, why must you never manually `no shut` ports on the isolated switch?',
-          a: 'Once a switch enters Dual-Active Recovery Mode, its control plane has diverged from the surviving Active switch. Manually forcing ports up creates immediate split-brain MAC/IP conflicts. Instead, verify the physical SVL links are clean, leave the surviving Active switch untouched, and reload ONLY the Recovery-Mode switch so it performs full bulk SSO config/forwarding sync as Standby Hot.',
+          a: 'Once a switch enters Dual-Active Recovery Mode, its control plane has diverged from the surviving Active switch. Manually forcing ports up creates immediate split-brain MAC/IP conflicts. Instead, verify the physical SVL links are clean and leave the surviving Active switch untouched: with default Recovery Reload enabled, SVL recovery reloads the isolated switch automatically (or reload ONLY the Recovery-Mode chassis manually if `dual-active recovery-reload-disable` is configured) so it completes full SSO bulk sync as Standby Hot.',
           difficulty: 'Senior'
         }
       ],

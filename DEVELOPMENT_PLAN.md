@@ -1,9 +1,9 @@
 # Implementation order (`DEVELOPMENT_PLAN.md`)
 
 1. Preserve baseline routes, `localStorage` keys, `ROLE_DECK` (`100`) / `PAN_PATH` (`30`) / `WEEKS` (`12`) indices, offline `file://` compatibility, and canonical CLI blocks.
-2. Maintain parity across `12` engineering domains (`807` topics), `86` roadmap items, `48` `PHASE_CASES`, `9` `ENGINEERING_ROLES`, `50` EN/UK/PL `TSHOOT_SIM_SCENARIOS`, `39` `INTERVIEW_PANELS`, `15` `PAN_ADVANCED_EXERCISES`, `8` `ARCHITECTURE_ASSIGNMENTS`, `8` `MIGRATION_PROJECTS`, `5` `CONFIG_REVIEWS`, and `100%` EN/UK/PL localization (`gaps: 0`, `cyrillicPl: 0`).
+2. Maintain parity across `12` engineering domains (`847` topics), `86` roadmap items, `48` `PHASE_CASES`, `9` `ENGINEERING_ROLES`, `70` EN/UK/PL `TSHOOT_SIM_SCENARIOS`, `45` `INTERVIEW_PANELS`, `15` `PAN_ADVANCED_EXERCISES`, `9` `ARCHITECTURE_ASSIGNMENTS`, `9` `MIGRATION_PROJECTS`, `6` `CONFIG_REVIEWS`, `cisco-tools.js` (`#/academy/cisco`), and `100%` EN/UK/PL localization (`gaps: 0`, `cyrillicPl: 0`).
 3. Verify every hardware/release-sensitive claim against official vendor documentation in `SOURCE_VERIFICATION.md`, `TECHNICAL_CORRECTIONS.md`, `CONTENT_QUALITY_REPORT.md`, `TECHNICAL_REVIEW.md`, and `technical-verification.json`.
-4. Enforce automated QA (`node validate.cjs` + `node content-quality-audit.cjs` + `node content-quality-audit.test.cjs` + `node python-test.cjs` + `node fortinet-test.cjs --report` + `node browser-test.cjs`) prior to committing Batch 4.5+ updates.
+4. Enforce automated QA (`node cisco-tools.test.cjs` + `node validate.cjs` + `node content-quality-audit.cjs` + `node content-quality-audit.test.cjs` + `node python-test.cjs` + `node fortinet-test.cjs --report` + `node browser-test.cjs`) prior to committing updates.
 
 ## Completed Checkpoints Through Batch 4.5 (`2026-12-18`)
 
@@ -16,8 +16,9 @@
   - Expanded `#/academy/tshoot` (`30 → 50` EN/UK/PL scenarios), `INTERVIEW_PANELS` (`31 → 39`), and added `8` stdlib-only Python 3.11+ suites (`41/41` unit tests PASS; `23` suites / `126` unit tests in `python-test.cjs`).
 - **Batch 4.5 Quality Corrections & Release Checkpoint (`2026-12-18`):** Fixed `SC-081v3` `200d/100d/47d/10d` PKI accuracy, Cilium BGP convergence nuances, Infoblox NIOS 9.0 `set traffic_capture` / `show db_replication`, Batch 4C/4D missing category/subcategory `.name` fields, all Batch 4 `404`/generic links (`SOURCE_VERIFICATION.md`), `5` sample-review fixes (`TECHNICAL_SAMPLE_REVIEW.md` covering `60` topics), synthetic regression tests (`content-quality-audit.test.cjs`: `20/20` PASS), `SERVICES_EXPANSION_BACKLOG.md`, and `CISCO_EXPERT_BACKLOG.md` (Batch 5 preparation only).
 
-## Active Backlog (Batch 5+ Next Priorities)
+## Active Backlog (`Batch 5B+` Next Priorities)
 
-1. **Batch 5 — Cisco Enterprise Expert Mastery (`CISCO_EXPERT_BACKLOG.md`):** Execute Wave 1 (`P0`) and Wave 2/3 topics expanding `cisco` from `87` toward `~123–150` deep topics with `labs/` verifiers and EN/UK/PL overlays.
-2. **Batch 6+ — Remaining Services/Security/PKI Tracks (`SERVICES_EXPANSION_BACKLOG.md`):** Execute remaining `~105` F5/Check Point/Zscaler/Prisma/Netskope/DDI/PKI-HSM-SPIFFE-PQC/E2E topics.
-3. **Linux VM Containerlab & Depth-First Domain Extensions (`CONTENT_GAPS.md`):** Execute `labs/ospf-mtu/mtu.clab.yml`, `labs/bgp-leak/bgp-leak.clab.yml`, and `labs/linux/link.sh` on Docker/Containerlab, plus depth expansions in `palo-alto`, `aruba`, `core-engineering`, `cloud`, and `automation`.
+1. **Batch 5A Complete (`87 → 127` Cisco Topics, `CISCO_5A_PROGRESS.md`):** Campus Catalyst 9200–9600 HW/ASIC/TCAM/CoPP, StackWise/SVL/DAD, STP/MSTP/LACP, L2 FHS/OT, Fiber dB/dBm, PoE/StackPower N+1, IOS-XE Install/xFSU/ISSU/ROMMON, 50-Site/2,000-Switch Campaign, `2x C9500-48Y4C` Capstone, `20` Cisco Simulator Scenarios, `7` Calculators, and `8` Python 3.11+ labs.
+2. **Batch 5B — Remaining Cisco Enterprise Tracks (`CISCO_5A_PROGRESS.md` Section 4 & `CISCO_EXPERT_BACKLOG.md`):** Deep OSPF/BGP/Redistribution/IS-IS/Multicast/VRF-Lite, QoS/IPv6/MACsec, ISE Closed Mode/TrustSec/SD-Access/SD-WAN/C9800, and NX-OS EVPN Multi-Site/ACI (`127 → ~150+`).
+3. **Batch 6+ — Remaining Services/Security/PKI Tracks (`SERVICES_EXPANSION_BACKLOG.md`):** Execute remaining `~105` F5/Check Point/Zscaler/Prisma/Netskope/DDI/PKI-HSM-SPIFFE-PQC/E2E topics.
+4. **Linux VM Containerlab & Depth-First Domain Extensions (`CONTENT_GAPS.md`):** Execute `labs/ospf-mtu/mtu.clab.yml`, `labs/bgp-leak/bgp-leak.clab.yml`, and `labs/linux/link.sh` on Docker/Containerlab, plus depth expansions in `palo-alto`, `aruba`, `core-engineering`, `cloud`, and `automation`.

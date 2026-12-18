@@ -1,21 +1,21 @@
 # Content Quality Audit Report (`CONTENT_QUALITY_REPORT.md`)
 
-- Generated: 2026-12-18T07:36:47.485Z
-- Topics Audited: **807** across **12** domains
+- Generated: 2026-12-18T19:06:15.680Z
+- Topics Audited: **847** across **12** domains
 - **Confirmed Errors:** 0
 - **Potential Inconsistencies:** 0
 - **Manual Review Required:** 0
-- **Missing Information:** 583
+- **Missing Information:** 579
 - **Informational Warnings:** 994
 
-- Desktop EN Knowledge Base Export: `7 219 521 bytes`, Missing topics: **0**
+- Desktop EN Knowledge Base Export: `8 022 461 bytes`, Missing topics: **0**
 
 ## Categorized Finding Counts
 
 | Bucket | Code | Count | Meaning |
 |---|---|---:|---|
-| `missingInformation` | `MISSING_DESIGN_BRIEF` | 458 | Baseline/early topics without explicit `designBrief` (mainly legacy domains; prioritized alongside depth expansions) |
-| `missingInformation` | `MISSING_EXPECTED_OUTPUT` | 125 | Legacy/non-Batch topics omitting explicit `expected` verification block |
+| `missingInformation` | `MISSING_DESIGN_BRIEF` | 456 | Baseline/early topics without explicit `designBrief` (mainly legacy domains; prioritized alongside depth expansions) |
+| `missingInformation` | `MISSING_EXPECTED_OUTPUT` | 123 | Legacy/non-Batch topics omitting explicit `expected` verification block |
 | `informationalWarnings` | `MISSING_PLATFORM_VERSION` | 283 | CLI platform label lacks explicit OS release number |
 | `informationalWarnings` | `MISSING_RISK_OR_PREREQ` | 472 | Baseline topics missing explicit precondition/risk note in `architectureDetails` |
 | `informationalWarnings` | `MISSING_ROLLBACK_NOTE` | 124 | Configuration/verification blocks lacking explicit rollback/backout guidance |
@@ -42,7 +42,7 @@ _None detected._
 
 _None detected._
 
-## 4. Missing Information (583)
+## 4. Missing Information (579)
 
 - **[MISSING_DESIGN_BRIEF]** `core-engineering/switching-l2-resilience/stp-rstp-mstp/stp-rstp-mstp-deep-dive`: Topic has no structured designBrief.
 - **[MISSING_EXPECTED_OUTPUT]** `core-engineering/switching-l2-resilience/stp-rstp-mstp/stp-rstp-mstp-deep-dive`: Topic has CLI configurations but lacks expected verification summary.
@@ -79,7 +79,7 @@ _None detected._
 - **[MISSING_DESIGN_BRIEF]** `core-engineering/monitoring-observability/wireshark-packet-analysis/wireshark-tcp-tls-diagnostics`: Topic has no structured designBrief.
 - **[MISSING_EXPECTED_OUTPUT]** `core-engineering/monitoring-observability/wireshark-packet-analysis/wireshark-tcp-tls-diagnostics`: Topic has CLI configurations but lacks expected verification summary.
 - **[MISSING_DESIGN_BRIEF]** `core-engineering/monitoring-observability/telemetry-snmp-gnmi/solarwinds-vs-gnmi-observability`: Topic has no structured designBrief.
-- ... plus 548 more in `CONTENT_QUALITY_REPORT.json`.
+- ... plus 544 more in `CONTENT_QUALITY_REPORT.json`.
 
 ## 5. Informational Warnings (Summary Sample) (994)
 

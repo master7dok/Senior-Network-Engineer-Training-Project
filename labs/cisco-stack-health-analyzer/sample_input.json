@@ -1,0 +1,241 @@
+{
+  "metadata": {
+    "site": "campus-bldg-a-idf",
+    "collected_utc": "2026-12-18T08:00:00Z"
+  },
+  "stacks": [
+    {
+      "stack_name": "idf-c9300-01",
+      "platform_family": "C9300",
+      "expected_ios_xe_version": "17.15.2",
+      "expected_license": "network-advantage",
+      "expected_boot_mode": "INSTALL",
+      "members": [
+        {
+          "switch_id": 1,
+          "role": "Active",
+          "model": "C9300-48UXM",
+          "mac_address": "0200.0001.0101",
+          "priority": 15,
+          "state": "Ready",
+          "ios_xe_version": "17.15.2",
+          "license_level": "network-advantage",
+          "boot_mode": "INSTALL"
+        },
+        {
+          "switch_id": 2,
+          "role": "Standby",
+          "model": "C9300-48UXM",
+          "mac_address": "0200.0001.0102",
+          "priority": 14,
+          "state": "Ready",
+          "ios_xe_version": "17.15.2",
+          "license_level": "network-advantage",
+          "boot_mode": "INSTALL"
+        },
+        {
+          "switch_id": 3,
+          "role": "Member",
+          "model": "C9300-48UXM",
+          "mac_address": "0200.0001.0103",
+          "priority": 1,
+          "state": "Ready",
+          "ios_xe_version": "17.15.2",
+          "license_level": "network-advantage",
+          "boot_mode": "INSTALL"
+        }
+      ],
+      "stack_ports": [
+        {"switch_id": 1, "port_id": 1, "port_status": "OK", "neighbor_port": "3/2", "cable_length": "1m", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 1, "port_id": 2, "port_status": "OK", "neighbor_port": "2/1", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 2, "port_id": 1, "port_status": "OK", "neighbor_port": "1/2", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 2, "port_id": 2, "port_status": "OK", "neighbor_port": "3/1", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 3, "port_id": 1, "port_status": "OK", "neighbor_port": "2/2", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 3, "port_id": 2, "port_status": "OK", "neighbor_port": "1/1", "cable_length": "1m", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false}
+      ],
+      "stack_power": [
+        {
+          "pool_name": "PowerStack-IDF1",
+          "mode": "SP-PS",
+          "topology": "Ring",
+          "total_watts": 3300,
+          "reserved_watts": 450,
+          "allocated_watts": 1420,
+          "available_watts": 1430,
+          "num_switches": 3,
+          "num_psus": 6
+        }
+      ]
+    },
+    {
+      "stack_name": "idf-c9300-02",
+      "platform_family": "C9300",
+      "expected_ios_xe_version": "17.15.2",
+      "expected_license": "network-advantage",
+      "expected_boot_mode": "INSTALL",
+      "members": [
+        {
+          "switch_id": 1,
+          "role": "Active",
+          "model": "C9300-48P",
+          "mac_address": "0200.0002.0201",
+          "priority": 1,
+          "state": "Ready",
+          "ios_xe_version": "17.15.2",
+          "license_level": "network-advantage",
+          "boot_mode": "INSTALL"
+        },
+        {
+          "switch_id": 2,
+          "role": "Standby",
+          "model": "C9300-48P",
+          "mac_address": "0200.0002.0202",
+          "priority": 1,
+          "state": "Ready",
+          "ios_xe_version": "17.15.2",
+          "license_level": "network-advantage",
+          "boot_mode": "INSTALL"
+        },
+        {
+          "switch_id": 3,
+          "role": "Member",
+          "model": "C9300-48P",
+          "mac_address": "0200.0002.0203",
+          "priority": 1,
+          "state": "Ready",
+          "ios_xe_version": "17.15.2",
+          "license_level": "network-advantage",
+          "boot_mode": "INSTALL"
+        }
+      ],
+      "stack_ports": [
+        {"switch_id": 1, "port_id": 1, "port_status": "DOWN", "neighbor_port": null, "cable_length": "No Cable", "link_ok": false, "link_active": false, "sync_ok": false, "link_ok_changes": 6, "in_loopback": false},
+        {"switch_id": 1, "port_id": 2, "port_status": "OK", "neighbor_port": "2/1", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 2, "port_id": 1, "port_status": "OK", "neighbor_port": "1/2", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 2, "port_id": 2, "port_status": "OK", "neighbor_port": "3/1", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 3, "port_id": 1, "port_status": "OK", "neighbor_port": "2/2", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 3, "port_id": 2, "port_status": "DOWN", "neighbor_port": null, "cable_length": "No Cable", "link_ok": false, "link_active": false, "sync_ok": false, "link_ok_changes": 0, "in_loopback": false}
+      ],
+      "stack_power": [
+        {
+          "pool_name": "PowerStack-IDF2",
+          "mode": "SP-PS",
+          "topology": "Chain",
+          "total_watts": 2200,
+          "reserved_watts": 300,
+          "allocated_watts": 1700,
+          "available_watts": 200,
+          "num_switches": 3,
+          "num_psus": 2
+        }
+      ]
+    },
+    {
+      "stack_name": "idf-c9300-03",
+      "platform_family": "C9300",
+      "expected_ios_xe_version": "17.15.2",
+      "expected_license": "network-advantage",
+      "expected_boot_mode": "INSTALL",
+      "members": [
+        {
+          "switch_id": 1,
+          "role": "Active",
+          "model": "C9300-24T",
+          "mac_address": "0200.0003.0301",
+          "priority": 15,
+          "state": "Ready",
+          "ios_xe_version": "17.15.2",
+          "license_level": "network-advantage",
+          "boot_mode": "INSTALL"
+        },
+        {
+          "switch_id": 2,
+          "role": "Standby",
+          "model": "C9300-24T",
+          "mac_address": "0200.0003.0302",
+          "priority": 14,
+          "state": "Ready",
+          "ios_xe_version": "17.15.2",
+          "license_level": "network-advantage",
+          "boot_mode": "INSTALL"
+        },
+        {
+          "switch_id": 3,
+          "role": "Member",
+          "model": "C9300-24T",
+          "mac_address": "0200.0003.0303",
+          "priority": 1,
+          "state": "V-Mismatch",
+          "ios_xe_version": "17.12.4",
+          "license_level": "network-advantage",
+          "boot_mode": "BUNDLE"
+        },
+        {
+          "switch_id": 4,
+          "role": "Member",
+          "model": "C9300-24T",
+          "mac_address": "0200.0003.0304",
+          "priority": 1,
+          "state": "L-Mismatch",
+          "ios_xe_version": "17.15.2",
+          "license_level": "network-essentials",
+          "boot_mode": "INSTALL"
+        }
+      ],
+      "stack_ports": [
+        {"switch_id": 1, "port_id": 1, "port_status": "OK", "neighbor_port": "2/2", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 1, "port_id": 2, "port_status": "OK", "neighbor_port": "2/1", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 2, "port_id": 1, "port_status": "OK", "neighbor_port": "1/2", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 2, "port_id": 2, "port_status": "OK", "neighbor_port": "1/1", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 3, "port_id": 1, "port_status": "DOWN", "neighbor_port": null, "cable_length": "No Cable", "link_ok": false, "link_active": false, "sync_ok": false, "link_ok_changes": 0, "in_loopback": false},
+        {"switch_id": 3, "port_id": 2, "port_status": "DOWN", "neighbor_port": null, "cable_length": "No Cable", "link_ok": false, "link_active": false, "sync_ok": false, "link_ok_changes": 0, "in_loopback": false},
+        {"switch_id": 4, "port_id": 1, "port_status": "DOWN", "neighbor_port": null, "cable_length": "No Cable", "link_ok": false, "link_active": false, "sync_ok": false, "link_ok_changes": 0, "in_loopback": false},
+        {"switch_id": 4, "port_id": 2, "port_status": "DOWN", "neighbor_port": null, "cable_length": "No Cable", "link_ok": false, "link_active": false, "sync_ok": false, "link_ok_changes": 0, "in_loopback": false}
+      ],
+      "stack_power": []
+    },
+    {
+      "stack_name": "idf-c9200-04",
+      "platform_family": "C9200",
+      "expected_ios_xe_version": "17.15.2",
+      "expected_license": "network-essentials",
+      "members": [
+        {
+          "switch_id": 1,
+          "role": "Active",
+          "model": "C9200-48P",
+          "mac_address": "0200.0004.0401",
+          "priority": 15,
+          "state": "Ready",
+          "ios_xe_version": "17.15.2",
+          "license_level": "network-essentials"
+        },
+        {
+          "switch_id": 2,
+          "role": "Standby",
+          "model": "C9200-48P",
+          "mac_address": "0200.0004.0402",
+          "priority": 14,
+          "state": "Ready",
+          "ios_xe_version": "17.15.2",
+          "license_level": "network-essentials"
+        },
+        {
+          "switch_id": 3,
+          "role": "Member",
+          "model": "C9200-48P",
+          "mac_address": "0000.0000.0000",
+          "priority": 0,
+          "state": "Provisioned"
+        }
+      ],
+      "stack_ports": [
+        {"switch_id": 1, "port_id": 1, "port_status": "OK", "neighbor_port": "2/2", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 1, "port_id": 2, "port_status": "OK", "neighbor_port": "2/1", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 2, "port_id": 1, "port_status": "OK", "neighbor_port": "1/2", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false},
+        {"switch_id": 2, "port_id": 2, "port_status": "OK", "neighbor_port": "1/1", "cable_length": "50cm", "link_ok": true, "link_active": true, "sync_ok": true, "link_ok_changes": 1, "in_loopback": false}
+      ],
+      "stack_power": []
+    }
+  ]
+}

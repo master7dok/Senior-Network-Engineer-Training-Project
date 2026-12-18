@@ -130,3 +130,11 @@ Automated HTTP `200` checks NEVER guarantee semantic accuracy when external site
 | `https://docs.paloaltonetworks.com/globalprotect` & `https://docs.paloaltonetworks.com/strata-cloud-manager` | HTTP `200` product portal root | Root doc landing URLs retained as entry points (`Requires sub-article verification` for versioned plugin parameters). |
 | Physical Switch / Firewall / Router / DDI Appliances (`Device tested`) | `0` live production hardware devices connected | All CLI configuration snippets and command output examples remain **`Simulated`** or **`Emulator tested`** (`Containerlab` / offline Python), never real appliance captures. |
 
+---
+
+## 7. Batch 5A Cisco Live URL Audit (`2026-12-18`)
+
+- Audited **56 / 56** unique official Cisco (`cisco.com` Catalyst 9200–9600 datasheets, IOS-XE 17.15 L2/VLAN/Sec/Int-HW/Sys-Mgmt/QoS/HA guides, Release Notes `17.15.x`, SFP+/SFP28/QSFP28 transceiver datasheets, Campus CVD) and Cisco Modeling Labs (`developer.cisco.com/docs/modeling-labs/`) reference URLs used across all `40` Batch 5A topics via live HTTP `GET` (`node` script in session):
+  - **`56 / 56` (`100%`) returned `HTTP 200 OK`**, `0` `404`s, `0` generic homepage URLs.
+  - All IOS-XE CLI examples, `fed`/DOM/stack/PoE command outputs, and CML references remain explicitly classified as **`Simulated`** (`Device tested: 0`).
+

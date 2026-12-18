@@ -11,6 +11,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     tshoot:['Troubleshooting simulator','Symulator diagnostyki','Симулятор діагностики'],
     library:['Practice library','Biblioteka ćwiczeń','Бібліотека вправ'],
     fortinet:['Fortinet engineering','Inżynieria Fortinet','Інженерія Fortinet'],
+    cisco:['Cisco Expert Hub','Ekspert Cisco i Narzędzia','Експертний хаб Cisco'],
     cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],
     projects:['Architecture & Migrations','Architektura i migracje','Архітектура та міграції'],
     panels:['Mock interviews','Rozmowy próbne','Пробні співбесіди'],
@@ -72,6 +73,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   if(track==='tshoot'&&typeof window.renderTshootSim==='function')return window.renderTshootSim(work,state,esc)
   if(track==='library')return window.renderLibrary(work,state,esc)
   if(track==='fortinet')return window.fortinetStudy(work,state,esc,note)
+  if(track==='cisco'&&typeof window.renderCiscoTools==='function')return window.renderCiscoTools(work,state,esc,note)
   if(track==='projects'){
     const projI18n=(window.LEARNING_I18N&&window.LEARNING_I18N[state.lang]&&window.LEARNING_I18N[state.lang].academyProjects)||{}
     const sec=projI18n.sections||{}
@@ -173,7 +175,15 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
       ['labs/pki-chain-crl-ocsp-auditor/','Enterprise PKI Chain & CRL Auditor','audit_pki_chain.py','pki_inventory.json'],
       ['labs/e2e-packet-path-tracer/','E2E Hybrid Packet Path Tracer','trace_e2e_path.py','hybrid_topology.json'],
       ['labs/cdn-waf-origin-verifier/','CDN & WAF Origin Verifier','verify_cdn_origin.py','edge_zones.json'],
-      ['labs/ztna-posture-scim-reconciler/','ZTNA Posture & SCIM Reconciler','reconcile_ztna_scim.py','idp_ztna_state.json']
+      ['labs/ztna-posture-scim-reconciler/','ZTNA Posture & SCIM Reconciler','reconcile_ztna_scim.py','idp_ztna_state.json'],
+      ['labs/cisco-stack-health-analyzer/','Cisco StackWise Health Analyzer','analyze_stack.py','sample_input.json'],
+      ['labs/cisco-svl-redundancy-validator/','Cisco SVL & DAD Redundancy Validator','validate_svl.py','sample_input.json'],
+      ['labs/cisco-etherchannel-analyzer/','Cisco EtherChannel & LACP Analyzer','analyze_etherchannel.py','sample_input.json'],
+      ['labs/cisco-stp-root-validator/','Cisco STP Root & Guard Validator','validate_stp.py','sample_input.json'],
+      ['labs/cisco-optical-budget-calc/','Cisco Optical Link Budget & Overload Calc','calc_optical_budget.py','sample_input.json'],
+      ['labs/cisco-poe-budget-planner/','Cisco C9300 PoE & StackPower N+1 Planner','plan_poe_budget.py','sample_input.json'],
+      ['labs/cisco-iosxe-upgrade-readiness/','Cisco IOS-XE Upgrade Readiness Checker','check_upgrade_readiness.py','sample_input.json'],
+      ['labs/cisco-hardware-lifecycle-report/','Cisco 50-Site Hardware Lifecycle Auditor','audit_lifecycle_report.py','sample_input.json']
     ]
     const archTitle=sec.architecture?`${sec.architecture} (${archList.length})`:`Enterprise Architecture Assignments (${archList.length})`
     const migTitle=sec.migrations?`${sec.migrations} (${migList.length})`:`Multi-Wave Migration Projects (${migList.length})`
@@ -281,6 +291,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   function valid(id,v){
     if(id.startsWith('field:'))return typeof v==='string'&&FIELD_REVIEWS.some(row=>'field:'+row[0]===id)
     if(id.startsWith('panel:'))return typeof v==='string' && window.INTERVIEW_PANELS.some(p=>Array.from({length:5},(_,i)=>'panel:'+p.id+':'+i).includes(id))
+    if(id.startsWith('cisco5a:'))return typeof v==='string'
     if(id.startsWith('topic:'))return state.topicByKey.has(id.slice(6))&&typeof v==='string'
     if(id.startsWith('proj:'))return typeof v==='string'&&[...(window.ARCHITECTURE_ASSIGNMENTS||[]),...(window.MIGRATION_PROJECTS||[]),...(window.CONFIG_REVIEWS||[])].some(x=>'proj:'+x.id===id)
     if(id.startsWith('panadv:'))return typeof v==='string'&&(window.PAN_ADVANCED_EXERCISES||[]).some(x=>'panadv:'+x.id===id)
@@ -345,8 +356,9 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   }
   if(track==='panels'){
     const panels=window.INTERVIEW_PANELS
+    const pLoc=(p)=>(window.LEARNING_I18N&&window.LEARNING_I18N[state.lang]&&window.LEARNING_I18N[state.lang].interviewPanels&&window.LEARNING_I18N[state.lang].interviewPanels[p.id])||p
     work.innerHTML=`<p>Five rounds in English · 3 minutes to brief the panel, then 2 minutes per incident. Answers are self-rated. Changing tracks ends the current session.</p>
-      <select aria-label="Interview" id="panel">${panels.map(p=>`<option value="${p.id}">${esc(p.title)}</option>`).join('')}</select>
+      <select aria-label="Interview" id="panel">${panels.map(p=>`<option value="${p.id}">${esc(pLoc(p).title||p.title)}</option>`).join('')}</select>
       <button id="begin">Begin interview</button><div id="round"></div><details><summary>Exam history</summary><p id="history"></p></details>`
     const history=()=>$('#history').textContent=(records.history||[]).join('\n')||'No completed interviews.'
     history()
@@ -355,11 +367,13 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     window.academyStop=()=>clearInterval(timer)
     $('#begin').onclick=()=>{
       const panel=panels.find(p=>p.id===$('#panel').value)
-      const topics=panel.topics.map(id=>state.topicEntries.find(e=>e.topic.id===id))
-      const tasks=[[panel.brief,panel.answer],...topics.map(({topic:t})=>{
+      const loc=pLoc(panel)
+      const topics=panel.topics.map(id=>state.topicEntries.find(e=>e.topic.id===id)).filter(Boolean)
+      const tasks=[[loc.brief||panel.brief,loc.answer||panel.answer],...topics.map(({topic:t})=>{
         const issue=t.troubleshooting[0]
-        return [t.architectureDetails[0]+'\n\n'+issue.symptom+'\n\nExplain your next test, expected evidence and recovery decision.',
-          [issue.causes[0],t.cliConfigs[1].code,t.expected,t.labExercise.steps.at(-1)].join('\n\n')]
+        const clip=t.cliConfigs[1]||t.cliConfigs[0]
+        return [(t.architectureDetails[0]?.detail||t.architectureDetails[0]||'')+'\n\n'+issue.symptom+'\n\nExplain your next test, expected evidence and recovery decision.',
+          [issue.causes[0],clip?clip.code:'',t.expected,t.labExercise.steps.at(-1)].join('\n\n')]
       })]
       $('#panel').disabled=true
       $('#begin').hidden=true

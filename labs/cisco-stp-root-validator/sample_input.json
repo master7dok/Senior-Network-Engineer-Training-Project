@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "site": "campus-bldg-c",
+    "collected_utc": "2026-12-18T08:15:00Z"
+  },
+  "vlan_id": 110,
+  "bridges": [
+    {
+      "name": "core-dist-01",
+      "mac": "0200.0001.1001",
+      "priority": 32768,
+      "extend_system_id": true,
+      "role_intent": "primary",
+      "stp_mode": "rapid-pvst",
+      "pathcost_method": "long",
+      "portfast_default": false,
+      "bpduguard_default": false,
+      "loopguard_default": true,
+      "udld_default": "aggressive"
+    },
+    {
+      "name": "core-dist-02",
+      "mac": "0200.0001.1002",
+      "priority": 32768,
+      "extend_system_id": true,
+      "role_intent": "secondary",
+      "stp_mode": "rapid-pvst",
+      "pathcost_method": "long",
+      "portfast_default": false,
+      "bpduguard_default": false,
+      "loopguard_default": true,
+      "udld_default": "aggressive"
+    },
+    {
+      "name": "idf-acc-01",
+      "mac": "0200.0000.0099",
+      "priority": 32768,
+      "extend_system_id": true,
+      "role_intent": "access",
+      "stp_mode": "rapid-pvst",
+      "pathcost_method": "short",
+      "portfast_default": true,
+      "bpduguard_default": false,
+      "loopguard_default": false,
+      "udld_default": "none"
+    },
+    {
+      "name": "idf-acc-02",
+      "mac": "0200.0002.2002",
+      "priority": 32768,
+      "extend_system_id": true,
+      "role_intent": "access",
+      "stp_mode": "rapid-pvst",
+      "pathcost_method": "long",
+      "portfast_default": true,
+      "bpduguard_default": true,
+      "loopguard_default": true,
+      "udld_default": "normal"
+    }
+  ],
+  "links": [
+    {
+      "src_bridge": "core-dist-01",
+      "src_port": "Po1",
+      "dst_bridge": "core-dist-02",
+      "dst_port": "Po1",
+      "uplink_type": "core_peer",
+      "bandwidth_mbps": 100000,
+      "media": "fiber",
+      "portfast": false,
+      "rootguard": false,
+      "loopguard": true,
+      "udld": "aggressive"
+    },
+    {
+      "src_bridge": "core-dist-01",
+      "src_port": "Po11",
+      "dst_bridge": "idf-acc-01",
+      "dst_port": "Po1",
+      "uplink_type": "downlink",
+      "bandwidth_mbps": 25000,
+      "media": "fiber",
+      "src_cost": 800,
+      "dst_cost": 2,
+      "portfast": false,
+      "rootguard": false,
+      "loopguard": false,
+      "udld": "aggressive"
+    },
+    {
+      "src_bridge": "core-dist-02",
+      "src_port": "Po12",
+      "dst_bridge": "idf-acc-02",
+      "dst_port": "Po2",
+      "uplink_type": "downlink",
+      "bandwidth_mbps": 25000,
+      "media": "fiber",
+      "portfast": false,
+      "rootguard": true,
+      "loopguard": false,
+      "udld": "aggressive"
+    },
+    {
+      "src_bridge": "idf-acc-02",
+      "src_port": "Po1",
+      "dst_bridge": "core-dist-01",
+      "dst_port": "Po12",
+      "uplink_type": "uplink",
+      "bandwidth_mbps": 25000,
+      "media": "fiber",
+      "portfast": false,
+      "rootguard": false,
+      "loopguard": true,
+      "udld": "normal"
+    },
+    {
+      "src_bridge": "idf-acc-01",
+      "src_port": "Gi1/0/10",
+      "uplink_type": "access_edge",
+      "bandwidth_mbps": 1000,
+      "media": "copper",
+      "portfast": true,
+      "bpduguard": false
+    },
+    {
+      "src_bridge": "idf-acc-02",
+      "src_port": "Gi1/0/12",
+      "uplink_type": "access_edge",
+      "bandwidth_mbps": 1000,
+      "media": "copper",
+      "portfast": false,
+      "bpduguard": true
+    }
+  ]
+}

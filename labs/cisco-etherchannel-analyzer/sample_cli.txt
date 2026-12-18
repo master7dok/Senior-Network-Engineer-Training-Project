@@ -1,0 +1,43 @@
+idf-c9300-cli-05#show etherchannel load-balance
+EtherChannel Load-Balancing Configuration:
+        src-dst-ip
+
+idf-c9300-cli-05#show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+10     Po10(SU)        LACP      Twe1/0/1(P)     Twe2/0/1(P)     Twe1/0/2(P)     Twe2/0/2(P)
+20     Po20(SU)        LACP      Hu1/0/49(P)     Hu2/0/49(s)
+
+idf-c9300-cli-05#show lacp neighbor
+Flags:  S - Device is requesting Slow LACPDUs
+        F - Device is requesting Fast LACPDUs
+        A - Device is in Active mode       P - Device is in Passive mode
+
+Channel group 10 neighbors
+
+Partner's information:
+
+                  LACP port                        Admin  Oper   Port        Port
+Port      Flags   Priority  Dev ID          Age    key    Key    Number      State
+Twe1/0/1  FA      32768     0200.0099.1100  11s    0x0    0xA    0x101       0x3D
+Twe2/0/1  FA      32768     0200.0099.1100  10s    0x0    0xA    0x201       0x3D
+Twe1/0/2  FA      32768     0200.0099.1100  11s    0x0    0xA    0x102       0x3D
+Twe2/0/2  FA      32768     0200.0099.1100  10s    0x0    0xA    0x202       0x3D
+
+Channel group 20 neighbors
+
+Partner's information:
+
+                  LACP port                        Admin  Oper   Port        Port
+Port      Flags   Priority  Dev ID          Age    key    Key    Number      State
+Hu1/0/49  SA      32768     0200.0099.2200  14s    0x0    0x14   0x131       0x3D
+Hu2/0/49  SA      32768     0200.0099.3300  14s    0x0    0x14   0x231       0x0D

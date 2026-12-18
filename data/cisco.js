@@ -58,37 +58,38 @@ window.LEARNING_HUB.vendors.push({
               title: 'StackWise-480/1T, StackWise Virtual (SVL) & Dual-Active Detection',
               level: 'Senior',
               studyTime: '3 hrs',
+              designBrief: 'Distinguish physical StackWise ring tolerance from StackWise Virtual (SVL) member vs full-bundle failures, deploy direct-link Fast Hello or ePAgP DAD without unsupported workarounds, and manage deterministic dual-active recovery.',
               tags: ['IOS-XE 17.15', 'Catalyst 9300', 'Catalyst 9500/9600', 'StackWise Virtual', 'DAD', 'SSO'],
-              overview: 'Modern Cisco campus designs unify control and management planes across access (StackWise-480/1T on C9300/C9300X) and distribution/core (StackWise Virtual on C9500/C9600/C9400). Mastering StackWise ring mechanics, SVL link requirements, and Dual-Active Detection (DAD) prevents catastrophic split-brain outages during fiber cuts or transceiver failures.',
+              overview: 'Modern Cisco campus designs unify control and management planes across access (StackWise-480/1T on C9300/C9300X) and distribution/core (StackWise Virtual on C9500/C9600/C9400). Mastering StackWise ring mechanics, single-member vs full logical SVL failure behavior, supported Dual-Active Detection (DAD) mechanisms, and recovery-reload actions prevents catastrophic split-brain outages during fiber cuts or transceiver failures.',
               keyConcepts: [
                 {
                   term: 'StackWise-480 / StackWise-1T',
                   detail: 'Hardware backplane stacking using proprietary StackWise cables on Catalyst 9300 (480 Gbps) and 9300X (1 Tbps) with dedicated StackPower sharing and Stateful Switchover (SSO) between Active and Standby switches.'
                 },
                 {
-                  term: 'StackWise Virtual (SVL)',
-                  detail: 'Virtualizes two physical Catalyst 9400, 9500, or 9600 switches into a single logical control plane over standard 10G/25G/40G/100G Ethernet uplinks (up to 8 SVL links in an EtherChannel bundle).'
+                  term: 'StackWise Virtual (SVL) Logical Bundle',
+                  detail: 'Virtualizes two identical Catalyst 9400, 9500, or 9600 switches into a single logical control plane over direct 10G/25G/40G/100G (and 400G on 9500X/9600X) Ethernet uplinks (up to 8 SVL links in one logical bundle; 1G ports and breakouts are NOT supported for SVL).'
                 },
                 {
                   term: 'Dual-Active Detection (DAD)',
-                  detail: 'Mechanism that detects when all SVL links fail while both switches remain powered on. Without DAD, both switches assume Active role with identical IP/MACs, causing severe network-wide ARP and routing corruption.'
+                  detail: 'Mechanism that detects when ALL physical SVL links in the logical bundle fail while both switches remain powered on. Without DAD (or if DAD also fails), both switches assume Active role with identical SVI IPs/system MACs, causing severe split-brain ARP and routing corruption.'
                 },
                 {
-                  term: 'Enhanced PAgP vs Fast Hello DAD',
-                  detail: 'Enhanced PAgP piggybacks switch chassis IDs inside PAgP frames over a downstream Mec/Port-Channel (requires Cisco peer). Fast Hello DAD uses a dedicated point-to-point L2 link (1G/10G) sending sub-second hellos and is vendor-agnostic.'
+                  term: 'Enhanced PAgP (ePAgP) vs Direct Fast Hello DAD (No BFD DAD on Cat 9K)',
+                  detail: 'Catalyst 9400/9500/9600 SVL supports ONLY two DAD methods: (1) Direct point-to-point Fast Hello DAD (up to 4 direct L2 links; cannot traverse an intermediate switch or carry user traffic) and (2) Enhanced PAgP (ePAgP) over a downstream Cisco MEC. BFD is NOT a supported SVL DAD mechanism on Catalyst 9000.'
                 },
                 {
-                  term: 'Recovery Mode Behavior',
-                  detail: 'Upon dual-active detection, the previously Active switch enters Recovery Mode (shuts down all non-SVL/non-DAD interfaces to isolate itself) while the Standby promotes to Active—or vice versa depending on recovery-mode reload policy.'
+                  term: 'Recovery Mode & Default Recovery Reload Behavior',
+                  detail: 'Upon dual-active detection, the previously Active switch enters Recovery Mode (shuts down all non-SVL/non-DAD interfaces to isolate itself) while Standby promotes to Active. Once SVLs physically recover, by default (Recovery Reload Enabled) the switch in Recovery Mode automatically reloads to rejoin cleanly as Standby unless `dual-active recovery-reload-disable` is configured.'
                 }
               ],
               architectureDetails: [
-                'In a StackWise-480/1T ring, if one stack cable fails, the ring operates in half-bandwidth (240 Gbps / 500 Gbps) without control plane interruption; two cable breaks partition the stack.',
-                'Catalyst 9300 supports up to 8 switches in a stack (C9200 supports StackWise-160/80 up to 8 switches, C9200L has fixed StackWise-80). Always disable StackWise auto-election surprises by explicitly configuring switch priority 15 on Switch 1 and priority 14 on Switch 2.',
-                'StackWise Virtual (SVL) requires identical chassis models, identical IOS-XE software versions in Install mode, and matching SDM templates. SVL utilizes a dedicated Layer 2 trunk bundle (no routing protocol runs on SVL interfaces themselves—control plane uses internal IPC over SVL).',
-                'In SVL, always configure at least TWO physically diverse SVL links (different line cards or optics) PLUS a dedicated Fast Hello DAD link (and/or ePAgP DAD) so a single SFP/cable failure never triggers dual-active recovery.',
-                'In IOS-XE 17.x, SVL supports BFD-based DAD (or Fast Hello on 1G/10G/25G ports). Note that Fast Hello DAD ports cannot carry user traffic and must be direct L2 links (no intermediate L2 switches unless isolated VLAN).',
-                'When the failed SVL link restores, the switch in Recovery Mode stays isolated until manually reloaded (`reload` or automated recovery-reload if enabled) to ensure deterministic re-election and config sync.'
+                'In a StackWise-480/1T ring, if one stack cable fails, the ring operates in half-bandwidth (240 Gbps / 500 Gbps) without control plane interruption; two simultaneous cable breaks partition the stack.',
+                'Failure Separation in SVL: Losing ONE physical SVL member in a multi-link bundle reduces SVL capacity without Standby promotion or split-brain; losing the ENTIRE logical SVL (all SVL links down) triggers SSO Standby->Active promotion + DAD Recovery; losing ONLY the DAD link while SVL stays healthy raises an alarm without disrupting forwarding; losing BOTH SVL and DAD simultaneously causes an undetected Dual-Active split-brain.',
+                'Catalyst 9300 supports up to 8 switches in a stack (C9200 modular supports StackWise-160; C9200L fixed-uplink supports StackWise-80). Always disable StackWise auto-election surprises by explicitly configuring switch priority 15 on Switch 1 and priority 14 on Switch 2.',
+                'StackWise Virtual (SVL) requires directly connected peers of identical switch/supervisor model, matching Network Advantage license level, identical IOS-XE Install mode versions, and matching SDM templates. Reserve VLAN 4094 globally on non-9500X SVL models (used for inter-chassis IPC).',
+                'Official IOS-XE 17.15 Restriction (No Intermediate Switches / No BFD DAD): Both Fast Hello DAD links and SVL links MUST be direct Ethernet connections between the two SVL chassis (`stackwise-virtual dual-active-detection`, up to 4 ports, excluding `1G` for SVL, breakout ports, and `SFP-10G-T-X`). Do NOT route Fast Hello DAD through an intermediate L2 switch (even in an isolated VLAN), and do NOT confuse IP BFD (for OSPF/BGP/HSRP) or legacy Catalyst 6500 VSS L3 BFD with Catalyst 9000 SVL DAD.',
+                'Operational Risk & Rollback: Before changing SVL/DAD ports or toggling `dual-active recovery-reload-disable`, archive startup configs (`write memory` is mandatory because SVL domain/link bindings update ROMMON/system DB and take effect only on reload). With default Recovery Reload enabled, restoring SVL triggers automatic reload of the isolated chassis; if `dual-active recovery-reload-disable` is set, reload ONLY the Recovery-Mode chassis manually after confirming physical SVL health.'
               ],
               cliConfigs: [
                 {
@@ -159,9 +160,9 @@ show platform software stack-mgr switch active R0 sso-status`
                     'SVL links flapped rapidly due to dirty fiber or mismatched MTU/speed causing SVL keepalive timeout.'
                   ],
                   resolution: [
-                    'Verify physical layer on SVL ports via `show stackwise-virtual link` and `show interfaces transceiver detail`.',
-                    'Confirm which switch remained Active (`show switch`) and verify traffic flows normally on the surviving chassis.',
-                    'Restore physical SVL connectivity first, then reload ONLY the switch in Recovery Mode (`redundancy reload peer` or console `reload`) so it rejoins as Standby.'
+                    'Verify physical layer on ALL SVL member ports via `show stackwise-virtual link` and `show interfaces transceiver detail`.',
+                    'Confirm which chassis remained Active (`show switch`) and verify traffic flows normally on the surviving switch.',
+                    'Restore physical SVL connectivity first. If default Recovery Reload is active, the isolated switch reloads automatically once SVL restores; if `dual-active recovery-reload-disable` is set, manually reload ONLY the Recovery-Mode chassis so it rejoins as `STANDBY HOT`.'
                   ]
                 },
                 {
@@ -176,10 +177,11 @@ show platform software stack-mgr switch active R0 sso-status`
                   ]
                 }
               ],
+              expected: 'Simulated evidence: `show stackwise-virtual link` reports all SVL bundle members `Up`/`Ready` and `show stackwise-virtual dual-active-detection` confirms direct Fast Hello `Up` without `In dual-active recovery mode: Yes`.',
               interviewQA: [
                 {
                   q: 'Why must you never rely solely on a single SVL link without Dual-Active Detection in StackWise Virtual?',
-                  a: 'If a single SVL link fails, the Standby switch stops receiving keepalives and promotes itself to Active. Both switches then advertise identical SVIs, HSRP/routing IDs, and system MACs into the network, causing asymmetric traffic blackholing and ARP storms. DAD detects this split immediately over an out-of-band Fast Hello link or Enhanced PAgP, shutting down non-SVL ports on the losing switch to preserve network stability.',
+                  a: 'When two or more physical SVL links are bundled in `stackwise-virtual link 1`, losing ONE physical member does NOT cause Standby promotion because IPC continues over the surviving member(s). However, if you deploy only ONE SVL link (or ALL SVL links fail simultaneously), the Standby switch stops receiving keepalives over SVL and promotes itself to Active. Both switches then hold identical SVIs, routing IDs, and system MACs. Supported DAD (direct Fast Hello links or Enhanced PAgP on a downstream MEC—never BFD on Cat 9K) detects this split and isolates the old Active switch into Recovery Mode.',
                   difficulty: 'Senior'
                 },
                 {
@@ -213,8 +215,9 @@ show platform software stack-mgr switch active R0 sso-status`
               title: 'IOS-XE Install Mode, ISSU & Extended Fast Software Upgrade (xFSU)',
               level: 'Senior',
               studyTime: '2 hrs',
+              designBrief: 'Distinguish platform-specific IOS-XE 17.15 upgrade mechanisms (C9200 cold reload vs C9300 xFSU vs C9400/9500/9600 ISSU) and verify `show xfsu eligibility` and rollback states before maintenance.',
               tags: ['IOS-XE 17.15', 'Install Mode', 'ISSU', 'xFSU', 'SMU', 'Rollback'],
-              overview: 'Legacy Bundle Mode (.bin boot) is deprecated on modern Catalyst 9000 platforms for production operations. Senior engineers must master IOS-XE Install Mode (`packages.conf`), true hitless ISSU on dual-SUP/SVL chassis, and Extended Fast Software Upgrade (xFSU) on standalone/stacked C9300/C9500 platforms for sub-30-second traffic continuity.',
+              overview: 'Legacy Bundle Mode (.bin boot) is deprecated on modern Catalyst 9000 platforms for production operations. Senior engineers must master IOS-XE Install Mode (`packages.conf`), hardware/platform upgrade eligibility (why ISSU applies to dual-SUP C9400/C9600 or SVL pairs while xFSU `activate xfsu` targets Catalyst 9300 standalone/stacks—and NOT standalone C9500 or C9200), and deterministic rollback gates.',
               keyConcepts: [
                 {
                   term: 'Install Mode (packages.conf)',
@@ -222,11 +225,11 @@ show platform software stack-mgr switch active R0 sso-status`
                 },
                 {
                   term: 'ISSU (In-Service Software Upgrade)',
-                  detail: 'Near-hitless upgrade with minimal control-plane switchover disruption (<200ms SSO; NOT absolute zero packet loss under dataplane/ASIC or interface transitions) on dual-Supervisor (C9400/C9600) or StackWise Virtual (C9500/C9600) by upgrading Standby first, performing SSO, and upgrading the old Active.'
+                  detail: 'Near-hitless upgrade with minimal control-plane switchover disruption (<200ms SSO; NOT absolute zero packet loss under dataplane/ASIC or interface transitions) on dual-Supervisor (C9400/C9600) or StackWise Virtual (C9400/C9500/C9600) by upgrading Standby first, performing SSO, and upgrading the old Active. NOT supported on Catalyst 9200 or 9300.'
                 },
                 {
                   term: 'xFSU (Extended Fast Software Upgrade)',
-                  detail: 'Hardware/NSF-assisted reload upgrade on Catalyst 9300/9300X/9500 standalone or StackWise switches where the ASIC/data plane continues forwarding existing L2/L3 flows while the IOS-XE control plane reloads in under 30 seconds.'
+                  detail: 'Hardware/NSF-assisted reload upgrade (`activate xfsu` in IOS-XE 17.8.1+, replacing legacy `reloadfast` keyword) specifically supported on Catalyst 9300/9300L/9300X standalone (Network Essentials+) and stacked (Network Advantage) switches—keeping data-plane forwarding alive during fast control-plane reload when `show xfsu eligibility` passes (requires RSTP/MSTP, matching FPGA, Install mode).'
                 },
                 {
                   term: 'SMU (Software Maintenance Upgrade)',
@@ -238,30 +241,30 @@ show platform software stack-mgr switch active R0 sso-status`
                 }
               ],
               architectureDetails: [
-                'In Install Mode, `boot system flash:packages.conf` must be set—never point `boot system` directly to a `.bin` file in production.',
-                'The modern 3-step or 1-step Install CLI (`install add file flash:cat9k_iosxe.17.15.02.SPA.bin activate commit`) replaces older `request platform software package install` syntax (which is deprecated in IOS-XE 17.x).',
-                'ISSU uses a rolling workflow: `install add file ... activate issu` upgrades the standby SUP/SVL peer, performs an SSO switchover, and upgrades the second unit. If validation fails before `install commit`, `install abort issu` rolls back safely.',
-                'xFSU (`install add file ... activate reloadfast commit`) relies on Non-Stop Forwarding (NSF) / Graceful Restart (GR) with upstream routing peers (OSPF/BGP) so neighbors do not withdraw routes during the sub-30-second control plane reload.',
-                'Always run `install remove inactive` before uploading new images to prevent `flash:` exhaustion (each extracted image consumes ~1.2–1.6 GB across every stack member).'
+                'Platform-Specific Restrictions: Never assume xFSU or ISSU works everywhere. Catalyst 9200/9200L only perform cold-reload Install Mode upgrades; Catalyst 9300/9300L/9300X run xFSU (`activate xfsu`, blocked if 802.1D STP is active on forwarding links to Root or FPGA requires a cold update); Catalyst 9500/9600/9400 run ISSU ONLY when dual-SUP or SVL-paired.',
+                'Preconditions & Operational Risk Warning: Verify `show xfsu eligibility` (for C9300 17.8+ through 17.15) and `show install summary` before scheduling sub-minute windows, confirm `boot system flash:packages.conf`, and run `install remove inactive` across all stack members (`1.2–1.6 GB` flash headroom required).',
+                'The modern Install CLI uses `install add file ... activate xfsu commit` (C9300 IOS-XE 17.8+) or 3-step `install add file ...` -> `install activate issu` -> `install commit` (SVL/Dual-SUP), replacing legacy `request platform software package` syntax.',
+                'Deterministic Rollback: For staged 3-step ISSU or Install upgrades before `install commit`, abort cleanly via `install abort issu` or `install rollback to base`; always export running-config and record `show boot` before starting.'
               ],
               cliConfigs: [
                 {
-                  title: 'IOS-XE 17.15 Clean Install, xFSU & ISSU Workflows',
-                  platform: 'Cisco IOS-XE 17.15 (Catalyst 9000)',
-                  code: `! 1. Pre-flight check: verify Install mode & free space on all members
+                  title: 'IOS-XE 17.15 Clean Install, xFSU Eligibility & SVL ISSU Workflows',
+                  platform: 'Cisco IOS-XE 17.15 (Catalyst 9300 xFSU / Catalyst 9500 SVL ISSU)',
+                  code: `! 1. Pre-flight check: verify Install mode, xFSU readiness & free flash on all members
 show version | include Installation mode
 dir flash: | include packages.conf|free
 install remove inactive
+show xfsu eligibility
 
-! 2. Standard one-step Install Mode upgrade (with reload)
+! 2. Standard cold-reload Install Mode upgrade (Catalyst 9200 / standalone C9500)
 install add file flash:cat9k_iosxe.17.15.02.SPA.bin activate commit
 
-! 3. Extended Fast Software Upgrade (xFSU) on C9300/C9500 (sub-30s data plane preservation)
-install add file flash:cat9k_iosxe.17.15.02.SPA.bin activate reloadfast commit
+! 3. Extended Fast Software Upgrade (xFSU) on Catalyst 9300/9300X (IOS-XE 17.8+ syntax)
+install add file flash:cat9k_iosxe.17.15.02.SPA.bin activate xfsu commit
 
-! 4. Hitless ISSU on Dual-SUP C9400/C9600 or SVL (staged with abort safety)
+! 4. Hitless ISSU on Dual-SUP C9400/C9600 or C9500 SVL (staged with abort safety)
 install add file flash:cat9k_iosxe.17.15.02.SPA.bin activate issu
-! ... verify network health & BGP/OSPF adjacency ...
+! ... verify network health, show redundancy, BGP/OSPF adjacency ...
 install commit
 ! (Or if issues occur before commit: install abort issu)
 
@@ -293,10 +296,11 @@ show install rollback`
                   ]
                 }
               ],
+              expected: 'Simulated evidence: `show xfsu eligibility` confirms `Install Mode: Yes`, `Supported FPGA: Yes`, and `Spanning Tree: Eligible` prior to `activate xfsu commit`, and `show install summary` reports `IMG | C` (`Committed`) after upgrade.',
               interviewQA: [
                 {
                   q: 'What is the difference between ISSU and xFSU on Catalyst 9000 switches, and when do you use each?',
-                  a: 'ISSU requires redundant control planes (dual Supervisors in C9400/C9600 or two chassis in StackWise Virtual) and achieves near-zero (<200ms) packet loss by upgrading one control plane at a time via SSO. xFSU (`reloadfast`) works on single-control-plane platforms (C9300 stacks or standalone C9500) by freezing the ASIC forwarding tables and relying on upstream NSF/Graceful Restart while the CPU reloads in under 30 seconds.',
+                  a: 'ISSU requires redundant control planes (dual Supervisors in C9400/C9600 or StackWise Virtual on C9400/C9500/C9600) and achieves sub-200ms control-plane switchover via SSO while upgrading one supervisor/chassis at a time (still bounded by physical/ASIC caveats). xFSU (`activate xfsu` in IOS-XE 17.8+) applies specifically to Catalyst 9300/9300L/9300X (standalone with Network Essentials+, stacked with Network Advantage), keeping the UADP forwarding plane alive for a fast control-plane reload when `show xfsu eligibility` passes (RSTP/MSTP, matching FPGA). Standalone C9500 and C9200 perform cold Install-mode reloads instead.',
                   difficulty: 'Senior'
                 }
               ],
@@ -304,18 +308,26 @@ show install rollback`
                 title: 'Lab: Staged Install Mode Upgrade & Rollback Drill',
                 objectives: [
                   'Convert or verify a Catalyst 9000 switch in Install Mode (`packages.conf`).',
-                  'Stage an IOS-XE image using `install add` + `activate` without `commit`, inspect rollback IDs, and test rollback.'
+                  'Validate `show xfsu eligibility` vs SVL ISSU criteria, stage an image without committing, inspect rollback IDs, and abort cleanly.'
                 ],
                 steps: [
                   'Run `show install summary` to note the current committed version and `boot system` variable.',
-                  'Execute `install remove inactive` to reclaim flash space.',
+                  'Execute `install remove inactive` and (on C9300) `show xfsu eligibility` to inspect FPGA and STP mode constraints.',
                   'Execute `install add file flash:<target>.bin activate` (omit `commit`) and observe the auto-abort timer in `show install summary`.',
                   'Run `install rollback to base` (or `install abort`) to verify automated deterministic recovery to the original image.'
                 ]
               },
               references: [
                 {
-                  label: 'Cisco Catalyst 9300 IOS XE 17.12.x Release Notes (Upgrading Switch Software — Install, ISSU & xFSU)',
+                  label: 'Cisco Catalyst 9300 IOS XE 17.15 — Performing Extended Fast Software Upgrade (xFSU)',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sys_mgmt/b_1715_sys_mgmt_9300_cg/extended-fast-software-upgrade-xfsu.html'
+                },
+                {
+                  label: 'Cisco Catalyst 9500 IOS XE 17.15 — Configuring ISSU on StackWise Virtual',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-15/configuration_guide/ha/b_1715_ha_9500_cg/configuring_issu_on_stackwise_virtual.html'
+                },
+                {
+                  label: 'Cisco Catalyst 9300 IOS XE 17.12.x Release Notes (Upgrading Switch Software)',
                   url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/release_notes/ol-17-12-9300/upgrading_the_switch_software.html'
                 }
               ]

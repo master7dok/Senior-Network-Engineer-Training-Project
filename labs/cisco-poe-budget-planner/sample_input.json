@@ -1,0 +1,102 @@
+{
+  "site_id": "hq-building-a-poe-audit",
+  "switches": [
+    {
+      "switch_id": "fl1-acc-01",
+      "model": "C9300-48U",
+      "stackpower_pool": "sp-floor1",
+      "psus": [
+        {"model": "PWR-C1-1100WAC-P", "voltage_v": 230, "circuit": "A"},
+        {"model": "PWR-C1-1100WAC-P", "voltage_v": 230, "circuit": "B"}
+      ],
+      "poe_loads": [
+        {"poe_class": "802.3at", "port_count": 12},
+        {"poe_class": "UPOE", "port_count": 6}
+      ],
+      "perpetual_poe": false,
+      "fast_poe": false
+    },
+    {
+      "switch_id": "fl1-acc-02",
+      "model": "C9300-48U",
+      "stackpower_pool": "sp-floor1",
+      "psus": [
+        {"model": "PWR-C1-1100WAC-P", "voltage_v": 230, "circuit": "A"},
+        {"model": "PWR-C1-1100WAC-P", "voltage_v": 230, "circuit": "B"}
+      ],
+      "poe_loads": [
+        {"poe_class": "802.3at", "port_count": 14},
+        {"poe_class": "802.3af", "port_count": 10}
+      ],
+      "perpetual_poe": false,
+      "fast_poe": false
+    },
+    {
+      "switch_id": "fl2-hx-01",
+      "model": "C9300X-48HX",
+      "stackpower_pool": "sp-floor2-115v",
+      "line_voltage_v": 115,
+      "psus": [
+        {"model": "PWR-C1-1900WAC-P", "circuit": "A"},
+        {"model": "PWR-C1-1900WAC-P", "circuit": "B"}
+      ],
+      "poe_loads": [
+        {"poe_class": "802.3bt Class 8", "port_count": 20}
+      ],
+      "perpetual_poe": true,
+      "fast_poe": true
+    },
+    {
+      "switch_id": "fl2-hx-02",
+      "model": "C9300X-48HX",
+      "stackpower_pool": "sp-floor2-115v",
+      "line_voltage_v": 115,
+      "psus": [
+        {"model": "PWR-C1-1900WAC-P", "circuit": "A"},
+        {"model": "PWR-C1-1900WAC-P", "circuit": "B"}
+      ],
+      "poe_loads": [
+        {"poe_class": "802.3bt Class 8", "port_count": 20}
+      ],
+      "perpetual_poe": true,
+      "fast_poe": true
+    },
+    {
+      "switch_id": "idf-48p-shed",
+      "model": "C9300-48P",
+      "psus": [
+        {"model": "PWR-C1-715WAC-P", "voltage_v": 230, "circuit": "A"},
+        {"model": "PWR-C1-715WAC-P", "voltage_v": 230, "circuit": "B"}
+      ],
+      "poe_loads": [
+        {"poe_class": "802.3at", "port_count": 30}
+      ],
+      "perpetual_poe": true,
+      "fast_poe": false
+    },
+    {
+      "switch_id": "wh-c9300lm-bad",
+      "model": "C9300LM-48U-4Y",
+      "stackpower_enabled": true,
+      "psus": [
+        {"model": "PWR-C1-1100WAC-P", "voltage_v": 230, "circuit": "A"},
+        {"model": "PWR-C6-1KWAC", "voltage_v": 230, "circuit": "B"}
+      ],
+      "poe_loads": [
+        {"poe_class": "802.3at", "port_count": 20}
+      ]
+    },
+    {
+      "switch_id": "branch-c9300l-sp",
+      "model": "C9300L-48P-4X",
+      "stackpower_enabled": true,
+      "psus": [
+        {"model": "PWR-C1-715WAC-P", "voltage_v": 230, "circuit": "A"},
+        {"model": "PWR-C1-715WAC-P", "voltage_v": 230, "circuit": "B"}
+      ],
+      "poe_loads": [
+        {"poe_class": "802.3at", "port_count": 10}
+      ]
+    }
+  ]
+}

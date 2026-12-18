@@ -1,0 +1,99 @@
+{
+  "metadata": {
+    "site": "campus-bldg-b",
+    "collected_utc": "2026-12-18T08:10:00Z"
+  },
+  "devices": [
+    {
+      "hostname": "core-svl-01",
+      "vendor": "cisco_iosxe",
+      "tier": "core",
+      "load_balance": "src-dst-mixed-ip-port",
+      "port_channels": [
+        {
+          "port_channel": "Po10",
+          "po_flags": "SU",
+          "protocol": "lacp",
+          "lacp_min_links": 2,
+          "is_mec": true,
+          "members": [
+            {"interface": "Twe1/0/1", "flag": "P", "speed_gbps": 25, "chassis_id": "SW1", "partner_system_id": "0200.0010.aaaa", "partner_oper_key": "0xa"},
+            {"interface": "Twe1/0/2", "flag": "P", "speed_gbps": 25, "chassis_id": "SW1", "partner_system_id": "0200.0010.aaaa", "partner_oper_key": "0xa"},
+            {"interface": "Twe2/0/1", "flag": "P", "speed_gbps": 25, "chassis_id": "SW2", "partner_system_id": "0200.0010.aaaa", "partner_oper_key": "0xa"},
+            {"interface": "Twe2/0/2", "flag": "P", "speed_gbps": 25, "chassis_id": "SW2", "partner_system_id": "0200.0010.aaaa", "partner_oper_key": "0xa"}
+          ]
+        }
+      ]
+    },
+    {
+      "hostname": "dist-c9500-02",
+      "vendor": "cisco_iosxe",
+      "tier": "distribution",
+      "load_balance": "src-dst-ip",
+      "port_channels": [
+        {
+          "port_channel": "Po20",
+          "po_flags": "SU",
+          "protocol": "lacp",
+          "lacp_min_links": 1,
+          "is_mec": true,
+          "members": [
+            {"interface": "Twe1/0/10", "flag": "P", "speed_gbps": 25, "chassis_id": "SW1", "partner_system_id": "0200.0020.bbbb", "partner_oper_key": "0x14"},
+            {"interface": "Twe1/0/11", "flag": "P", "speed_gbps": 25, "chassis_id": "SW1", "partner_system_id": "0200.0020.bbbb", "partner_oper_key": "0x14"},
+            {"interface": "Twe2/0/10", "flag": "P", "speed_gbps": 25, "chassis_id": "SW2", "partner_system_id": "0200.0020.bbbb", "partner_oper_key": "0x14"},
+            {"interface": "Twe2/0/11", "flag": "D", "speed_gbps": 25, "chassis_id": "SW2", "partner_system_id": "0200.0020.bbbb", "partner_oper_key": "0x14"}
+          ]
+        }
+      ]
+    },
+    {
+      "hostname": "idf-c9300-04",
+      "vendor": "cisco_iosxe",
+      "tier": "access",
+      "load_balance": "src-dst-ip",
+      "port_channels": [
+        {
+          "port_channel": "Po30",
+          "po_flags": "SU",
+          "protocol": "lacp",
+          "lacp_min_links": 2,
+          "is_mec": true,
+          "members": [
+            {"interface": "Twe1/1/1", "flag": "P", "speed_gbps": 25, "chassis_id": "SW1", "partner_system_id": "0200.0030.1111", "partner_oper_key": "0x1e"},
+            {"interface": "Twe2/1/1", "flag": "P", "speed_gbps": 25, "chassis_id": "SW2", "partner_system_id": "0200.0030.2222", "partner_oper_key": "0x1e"},
+            {"interface": "Twe2/1/2", "flag": "s", "speed_gbps": 25, "chassis_id": "SW2"}
+          ]
+        },
+        {
+          "port_channel": "Po40",
+          "po_flags": "SU",
+          "protocol": "on",
+          "is_mec": false,
+          "members": [
+            {"interface": "Gi1/0/47", "flag": "P", "speed_gbps": 1},
+            {"interface": "Gi1/0/48", "flag": "I", "speed_gbps": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "hostname": "dc-leaf-eos-01",
+      "vendor": "arista_eos",
+      "tier": "leaf",
+      "load_balance": "src-dst-mixed-ip-port",
+      "port_channels": [
+        {
+          "port_channel": "Po100",
+          "po_flags": "RU",
+          "protocol": "lacp",
+          "lacp_min_links": 2,
+          "is_mec": false,
+          "members": [
+            {"interface": "Ethernet49/1", "flag": "P", "speed_gbps": 100, "partner_system_id": "0200.0040.cccc", "partner_oper_key": "0x64"},
+            {"interface": "Ethernet50/1", "flag": "P", "speed_gbps": 100, "partner_system_id": "0200.0040.cccc", "partner_oper_key": "0x64"}
+          ]
+        }
+      ]
+    }
+  ]
+}

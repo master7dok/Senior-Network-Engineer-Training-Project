@@ -64,8 +64,16 @@ for(const labTest of [
  'labs/pki-chain-crl-ocsp-auditor/test_pki_chain.py',
  'labs/e2e-packet-path-tracer/test_e2e_tracer.py',
  'labs/cdn-waf-origin-verifier/test_cdn_origin.py',
- 'labs/ztna-posture-scim-reconciler/test_ztna_scim.py'
+ 'labs/ztna-posture-scim-reconciler/test_ztna_scim.py',
+ 'labs/cisco-stack-health-analyzer/test_stack_health.py',
+ 'labs/cisco-svl-redundancy-validator/test_svl_redundancy.py',
+ 'labs/cisco-etherchannel-analyzer/test_etherchannel.py',
+ 'labs/cisco-stp-root-validator/test_stp_root.py',
+ 'labs/cisco-optical-budget-calc/test_optical_budget.py',
+ 'labs/cisco-poe-budget-planner/test_poe_budget.py',
+ 'labs/cisco-iosxe-upgrade-readiness/test_upgrade_readiness.py',
+ 'labs/cisco-hardware-lifecycle-report/test_lifecycle_report.py'
 ]){
- execFileSync(process.env.PYTHON||'python3',[require('node:path').join(__dirname,labTest)],{cwd:__dirname,encoding:'utf8',timeout:15000})
+ execFileSync(process.env.PYTHON||'python3',['-B',require('node:path').join(__dirname,labTest)],{cwd:__dirname,encoding:'utf8',timeout:15000})
  console.log('PASS',labTest)
 }

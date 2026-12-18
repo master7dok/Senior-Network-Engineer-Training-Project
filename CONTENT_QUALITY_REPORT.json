@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T07:36:47.485Z",
-  "topicsAudited": 807,
+  "generatedAt": "2026-12-18T19:06:15.680Z",
+  "topicsAudited": 847,
   "vendorsAudited": 12,
   "counts": {
     "confirmedErrors": 0,
     "potentialInconsistencies": 0,
     "manualReviewRequired": 0,
-    "missingInformation": 583,
+    "missingInformation": 579,
     "informationalWarnings": 994
   },
   "categoryBreakdown": {
@@ -14,8 +14,8 @@
     "potentialInconsistencies": {},
     "manualReviewRequired": {},
     "missingInformation": {
-      "MISSING_DESIGN_BRIEF": 458,
-      "MISSING_EXPECTED_OUTPUT": 125
+      "MISSING_DESIGN_BRIEF": 456,
+      "MISSING_EXPECTED_OUTPUT": 123
     },
     "informationalWarnings": {
       "MISSING_PLATFORM_VERSION": 283,
@@ -34,7 +34,7 @@
   ],
   "desktopExportCheck": {
     "exists": true,
-    "bytes": 7219521,
+    "bytes": 8022461,
     "missingTopicsCount": 0,
     "missingSample": [],
     "suspiciousUndefined": true
@@ -473,26 +473,6 @@
         "code": "MISSING_DESIGN_BRIEF",
         "location": "core-engineering/practice-linux-bridge-vlan/incident-labs/linux-mtu-route",
         "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/campus-switching/stackwise-svl-upgrades/stackwise-svl-dad",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/campus-switching/stackwise-svl-upgrades/stackwise-svl-dad",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/campus-switching/stackwise-svl-upgrades/issu-xfsu-upgrades",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/campus-switching/stackwise-svl-upgrades/issu-xfsu-upgrades",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
       },
       {
         "code": "MISSING_DESIGN_BRIEF",

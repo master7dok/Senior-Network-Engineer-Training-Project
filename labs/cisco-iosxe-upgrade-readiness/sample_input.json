@@ -1,0 +1,152 @@
+{
+  "change_id": "chg-2026-iosxe-17-12-4-wave1",
+  "min_flash_gb": 1.6,
+  "switches": [
+    {
+      "hostname": "idf-9300-clean-xfsu",
+      "platform": "C9300-48U",
+      "topology": "stack",
+      "current_version": "17.9.4a",
+      "target_version": "17.12.4",
+      "upgrade_method": "xfsu",
+      "mode": "Install",
+      "boot_variable": "flash:packages.conf",
+      "manual_boot": false,
+      "config_register": "0x102",
+      "stp_mode": "rapid-pvst",
+      "fpga_upgrade_required": false,
+      "xfsu_eligible": true,
+      "lacp_rate": "normal",
+      "stack_ring_redundant": true,
+      "psu_online_count": 2,
+      "psu_failed_count": 0,
+      "pre_snapshot_captured": true,
+      "ospf_neighbors_expected": 2,
+      "ospf_neighbors_full": 2,
+      "members": [
+        {"member_id": "switch-1", "role": "active", "state": "Ready", "free_flash_gb": 2.4},
+        {"member_id": "switch-2", "role": "standby", "state": "Ready", "free_flash_gb": 2.1}
+      ]
+    },
+    {
+      "hostname": "core-9500-svl-clean-issu",
+      "platform": "C9500-48Y4C",
+      "topology": "svl",
+      "current_version": "17.9.5",
+      "target_version": "17.12.4",
+      "upgrade_method": "issu",
+      "mode": "Install",
+      "boot_variable": "bootflash:packages.conf",
+      "manual_boot": false,
+      "redundancy_state": "SSO",
+      "issu_compatible_path": true,
+      "svl_links_up": 2,
+      "svl_dad_configured": true,
+      "stp_mode": "mst",
+      "lacp_rate": "normal",
+      "psu_online_count": 4,
+      "psu_failed_count": 0,
+      "pre_snapshot_captured": true,
+      "ospf_neighbors_expected": 6,
+      "ospf_neighbors_full": 6,
+      "bgp_peers_expected": 4,
+      "bgp_peers_established": 4,
+      "members": [
+        {"member_id": "svl-node-1", "role": "active", "state": "ACTIVE", "free_flash_gb": 4.2},
+        {"member_id": "svl-node-2", "role": "svl_standby", "state": "STANDBY HOT", "free_flash_gb": 4.0}
+      ]
+    },
+    {
+      "hostname": "idf-9300-xfsu-8021d-fpga",
+      "platform": "C9300X-48HX",
+      "topology": "stack",
+      "current_version": "17.6.5",
+      "target_version": "17.12.4",
+      "upgrade_method": "xfsu",
+      "mode": "Install",
+      "boot_variable": "flash:packages.conf",
+      "manual_boot": false,
+      "stp_mode": "802.1D",
+      "fpga_upgrade_required": true,
+      "xfsu_eligible": false,
+      "xfsu_block_reason": "STP mode 802.1D and FPGA upgrade required",
+      "lacp_rate": "fast",
+      "stack_ring_redundant": true,
+      "psu_online_count": 2,
+      "psu_failed_count": 0,
+      "pre_snapshot_captured": true,
+      "members": [
+        {"member_id": "switch-1", "role": "active", "state": "Ready", "free_flash_gb": 3.1},
+        {"member_id": "switch-2", "role": "standby", "state": "Ready", "free_flash_gb": 2.8}
+      ]
+    },
+    {
+      "hostname": "acc-9300-bad-issu-bundle-flash",
+      "platform": "C9300-48P",
+      "topology": "stack",
+      "current_version": "17.9.4",
+      "target_version": "17.12.4",
+      "upgrade_method": "issu",
+      "mode": "Bundle",
+      "boot_variable": "flash:cat9k_iosxe.17.09.04.SPA.bin",
+      "manual_boot": true,
+      "stp_mode": "rapid-pvst",
+      "lacp_rate": "normal",
+      "stack_ring_redundant": false,
+      "psu_online_count": 1,
+      "psu_failed_count": 1,
+      "pre_snapshot_captured": true,
+      "members": [
+        {"member_id": "switch-1", "role": "active", "state": "Ready", "free_flash_gb": 1.85},
+        {"member_id": "switch-2", "role": "standby", "state": "Ready", "free_flash_gb": 1.12}
+      ]
+    },
+    {
+      "hostname": "dist-9407r-routing-block",
+      "platform": "C9407R",
+      "topology": "dual_sup",
+      "current_version": "17.9.4",
+      "target_version": "17.12.4",
+      "upgrade_method": "issu",
+      "mode": "Install",
+      "boot_variable": "bootflash:packages.conf",
+      "manual_boot": false,
+      "redundancy_state": "SSO",
+      "issu_compatible_path": true,
+      "stp_mode": "rapid-pvst",
+      "lacp_rate": "normal",
+      "psu_online_count": 4,
+      "psu_failed_count": 0,
+      "pre_snapshot_captured": true,
+      "ospf_neighbors_expected": 4,
+      "ospf_neighbors_full": 3,
+      "bgp_peers_expected": 2,
+      "bgp_peers_established": 1,
+      "members": [
+        {"member_id": "sup-1", "role": "active", "state": "ACTIVE", "free_flash_gb": 3.5},
+        {"member_id": "sup-2", "role": "standby", "state": "STANDBY HOT", "free_flash_gb": 3.4}
+      ]
+    },
+    {
+      "hostname": "lab-9200-warn-lacp",
+      "platform": "C9200L-48P-4G",
+      "topology": "stack",
+      "current_version": "17.9.4",
+      "target_version": "17.12.4",
+      "upgrade_method": "install",
+      "mode": "Install",
+      "boot_variable": "flash:packages.conf",
+      "manual_boot": false,
+      "stp_mode": "rapid-pvst",
+      "lacp_rate": "fast",
+      "stack_ring_redundant": true,
+      "psu_online_count": 1,
+      "psu_failed_count": 0,
+      "pre_snapshot_captured": false,
+      "members": [
+        {"member_id": "switch-1", "role": "active", "state": "Ready", "free_flash_gb": 2.0},
+        {"member_id": "switch-2", "role": "standby", "state": "Ready", "free_flash_gb": 1.9}
+      ]
+    }
+  ]
+}

@@ -67,3 +67,12 @@
   1. **Wave 1 (P0 Campus & Core Forwarding):** #1, #2, #3, #5, #28 (Hardware ASIC/TCAM/CEF/SVL/STP/Install & ROMMON recovery).
   2. **Wave 2 (P0 Routing, MPLS & Data Center EVPN):** #8, #9, #10, #13, #24, #25, #32 (OSPF/BGP/Redistribution/VRF-Lite/NX-OS vPC/EVPN Multi-Site/CCIE capstone).
   3. **Wave 3 (P1/P2 Automation, Identity, Wireless, Cloud/OT):** #4, #6, #7, #12, #14–#23, #26, #27, #29, #31 (CoPP, LACP, Multicast, QoS, IPv6, MACsec, ISE Closed Mode, CatCenter, SDA, SD-WAN UX 2.0, C9800, ACI COOP, Industrial IE REP/MRP).
+
+---
+
+## 4. Batch 5A Completion Status vs Queued Batch 5B (`2026-12-18`)
+
+- **Completed in Batch 5A (`cisco: 87 → 127`, `+40` Topics + `+20` Sims + `8` Python Labs + `7` Calculators, see [CISCO_5A_PROGRESS.md](CISCO_5A_PROGRESS.md)):**
+  - **Audited & Fixed:** `stackwise-svl-dad`, `cisco-c9500-c9600-svl-dad`, `issu-xfsu-upgrades` (EN/UK/PL).
+  - **Completed Areas (`#1`–`#6`, `#17`, `#28`, `#29`, `#31`):** Hardware Models C9200–C9600 (`5`), ASIC/TCAM/Buffers/CoPP/Isolation (`5`), Physical StackWise Ring/RMA/StackPower (`2`), `2x C9500-48Y4C` SVL Blueprint & 7-Way Campus HA Matrix (`2`), STP/MSTP/LACP/Hash-Polarization/UDLD/Worked-Drills (`6`), VLAN/PVLAN/QinQ/DAI-PLC/PortSec/L1-vs-Buffer/OT-IE-REP-MRP (`5`), Copper/mGig/SFP28-RSFEC/Optical-Budgets/802.3bt-PoE/C9300-PSU-115V (`5`), IOS-XE Install/xFSU-ISSU/SMU/ROMMON/MOP/50-Site-2000-Switch/C9500-Capstone/CML-Limits/Python-Audit (`10`).
+- **Queued Remaining for Batch 5B:** Areas `#7` (brownfield L2->Routed Access cutover), `#8`–`#16` (OSPF NSSA/Sham-Link, BGP Communities/RR, Mutual Redistribution, IS-IS, VRF-Lite/MPLS, Multicast PIM-SM/Anycast-RP, Cat9K/WAN HQoS, IPv6 Dual-Stack, MACsec), `#18`–`#23` (ISE Closed Mode/TrustSec SXP/CatCenter SWIM/SD-Access/SD-WAN UX 2.0/C9800 `ra-trace`), and `#24`–`#27`, `#32` (NX-OS GIR/EVPN Multi-Site/ACI COOP/GuestShell-pyATS/CCIE Multi-Fault).
