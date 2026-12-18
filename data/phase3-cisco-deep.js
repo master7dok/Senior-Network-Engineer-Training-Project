@@ -37,6 +37,9 @@
       title: 'Cisco TrustSec SGT, Inline Tagging vs SXP, SGACL Matrix & C9K Limits',
       level: 'Principal',
       studyTime: '3 hrs',
+      reviewDate: '2026-12-18',
+      designBrief:
+        'Architect 16-bit TrustSec SGT segmentation (0-65535) combining hardware Inline CMD headers, SXPv4/v5 TCP/64999 propagation, egress SGACL matrix compilation, PAC caching survivability, and Catalyst 9200/9300/9500 TCAM limits.',
       tags: ['TrustSec', 'SGT', 'SXP', 'SGACL', 'CMD', 'Catalyst 9000', 'ISE 3.4'],
       overview: 'Cisco TrustSec decouples access control from IP addressing by assigning a 16-bit Scalable Group Tag (SGT) at ingress and enforcing Role-Based Access Control Lists (SGACLs) at egress. Senior architects must understand when to carry SGTs inline via Cisco MetaData (CMD) vs out-of-band via SXP, how Catalyst 9000 UADP ASICs enforce SGACLs, and how PAC/environment-data lifetimes behave during ISE outages.',
       keyConcepts: [
@@ -94,16 +97,24 @@ cts sxp default source-ip 10.255.0.11
 cts sxp connection peer 10.255.0.50 password default mode local speaker hold-time 120 180`
         },
         {
-          title: 'TrustSec SGT, SXP, SGACL & TCAM Verification Commands',
+          title: 'TrustSec SGT, SXP, SGACL & TCAM Verification Commands + Simulated Output',
           platform: 'Cisco IOS-XE 17.15',
           code: `show cts environment-data
 show cts role-based sgt-map all
 show cts role-based permissions
 show cts role-based counters
 show cts sxp connections brief
-show platform hardware fed switch active fwd-asic resource tcam utilization`
+show platform hardware fed switch active fwd-asic resource tcam utilization
+!
+! === Simulated IOS-XE TrustSec Output (offline model) ===
+! SW-DIST-01# show cts role-based counters
+! Role-based IPv4 counters
+! From    To      SW-Denied    HW-Denied    SW-Permitted  HW-Permitted
+! 10      20      0            184          0             12940`
         }
       ],
+      expected:
+        'Simulated evidence: `show cts role-based counters` confirms hardware ASIC enforcement (`HW-Denied: 184`, `HW-Permitted: 12940` with zero CPU software punt), and `show cts sxp connections brief` confirms active `SXP v5` mappings across non-CMD hops.',
       comparisonTable: {
         title: 'SGT Propagation: Inline CMD vs SXP vs VXLAN-GPO',
         headers: ['Attribute', 'Inline CMD (0x8909)', 'SXP (TCP/64999)', 'VXLAN-GPO (SD-Access)'],
@@ -171,12 +182,16 @@ show platform hardware fed switch active fwd-asic resource tcam utilization`
       },
       references: [
         {
-          label: 'Cisco Catalyst 9000 TrustSec Configuration Guide (IOS-XE 17.15)',
-          url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg.html'
+          label: 'Cisco TrustSec Configuration Guide — Security Group ACL (SGACL)',
+          url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/cts/cisco-trustsec-configuration-guide/security-group-acls.html'
         },
         {
-          label: 'Cisco ISE 3.4 TrustSec & SXP Deployment Guide',
-          url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-2/admin_guide/b_ise_admin_3_2/b_ISE_admin_32_integration.html'
+          label: 'Catalyst 9300 IOS-XE 17.15 — Security Configuration Guide',
+          url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg.html'
+        },
+        {
+          label: 'Cisco ISE 3.3 Admin Guide — Secure Wired Access & TrustSec',
+          url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_secure_wired_access.html'
         }
       ]
     }

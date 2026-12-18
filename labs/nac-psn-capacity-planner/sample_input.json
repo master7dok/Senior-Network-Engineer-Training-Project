@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "program_name": "Global-50Site-2000Switch-ISE34-Rollout",
+    "collected_utc": "2026-12-18T21:00:00Z"
+  },
+  "reauth_interval_sec": 14400,
+  "power_restore_burst_pct": 15.0,
+  "storm_window_sec": 60,
+  "teap_chaining_factor": 1.8,
+  "acct_syslog_multiplier": 4.0,
+  "mnt_node_capacity_eps": 15000,
+  "regions": [
+    {
+      "region_id": "EMEA-Central",
+      "sites": 24,
+      "switches": 960,
+      "endpoints": 19200,
+      "psn_count": 4,
+      "psn_profile": "Large_VM_3795",
+      "pan_rtt_ms": 22.0
+    },
+    {
+      "region_id": "EMEA-North",
+      "sites": 12,
+      "switches": 480,
+      "endpoints": 9600,
+      "psn_count": 3,
+      "psn_profile": "Medium_VM_3755",
+      "pan_rtt_ms": 48.0
+    },
+    {
+      "region_id": "AMER-East",
+      "sites": 14,
+      "switches": 560,
+      "endpoints": 11200,
+      "psn_count": 3,
+      "psn_profile": "Medium_VM_3755",
+      "pan_rtt_ms": 135.0
+    }
+  ]
+}

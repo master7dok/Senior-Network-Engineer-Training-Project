@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "site": "plant-and-campus-recon",
+    "collected_utc": "2026-12-18T20:20:00Z"
+  },
+  "oui_vendor_map": {
+    "005056": {
+      "vendor": "VMware-Workstation",
+      "allowed_classes": ["Corp-Workstation", "Server"],
+      "allowed_os_tokens": ["windows", "linux", "workstation", "server"]
+    },
+    "0000BC": {
+      "vendor": "Rockwell-Automation",
+      "allowed_classes": ["OT-PLC"],
+      "allowed_os_tokens": ["rockwell", "plc", "controllogix"]
+    },
+    "001D7E": {
+      "vendor": "Cisco-IP-Phone",
+      "allowed_classes": ["IP-Phone"],
+      "allowed_os_tokens": ["cisco", "ip-phone", "voip"]
+    },
+    "B827EB": {
+      "vendor": "Raspberry-Pi",
+      "allowed_classes": ["Lab-Sensor"],
+      "allowed_os_tokens": ["raspberry", "raspbian", "linux-arm"]
+    }
+  },
+  "nac_endpoints": [
+    {
+      "mac_address": "00:50:56:10:00:01",
+      "ip_address": "10.10.10.50",
+      "site": "campus-a",
+      "switch_port": "sw-01:Gi1/0/10",
+      "ise_profile": "Microsoft-Workstation",
+      "profile_certainty": 90,
+      "auth_method": "EAP-TLS",
+      "dhcp_hostname": "win11-01.corp.example",
+      "user_agent_or_os_hint": "Windows 11 Enterprise",
+      "last_seen_utc": "2026-12-18T20:15:00Z"
+    },
+    {
+      "mac_address": "00:00:BC:44:55:01",
+      "ip_address": "10.90.20.15",
+      "site": "plant-line-1",
+      "switch_port": "ie3400-01:Gi1/1",
+      "ise_profile": "Rockwell-PLC-ControlLogix",
+      "profile_certainty": 85,
+      "auth_method": "MAB",
+      "dhcp_hostname": "plc-line1-01",
+      "user_agent_or_os_hint": "Rockwell ControlLogix PLC",
+      "last_seen_utc": "2026-12-18T20:18:00Z"
+    },
+    {
+      "mac_address": "02:50:56:20:00:02",
+      "ip_address": "10.10.10.77",
+      "site": "campus-a",
+      "switch_port": "sw-01:Gi1/0/12",
+      "ise_profile": "Unknown",
+      "profile_certainty": 10,
+      "auth_method": "EAP-TLS",
+      "dhcp_hostname": "macbook-guest",
+      "user_agent_or_os_hint": "macOS",
+      "last_seen_utc": "2026-12-18T20:19:00Z"
+    },
+    {
+      "mac_address": "B8:27:EB:99:88:01",
+      "ip_address": "10.10.30.99",
+      "site": "campus-a",
+      "switch_port": "sw-02:Gi1/0/22",
+      "ise_profile": "Cisco-IP-Phone",
+      "profile_certainty": 40,
+      "auth_method": "MAB",
+      "dhcp_hostname": "SEP001D7E998801",
+      "user_agent_or_os_hint": "Cisco-IP-Phone",
+      "last_seen_utc": "2026-12-18T20:19:30Z"
+    },
+    {
+      "mac_address": "00:00:BC:44:55:99",
+      "ip_address": "10.90.20.99",
+      "site": "plant-line-2",
+      "switch_port": "ie3400-02:Gi1/4",
+      "ise_profile": "Unknown",
+      "profile_certainty": 0,
+      "auth_method": "MAB",
+      "dhcp_hostname": "",
+      "user_agent_or_os_hint": "",
+      "last_seen_utc": "2026-12-18T20:19:45Z"
+    }
+  ],
+  "cmdb_assets": [
+    {
+      "asset_tag": "AST-PC-1001",
+      "hostname": "win11-01.corp.example",
+      "mac_address": "0050.5610.0001",
+      "asset_class": "Corp-Workstation",
+      "expected_os": "Windows 11",
+      "ot_exception_approved": false
+    },
+    {
+      "asset_tag": "AST-PLC-9001",
+      "hostname": "plc-line1-01",
+      "mac_address": "00-00-BC-44-55-01",
+      "asset_class": "OT-PLC",
+      "expected_os": "Rockwell ControlLogix",
+      "ot_exception_approved": true
+    },
+    {
+      "asset_tag": "AST-PC-1002",
+      "hostname": "macbook-corp-02",
+      "mac_address": "02:50:56:20:00:02",
+      "asset_class": "Corp-Workstation",
+      "expected_os": "macOS",
+      "ot_exception_approved": false
+    },
+    {
+      "asset_tag": "AST-PHONE-301",
+      "hostname": "SEP001D7E998801",
+      "mac_address": "B8:27:EB:99:88:01",
+      "asset_class": "IP-Phone",
+      "expected_os": "Cisco IP Phone",
+      "ot_exception_approved": false
+    },
+    {
+      "asset_tag": "AST-PLC-9099",
+      "hostname": "plc-line2-unapproved",
+      "mac_address": "00:00:BC:44:55:99",
+      "asset_class": "OT-PLC",
+      "expected_os": "Rockwell PLC",
+      "ot_exception_approved": false
+    }
+  ]
+}

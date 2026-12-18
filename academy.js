@@ -13,6 +13,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     fortinet:['Fortinet engineering','Inżynieria Fortinet','Інженерія Fortinet'],
     cisco:['Cisco Expert Hub','Ekspert Cisco i Narzędzia','Експертний хаб Cisco'],
     routing:['Routing & BGP/OSPF Simulators','Symulatory Routing & BGP/OSPF','Симулятори маршрутизації BGP/OSPF'],
+    nac:['NAC Policy & 802.1X Simulators','Symulatory Polityk NAC i 802.1X','Симулятори політик NAC та 802.1X'],
     cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],
     projects:['Architecture & Migrations','Architektura i migracje','Архітектура та міграції'],
     panels:['Mock interviews','Rozmowy próbne','Пробні співбесіди'],
@@ -76,6 +77,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   if(track==='fortinet')return window.fortinetStudy(work,state,esc,note)
   if(track==='cisco'&&typeof window.renderCiscoTools==='function')return window.renderCiscoTools(work,state,esc,note)
   if(track==='routing'&&typeof window.renderRoutingTools==='function')return window.renderRoutingTools(work,state,esc,note)
+  if(track==='nac'&&typeof window.renderNacTools==='function')return window.renderNacTools(work,state,esc,note)
   if(track==='projects'){
     const projI18n=(window.LEARNING_I18N&&window.LEARNING_I18N[state.lang]&&window.LEARNING_I18N[state.lang].academyProjects)||{}
     const sec=projI18n.sections||{}
@@ -195,7 +197,17 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
       ['labs/rt-bfd-fhrp-convergence/','Asymmetric BFD & FHRP Preempt Auditor','audit_bfd_fhrp.py','sample_input.json'],
       ['labs/rt-isis-area-leak-checker/','IS-IS NET, Wide-Metric & Leak Checker','check_isis_area_leak.py','sample_input.json'],
       ['labs/rt-vrf-mpls-leak-auditor/','VRF RD/RT & MPLS LDP Leak Auditor','audit_vrf_mpls_leak.py','sample_input.json'],
-      ['labs/rt-mtu-mss-pmtud-calc/','Tunnel Overhead, MTU & MSS Auditor','audit_mtu_mss.py','sample_input.json']
+      ['labs/rt-mtu-mss-pmtud-calc/','Tunnel Overhead, MTU & MSS Auditor','audit_mtu_mss.py','sample_input.json'],
+      ['labs/nac-psn-capacity-planner/','ISE PSN Capacity & Failover Planner','plan_psn_capacity.py','sample_input.json'],
+      ['labs/nac-cert-eku-validator/','802.1X / EAP-TLS EKU & SAN Validator','validate_nac_cert_eku.py','sample_input.json'],
+      ['labs/nac-policy-consistency-checker/','ISE Authorization & dACL Shadow Checker','check_nac_policies.py','sample_input.json'],
+      ['labs/nac-switch-session-analyzer/','Catalyst IBNS 2.0 Auth Session Analyzer','analyze_switch_sessions.py','sample_input.json'],
+      ['labs/nac-radius-attr-mapper/','Multivendor RADIUS Attribute & CoA Mapper','map_radius_attrs.py','sample_input.json'],
+      ['labs/nac-ise-auth-trend-analyzer/','ISE MnT Live Log Failure Trend Analyzer','analyze_ise_auth_trends.py','sample_input.json'],
+      ['labs/nac-endpoint-inventory-recon/','NAC Endpoint Profiling & CMDB Reconciler','reconcile_nac_endpoints.py','sample_input.json'],
+      ['labs/nac-radius-acct-analyzer/','RADIUS Accounting Interim & Zombie Auditor','analyze_radius_acct.py','sample_input.json'],
+      ['labs/nac-dyn-vlan-validator/','Dynamic VLAN, Voice VLAN & SGT Matrix Checker','validate_dyn_vlans.py','sample_input.json'],
+      ['labs/nac-migration-readiness/','50-Site Monitor-to-Closed Readiness Assessor','assess_nac_migration.py','sample_input.json']
     ]
     const archTitle=sec.architecture?`${sec.architecture} (${archList.length})`:`Enterprise Architecture Assignments (${archList.length})`
     const migTitle=sec.migrations?`${sec.migrations} (${migList.length})`:`Multi-Wave Migration Projects (${migList.length})`

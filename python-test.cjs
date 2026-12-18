@@ -82,7 +82,17 @@ for(const labTest of [
  'labs/rt-bfd-fhrp-convergence/test_bfd_fhrp_convergence.py',
  'labs/rt-isis-area-leak-checker/test_isis_area_leak_checker.py',
  'labs/rt-vrf-mpls-leak-auditor/test_vrf_mpls_leak_auditor.py',
- 'labs/rt-mtu-mss-pmtud-calc/test_mtu_mss_pmtud.py'
+ 'labs/rt-mtu-mss-pmtud-calc/test_mtu_mss_pmtud.py',
+ 'labs/nac-psn-capacity-planner/test_psn_capacity_planner.py',
+ 'labs/nac-cert-eku-validator/test_nac_cert_eku_validator.py',
+ 'labs/nac-policy-consistency-checker/test_nac_policy_consistency.py',
+ 'labs/nac-switch-session-analyzer/test_nac_switch_session_analyzer.py',
+ 'labs/nac-radius-attr-mapper/test_nac_radius_attr_mapper.py',
+ 'labs/nac-ise-auth-trend-analyzer/test_ise_auth_trend_analyzer.py',
+ 'labs/nac-endpoint-inventory-recon/test_nac_endpoint_recon.py',
+ 'labs/nac-radius-acct-analyzer/test_radius_acct_analyzer.py',
+ 'labs/nac-dyn-vlan-validator/test_nac_dyn_vlan_validator.py',
+ 'labs/nac-migration-readiness/test_nac_migration_readiness.py'
 ]){
  execFileSync(process.env.PYTHON||'python3',['-B',require('node:path').join(__dirname,labTest)],{cwd:__dirname,encoding:'utf8',timeout:15000})
  console.log('PASS',labTest)

@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-18T20:24:37.495Z",
-  "topicsAudited": 912,
+  "generatedAt": "2026-12-18T21:16:08.970Z",
+  "topicsAudited": 988,
   "vendorsAudited": 12,
   "counts": {
     "confirmedErrors": 0,
     "potentialInconsistencies": 0,
     "manualReviewRequired": 0,
-    "missingInformation": 567,
-    "informationalWarnings": 992
+    "missingInformation": 559,
+    "informationalWarnings": 987
   },
   "categoryBreakdown": {
     "confirmedErrors": {},
     "potentialInconsistencies": {},
     "manualReviewRequired": {},
     "missingInformation": {
-      "MISSING_DESIGN_BRIEF": 450,
-      "MISSING_EXPECTED_OUTPUT": 117
+      "MISSING_DESIGN_BRIEF": 446,
+      "MISSING_EXPECTED_OUTPUT": 113
     },
     "informationalWarnings": {
       "MISSING_PLATFORM_VERSION": 283,
-      "MISSING_RISK_OR_PREREQ": 472,
-      "MISSING_ROLLBACK_NOTE": 122,
+      "MISSING_RISK_OR_PREREQ": 470,
+      "MISSING_ROLLBACK_NOTE": 119,
       "VAGUE_CLI_PLATFORM": 112,
       "MISSING_LAB_PREREQUISITES": 3
     }
@@ -34,7 +34,7 @@
   ],
   "desktopExportCheck": {
     "exists": true,
-    "bytes": 9294746,
+    "bytes": 10669902,
     "missingTopicsCount": 0,
     "missingSample": [],
     "suspiciousUndefined": true
@@ -602,46 +602,6 @@
       {
         "code": "MISSING_EXPECTED_OUTPUT",
         "location": "cisco/routing-sdwan/catalyst-sdwan/cisco-sdwan-appqoe-zbfw",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/identity-ise/ise-ibns2-auth/ibns2-c3pl-eap-teap",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/identity-ise/ise-ibns2-auth/ibns2-c3pl-eap-teap",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/identity-ise/ise-ibns2-auth/ise-profiling-dacls-sgt-coa",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/identity-ise/ise-ibns2-auth/ise-profiling-dacls-sgt-coa",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/identity-ise/ise-tacacs-comparison/ise-tacacs-rbac-clearpass",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/identity-ise/ise-tacacs-comparison/ise-tacacs-rbac-clearpass",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/identity-ise/trustsec-sgt-segmentation/cisco-trustsec-sxp-sgacl",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/identity-ise/trustsec-sgt-segmentation/cisco-trustsec-sxp-sgacl",
         "detail": "Topic has CLI configurations but lacks expected verification summary."
       },
       {
@@ -3514,31 +3474,6 @@
       {
         "code": "MISSING_ROLLBACK_NOTE",
         "location": "cisco/routing-sdwan/catalyst-sdwan/sdwan-bfd-aar-policies",
-        "detail": "Configuration examples lack explicit rollback guidance."
-      },
-      {
-        "code": "MISSING_RISK_OR_PREREQ",
-        "location": "cisco/identity-ise/ise-ibns2-auth/ibns2-c3pl-eap-teap",
-        "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
-      },
-      {
-        "code": "MISSING_ROLLBACK_NOTE",
-        "location": "cisco/identity-ise/ise-ibns2-auth/ibns2-c3pl-eap-teap",
-        "detail": "Configuration examples lack explicit rollback guidance."
-      },
-      {
-        "code": "MISSING_ROLLBACK_NOTE",
-        "location": "cisco/identity-ise/ise-ibns2-auth/ise-profiling-dacls-sgt-coa",
-        "detail": "Configuration examples lack explicit rollback guidance."
-      },
-      {
-        "code": "MISSING_RISK_OR_PREREQ",
-        "location": "cisco/identity-ise/ise-tacacs-comparison/ise-tacacs-rbac-clearpass",
-        "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
-      },
-      {
-        "code": "MISSING_ROLLBACK_NOTE",
-        "location": "cisco/identity-ise/ise-tacacs-comparison/ise-tacacs-rbac-clearpass",
         "detail": "Configuration examples lack explicit rollback guidance."
       },
       {

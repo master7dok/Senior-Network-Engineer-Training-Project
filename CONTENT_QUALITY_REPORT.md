@@ -1,24 +1,24 @@
 # Content Quality Audit Report (`CONTENT_QUALITY_REPORT.md`)
 
-- Generated: 2026-12-18T20:24:37.495Z
-- Topics Audited: **912** across **12** domains
+- Generated: 2026-12-18T21:16:08.970Z
+- Topics Audited: **988** across **12** domains
 - **Confirmed Errors:** 0
 - **Potential Inconsistencies:** 0
 - **Manual Review Required:** 0
-- **Missing Information:** 567
-- **Informational Warnings:** 992
+- **Missing Information:** 559
+- **Informational Warnings:** 987
 
-- Desktop EN Knowledge Base Export: `9 294 746 bytes`, Missing topics: **0**
+- Desktop EN Knowledge Base Export: `10 669 902 bytes`, Missing topics: **0**
 
 ## Categorized Finding Counts
 
 | Bucket | Code | Count | Meaning |
 |---|---|---:|---|
-| `missingInformation` | `MISSING_DESIGN_BRIEF` | 450 | Baseline/early topics without explicit `designBrief` (mainly legacy domains; prioritized alongside depth expansions) |
-| `missingInformation` | `MISSING_EXPECTED_OUTPUT` | 117 | Legacy/non-Batch topics omitting explicit `expected` verification block |
+| `missingInformation` | `MISSING_DESIGN_BRIEF` | 446 | Baseline/early topics without explicit `designBrief` (mainly legacy domains; prioritized alongside depth expansions) |
+| `missingInformation` | `MISSING_EXPECTED_OUTPUT` | 113 | Legacy/non-Batch topics omitting explicit `expected` verification block |
 | `informationalWarnings` | `MISSING_PLATFORM_VERSION` | 283 | CLI platform label lacks explicit OS release number |
-| `informationalWarnings` | `MISSING_RISK_OR_PREREQ` | 472 | Baseline topics missing explicit precondition/risk note in `architectureDetails` |
-| `informationalWarnings` | `MISSING_ROLLBACK_NOTE` | 122 | Configuration/verification blocks lacking explicit rollback/backout guidance |
+| `informationalWarnings` | `MISSING_RISK_OR_PREREQ` | 470 | Baseline topics missing explicit precondition/risk note in `architectureDetails` |
+| `informationalWarnings` | `MISSING_ROLLBACK_NOTE` | 119 | Configuration/verification blocks lacking explicit rollback/backout guidance |
 | `informationalWarnings` | `VAGUE_CLI_PLATFORM` | 112 | CLI platform label missing clear OS/tool token |
 | `informationalWarnings` | `MISSING_LAB_PREREQUISITES` | 3 | MISSING_LAB_PREREQUISITES |
 
@@ -42,7 +42,7 @@ _None detected._
 
 _None detected._
 
-## 4. Missing Information (567)
+## 4. Missing Information (559)
 
 - **[MISSING_DESIGN_BRIEF]** `core-engineering/switching-l2-resilience/stp-rstp-mstp/stp-rstp-mstp-deep-dive`: Topic has no structured designBrief.
 - **[MISSING_EXPECTED_OUTPUT]** `core-engineering/switching-l2-resilience/stp-rstp-mstp/stp-rstp-mstp-deep-dive`: Topic has CLI configurations but lacks expected verification summary.
@@ -79,9 +79,9 @@ _None detected._
 - **[MISSING_DESIGN_BRIEF]** `core-engineering/monitoring-observability/wireshark-packet-analysis/wireshark-tcp-tls-diagnostics`: Topic has no structured designBrief.
 - **[MISSING_EXPECTED_OUTPUT]** `core-engineering/monitoring-observability/wireshark-packet-analysis/wireshark-tcp-tls-diagnostics`: Topic has CLI configurations but lacks expected verification summary.
 - **[MISSING_DESIGN_BRIEF]** `core-engineering/monitoring-observability/telemetry-snmp-gnmi/solarwinds-vs-gnmi-observability`: Topic has no structured designBrief.
-- ... plus 532 more in `CONTENT_QUALITY_REPORT.json`.
+- ... plus 524 more in `CONTENT_QUALITY_REPORT.json`.
 
-## 5. Informational Warnings (Summary Sample) (992)
+## 5. Informational Warnings (Summary Sample) (987)
 
 - **[MISSING_PLATFORM_VERSION]** `core-engineering/switching-l2-resilience/stp-rstp-mstp/stp-rstp-mstp-deep-dive#cli[0]`: Platform "Cisco IOS-XE / Arista EOS / Aruba AOS-CX Pattern" omits explicit OS/software version.
 - **[MISSING_PLATFORM_VERSION]** `core-engineering/switching-l2-resilience/stp-rstp-mstp/stp-rstp-mstp-deep-dive#cli[1]`: Platform "HPE Aruba AOS-CX" omits explicit OS/software version.
@@ -118,4 +118,4 @@ _None detected._
 - **[MISSING_ROLLBACK_NOTE]** `core-engineering/security-zero-trust/segmentation-ztna-sase/zero-trust-microsegmentation-sase`: Configuration examples lack explicit rollback guidance.
 - **[MISSING_PLATFORM_VERSION]** `core-engineering/security-zero-trust/segmentation-ztna-sase/zero-trust-microsegmentation-sase#cli[0]`: Platform "Cisco IOS-XE Pattern" omits explicit OS/software version.
 - **[MISSING_RISK_OR_PREREQ]** `core-engineering/monitoring-observability/telemetry-snmp-gnmi/solarwinds-vs-gnmi-observability`: No explicit preconditions or operational risk warning detected in architectureDetails.
-- ... plus 957 more in `CONTENT_QUALITY_REPORT.json`.
+- ... plus 952 more in `CONTENT_QUALITY_REPORT.json`.

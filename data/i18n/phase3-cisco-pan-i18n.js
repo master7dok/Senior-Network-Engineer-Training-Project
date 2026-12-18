@@ -71,6 +71,8 @@
   // ===========================================================================
   reg('uk', 'cisco', 'cisco-trustsec-sxp-sgacl', {
     title: 'Cisco TrustSec SGT, вбудоване тегування проти SXP, матриця SGACL та ліміти C9K',
+    designBrief:
+      'Побудова 16-бітної сегментації TrustSec SGT (0–65535) із поєднанням апаратного CMD, SXPv4/v5 TCP/64999, вихідних матриць SGACL, кешування PAC під час збою ISE та контролем TCAM на Catalyst 9200/9300/9500.',
     overview: 'Cisco TrustSec відокремлює контроль доступу від IP-адресації, призначаючи 16-бітний Scalable Group Tag (SGT) на вході та застосовуючи Role-Based Access Control Lists (SGACL) на виході. Старші архітектори повинні розуміти, коли передавати SGT вбудовано через Cisco MetaData (CMD), а коли позасмугово через SXP, як ASIC UADP на Catalyst 9000 виконують SGACL та як поводяться PAC/таймери середовища під час недоступності ISE.',
     keyConcepts: [
       {
@@ -103,8 +105,10 @@
     ],
     cliTitles: [
       'Вбудоване тегування TrustSec, SXP та застосування SGACL на Catalyst 9300/9500',
-      'Команди верифікації TrustSec SGT, SXP, SGACL та TCAM'
+      'Команди верифікації TrustSec SGT, SXP, SGACL та TCAM (змодельований вивід)'
     ],
+    expected:
+      'Simulated evidence: `show cts role-based counters` підтверджує апаратне виконання в ASIC (`HW-Denied: 184`, `HW-Permitted: 12940` без програмного punt на CPU), а `show cts sxp connections brief` показує активні привʼязки `SXP v5`.',
     troubleshooting: [
       {
         symptom: 'Лічильники SGACL залишаються на 0, а несанкціонований трафік проходить між SGT 10 (Employees) та SGT 20 (PCI-Servers)',
@@ -161,6 +165,8 @@
 
   reg('pl', 'cisco', 'cisco-trustsec-sxp-sgacl', {
     title: 'Cisco TrustSec SGT, tagowanie liniowe vs SXP, macierz SGACL i limity C9K',
+    designBrief:
+      'Architektura 16-bitowej segmentacji TrustSec SGT (0-65535) łączącej sprzętowe nagłówki CMD, propagację SXPv4/v5 TCP/64999, macierze wyjściowe SGACL, buforowanie PAC przy awarii ISE oraz limity TCAM Catalyst 9200/9300/9500.',
     overview: 'Cisco TrustSec oddziela kontrolę dostępu od adresacji IP, przypisując 16-bitowy Scalable Group Tag (SGT) na wejściu oraz egzekwując Role-Based Access Control Lists (SGACL) na wyjściu. Starsi architekci muszą wiedzieć, kiedy przenosić SGT liniowo przez Cisco MetaData (CMD), a kiedy poza pasmem przez SXP, jak układy ASIC UADP na Catalyst 9000 egzekwują SGACL oraz jak zachowują się czasy życia PAC/danych środowiska podczas awarii ISE.',
     keyConcepts: [
       {
@@ -193,8 +199,10 @@
     ],
     cliTitles: [
       'Tagowanie liniowe TrustSec, SXP i egzekwowanie SGACL na Catalyst 9300/9500',
-      'Polecenia weryfikacji TrustSec SGT, SXP, SGACL i TCAM'
+      'Polecenia weryfikacji TrustSec SGT, SXP, SGACL i TCAM (symulowany wynik)'
     ],
+    expected:
+      'Simulated evidence: `show cts role-based counters` potwierdza sprzętowe egzekwowanie w ASIC (`HW-Denied: 184`, `HW-Permitted: 12940` bez przekierowania na CPU), a `show cts sxp connections brief` aktywne mapowania `SXP v5`.',
     troubleshooting: [
       {
         symptom: 'Liczniki SGACL pozostają na 0, a nieautoryzowany ruch przechodzi między SGT 10 (Employees) i SGT 20 (PCI-Servers)',

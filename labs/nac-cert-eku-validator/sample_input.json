@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "site": "corp-eap-tls-cap",
+    "collected_utc": "2026-12-18T20:10:00Z"
+  },
+  "certificates": [
+    {
+      "cert_id": "ise-psn-01-eap",
+      "role": "ise_eap_server",
+      "subject_dn": "CN=ise-psn-01.ise.lab.internal",
+      "subject_cn": "ise-psn-01.ise.lab.internal",
+      "key_algorithm": "RSA",
+      "key_usage": ["digitalSignature", "keyEncipherment"],
+      "eku_oids": ["1.3.6.1.5.5.7.3.1"],
+      "san": {"upn": "", "dns_names": ["ise-psn-01.ise.lab.internal"]},
+      "expected_psn_fqdn": "ise-psn-01.ise.lab.internal",
+      "is_ca": false,
+      "cap_extraction_rule": "dns_name",
+      "binary_comparison_ad_lookup": false
+    },
+    {
+      "cert_id": "teap-host-win11-01",
+      "role": "teap_machine",
+      "subject_dn": "CN=win11-01.corp.example",
+      "subject_cn": "win11-01.corp.example",
+      "key_algorithm": "RSA",
+      "key_usage": ["digitalSignature", "keyEncipherment"],
+      "eku_oids": ["1.3.6.1.5.5.7.3.2"],
+      "san": {"upn": "", "dns_names": ["win11-01.corp.example"]},
+      "is_ca": false,
+      "cap_extraction_rule": "dns_name",
+      "binary_comparison_ad_lookup": true,
+      "expected_ad_dns": "win11-01.corp.example",
+      "teap_pair_id": "teap-pair-ok"
+    },
+    {
+      "cert_id": "teap-user-alice",
+      "role": "teap_user",
+      "subject_dn": "CN=Alice Example",
+      "subject_cn": "Alice Example",
+      "key_algorithm": "RSA",
+      "key_usage": ["digitalSignature", "keyEncipherment"],
+      "eku_oids": ["1.3.6.1.5.5.7.3.2"],
+      "san": {"upn": "alice@corp.example", "dns_names": []},
+      "is_ca": false,
+      "cap_extraction_rule": "upn",
+      "binary_comparison_ad_lookup": true,
+      "expected_ad_upn": "alice@corp.example",
+      "teap_pair_id": "teap-pair-ok"
+    },
+    {
+      "cert_id": "legacy-cn-warn-01",
+      "role": "eap_client_user",
+      "subject_dn": "CN=bob@corp.example",
+      "subject_cn": "bob@corp.example",
+      "key_algorithm": "ECDSA",
+      "key_usage": ["digitalSignature", "keyEncipherment"],
+      "eku_oids": ["1.3.6.1.5.5.7.3.2"],
+      "san": {"upn": "bob@corp.example", "dns_names": []},
+      "is_ca": false,
+      "cap_extraction_rule": "subject_cn",
+      "binary_comparison_ad_lookup": true,
+      "expected_ad_upn": "bob@corp.example"
+    },
+    {
+      "cert_id": "scep-wrong-eku-fault",
+      "role": "eap_client_machine",
+      "subject_dn": "CN=kiosk-99.corp.example",
+      "subject_cn": "kiosk-99.corp.example",
+      "key_algorithm": "RSA",
+      "key_usage": ["keyEncipherment"],
+      "eku_oids": ["1.3.6.1.5.5.7.3.1"],
+      "san": {"upn": "", "dns_names": ["wrong-name.corp.example"]},
+      "is_ca": false,
+      "cap_extraction_rule": "dns_name",
+      "binary_comparison_ad_lookup": true,
+      "expected_ad_dns": "kiosk-99.corp.example"
+    },
+    {
+      "cert_id": "teap-orphan-machine",
+      "role": "teap_machine",
+      "subject_dn": "CN=win11-02.corp.example",
+      "subject_cn": "win11-02.corp.example",
+      "key_algorithm": "RSA",
+      "key_usage": ["digitalSignature", "keyEncipherment"],
+      "eku_oids": ["1.3.6.1.5.5.7.3.2"],
+      "san": {"upn": "", "dns_names": ["win11-02.corp.example"]},
+      "is_ca": false,
+      "cap_extraction_rule": "dns_name",
+      "binary_comparison_ad_lookup": true,
+      "expected_ad_dns": "win11-02.corp.example",
+      "teap_pair_id": "teap-pair-broken"
+    }
+  ]
+}

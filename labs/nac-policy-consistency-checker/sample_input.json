@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "site": "ise-prod-policy-export",
+    "ise_version": "3.4",
+    "collected_utc": "2026-12-18T20:05:00Z"
+  },
+  "catalog": {
+    "dacls": [
+      "DACL_CORP_WORKSTATION",
+      "DACL_PRINTER_RESTRICTED",
+      "DACL_CRITICAL_DATA",
+      "PERMIT_ALL_TRAFFIC"
+    ],
+    "vlans": [10, 20, 30, 900, 999],
+    "sgts": ["10", "20", "30", "255"],
+    "service_templates": ["CRITICAL_DATA_TMPL", "DEFAULT_DENY_TMPL"]
+  },
+  "policy_sets": [
+    {
+      "policy_set_id": "PS_WIRED_CORP",
+      "name": "Campus Wired 802.1X",
+      "rank": 1,
+      "enabled": true,
+      "critical_auth_verified": true,
+      "conditions": [
+        {"attribute": "Device_Type", "operator": "EQUALS", "value": "Campus_Switches"}
+      ],
+      "authz_rules": [
+        {
+          "rule_id": "R1_CORP_EAP_TLS",
+          "name": "Corp Laptop EAP-TLS",
+          "rank": 1,
+          "enabled": true,
+          "match_mode": "ALL",
+          "conditions": [
+            {"attribute": "Auth_Method", "operator": "EQUALS", "value": "EAP-TLS"},
+            {"attribute": "AD_Group", "operator": "EQUALS", "value": "Domain_Computers"}
+          ],
+          "profile": {
+            "name": "Corp_Workstation_Access",
+            "dacl": "DACL_CORP_WORKSTATION",
+            "vlan": 10,
+            "sgt": "10",
+            "permit_any": false
+          }
+        },
+        {
+          "rule_id": "R2_CRITICAL_AUTH",
+          "name": "AAA Timeout Critical Auth",
+          "rank": 2,
+          "enabled": true,
+          "match_mode": "ALL",
+          "conditions": [
+            {"attribute": "Result_Type", "operator": "EQUALS", "value": "AAA-Timeout"}
+          ],
+          "profile": {
+            "name": "Critical_Data_Fallback",
+            "dacl": "DACL_CRITICAL_DATA",
+            "vlan": 900,
+            "service_template": "CRITICAL_DATA_TMPL",
+            "is_critical_auth": true,
+            "permit_any": false
+          }
+        },
+        {
+          "rule_id": "R99_DENY",
+          "name": "Default Deny",
+          "rank": 99,
+          "enabled": true,
+          "match_mode": "ALL",
+          "conditions": [],
+          "profile": {
+            "name": "DenyAccess",
+            "deny_access": true
+          }
+        }
+      ]
+    },
+    {
+      "policy_set_id": "PS_WIRELESS_CORP_WARN",
+      "name": "Campus Wireless Warn",
+      "rank": 2,
+      "enabled": true,
+      "critical_auth_verified": true,
+      "conditions": [
+        {"attribute": "Device_Type", "operator": "EQUALS", "value": "WLC_Controllers"}
+      ],
+      "authz_rules": [
+        {
+          "rule_id": "W1_EXEC_WIFI",
+          "name": "Exec WiFi Broad Permit",
+          "rank": 1,
+          "enabled": true,
+          "match_mode": "ALL",
+          "conditions": [
+            {"attribute": "Auth_Method", "operator": "EQUALS", "value": "EAP-TLS"},
+            {"attribute": "AD_Group", "operator": "EQUALS", "value": "Corp_Execs"}
+          ],
+          "profile": {
+            "name": "Exec_Full_Access",
+            "dacl": "PERMIT_ALL_TRAFFIC",
+            "vlan": 20,
+            "sgt": "20",
+            "permit_any": true
+          }
+        }
+      ]
+    },
+    {
+      "policy_set_id": "PS_IOT_FAULTY",
+      "name": "Campus IoT MAB Faulty",
+      "rank": 3,
+      "enabled": true,
+      "critical_auth_verified": false,
+      "conditions": [
+        {"attribute": "Location", "operator": "EQUALS", "value": "Bldg_Plant"}
+      ],
+      "authz_rules": [
+        {
+          "rule_id": "I1_MAB_WILDCARD",
+          "name": "MAB Broad Catchall",
+          "rank": 1,
+          "enabled": true,
+          "match_mode": "ALL",
+          "conditions": [
+            {"attribute": "Auth_Method", "operator": "EQUALS", "value": "MAB"}
+          ],
+          "profile": {
+            "name": "IoT_Unscoped_Permit",
+            "dacl": "PERMIT_ALL_TRAFFIC",
+            "vlan": 30,
+            "permit_any": true
+          }
+        },
+        {
+          "rule_id": "I2_PRINTER_SHADOWED",
+          "name": "HP Printer Specific",
+          "rank": 2,
+          "enabled": true,
+          "match_mode": "ALL",
+          "conditions": [
+            {"attribute": "Auth_Method", "operator": "EQUALS", "value": "MAB"},
+            {"attribute": "Endpoint_Profile", "operator": "EQUALS", "value": "HP-Printer"}
+          ],
+          "profile": {
+            "name": "Printer_Access_Dangling",
+            "dacl": "DACL_MISSING_PRINTER",
+            "vlan": 30,
+            "sgt": "999",
+            "permit_any": false
+          }
+        },
+        {
+          "rule_id": "I99_DENY",
+          "name": "Default Deny",
+          "rank": 99,
+          "enabled": true,
+          "match_mode": "ALL",
+          "conditions": [],
+          "profile": {
+            "name": "DenyAccess",
+            "deny_access": true
+          }
+        }
+      ]
+    }
+  ]
+}

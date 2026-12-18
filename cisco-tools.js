@@ -665,6 +665,7 @@
           <a class="btn" href="#/academy/projects">${esc(t.nav[6])}</a>
           <a class="btn" href="#/academy/panels">${esc(t.nav[7])}</a>
           <a class="btn" href="#/academy/routing">${esc({ en: 'Routing & BGP/OSPF Simulators →', uk: 'Симулятори BGP / OSPF / LPM →', pl: 'Symulatory BGP / OSPF / LPM →' }[lang])}</a>
+          <a class="btn" href="#/academy/nac">${esc({ en: 'ISE NAC Policy & 802.1X Simulators →', uk: 'Симулятори політик ISE NAC та 802.1X →', pl: 'Symulatory Polityk ISE NAC i 802.1X →' }[lang])}</a>
         </p>
       </article>
 

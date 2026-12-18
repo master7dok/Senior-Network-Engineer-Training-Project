@@ -146,3 +146,11 @@ Automated HTTP `200` checks NEVER guarantee semantic accuracy when external site
 - Audited all **149** distinct `https://` reference URLs cited across all `65` new Batch 5B topics (`batch5b-routing-core-ospf.js`, `batch5b-bgp-mastery.js`, `batch5b-igp-redist-mpls.js`, `batch5b-mcast-qos-ipv6-ha.js`) and `6` upgraded existing routing topics: **`149 / 149` (`100%`) matched HTTP `200 OK` verified URLs** (`0` `404`s, `0` generic portal links).
 - All IOS-XE routing CLI traces, `show ip bgp` / `show ip ospf` / `show ip cef` command outputs, `#/academy/routing` solver calculations, and `#/academy/tshoot` Scenarios `71–95` remain explicitly classified as **`Simulated`** (`Device tested: 0`), while `labs/frr-proxmox-routing-labs/` remains explicitly labeled **`Requires Linux VM / Proxmox Containerlab (Not Executed on Windows Host)`**.
 
+---
+
+## 9. Batch 5C.1 Enterprise Identity, ISE, IBNS 2.0, TrustSec & MACsec Live URL Audit (`2026-12-18`)
+
+- Pre-curated and verified **84 live `HTTP 200`** official references (`scratch/batch5c1_verified_urls.txt` spanning Cisco ISE `3.3/3.4` Admin, Install, Upgrade, pxGrid, REST API & Scalability Guides, Catalyst `9300/9500` IOS-XE `17.15` IBNS 2.0, TrustSec & MACsec Configuration Guides, HPE Aruba ClearPass Policy Manager docs, Microsoft AD CS/PKI & Intune docs, and IETF RFCs `2865`, `3748`, `5176`, `6614`, `7030`, `7170`, `8446`, `8894`) PRIOR to authoring Batch 5C.1 content.
+- Audited all **55** unique `https://` documentation URLs referenced across all `76` new Batch 5C.1 topics and `4` upgraded `identity-ise` topics (`data/batch5c1-ise-*.js`, `data/cisco.js`, `data/phase3-cisco-deep.js`): fixed `rfc8446` trailing-slash normalization (`https://www.rfc-editor.org/info/rfc8446/`) so **`55 / 55` (`100%`) match live `HTTP 200` verified official references** (`0` `404`s, `0` unverified URLs).
+- All ISE Live Logs, IOS-XE `show access-session` / `show cts` / `show mka sessions` traces, `#/academy/nac` simulations, `#/academy/tshoot` Scenarios `96–125`, and `labs/nac-*` fixtures remain explicitly classified as **`Simulated`** (`Device tested: 0`).
+

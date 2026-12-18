@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "site": "dual-vendor-nac-migration",
+    "collected_utc": "2026-12-18T20:30:00Z"
+  },
+  "ise_profiles": [
+    {
+      "name": "Corp_Workstation_SGT10",
+      "vlan": 100,
+      "dacl_name": "DACL_CORP_WORKSTATION",
+      "dacl_lines": [
+        "permit udp any eq bootps any eq bootpc",
+        "permit tcp any 10.200.0.0 0.0.255.255 eq 443",
+        "deny ip any 10.250.0.0 0.0.255.255",
+        "permit ip any 10.0.0.0 0.255.255.255"
+      ],
+      "av_pairs": [
+        "cts:security-group-tag=000a-01"
+      ],
+      "reauth_timer_sec": 28800
+    },
+    {
+      "name": "Guest_CWA_Warn",
+      "vlan": 500,
+      "dacl_name": "DACL_GUEST_PREAUTH",
+      "dacl_lines": [
+        "permit udp any any eq domain",
+        "permit ip any any"
+      ],
+      "av_pairs": [
+        "url-redirect-acl=ACL_GUEST_REDIRECT",
+        "url-redirect=http://ise-guest.corp.example:8443/portal/gateway"
+      ],
+      "url_redirect_acl": "ACL_GUEST_REDIRECT",
+      "url_redirect_url": "http://ise-guest.corp.example:8443/portal/gateway",
+      "reauth_timer_sec": 3600
+    },
+    {
+      "name": "Broken_dACL_Fault",
+      "vlan": 200,
+      "dacl_name": "DACL_BAD_SYNTAX",
+      "dacl_lines": [
+        "permit ip 10.10.20.0 0.0.0.255 10.200.1.0 0.0.0.255",
+        "deny ip any any in"
+      ],
+      "av_pairs": [
+        "cts:security-group-tag=BADTAG",
+        "url-redirect-acl=ACL_CWA_ONLY"
+      ],
+      "url_redirect_acl": "ACL_CWA_ONLY",
+      "reauth_timer_sec": 14400
+    }
+  ],
+  "clearpass_profiles": [
+    {
+      "name": "CPPM_Printer_DUR_OK",
+      "vlan": 300,
+      "aruba_user_role": "PRINTER_ROLE_DUR",
+      "downloadable_user_role": true,
+      "dur_class_rules": [
+        "permit tcp any 10.200.5.0/24 eq 9100",
+        "deny ip any any"
+      ],
+      "filter_id": "",
+      "session_timeout_sec": 28800
+    },
+    {
+      "name": "CPPM_Legacy_Filter_Warn",
+      "vlan": 400,
+      "aruba_user_role": "CONTRACTOR_ROLE",
+      "downloadable_user_role": false,
+      "dur_class_rules": [],
+      "filter_id": "ACL_CONTRACTOR_STATIC",
+      "session_timeout_sec": 14400
+    },
+    {
+      "name": "CPPM_Empty_DUR_Fault",
+      "vlan": 450,
+      "aruba_user_role": "",
+      "downloadable_user_role": true,
+      "dur_class_rules": [],
+      "filter_id": "",
+      "session_timeout_sec": 7200
+    }
+  ]
+}

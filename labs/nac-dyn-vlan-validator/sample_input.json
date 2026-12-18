@@ -1,0 +1,76 @@
+{
+  "metadata": {
+    "site": "campus-dyn-vlan-sgt",
+    "collected_utc": "2026-12-18T20:25:00Z"
+  },
+  "ise_authz_profiles": [
+    {
+      "profile_name": "CORP_USERS_PROFILE",
+      "returned_vlan_id": 100,
+      "returned_vlan_name": "CORP_USERS",
+      "returned_sgt": 10,
+      "returned_sgt_name": "Employees",
+      "target_nad_tags": ["campus"]
+    },
+    {
+      "profile_name": "IOT_PRINTERS_PROFILE",
+      "returned_vlan_id": null,
+      "returned_vlan_name": "IOT_PRINTERS",
+      "returned_sgt": 30,
+      "returned_sgt_name": "Printers",
+      "target_nad_tags": ["campus"]
+    }
+  ],
+  "switches": [
+    {
+      "hostname": "c9300-bldg1-ok",
+      "nad_ip": "10.250.10.11",
+      "site": "bldg-1",
+      "nad_tags": ["campus"],
+      "trustsec_cts_enabled": true,
+      "sxp_or_inline_tagging": true,
+      "configured_sgts": [10, 30],
+      "active_vlans": [
+        {"vlan_id": 100, "name": "CORP_USERS", "state": "active"},
+        {"vlan_id": 300, "name": "IOT_PRINTERS", "state": "active"},
+        {"vlan_id": 999, "name": "NATIVE_UNUSED", "state": "active"}
+      ],
+      "uplinks": [
+        {"interface": "Port-channel1", "mode": "trunk", "allowed_vlans": [100, 300], "native_vlan": 999}
+      ]
+    },
+    {
+      "hostname": "c9300-bldg2-warn",
+      "nad_ip": "10.250.20.11",
+      "site": "bldg-2",
+      "nad_tags": ["campus"],
+      "trustsec_cts_enabled": true,
+      "sxp_or_inline_tagging": false,
+      "configured_sgts": [10],
+      "active_vlans": [
+        {"vlan_id": 100, "name": "CORP_USERS", "state": "active"},
+        {"vlan_id": 300, "name": "IOT_PRINTERS", "state": "active"},
+        {"vlan_id": 999, "name": "NATIVE_UNUSED", "state": "active"}
+      ],
+      "uplinks": [
+        {"interface": "Port-channel1", "mode": "trunk", "allowed_vlans": "all", "native_vlan": 999}
+      ]
+    },
+    {
+      "hostname": "c9200-bldg3-blackhole",
+      "nad_ip": "10.250.30.11",
+      "site": "bldg-3",
+      "nad_tags": ["campus"],
+      "trustsec_cts_enabled": false,
+      "sxp_or_inline_tagging": false,
+      "configured_sgts": [],
+      "active_vlans": [
+        {"vlan_id": 100, "name": "CORP_USERS", "state": "active"},
+        {"vlan_id": 300, "name": "Iot_Printers", "state": "active"}
+      ],
+      "uplinks": [
+        {"interface": "Port-channel1", "mode": "trunk", "allowed_vlans": [10], "native_vlan": 1}
+      ]
+    }
+  ]
+}

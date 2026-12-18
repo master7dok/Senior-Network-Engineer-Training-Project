@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "deployment": "global-ise-mnt-prod",
+    "collected_utc": "2026-12-18T20:15:00Z",
+    "window_minutes": 15
+  },
+  "thresholds": {
+    "site_failure_rate_warn_pct": 10.0,
+    "site_failure_rate_critical_pct": 25.0,
+    "cluster_spike_count": 5,
+    "min_site_events": 5,
+    "baseline_failure_rate_pct": 3.0
+  },
+  "events": [
+    {"event_id": "e01", "timestamp_utc": "2026-12-18T20:01:00Z", "psn_node": "ise-psn-01", "site": "hq-nyc", "nad_ip": "10.10.1.11", "mac_address": "00:50:56:01:00:01", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e02", "timestamp_utc": "2026-12-18T20:02:00Z", "psn_node": "ise-psn-01", "site": "hq-nyc", "nad_ip": "10.10.1.11", "mac_address": "00:50:56:01:00:02", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e03", "timestamp_utc": "2026-12-18T20:03:00Z", "psn_node": "ise-psn-01", "site": "hq-nyc", "nad_ip": "10.10.1.12", "mac_address": "00:50:56:01:00:03", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e04", "timestamp_utc": "2026-12-18T20:04:00Z", "psn_node": "ise-psn-01", "site": "hq-nyc", "nad_ip": "10.10.1.12", "mac_address": "00:50:56:01:00:04", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "MAB"},
+    {"event_id": "e05", "timestamp_utc": "2026-12-18T20:05:00Z", "psn_node": "ise-psn-01", "site": "hq-nyc", "nad_ip": "10.10.1.13", "mac_address": "00:50:56:01:00:05", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e06", "timestamp_utc": "2026-12-18T20:01:00Z", "psn_node": "ise-psn-02", "site": "branch-waw", "nad_ip": "10.20.1.11", "mac_address": "00:50:56:02:00:01", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e07", "timestamp_utc": "2026-12-18T20:02:00Z", "psn_node": "ise-psn-02", "site": "branch-waw", "nad_ip": "10.20.1.11", "mac_address": "00:50:56:02:00:02", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e08", "timestamp_utc": "2026-12-18T20:03:00Z", "psn_node": "ise-psn-02", "site": "branch-waw", "nad_ip": "10.20.1.11", "mac_address": "00:50:56:02:00:03", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e09", "timestamp_utc": "2026-12-18T20:04:00Z", "psn_node": "ise-psn-02", "site": "branch-waw", "nad_ip": "10.20.1.11", "mac_address": "00:50:56:02:00:04", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e10", "timestamp_utc": "2026-12-18T20:05:00Z", "psn_node": "ise-psn-02", "site": "branch-waw", "nad_ip": "10.20.1.11", "mac_address": "00:50:56:02:00:05", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e11", "timestamp_utc": "2026-12-18T20:06:00Z", "psn_node": "ise-psn-02", "site": "branch-waw", "nad_ip": "10.20.1.12", "mac_address": "00:50:56:02:00:06", "status": "FAIL", "failure_reason_code": "24416", "failure_reason_text": "Credential Guard blocks PEAP-MSCHAPv2 challenge", "auth_method": "PEAP-MSCHAPv2"},
+    {"event_id": "e12", "timestamp_utc": "2026-12-18T20:07:00Z", "psn_node": "ise-psn-02", "site": "branch-waw", "nad_ip": "10.20.1.12", "mac_address": "00:50:56:02:00:07", "status": "FAIL", "failure_reason_code": "24416", "failure_reason_text": "Credential Guard blocks PEAP-MSCHAPv2 challenge", "auth_method": "PEAP-MSCHAPv2"},
+    {"event_id": "e13", "timestamp_utc": "2026-12-18T20:08:00Z", "psn_node": "ise-psn-02", "site": "branch-waw", "nad_ip": "10.20.1.12", "mac_address": "00:50:56:02:00:08", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e14", "timestamp_utc": "2026-12-18T20:09:00Z", "psn_node": "ise-psn-02", "site": "branch-waw", "nad_ip": "10.20.1.12", "mac_address": "00:50:56:02:00:09", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e15", "timestamp_utc": "2026-12-18T20:10:00Z", "psn_node": "ise-psn-02", "site": "branch-waw", "nad_ip": "10.20.1.12", "mac_address": "00:50:56:02:00:10", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"},
+    {"event_id": "e16", "timestamp_utc": "2026-12-18T20:05:00Z", "psn_node": "ise-psn-03-fault", "site": "plant-kyiv", "nad_ip": "10.30.1.11", "mac_address": "00:50:56:03:00:01", "status": "FAIL", "failure_reason_code": "24408", "failure_reason_text": "Active Directory RPC channel down - node not joined", "auth_method": "PEAP-MSCHAPv2"},
+    {"event_id": "e17", "timestamp_utc": "2026-12-18T20:06:00Z", "psn_node": "ise-psn-03-fault", "site": "plant-kyiv", "nad_ip": "10.30.1.11", "mac_address": "00:50:56:03:00:02", "status": "FAIL", "failure_reason_code": "24408", "failure_reason_text": "Active Directory RPC channel down - node not joined", "auth_method": "PEAP-MSCHAPv2"},
+    {"event_id": "e18", "timestamp_utc": "2026-12-18T20:07:00Z", "psn_node": "ise-psn-03-fault", "site": "plant-kyiv", "nad_ip": "10.30.1.11", "mac_address": "00:50:56:03:00:03", "status": "FAIL", "failure_reason_code": "24408", "failure_reason_text": "Active Directory RPC channel down - node not joined", "auth_method": "PEAP-MSCHAPv2"},
+    {"event_id": "e19", "timestamp_utc": "2026-12-18T20:08:00Z", "psn_node": "ise-psn-03-fault", "site": "plant-kyiv", "nad_ip": "10.30.1.11", "mac_address": "00:50:56:03:00:04", "status": "FAIL", "failure_reason_code": "24408", "failure_reason_text": "Active Directory RPC channel down - node not joined", "auth_method": "PEAP-MSCHAPv2"},
+    {"event_id": "e20", "timestamp_utc": "2026-12-18T20:09:00Z", "psn_node": "ise-psn-03-fault", "site": "plant-kyiv", "nad_ip": "10.30.1.11", "mac_address": "00:50:56:03:00:05", "status": "FAIL", "failure_reason_code": "24408", "failure_reason_text": "Active Directory RPC channel down - node not joined", "auth_method": "PEAP-MSCHAPv2"},
+    {"event_id": "e21", "timestamp_utc": "2026-12-18T20:10:00Z", "psn_node": "ise-psn-03-fault", "site": "plant-kyiv", "nad_ip": "10.30.1.12", "mac_address": "00:50:56:03:00:06", "status": "FAIL", "failure_reason_code": "11011", "failure_reason_text": "RADIUS shared secret mismatch on NAD", "auth_method": "EAP-TLS"},
+    {"event_id": "e22", "timestamp_utc": "2026-12-18T20:11:00Z", "psn_node": "ise-psn-03-fault", "site": "plant-kyiv", "nad_ip": "10.30.1.12", "mac_address": "00:50:56:03:00:07", "status": "FAIL", "failure_reason_code": "11011", "failure_reason_text": "RADIUS shared secret mismatch on NAD", "auth_method": "EAP-TLS"},
+    {"event_id": "e23", "timestamp_utc": "2026-12-18T20:12:00Z", "psn_node": "ise-psn-03-fault", "site": "plant-kyiv", "nad_ip": "10.30.1.13", "mac_address": "00:50:56:03:00:08", "status": "FAIL", "failure_reason_code": "11007", "failure_reason_text": "Unknown NAD IP not configured in ISE", "auth_method": "MAB"},
+    {"event_id": "e24", "timestamp_utc": "2026-12-18T20:13:00Z", "psn_node": "ise-psn-03-fault", "site": "plant-kyiv", "nad_ip": "10.30.1.13", "mac_address": "00:50:56:03:00:09", "status": "PASS", "failure_reason_code": "", "failure_reason_text": "", "auth_method": "EAP-TLS"}
+  ]
+}

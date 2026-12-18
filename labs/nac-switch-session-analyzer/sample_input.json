@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "switch_name": "c9300-bldg1-idf2",
+    "collected_utc": "2026-12-18T20:40:00Z"
+  },
+  "expect_dacl_on_authorized_data": true,
+  "active_vlans": [100, 200, 300, 900],
+  "raw_cli_output": "Interface:  GigabitEthernet1/0/1\nIIF-ID:  0x154F2C01\nMAC Address:  0050.5610.0001\nIPv4 Address:  10.10.100.21\nUser-Name:  alice@corp.example\nStatus:  Authorized\nDomain:  DATA\nOper host mode:  multi-domain\nSession timeout:  28800s (local), Remaining: 27400s\nAcct Session ID:  0x00001001\nCurrent Policy:  PM_CAMPUS_IBNS2\nServer Policies:\nVlan Group:  Vlan: 100\nACS ACL:  xACSACLx-IP-DACL_CORP-65001122\nSecurity Group Tag:  000a-01 (10)\nMethod status list:\nMethod  State\ndot1x  Authc Success\nmab  Stopped\n\nInterface:  GigabitEthernet1/0/2\nIIF-ID:  0x154F2C02\nMAC Address:  0050.5610.0002\nIPv4 Address:  Unknown\nUser-Name:  bob@corp.example\nStatus:  Authorized\nDomain:  DATA\nOper host mode:  multi-domain\nSession timeout:  28800s (local), Remaining: 28100s\nAcct Session ID:  0x00001002\nCurrent Policy:  PM_CAMPUS_IBNS2\nServer Policies:\nVlan Group:  Vlan: 100\nACS ACL:  xACSACLx-IP-DACL_CORP-65001122\nSecurity Group Tag:  000a-01 (10)\nMethod status list:\nMethod  State\ndot1x  Authc Success\nmab  Stopped\n",
+  "sessions": [
+    {
+      "interface": "GigabitEthernet1/0/10",
+      "mac_address": "0050.5610.0010",
+      "ipv4_address": "10.10.100.45",
+      "username": "host/pc-10.corp.example",
+      "auth_status": "Authorized",
+      "domain": "DATA",
+      "oper_host_mode": "multi-domain",
+      "acct_session_id": "0x00001010",
+      "vlan_id": 100,
+      "acs_acl": "",
+      "sgt": "",
+      "remaining_sec": 26000,
+      "dot1x_state": "Authc Success",
+      "mab_state": "Stopped"
+    },
+    {
+      "interface": "GigabitEthernet1/0/11",
+      "mac_address": "0050.5610.0011",
+      "ipv4_address": "10.10.99.99",
+      "username": "rogue-pc",
+      "auth_status": "Unauthorized",
+      "domain": "DATA",
+      "oper_host_mode": "multi-domain",
+      "acct_session_id": "0x00001011",
+      "vlan_id": 999,
+      "acs_acl": "",
+      "sgt": "",
+      "remaining_sec": 300,
+      "dot1x_state": "Authc Failed",
+      "mab_state": "Authc Failed"
+    },
+    {
+      "interface": "GigabitEthernet1/0/12",
+      "mac_address": "001D.7E12.0001",
+      "ipv4_address": "10.10.200.12",
+      "username": "SEP001D7E120001",
+      "auth_status": "Authorized",
+      "domain": "DATA",
+      "oper_host_mode": "multi-domain",
+      "acct_session_id": "0x00001012",
+      "vlan_id": 100,
+      "acs_acl": "xACSACLx-IP-DACL_PHONE-65001133",
+      "sgt": "0014-01",
+      "remaining_sec": 25000,
+      "dot1x_state": "Stopped",
+      "mab_state": "Authc Success"
+    },
+    {
+      "interface": "GigabitEthernet1/0/12",
+      "mac_address": "0050.5610.0012",
+      "ipv4_address": "10.10.100.12",
+      "username": "charlie@corp.example",
+      "auth_status": "Authorized",
+      "domain": "DATA",
+      "oper_host_mode": "multi-domain",
+      "acct_session_id": "0x00001013",
+      "vlan_id": 100,
+      "acs_acl": "xACSACLx-IP-DACL_CORP-65001122",
+      "sgt": "000a-01",
+      "remaining_sec": 25000,
+      "dot1x_state": "Authc Success",
+      "mab_state": "Stopped"
+    }
+  ]
+}

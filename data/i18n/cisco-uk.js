@@ -1103,6 +1103,8 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'ibns2-c3pl-eap-teap': {
       title: 'IBNS 2.0 (C3PL) на IOS-XE та сучасні потоки EAP (EAP-TLS, TEAP)',
+      designBrief:
+        'Проєктування паралельних шаблонів IBNS 2.0 C3PL на Catalyst 9000 із ланцюговою автентифікацією EAP-TLS/TEAP (RFC 7170) в ISE 3.4, міграція з PEAP при Credential Guard і детермінований перехід Monitor -> Low-Impact -> Closed.',
       overview: 'Застарілий IBNS 1.0 (`authentication order dot1x mab`) не може одночасно запускати 802.1X та MAB або гнучко реагувати на події відмови. Catalyst 9000 під IOS-XE 17.15 використовує IBNS 2.0 на базі Cisco Common Classification Policy Language (C3PL) разом із Cisco ISE 3.4, що підтримує EAP-TLS і TEAP (RFC 7170) для Zero-Trust ланцюгової автентифікації машини та користувача.',
       keyConcepts: [
         {
@@ -1130,12 +1132,15 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         'Паралельний проти послідовного IBNS 2.0: запис `10 authenticate using dot1x priority 10` та `20 authenticate using mab priority 20` в одному блоці `event session-started` запускає ОБИДВА методи одночасно — усуваючи 90-секундне очікування таймауту EAPOL перед переходом принтерів/камер на MAB!',
         'У середовищах Windows 11 з увімкненим Credential Guard застарілий PEAP-MSCHAPv2 не працює, оскільки Windows блокує передачу NTLM-хешів через MSCHAPv2. Перехід на EAP-TLS або TEAP (зовнішній TLS + внутрішній EAP-TLS для машини та користувача) є обов’язковим стандартом 2026–2027 років.',
         'ISE 3.4 додає підтримку TLS 1.3 для TEAP, розширені шифри FIPS, автоматизацію REST API та Zero-Touch патчування.',
-        'Завжди налаштовуйте `ip radius source-interface Loopback0`, `radius-server dead-criteria time 5 tries 3` та `automate-tester` для детермінованого виявлення відмови PSN і перемикання.'
+        'Завжди налаштовуйте `ip radius source-interface Loopback0`, `radius-server dead-criteria time 5 tries 3` та `automate-tester` для детермінованого виявлення відмови PSN і перемикання.',
+        'Передумови, обмеження платформи та відкат: перевіряйте ліміти C3PL та ємність сесій на моделях Catalyst 9200/9300/9500 (~2k–32k залежно від SKU) до масового впровадження; тримайте налаштованим повернення окремого порту в Monitor Mode (<10 с на інцидент).'
       ],
       cliTitles: [
         'Політика паралельного 802.1X + MAB на Catalyst 9300 в IBNS 2.0 (C3PL)',
-        'Верифікація сесій IBNS 2.0 на IOS-XE'
+        'Верифікація сесій IBNS 2.0 на IOS-XE (змодельований вивід)'
       ],
+      expected:
+        'Simulated evidence: `show access-session interface GigabitEthernet1/0/15 details` підтверджує `dot1x Authc Success`, `Status: Authorized` у домені `DATA` (`10.110.20.45`), а `show aaa servers` — статус `ALIVE` із таймером `deadtime 15`.',
       troubleshooting: [
         {
           symptom: 'Пристрої MAB (принтери/IP-телефони) чекають 60–90 секунд на доступ при підключенні до порту',
@@ -1182,6 +1187,8 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'ise-profiling-dacls-sgt-coa': {
       title: 'Профілювання пристроїв, політики авторизації, dACLs, TrustSec SGTs та CoA',
+      designBrief:
+        'Побудова багатозондового профілювання в ISE (`DHCP/RADIUS/device-sensor/HTTP`), порівняння масштабу dACL, локальних ACL і TrustSec SGT, а також виправлення тихих дропів CoA (`RFC 5176 UDP 3799` проти типового `UDP 1700` в IOS-XE).',
       overview: 'Автентифікація лише доводить, хто або що підключилося; Авторизація визначає, куди їм дозволено звертатися. Cisco ISE 3.4 поєднує мультизондове профілювання пристроїв (Endpoint Profiling), динамічні Downloadable ACLs (dACLs), мітки TrustSec Security Group Tags (SGTs) та Change of Authorization (CoA) для динамічної адаптації доступу протягом сесії.',
       keyConcepts: [
         {
@@ -1198,7 +1205,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         },
         {
           term: 'CoA (Change of Authorization — RFC 5176)',
-          detail: 'Динамічне повідомлення на UDP-порт 1700 від ISE PSN до комутатора для зміни політики активної сесії: `CoA-Reauthenticate` (зміна VLAN/dACL), `CoA-Port-Bounce` (примусове оновлення DHCP при зміні VLAN!) або `CoA-Terminate` (карантин).'
+          detail: 'Динамічне повідомлення від ISE PSN до комутатора (стандарт **RFC 5176 — UDP 3799**, тоді як **типовий порт в IOS-XE — UDP 1700**, якщо не змінено `port 3799`) для зміни політики активної сесії: `CoA-Reauthenticate`, `CoA-Port-Bounce` (оновлення DHCP при зміні VLAN!) або `CoA-Terminate`.'
         },
         {
           term: 'IP Device Tracking (SISF)',
@@ -1208,11 +1215,14 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
       architectureDetails: [
         'dACL проти Named ACL проти SGT: dACL зручно керувати централізовано в ISE, але кожен унікальний dACL витрачає записи TCAM на комутаторі. Named ACL зберігаються локально (економія TCAM, швидша автентифікація). TrustSec SGT масштабуються найкраще, оскільки політика не залежить від IP-адрес.',
         'Чому важливий CoA Port-Bounce: коли пристрій спершу потрапляє як `Unknown` MAB (карантинний VLAN 99), а через 5 секунд профільується через DHCP Option 55 як `Axis-Camera` (VLAN 200), звичайний `CoA-Reauth` переводить порт у VLAN 200 — але камера не оновить IP до закінчення оренди DHCP! `CoA-Port-Bounce` короткочасно рве лінк на ~1 с, змушуючи пристрій негайно отримати новий IP.',
-        'Застереження щодо застарілого `ip device tracking`: на Catalyst 9000 IOS-XE завжди застосовуйте сучасну `device-tracking policy` на портах/VLAN із `tracking enable` і `security-level glean` (уникаючи старих глобальних проб IPDT, що спричиняли помилкові конфлікти IP у Windows!).'
+        'Застереження щодо застарілого `ip device tracking`: на Catalyst 9000 IOS-XE завжди застосовуйте сучасну `device-tracking policy` на портах/VLAN із `tracking enable` і `security-level glean` (уникаючи старих глобальних проб IPDT, що спричиняли помилкові конфлікти IP у Windows!).',
+        'Обмеження платформи та відкат: сотні унікальних dACL швидко заповнюють Security ACL TCAM на Catalyst 9200/9300 (контролюйте через `show platform hardware fed switch active fwd-asic resource tcam utilization`); дозволяйте на фаєрволах обидва порти CoA (`UDP 1700` і `3799`) та вимикайте Port-Bounce для критичних VoIP/OT вузлів.'
       ],
       cliTitles: [
-        'SISF Device-Tracking, TrustSec та верифікація CoA на Catalyst 9000'
+        'SISF Device-Tracking, TrustSec та верифікація CoA на Catalyst 9000 (змодельований вивід)'
       ],
+      expected:
+        'Simulated evidence: `show ip access-lists dynamic` підтверджує встановлення персонального dACL у TCAM (`xACSACLx-IP-...`), а `show aaa dynamic-author statistics` показує `CoA requests received: 14, NAKs sent: 0`.',
       troubleshooting: [
         {
           symptom: 'Пристрій збігся з правилом Profiling в ISE і отримав новий VLAN через CoA, але лишився зі старим IP без доступу',
@@ -1255,6 +1265,8 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'ise-tacacs-rbac-clearpass': {
       title: 'Адміністрування пристроїв TACACS+, RBAC та порівняння Cisco ISE і Aruba ClearPass',
+      designBrief:
+        'Налаштування зашифрованого TCP/49 TACACS+ із покроковою авторизацією команд і безпечним консольним відкатом на IOS-XE 17.15 та архітектурне порівняння Cisco ISE 3.4 і HPE Aruba ClearPass 6.12.',
       overview: 'Захист CLI/API доступу до мережевої інфраструктури вимагає централізованого TACACS+ із гранульованою авторизацією команд та аудитом — а не спільних локальних паролів `enable`. Крім того, старші мережеві інженери часто проєктують або мігрують між Cisco ISE та HPE Aruba ClearPass, що вимагає точного знання їхніх технічних відмінностей.',
       keyConcepts: [
         {
@@ -1273,11 +1285,14 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
       architectureDetails: [
         'Персони ISE 3.4: PAN (Policy Administration Node — Active/Standby БД конфігурацій), MnT (Monitoring & Troubleshooting — логи/інтерфейс CoA), PSN (Policy Service Node — обробка RADIUS/TACACS+/Profiling) та pxGrid (обмін контекстом із фаєрволами/SIEM).',
         'Зважайте на `aaa authorization config-commands`: без цієї команди на IOS-XE `aaa authorization commands 15` перевіряє лише команди режиму Exec (наприклад, `configure terminal`) і пропускає підкоманди всередині `interface` чи `router bgp`!',
-        'Завжди прив’язуйте `ip tacacs source-interface Loopback0` та налаштовуйте `single-connection` у сучасному IOS-XE 17.x + ISE 3.4, щоб повторно використовувати постійний сокет TCP 49 для всієї сесії замість відкриття нового TCP на кожну команду.'
+        'Завжди прив’язуйте `ip tacacs source-interface Loopback0` та налаштовуйте `single-connection` у сучасному IOS-XE 17.x + ISE 3.4, щоб повторно використовувати постійний сокет TCP 49 для всієї сесії замість відкриття нового TCP на кожну команду.',
+        'Попередження про ризик і відкат: ніколи не ставте TACACS+ вище `local` на `CONSOLE_AUTH` і завжди тестуйте нові Shell/Command Sets у другій SSH-сесії, тримаючи першу авторизовану консоль відкритою.'
       ],
       cliTitles: [
-        'IOS-XE 17.15 TACACS+ Device Admin із покроковою авторизацією команд і локальним резервом'
+        'IOS-XE 17.15 TACACS+ Device Admin із покроковою авторизацією команд і локальним резервом (змодельований вивід)'
       ],
+      expected:
+        'Simulated evidence: `show tacacs` підтверджує постійне зʼєднання `Single-Connection Open` на `TCP/49`, а ISE Device Admin Live Logs фіксують точні дозволи/відмови кожної CLI-команди.',
       comparisonTable: {
         title: 'Cisco ISE 3.4 проти HPE Aruba ClearPass 6.12 (порівняння корпоративних NAC)',
         headers: ['Критерій', 'Cisco ISE 3.4', 'HPE Aruba ClearPass (CPPM 6.12)'],

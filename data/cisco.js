@@ -2705,6 +2705,8 @@ show redundancy states
               title: 'IBNS 2.0 (C3PL) on IOS-XE & Modern EAP Flows (EAP-TLS, TEAP)',
               level: 'Senior',
               studyTime: '3.5 hrs',
+              designBrief:
+                'Engineer Catalyst 9000 IBNS 2.0 C3PL concurrent 802.1X + MAB templates paired with ISE 3.4 EAP-TLS/TEAP chaining (RFC 7170), Credential Guard migration, and deterministic Monitor -> Low-Impact -> Closed survivability.',
               tags: ['ISE 3.4', 'IBNS 2.0', 'C3PL', '802.1X', 'MAB', 'EAP-TLS', 'TEAP'],
               overview: 'Legacy IBNS 1.0 (`authentication order dot1x mab`) cannot run 802.1X and MAB concurrently or perform flexible event-driven fallback. Catalyst 9000 IOS-XE 17.15 relies on IBNS 2.0 using Cisco Common Classification Policy Language (C3PL)—paired with ISE 3.4 supporting EAP-TLS and TEAP (RFC 7170) for Zero-Trust machine+user EAP chaining.',
               keyConcepts: [
@@ -2733,7 +2735,8 @@ show redundancy states
                 'Concurrent vs Sequential IBNS 2.0: Configuring `10 authenticate using dot1x priority 10` and `20 authenticate using mab priority 20` inside the same `event session-started` block launches BOTH simultaneously—eliminating the 90-second 802.1X EAPOL timeout delay before printers/cameras authenticate via MAB!',
                 'In Windows 11 environments with Credential Guard enabled, PEAP-MSCHAPv2 fails because Windows blocks NTLM password hashes from being sent via MSCHAPv2. Migrating to EAP-TLS or TEAP (TLS outer + EAP-TLS inner for machine and user) is mandatory in 2026–2027 enterprise rollouts.',
                 'ISE 3.4 introduces TLS 1.3 support for TEAP and enhanced FIPS cipher alignment, plus REST API automation and Zero-Touch ISE patching.',
-                'Always configure `access-session attributes filter-list` and `radius-server attribute 6 on-for-login-auth` / `attribute 8 include-in-access-req` / `attribute 25 access-request include` + `ip radius source-interface Loopback0` and `radius-server dead-criteria time 5 tries 3` for deterministic failover.'
+                'Always configure `access-session attributes filter-list` and `radius-server attribute 6 on-for-login-auth` / `attribute 8 include-in-access-req` / `attribute 25 access-request include` + `ip radius source-interface Loopback0` and `radius-server dead-criteria time 5 tries 3` for deterministic failover.',
+                'Preconditions, Operational Risk & Rollback: Verify Catalyst 9200/9300/9500 C3PL template limits and switch session scale (~2k–32k sessions by SKU) before mass deployment; keep Monitor Mode (`access-session open` / permissive ISE fallback) staged on a per-interface basis so reverting any problematic port takes <10 seconds.'
               ],
               cliConfigs: [
                 {
@@ -2794,9 +2797,23 @@ interface GigabitEthernet1/0/15
                   code: `show access-session interface GigabitEthernet1/0/15 details
 show authentication sessions interface GigabitEthernet1/0/15
 show aaa servers
-show dot1x all summary`
+show dot1x all summary
+!
+! === Simulated IOS-XE CLI Output (offline model) ===
+! SW-ACC-01# show access-session interface GigabitEthernet1/0/15 details
+!             Interface:  GigabitEthernet1/0/15
+!           MAC Address:  0050.5680.1234
+!          IPv4 Address:  10.110.20.45
+!             User-Name:  host/laptop-01.corp.example
+!                Status:  Authorized
+!                Domain:  DATA
+!       Oper host mode:  multi-auth
+!         Method status:  dot1x Authc Success
+!        Security Policy:  Should Secure (Closed)`
                 }
               ],
+              expected:
+                'Simulated evidence: `show access-session interface GigabitEthernet1/0/15 details` confirms `dot1x Authc Success`, `Status: Authorized` in `DATA` domain (`10.110.20.45`), and `show aaa servers` verifies `ALIVE` status with `deadtime 15` fail-safe.',
               troubleshooting: [
                 {
                   symptom: 'MAB devices (printers/IP phones) take 60–90 seconds to get network access on a fresh port plug-in',
@@ -2842,8 +2859,16 @@ show dot1x all summary`
               },
               references: [
                 {
-                  label: 'Cisco ISE 3.4 Administrator Guide — TEAP & Network Access',
-                  url: 'https://www.cisco.com/c/en/us/support/security/identity-services-engine/products-installation-and-configuration-guides-list.html'
+                  label: 'Cisco Catalyst 9300 IOS-XE 17.15 — Configuring IEEE 802.1X Port-Based Authentication (IBNS 2.0)',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html'
+                },
+                {
+                  label: 'RFC 7170 — Tunnel Extensible Authentication Protocol (TEAP)',
+                  url: 'https://www.rfc-editor.org/info/rfc7170'
+                },
+                {
+                  label: 'Cisco ISE 3.3/3.4 — Secure Wired Access Configuration',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_secure_wired_access.html'
                 }
               ]
             },
@@ -2852,6 +2877,8 @@ show dot1x all summary`
               title: 'Endpoint Profiling, Authorization Policies, dACLs, TrustSec SGTs & CoA',
               level: 'Senior',
               studyTime: '3 hrs',
+              designBrief:
+                'Design multi-probe ISE endpoint profiling (`DHCP/RADIUS/device-sensor/HTTP`), compare dACLs vs Catalyst Named ACLs vs TrustSec SGT scale, and avoid silent CoA (`RFC 5176 UDP 3799` vs IOS-XE default `UDP 1700`) and DHCP lease pitfalls.',
               tags: ['ISE 3.4', 'Profiling', 'dACL', 'TrustSec', 'SGT', 'CoA', 'Device-Tracking'],
               overview: 'Authentication only proves who or what connected; Authorization enforces what they can reach. Cisco ISE 3.4 combines multi-probe Endpoint Profiling, dynamic Downloadable ACLs (dACLs), TrustSec Security Group Tags (SGTs), and Change of Authorization (CoA) to adapt access dynamically throughout a session lifecycle.',
               keyConcepts: [
@@ -2869,7 +2896,7 @@ show dot1x all summary`
                 },
                 {
                   term: 'CoA (Change of Authorization — RFC 5176)',
-                  detail: 'Dynamic UDP port 1700 message sent from ISE PSN to the switch to push updated policy mid-session: `CoA-Reauthenticate` (VLAN/dACL change), `CoA-Port-Bounce` (forces DHCP renewal on VLAN shift!), or `CoA-Terminate` (quarantine).'
+                  detail: 'Dynamic RADIUS authorization push from ISE PSN to the switch (standard **RFC 5176 UDP 3799**, while **Cisco Catalyst IOS-XE historical default is UDP 1700** unless overridden via `port 3799`) updating mid-session state: `CoA-Reauthenticate` (VLAN/dACL change), `CoA-Port-Bounce` (forces DHCP renewal on VLAN shift!), or `CoA-Terminate`.'
                 },
                 {
                   term: 'IP Device Tracking (SISF)',
@@ -2879,7 +2906,8 @@ show dot1x all summary`
               architectureDetails: [
                 'dACL vs Named ACL vs SGT: dACLs are easy to manage centrally in ISE, but every unique dACL creates TCAM entries on the access switch and cannot scale infinitely if every user gets a huge dACL. Named ACLs stay pre-configured on switches (low TCAM overhead, faster auth). TrustSec SGTs scale best across large enterprises because policy is decoupled from IP addresses.',
                 'Why CoA Port-Bounce is crucial: When an endpoint first boots as `Unknown` MAB (VLAN 99 quarantine) and gets profiled 5 seconds later via DHCP Option 55 as an `Axis-Camera` (VLAN 200), a simple `CoA-Reauth` moves the switchport to VLAN 200—but the camera won\'t renew its IP until its DHCP lease expires! Sending `CoA-Port-Bounce` drops link for ~1 second, forcing an immediate DHCP Discover in VLAN 200.',
-                'Warning on legacy `ip device tracking`: On Catalyst 9000 IOS-XE, always use modern `device-tracking policy` attached to access ports/VLANs with `tracking enable` and `security-level glean` (never legacy global `ip device tracking probe` defaults that caused Windows duplicate-IP false positives!).'
+                'Warning on legacy `ip device tracking`: On Catalyst 9000 IOS-XE, always use modern `device-tracking policy` attached to access ports/VLANs with `tracking enable` and `security-level glean` (never legacy global `ip device tracking probe` defaults that caused Windows duplicate-IP false positives!).',
+                'Platform Limits & Rollback: Downloading hundreds of unique large dACLs consumes per-switch Security ACL TCAM on Catalyst 9200/9300; monitor `show platform hardware fed switch active fwd-asic resource tcam utilization`. Keep CoA Port-Bounce disabled on VoIP/OT switches unless explicitly tested, and permit both RFC 5176 `UDP 3799` and Catalyst default `UDP 1700` explicitly in firewall ACLs.'
               ],
               cliConfigs: [
                 {
@@ -2903,9 +2931,21 @@ show access-session interface GigabitEthernet1/0/15 details
 show ip access-lists dynamic
 show cts role-based sgt-map all
 show cts role-based permissions
-show aaa dynamic-author statistics`
+show aaa dynamic-author statistics
+!
+! === Simulated IOS-XE CLI Output (offline model) ===
+! SW-ACC-01# show ip access-lists dynamic
+! Extended IP access list xACSACLx-IP-PERMIT-WEB-ONLY-67890abc (per-user)
+!     10 permit tcp any any eq www
+!     20 permit tcp any any eq 443
+!     30 deny ip any any log
+!
+! SW-ACC-01# show aaa dynamic-author statistics
+!   CoA requests received: 14, ACKs sent: 14, NAKs sent: 0 (UDP port 1700)`
                 }
               ],
+              expected:
+                'Simulated evidence: `show ip access-lists dynamic` confirms per-user dACL installation in TCAM (`xACSACLx-IP-...`) and `show aaa dynamic-author statistics` shows `CoA requests received: 14, NAKs sent: 0`.',
               troubleshooting: [
                 {
                   symptom: 'Endpoint matches ISE Profiling rule and receives a new VLAN via CoA, yet keeps its old IP and cannot pass traffic',
@@ -2947,8 +2987,16 @@ show aaa dynamic-author statistics`
               },
               references: [
                 {
-                  label: 'Cisco ISE 3.4 Administrator Guide — Profiling, dACLs & TrustSec',
-                  url: 'https://www.cisco.com/c/en/us/support/security/identity-services-engine/products-installation-and-configuration-guides-list.html'
+                  label: 'Catalyst 9300 IOS-XE 17.15 — Change of Authorization (CoA) Support',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/change_of_authorization_support.html'
+                },
+                {
+                  label: 'RFC 5176 — Dynamic Authorization Extensions to RADIUS (CoA / DM)',
+                  url: 'https://www.rfc-editor.org/info/rfc5176'
+                },
+                {
+                  label: 'Cisco ISE 3.4 Administrator Guide — Asset Visibility & Profiling',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_3_4/b_ISE_admin_asset_visibility.html'
                 }
               ]
             }
@@ -2964,6 +3012,8 @@ show aaa dynamic-author statistics`
               title: 'TACACS+ Device Administration, RBAC & Cisco ISE vs Aruba ClearPass',
               level: 'Senior',
               studyTime: '2.5 hrs',
+              designBrief:
+                'Implement encrypted TCP/49 TACACS+ per-command RBAC with safe local Console rollback on IOS-XE 17.15 and compare Cisco ISE 3.4 vs HPE Aruba ClearPass 6.12 enterprise NAC architectures.',
               tags: ['ISE 3.4', 'TACACS+', 'RBAC', 'ClearPass', 'Device Admin', 'AAA'],
               overview: 'Securing infrastructure CLI/API access requires centralized TACACS+ with granular command authorization and accounting—not shared local `enable` passwords. Additionally, senior network engineers frequently architect or migrate between Cisco ISE and HPE Aruba ClearPass, requiring mastery of their exact technical differences.',
               keyConcepts: [
@@ -2983,7 +3033,8 @@ show aaa dynamic-author statistics`
               architectureDetails: [
                 'ISE 3.4 Personas: PAN (Policy Administration Node — Active/Standby config DB), MnT (Monitoring & Troubleshooting — logs/CoA UI), PSN (Policy Service Node — handles RADIUS/TACACS+/Profiling), and pxGrid (context sharing with firewalls/SIEM).',
                 'Beware of `aaa authorization config-commands`: Without this command on IOS-XE, `aaa authorization commands 15` only checks Exec-mode commands (e.g., `configure terminal`) and skips sub-commands inside `interface` or `router bgp`!',
-                'Always bind `ip tacacs source-interface Loopback0` and configure `single-connection` on modern IOS-XE 17.x + ISE 3.4 to reuse a persistent TCP 49 socket across multi-command sessions instead of tearing up/down TCP per keystroke.'
+                'Always bind `ip tacacs source-interface Loopback0` and configure `single-connection` on modern IOS-XE 17.x + ISE 3.4 to reuse a persistent TCP 49 socket across multi-command sessions instead of tearing up/down TCP per keystroke.',
+                'Operational Risk Warning & Deterministic Rollback: Never put TACACS+ before `local` on `CONSOLE_AUTH`, and always test a new Shell/Command Set in an active secondary SSH session WITHOUT closing your existing verified session until `priv-lvl=15` and config commands confirm cleanly.'
               ],
               cliConfigs: [
                 {
@@ -3021,9 +3072,16 @@ line vty 0 15
  authorization exec VTY_EXEC
  authorization commands 1 VTY_CMD1
  authorization commands 15 VTY_CMD15
- transport input ssh`
+ transport input ssh
+!
+! === Simulated IOS-XE TACACS+ Output (offline model) ===
+! SW-CORE-01# show tacacs
+!   Tacacs+ Server: 10.200.50.11:49  Status: Single-Connection Open
+!   Socket opens: 1  Closes: 0  Total packets: 142`
                 }
               ],
+              expected:
+                'Simulated evidence: `show tacacs` confirms persistent `Single-Connection Open` over `TCP/49` and ISE Device Admin Live Logs record exact per-command `configure terminal` authorization grants/denials.',
               comparisonTable: {
                 title: 'Cisco ISE 3.4 vs HPE Aruba ClearPass 6.12 (Enterprise NAC Comparison)',
                 headers: ['Dimension', 'Cisco ISE 3.4', 'HPE Aruba ClearPass (CPPM 6.12)'],
@@ -3075,8 +3133,16 @@ line vty 0 15
               },
               references: [
                 {
-                  label: 'Cisco ISE 3.4 Administrator Guide — Device Administration (TACACS+)',
-                  url: 'https://www.cisco.com/c/en/us/support/security/identity-services-engine/products-installation-and-configuration-guides-list.html'
+                  label: 'Catalyst 9300 IOS-XE 17.15 — Configuring TACACS+',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_tacacs_.html'
+                },
+                {
+                  label: 'RFC 8907 — The TACACS+ Protocol',
+                  url: 'https://www.rfc-editor.org/info/rfc8907'
+                },
+                {
+                  label: 'Cisco ISE Licensing Guide',
+                  url: 'https://www.cisco.com/c/en/us/products/collateral/security/identity-services-engine/ise-licensing-guide-og.html'
                 }
               ]
             }

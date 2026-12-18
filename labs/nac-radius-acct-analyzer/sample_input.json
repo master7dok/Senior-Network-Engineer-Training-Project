@@ -1,0 +1,213 @@
+{
+  "metadata": {
+    "site": "campus-bldg-01-nac",
+    "collected_utc": "2026-12-18T20:00:00Z"
+  },
+  "thresholds": {
+    "terminate_cause_spike_pct": 25.0,
+    "terminate_cause_critical_pct": 40.0,
+    "min_nas_events_for_spike": 4,
+    "interim_stale_multiplier": 2.5,
+    "coa_ack_warn_ms": 1000.0,
+    "coa_ack_critical_ms": 3000.0,
+    "coa_timeout_critical_pct": 10.0
+  },
+  "nads": [
+    {
+      "nad_id": "sw-acc-01",
+      "expected_nas_ip": "10.250.1.11",
+      "expected_source_interface": "Loopback0",
+      "interim_interval_sec": 600
+    },
+    {
+      "nad_id": "sw-acc-02-warn",
+      "expected_nas_ip": "10.250.1.12",
+      "expected_source_interface": "Loopback0",
+      "interim_interval_sec": 600
+    },
+    {
+      "nad_id": "sw-acc-03-fault",
+      "expected_nas_ip": "10.250.1.13",
+      "expected_source_interface": "Loopback0",
+      "interim_interval_sec": 600
+    }
+  ],
+  "accounting_records": [
+    {
+      "record_id": "rec-01",
+      "timestamp_utc": "2026-12-18T19:45:00Z",
+      "nad_id": "sw-acc-01",
+      "nas_ip_address": "10.250.1.11",
+      "packet_source_ip": "10.250.1.11",
+      "acct_status_type": "Start",
+      "acct_session_id": "0AFA010B00001001",
+      "username": "alice@corp.example",
+      "calling_station_id": "00:50:56:AA:10:01",
+      "acct_terminate_cause": null,
+      "session_duration_sec": 0
+    },
+    {
+      "record_id": "rec-02",
+      "timestamp_utc": "2026-12-18T19:55:00Z",
+      "nad_id": "sw-acc-01",
+      "nas_ip_address": "10.250.1.11",
+      "packet_source_ip": "10.250.1.11",
+      "acct_status_type": "Interim-Update",
+      "acct_session_id": "0AFA010B00001001",
+      "username": "alice@corp.example",
+      "calling_station_id": "00:50:56:AA:10:01",
+      "acct_terminate_cause": null,
+      "session_duration_sec": 600
+    },
+    {
+      "record_id": "rec-03",
+      "timestamp_utc": "2026-12-18T19:58:00Z",
+      "nad_id": "sw-acc-01",
+      "nas_ip_address": "10.250.1.11",
+      "packet_source_ip": "10.250.1.11",
+      "acct_status_type": "Stop",
+      "acct_session_id": "0AFA010B00001001",
+      "username": "alice@corp.example",
+      "calling_station_id": "00:50:56:AA:10:01",
+      "acct_terminate_cause": "User-Request",
+      "session_duration_sec": 780
+    },
+    {
+      "record_id": "rec-04",
+      "timestamp_utc": "2026-12-18T19:52:00Z",
+      "nad_id": "sw-acc-02-warn",
+      "nas_ip_address": "10.250.1.12",
+      "packet_source_ip": "10.250.1.12",
+      "acct_status_type": "Interim-Update",
+      "acct_session_id": "0AFA010C00002009",
+      "username": "bob@corp.example",
+      "calling_station_id": "00:50:56:AA:20:09",
+      "acct_terminate_cause": null,
+      "session_duration_sec": 1200
+    },
+    {
+      "record_id": "rec-05",
+      "timestamp_utc": "2026-12-18T19:50:00Z",
+      "nad_id": "sw-acc-03-fault",
+      "nas_ip_address": "10.250.1.13",
+      "packet_source_ip": "172.16.99.13",
+      "acct_status_type": "Start",
+      "acct_session_id": "0AFA010D00009999",
+      "username": "host/pc-01.corp.example",
+      "calling_station_id": "00:50:56:AA:30:01",
+      "acct_terminate_cause": null,
+      "session_duration_sec": 0
+    },
+    {
+      "record_id": "rec-06",
+      "timestamp_utc": "2026-12-18T19:51:00Z",
+      "nad_id": "sw-acc-03-fault",
+      "nas_ip_address": "10.250.1.13",
+      "packet_source_ip": "172.16.99.13",
+      "acct_status_type": "Start",
+      "acct_session_id": "0AFA010D00009999",
+      "username": "host/pc-02.corp.example",
+      "calling_station_id": "00:50:56:AA:30:02",
+      "acct_terminate_cause": null,
+      "session_duration_sec": 0
+    },
+    {
+      "record_id": "rec-07",
+      "timestamp_utc": "2026-12-18T19:53:00Z",
+      "nad_id": "sw-acc-03-fault",
+      "nas_ip_address": "10.250.1.13",
+      "packet_source_ip": "10.250.1.13",
+      "acct_status_type": "Stop",
+      "acct_session_id": "0AFA010D00003011",
+      "username": "printer-01",
+      "calling_station_id": "00:50:56:AA:30:11",
+      "acct_terminate_cause": "Lost-Carrier",
+      "session_duration_sec": 120
+    },
+    {
+      "record_id": "rec-08",
+      "timestamp_utc": "2026-12-18T19:53:05Z",
+      "nad_id": "sw-acc-03-fault",
+      "nas_ip_address": "10.250.1.13",
+      "packet_source_ip": "10.250.1.13",
+      "acct_status_type": "Stop",
+      "acct_session_id": "0AFA010D00003012",
+      "username": "printer-02",
+      "calling_station_id": "00:50:56:AA:30:12",
+      "acct_terminate_cause": "Lost-Carrier",
+      "session_duration_sec": 125
+    },
+    {
+      "record_id": "rec-09",
+      "timestamp_utc": "2026-12-18T19:53:10Z",
+      "nad_id": "sw-acc-03-fault",
+      "nas_ip_address": "10.250.1.13",
+      "packet_source_ip": "10.250.1.13",
+      "acct_status_type": "Stop",
+      "acct_session_id": "0AFA010D00003013",
+      "username": "phone-03",
+      "calling_station_id": "00:50:56:AA:30:13",
+      "acct_terminate_cause": "Lost-Carrier",
+      "session_duration_sec": 130
+    },
+    {
+      "record_id": "rec-10",
+      "timestamp_utc": "2026-12-18T19:54:00Z",
+      "nad_id": "sw-acc-03-fault",
+      "nas_ip_address": "10.250.1.13",
+      "packet_source_ip": "10.250.1.13",
+      "acct_status_type": "Stop",
+      "acct_session_id": "0AFA010D00003014",
+      "username": "alice@corp.example",
+      "calling_station_id": "00:50:56:AA:30:14",
+      "acct_terminate_cause": "User-Request",
+      "session_duration_sec": 900
+    }
+  ],
+  "coa_transactions": [
+    {
+      "coa_id": "coa-01",
+      "timestamp_utc": "2026-12-18T19:46:00Z",
+      "nad_id": "sw-acc-01",
+      "nas_ip_address": "10.250.1.11",
+      "psn_ip": "10.200.50.21",
+      "acct_session_id": "0AFA010B00001001",
+      "coa_type": "Push-ACL",
+      "status": "ACK",
+      "rtt_ms": 42
+    },
+    {
+      "coa_id": "coa-02",
+      "timestamp_utc": "2026-12-18T19:53:00Z",
+      "nad_id": "sw-acc-02-warn",
+      "nas_ip_address": "10.250.1.12",
+      "psn_ip": "10.200.50.21",
+      "acct_session_id": "0AFA010C00002009",
+      "coa_type": "Reauth",
+      "status": "ACK",
+      "rtt_ms": 1450
+    },
+    {
+      "coa_id": "coa-03",
+      "timestamp_utc": "2026-12-18T19:55:00Z",
+      "nad_id": "sw-acc-03-fault",
+      "nas_ip_address": "10.250.1.13",
+      "psn_ip": "10.200.50.21",
+      "acct_session_id": "0AFA010D00009999",
+      "coa_type": "Bounce-Host-Port",
+      "status": "TIMEOUT",
+      "rtt_ms": 5000
+    },
+    {
+      "coa_id": "coa-04",
+      "timestamp_utc": "2026-12-18T19:56:00Z",
+      "nad_id": "sw-acc-03-fault",
+      "nas_ip_address": "10.250.1.13",
+      "psn_ip": "10.200.50.22",
+      "acct_session_id": "0AFA010D00009999",
+      "coa_type": "Terminate",
+      "status": "TIMEOUT",
+      "rtt_ms": 5000
+    }
+  ]
+}

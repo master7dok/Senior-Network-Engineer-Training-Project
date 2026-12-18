@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Senior Network Engineer Hub">
+  <defs>
+    <linearGradient id="bgGrad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#060b14"/>
+    </linearGradient>
+    <linearGradient id="edgeGrad" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00ccff"/>
+      <stop offset="100%" stop-color="#0077cc"/>
+    </linearGradient>
+    <style>
+      @media (prefers-color-scheme: light) {
+        .hex-outer { stroke: #0077cc; }
+      }
+    </style>
+  </defs>
+  <polygon class="hex-outer" points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="url(#bgGrad)" stroke="url(#edgeGrad)" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="32,9 51.5,20.25 51.5,43.75 32,55 12.5,43.75 12.5,20.25" fill="none" stroke="#1a3a5a" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#00aaff" stroke-width="3" stroke-linecap="round">
+    <line x1="32" y1="19" x2="19" y2="41"/>
+    <line x1="32" y1="19" x2="45" y2="41"/>
+    <line x1="19" y1="41" x2="45" y2="41" stroke="#00cc66" stroke-opacity="0.9"/>
+  </g>
+  <circle cx="32" cy="19" r="5.5" fill="#00ccff" stroke="#060b14" stroke-width="1.5"/>
+  <circle cx="19" cy="41" r="4.8" fill="#00aaff" stroke="#060b14" stroke-width="1.5"/>
+  <circle cx="45" cy="41" r="4.8" fill="#00cc66" stroke="#060b14" stroke-width="1.5"/>
+</svg>
