@@ -923,9 +923,9 @@ show access-session interface GigabitEthernet1/0/14 details
             'ISE 3.4 supports `EAP-TLS 1.3` (`RFC 9190`) and `TEAP` over TLS 1.3—eliminating weak RSA key-exchange and CBC ciphers while providing faster 1-RTT handshakes. Enabling `Allow Weak Ciphers` (`RC4`, `3DES`, TLS 1.0/1.1) must remain strictly disabled unless quarantined legacy medical/OT devices have temporary exceptions.'
         },
         {
-          term: '`Allow TEAP` (`RFC 7170`) Chaining & Inner Method Controls',
+          term: '`Allow TEAP` (`RFC 9930` / historical `RFC 7170`) Chaining & Inner Method Controls',
           detail:
-            'Inside ISE Allowed Protocols, `TEAP` explicitly governs `Allow EAP-TLS` and `Allow EAP-MSCHAPv2` inner methods, `EAP Chaining` (`Machine + User` two-phase inner authentication), and `Allow Anonymous Provisioning` (which should remain OFF in zero-trust campuses using MDM-deployed certs).'
+            'Inside ISE Allowed Protocols, `TEAP` explicitly governs `Allow EAP-TLS` and `Allow EAP-MSCHAPv2` inner methods, `EAP Chaining` (`Machine + User` two-phase inner authentication), and `Allow Anonymous Provisioning` (keep OFF; RFC 9930 [Feb 2026] obsoleted RFC 7170 and removed all PAC mechanisms while ISE 3.4 currently tracks RFC 7170 + RFC 9427 TLS 1.3).'
         },
         {
           term: '`Process Host Lookup` Isolation for MAB vs Guest/VPN `PAP/MSCHAPv2`',
@@ -935,7 +935,7 @@ show access-session interface GigabitEthernet1/0/14 details
       ],
       architectureDetails: [
         'Architecture & Interview Explanation: Show clearly how Allowed Protocols functions as the **cryptographic admission filter** between Policy Set Selection and Authentication Rule evaluation. Highlight why `Preferred EAP Protocol` reduces EAP round-trips (`Nak` avoidance) and why keeping `Process Host Lookup` disabled inside corporate 802.1X Policy Sets guarantees MAB traffic can never hijack an 802.1X Policy Set.',
-        'Preconditions: Inventory OS supplicant readiness across Windows 11, macOS, iOS, Android, and Linux (`wpa_supplicant`) for `TLS 1.2` / `TLS 1.3` and `TEAP` (`RFC 7170`) before unchecking `PEAP` or legacy TLS versions; verify `EAP-TLS` / `TEAP` server certificates use SHA-256+ and RSA-2048+ / ECDSA P-256+.',
+        'Preconditions: Inventory OS supplicant readiness across Windows 11, macOS, iOS, Android, and Linux (`wpa_supplicant`) for `TLS 1.2` / `TLS 1.3` and `TEAP` (`RFC 9930` target / `RFC 7170` + `RFC 9427` baseline) before unchecking `PEAP` or legacy TLS versions; verify `EAP-TLS` / `TEAP` server certificates use SHA-256+ and RSA-2048+ / ECDSA P-256+.',
         'Platform Limits: Older embedded Wi-Fi printers, legacy barcode scanners, or Windows 7/CE warehouse handhelds lack `TLS 1.2`/`TLS 1.3` and `TEAP` support—forcing `TLS 1.2` compatibility (`TLS 1.0/1.1` only inside an isolated quarantine/legacy Policy Set!) or hardware replacement. Additionally, enabling `EAP-TLS 1.3` requires supplicants that conform to RFC 9190 key-exporter derivation (`Windows 11 22H2+`, `macOS 13+`, modern `wpa_supplicant 2.10+`).',
         'Operational Risk Warning: Unchecking `Allow PEAP` globally in a live `Default Network Access` profile before verifying that 100% of corporate endpoints have switched to `EAP-TLS`/`TEAP` causes an instant campus-wide Wi-Fi and wired outage! Similarly, enabling `Allow Anonymous Provisioning` on `TEAP` or `EAP-FAST` opens unauthenticated TLS PAC/cert provisioning paths unless strictly gated.',
         'Deterministic Rollback: Clone `Default Network Access` into new dedicated Allowed Protocols objects (`AP_CORP_DOT1X`, `AP_CORP_MAB`) rather than mutating Cisco\'s built-in `Default Network Access`. If `TLS 1.3` or `PEAP` removal breaks a fleet segment, switch the Policy Set dropdown back to the staged compatibility Allowed Protocols service (`AP_TRANSITION_PEAP_TLS`) in under 15 seconds.'
@@ -953,8 +953,8 @@ show access-session interface GigabitEthernet1/0/14 details
 !    [ ] Allow EAP-MD5   | [ ] Allow LEAP | [ ] Allow PEAP      | [ ] Allow EAP-FAST
 !    [x] Allow EAP-TLS   (Preferred EAP Protocol: EAP-TLS)
 !        [x] Allow TLS 1.3 (RFC 9190) | [ ] Allow Weak Ciphers
-!    [x] Allow TEAP (RFC 7170)
-!        [x] Allow EAP-TLS (Inner) | [ ] Allow EAP-MSCHAPv2 (Credential Guard safe!)
+!    [x] Allow TEAP (ISE 3.4: RFC 7170 + RFC 9427; RFC 9930 target standard)
+!        [x] Allow EAP-TLS (Inner) | [ ] Allow EAP-MSCHAPv2 (Credential Guard SSO-safe!)
 !        [x] Enable EAP Chaining
 !
 ! 2) AP_CORP_MAB_ONLY (Bound to Policy Set: Wired_MAB):
@@ -991,7 +991,7 @@ show access-session interface GigabitEthernet1/0/8 details
         rows: [
           ['`EAP-TLS` (TLS 1.2/1.3)', 'Mutual X.509 certificate auth (Strong)', 'Corporate Wired & Wireless Policy Sets', 'Requires working PKI/MDM & NTP discipline'],
           ['`TEAP` (`EAP-TLS` inner)', 'TLS tunnel + Machine/User EAP Chaining', 'Windows 11 / modern corporate 802.1X', 'Legacy scanners/printers fail TEAP negotiation'],
-          ['`PEAP-MSCHAPv2`', 'Server-cert TLS + NTLM inner hash', 'Temporary migration Policy Set only', 'Breaks under Credential Guard; vulnerable if server cert unpinned'],
+          ['`PEAP-MSCHAPv2`', 'Server-cert TLS + NTLM inner hash', 'Temporary migration Policy Set only', 'Credential Guard blocks cached SSO hashes; vulnerable if server cert unpinned'],
           ['`Process Host Lookup` (MAB)', 'Cleartext MAC address (Zero crypto)', 'Dedicated `Wired_MAB` / `CWA` sets only', 'Allows spoofing if permitted in corporate 802.1X set'],
           ['`EAP-MD5` / `PAP` / `Weak Ciphers`', 'Deprecated / Cleartext / Weak TLS', '`PAP` ONLY in CWA Portal; `MD5` NEVER', 'Trivial offline cracking & downgrade exposure']
         ]
@@ -1036,7 +1036,7 @@ show access-session interface GigabitEthernet1/0/8 details
         },
         {
           q: 'Why must `Allow EAP-MD5` and `Allow PAP/ASCII` remain unchecked inside corporate wired 802.1X Allowed Protocols profiles?',
-          a: '`EAP-MD5` provides zero mutual server authentication, leaks challenge/response digests vulnerable to offline dictionary attacks, and generates no keying material for wireless/MACsec encryption; `PAP` transmits credentials obfuscated only by MD5+shared-secret in RADIUS, bypassing modern certificate trust and Windows Credential Guard protections.',
+          a: '`EAP-MD5` provides zero mutual server authentication, leaks challenge/response digests vulnerable to offline dictionary attacks, and generates no keying material for wireless/MACsec encryption; `PAP` hides `User-Password` (`Attr 2`) only via MD5 XOR with the shared secret in classic UDP RADIUS, bypassing certificate trust and modern Credential Guard SSO protections.',
           difficulty: 'Principal'
         }
       ],
@@ -1062,7 +1062,11 @@ show access-session interface GigabitEthernet1/0/8 details
           url: 'https://www.rfc-editor.org/info/rfc3748'
         },
         {
-          label: 'IETF RFC 7170 — Tunnel Extensible Authentication Protocol (TEAP) Version 1',
+          label: 'IETF RFC 9930 — Tunnel Extensible Authentication Protocol (TEAP) (Obsoletes RFC 7170, Feb 2026)',
+          url: 'https://www.rfc-editor.org/rfc/rfc9930.html'
+        },
+        {
+          label: 'IETF RFC 7170 (Historical) — Tunnel Extensible Authentication Protocol (TEAP) Version 1',
           url: 'https://www.rfc-editor.org/info/rfc7170'
         },
         {

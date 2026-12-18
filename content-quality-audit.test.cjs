@@ -495,17 +495,133 @@ function runSuite() {
         i18n: makeValidI18n(['no-lab', 'clab-no-prereq']),
       }),
     },
+    {
+      name: '20. Uncontextualized obsoleted RFC 7170 triggers manualReviewRequired without false errors when RFC 9930 + historical note present',
+      expectedBucket: 'manualReviewRequired',
+      expectedCode: 'RFC_LIFECYCLE_OBSOLETED',
+      build: () => ({
+        vendors: [{
+          id: 'testvendor',
+          categories: [{
+            id: 'c',
+            subcategories: [{
+              id: 's',
+              topics: [makeValidTopic({
+                id: 'bare-rfc7170',
+                overview: 'Configure TEAP (RFC 7170) across Catalyst 9300 and ISE.',
+              })],
+            }],
+          }],
+        }],
+        i18n: makeValidI18n(['bare-rfc7170']),
+      }),
+    },
+    {
+      name: '21. Contextualized RFC 9930 + historical RFC 7170 produces zero RFC lifecycle findings',
+      expectedBucket: null,
+      expectedCode: null,
+      build: () => ({
+        vendors: [{
+          id: 'testvendor',
+          categories: [{
+            id: 'c',
+            name: 'Test Cat',
+            subcategories: [{
+              id: 's',
+              name: 'Test Sub',
+              topics: [makeValidTopic({
+                id: 'ctx-rfc9930',
+                overview: 'Configure TEAP (RFC 9930, which obsoletes historical RFC 7170 and updates RFC 9427) across ISE 3.4.',
+              })],
+            }],
+          }],
+        }],
+        i18n: makeValidI18n(['ctx-rfc9930']),
+      }),
+    },
+    {
+      name: '22. Bare RFC 8907 citation without obfuscation / RFC 9887 TLS caveat triggers manualReviewRequired',
+      expectedBucket: 'manualReviewRequired',
+      expectedCode: 'RFC_LIFECYCLE_SECURITY_CAVEAT',
+      build: () => ({
+        vendors: [{
+          id: 'testvendor',
+          categories: [{
+            id: 'c',
+            subcategories: [{
+              id: 's',
+              topics: [makeValidTopic({
+                id: 'bare-rfc8907',
+                overview: 'Deploy TACACS+ (RFC 8907) across IOS-XE switches using TCP/49.',
+              })],
+            }],
+          }],
+        }],
+        i18n: makeValidI18n(['bare-rfc8907']),
+      }),
+    },
+    {
+      name: '23. Protocol myth TACACS+ encrypts entire payload + per CLI keystroke caught as potentialInconsistencies',
+      expectedBucket: 'potentialInconsistencies',
+      expectedCode: 'OVERCLAIM_TACACS_FULL_ENCRYPTION_MYTH',
+      build: () => ({
+        vendors: [{
+          id: 'testvendor',
+          categories: [{
+            id: 'c',
+            subcategories: [{
+              id: 's',
+              topics: [makeValidTopic({
+                id: 'tacacs-myth',
+                overview: 'TACACS+ encrypts the entire packet payload and tears down TCP per CLI keystroke.',
+              })],
+            }],
+          }],
+        }],
+        i18n: makeValidI18n(['tacacs-myth']),
+      }),
+    },
+    {
+      name: '24. Protocol myth RADIUS only encrypts password caught as potentialInconsistencies',
+      expectedBucket: 'potentialInconsistencies',
+      expectedCode: 'OVERCLAIM_RADIUS_PASSWORD_ONLY_MYTH',
+      build: () => ({
+        vendors: [{
+          id: 'testvendor',
+          categories: [{
+            id: 'c',
+            subcategories: [{
+              id: 's',
+              topics: [makeValidTopic({
+                id: 'radius-myth',
+                overview: 'Classic RADIUS only encrypts the password while leaving everything else exposed.',
+              })],
+            }],
+          }],
+        }],
+        i18n: makeValidI18n(['radius-myth']),
+      }),
+    },
   ];
 
   for (const tc of defectTests) {
     testCase(tc.name, () => {
       const fixture = tc.build();
       const res = auditCurriculum(fixture);
+      if (!tc.expectedBucket) {
+        assert.equal(res.counts.confirmedErrors, 0);
+        assert.equal(res.counts.potentialInconsistencies, 0);
+        assert.equal(res.counts.manualReviewRequired, 0);
+        return;
+      }
       const list = res.findings[tc.expectedBucket] || [];
       assert.ok(
         list.some(f => f.code === tc.expectedCode),
         `Expected ${tc.expectedBucket}.${tc.expectedCode}, got ${JSON.stringify(res.findings[tc.expectedBucket])}`
       );
+      if (tc.expectedCode === 'OVERCLAIM_TACACS_FULL_ENCRYPTION_MYTH') {
+        assert.ok(list.some(f => f.code === 'OVERCLAIM_TACACS_KEYSTROKE_MYTH'), 'Expected OVERCLAIM_TACACS_KEYSTROKE_MYTH');
+      }
       if (tc.expectedCode === 'UNTRANSLATED_OVERVIEW_UK') {
         assert.ok(res.findings.confirmedErrors.some(f => f.code === 'UK_NON_CYRILLIC_OVERVIEW'), 'Expected UK_NON_CYRILLIC_OVERVIEW');
         assert.ok(res.findings.confirmedErrors.some(f => f.code === 'PL_CYRILLIC_LEAK'), 'Expected PL_CYRILLIC_LEAK');

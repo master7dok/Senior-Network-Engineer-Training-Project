@@ -43,8 +43,8 @@
       pl: 'Przepuszczaj wymagane porty AD RPC/Kerberos/LDAP/Netlogon z każdego PSN, codziennie monitoruj stan bezpiecznego kanału w ISE `AD Runtime Diagnostics` i chroń konta komputerowe PSN w AD przed przypadkowym usunięciem.'
     },
     'nac-sim-peap-cred-guard': {
-      uk: 'Виведіть із експлуатації PEAP-MSCHAPv2 на парках Windows 11 із Credential Guard на користь сертифікатних **EAP-TLS** або **TEAP (RFC 7170)** із машинними та користувацькими сертифікатами через Intune SCEP/EST чи AD CS.',
-      pl: 'Wycofaj PEAP-MSCHAPv2 w flotach Windows 11 z Credential Guard na rzecz opartego na certyfikatach **EAP-TLS** lub **TEAP (RFC 7170)** z certyfikatami maszyny i użytkownika dostarczanymi przez Intune SCEP/EST lub AD CS.'
+      uk: 'Виведіть із експлуатації PEAP-MSCHAPv2 на парках Windows 11 із Credential Guard на користь сертифікатних **EAP-TLS** або **TEAP (RFC 9930 / іст. RFC 7170)** із машинними та користувацькими сертифікатами через Intune SCEP/EST чи AD CS (не послаблюйте `LsaCfgFlags=0`).',
+      pl: 'Wycofaj PEAP-MSCHAPv2 w flotach Windows 11 z Credential Guard na rzecz opartego na certyfikatach **EAP-TLS** lub **TEAP (RFC 9930 / hist. RFC 7170)** z certyfikatami maszyny i użytkownika dostarczanymi przez Intune SCEP/EST lub AD CS (nie osłabiaj `LsaCfgFlags=0`).'
     },
     'nac-sim-eaptls-san-eku': {
       uk: 'Стандартизуйте шаблони AD CS / Intune SCEP з явним EKU `Client Authentication (1.3.6.1.5.5.7.3.2)`, точним SAN `UPN`/`dNSName` відповідно до AD та зіставленням `Subject Alternative Name` у ISE Certificate Authentication Profile.',
@@ -1171,12 +1171,12 @@
   reg(
     'nac-sim-peap-cred-guard',
     {
-      title: 'Windows 11 Credential Guard мовчки блокує застарілий PEAP-MSCHAPv2 802.1X після оновлення ОС',
+      title: 'Windows 11 Credential Guard блокує PEAP-MSCHAPv2 SSO та машинно-кешований 802.1X після оновлення ОС',
       severity: 'P1 - Критичний',
-      vendorDomain: 'Cisco ISE 3.4 / Windows 11 Credential Guard / TEAP',
+      vendorDomain: 'Cisco ISE 3.4 / Windows 11 Credential Guard / TEAP (RFC 9930)',
       stage1: {
         ticketSummary:
-          'Після розгортання базової політики безпеки Windows 11 Enterprise `Virtualization-Based Security` + `Credential Guard` на 600 фінансових ноутбуках усі оновлені пристрої миттєво втратили дротовий і бездротовий `802.1X` (`PEAP-MSCHAPv2`), тоді як старі Windows 10 ще підключаються.',
+          'Після розгортання базової політики безпеки Windows 11 Enterprise `Virtualization-Based Security` + `Credential Guard` на 600 фінансових ноутбуках усі оновлені пристрої втратили безшовний SSO та кешований машинний `802.1X` (`PEAP-MSCHAPv2`, із вимогою інтерактивного вводу або блокуванням), тоді як старі Windows 10 ще підключаються.',
         reportedTopology:
           'Ноутбуки Windows 11 24H2 -> Catalyst 9300 / C9800 -> `ISE-PSN-01` (Allowed Protocols: лише `PEAP-MSCHAPv2`). У компанії вже розгорнуто PKI Intune/AD CS.',
         initialConstraints:
@@ -1186,17 +1186,17 @@
         'nac103-probe-win-event': {
           label: 'Перевірити статус Credential Guard та журнали `Wired-AutoConfig` / `EapHost` на Windows 11',
           analysis:
-            'Високосигнальний доказ: Windows Credential Guard ізолює секрети LSA в VBS і архітектурно **забороняє SSO-передачу NTLMv1/MSCHAPv2 хешів** у `PEAP-MSCHAPv2` (`Event 2002`).'
+            'Високосигнальний доказ: Windows Credential Guard ізолює секрети LSA в VBS і архітектурно **блокує кешовані/SSO облікові дані NTLMv1 і MSCHAPv2** (`Event 2002`) — профілі безшовного SSO `PEAP-MSCHAPv2` зриваються або видають запит на ручне введення без збереження (не рекомендуйте вимкнення Credential Guard).'
         },
         'nac103-probe-ise-live': {
           label: 'Перевірити ISE Live Logs і профіль `Allowed Protocols` для Windows 11',
           analysis:
-            'Підтвердження: профіль `Default_PEAP_Only` у ISE вимикає `EAP-TLS` і `TEAP` (`RFC 7170`), примушуючи клієнти Windows 11 до `PEAP-MSCHAPv2`, де Credential Guard миттєво обриває автентифікацію (`12508`).'
+            'Підтвердження: профіль `Default_PEAP_Only` у ISE вимикає `EAP-TLS` і `TEAP` (`RFC 9930` / `RFC 7170`), примушуючи клієнти Windows 11 до `PEAP-MSCHAPv2`, де Credential Guard блокує SSO-автентифікацію (`12508`).'
         },
         'nac103-probe-ad-pwd': {
           label: 'Перевірити пароль користувача напряму через `ADUC` / `test aaa`',
           analysis:
-            'Марна проба (+6 хв MTTR): пароль користувача справний; Credential Guard просто забороняє Windows видобувати NTLM-хеш для внутрішнього MSCHAPv2.'
+            'Марна проба (+6 хв MTTR): пароль користувача справний; Credential Guard просто забороняє Windows передавати кешовані/SSO облікові дані NTLM для внутрішнього MSCHAPv2.'
         },
         'nac103-probe-switch-dot1x': {
           label: 'Переглянути `show dot1x interface Gi1/0/8 details` на Catalyst 9300',
@@ -1206,8 +1206,8 @@
       },
       stage3Hypotheses: {
         'nac103-hyp-1': {
-          label: 'Windows 11 Credential Guard навмисно блокує доступ до NTLM-хешів для `PEAP-MSCHAPv2` (`Event 2002`), а в ISE `Allowed Protocols` вимкнені `TEAP` і `EAP-TLS`.',
-          feedback: 'Підтверджено доказами Етапу 2: `SecurityServicesRunning` показує Credential Guard (`1`), `EapHost` блокує MSCHAPv2, а ISE дозволяє лише `PEAP-MSCHAPv2`.'
+          label: 'Windows 11 Credential Guard навмисно блокує кешовані/SSO облікові дані `PEAP-MSCHAPv2` (`Event 2002`), а в ISE `Allowed Protocols` вимкнені `TEAP` і `EAP-TLS`.',
+          feedback: 'Підтверджено доказами Етапу 2: `SecurityServicesRunning` показує Credential Guard (`1`), `EapHost` блокує SSO MSCHAPv2, а ISE дозволяє лише `PEAP-MSCHAPv2`.'
         },
         'nac103-hyp-2': {
           label: 'Windows 11 24H2 вимкнула TLS 1.2, через що зривається TLS 1.3 у ISE.',
@@ -1221,8 +1221,8 @@
       stage4Remediation: {
         actions: {
           'nac103-act-safe': {
-            label: 'Перевести 802.1X на **TEAP (`RFC 7170`) із внутрішнім EAP-TLS (`EAP-Chaining` машинний + користувацький сертифікат)** або чистий **EAP-TLS**: дозволити `TEAP` і `EAP-TLS` у ISE `Allowed Protocols`, налаштувати Certificate Authentication Profile і розгорнути профіль TEAP/EAP-TLS через Intune/GPO.',
-            feedback: 'Правильне детерміністичне рішення: сертифікатний TEAP (`EAP-TLS` усередині тунелю) штатно сумісний із Windows Credential Guard і усуває вразливості NTLM MSCHAPv2.'
+            label: 'Перевести 802.1X на **TEAP (`RFC 9930` / ISE `RFC 7170` + `RFC 9427`) із внутрішнім EAP-TLS (`EAP-Chaining` машинний + користувацький сертифікат)** або чистий **EAP-TLS**: дозволити `TEAP` і `EAP-TLS` у ISE `Allowed Protocols`, налаштувати Certificate Authentication Profile і розгорнути профіль TEAP/EAP-TLS через Intune/GPO.',
+            feedback: 'Правильне детерміністичне рішення: сертифікатний TEAP (`EAP-TLS` усередині тунелю) відновлює безшовне SSO під Windows Credential Guard і усуває вразливості NTLM MSCHAPv2.'
           },
           'nac103-act-disable-cg': {
             label: 'Вимкнути Windows Credential Guard через GPO (`LsaCfgFlags=0`) на фінансових ноутбуках.',
@@ -1241,12 +1241,12 @@
       }
     },
     {
-      title: 'Windows 11 Credential Guard po cichu blokuje starsze PEAP-MSCHAPv2 802.1X po aktualizacji OS',
+      title: 'Windows 11 Credential Guard blokuje PEAP-MSCHAPv2 SSO i buforowany 802.1X po aktualizacji OS',
       severity: 'P1 - Krytyczny',
-      vendorDomain: 'Cisco ISE 3.4 / Windows 11 Credential Guard / TEAP',
+      vendorDomain: 'Cisco ISE 3.4 / Windows 11 Credential Guard / TEAP (RFC 9930)',
       stage1: {
         ticketSummary:
-          'Po wdrożeniu polityki bezpieczeństwa Windows 11 Enterprise `Virtualization-Based Security` + `Credential Guard` na 600 laptopach działu finansów zaktualizowane stacje natychmiast straciły przewodowe i bezprzewodowe `802.1X` (`PEAP-MSCHAPv2`), podczas gdy starsze Windows 10 nadal łączą się poprawnie.',
+          'Po wdrożeniu polityki bezpieczeństwa Windows 11 Enterprise `Virtualization-Based Security` + `Credential Guard` na 600 laptopach działu finansów zaktualizowane stacje utraciły bezobsługowe SSO i buforowane uwierzytelnianie maszynowe `802.1X` (`PEAP-MSCHAPv2`, wywołując ręczne monity lub blokady), podczas gdy starsze Windows 10 nadal łączą się poprawnie.',
         reportedTopology:
           'Laptopy Windows 11 24H2 -> Catalyst 9300 / C9800 -> `ISE-PSN-01` (Allowed Protocols: tylko `PEAP-MSCHAPv2`). W środowisku działa już PKI Intune/AD CS.',
         initialConstraints:
@@ -1256,17 +1256,17 @@
         'nac103-probe-win-event': {
           label: 'Sprawdź stan Credential Guard oraz logi `Wired-AutoConfig` / `EapHost` w Windows 11',
           analysis:
-            'Kluczowy dowód: Windows Credential Guard izoluje sekrety LSA w VBS i z założenia **blokuje użycie skrótów NTLMv1/MSCHAPv2 w trybie SSO** wewnątrz `PEAP-MSCHAPv2` (`Event 2002`).'
+            'Kluczowy dowód: Windows Credential Guard izoluje sekrety LSA w VBS i z założenia **blokuje użycie buforowanych/SSO poświadczeń NTLMv1 i MSCHAPv2** (`Event 2002`) — profile SSO `PEAP-MSCHAPv2` zawodzą lub wyświetlają monity bez możliwości zapisania hasła (nie zalecaj wyłączania Credential Guard).'
         },
         'nac103-probe-ise-live': {
           label: 'Zweryfikuj ISE Live Logs i profil `Allowed Protocols` dla laptopów Windows 11',
           analysis:
-            'Potwierdzenie: profil `Default_PEAP_Only` w ISE ma wyłączone `EAP-TLS` i `TEAP` (`RFC 7170`), wymuszając na klientach Windows 11 metodę `PEAP-MSCHAPv2`, którą Credential Guard natychmiast przerywa (`12508`).'
+            'Potwierdzenie: profil `Default_PEAP_Only` w ISE ma wyłączone `EAP-TLS` i `TEAP` (`RFC 9930` / `RFC 7170`), wymuszając na klientach Windows 11 metodę `PEAP-MSCHAPv2`, dla której Credential Guard blokuje SSO (`12508`).'
         },
         'nac103-probe-ad-pwd': {
           label: 'Przetestuj hasło użytkownika bezpośrednio w `ADUC` / `test aaa`',
           analysis:
-            'Nieprzydatny krok (+6 min MTTR): hasło domenowe użytkownika jest poprawne; to Credential Guard zabrania systemowi Windows wydobycia hasha NTLM dla wewnętrznego MSCHAPv2.'
+            'Nieprzydatny krok (+6 min MTTR): hasło domenowe użytkownika jest poprawne; to Credential Guard zabrania systemowi Windows przekazywania buforowanych/SSO poświadczeń NTLM w PEAP-MSCHAPv2.'
         },
         'nac103-probe-switch-dot1x': {
           label: 'Sprawdź `show dot1x interface Gi1/0/8 details` na Catalyst 9300',
@@ -1276,8 +1276,8 @@
       },
       stage3Hypotheses: {
         'nac103-hyp-1': {
-          label: 'Windows 11 Credential Guard celowo blokuje dostęp do skrótów NTLM dla `PEAP-MSCHAPv2` (`Event 2002`), a profil ISE `Allowed Protocols` nie zezwala na `TEAP` ani `EAP-TLS`.',
-          feedback: 'Potwierdzone dowodami z Etapu 2: `SecurityServicesRunning` wykazuje aktywny Credential Guard (`1`), `EapHost` blokuje MSCHAPv2, a ISE zezwala wyłącznie na `PEAP-MSCHAPv2`.'
+          label: 'Windows 11 Credential Guard celowo blokuje buforowane/SSO poświadczenia `PEAP-MSCHAPv2` (`Event 2002`), a profil ISE `Allowed Protocols` nie zezwala na `TEAP` ani `EAP-TLS`.',
+          feedback: 'Potwierdzone dowodami z Etapu 2: `SecurityServicesRunning` wykazuje aktywny Credential Guard (`1`), `EapHost` blokuje SSO MSCHAPv2, a ISE zezwala wyłącznie na `PEAP-MSCHAPv2`.'
         },
         'nac103-hyp-2': {
           label: 'Windows 11 24H2 wycofał TLS 1.2, przez co zawodzi negocjacja TLS 1.3 z ISE.',
@@ -1291,8 +1291,8 @@
       stage4Remediation: {
         actions: {
           'nac103-act-safe': {
-            label: 'Przeprowadź migrację 802.1X na **TEAP (`RFC 7170`) z wewnętrznym EAP-TLS (`EAP-Chaining` maszyna + użytkownik)** lub czysty **EAP-TLS**: włącz `TEAP` i `EAP-TLS` w ISE `Allowed Protocols`, skonfiguruj Certificate Authentication Profile oraz wdróż profil TEAP/EAP-TLS przez Intune/GPO.',
-            feedback: 'Poprawne rozwiązanie: certyfikatowy TEAP (z wewnętrznym `EAP-TLS`) w pełni współdziała z Windows Credential Guard, zachowuje łańcuchowanie maszyna+użytkownik i eliminuje ryzyko NTLM MSCHAPv2.'
+            label: 'Przeprowadź migrację 802.1X na **TEAP (`RFC 9930` / ISE `RFC 7170` + `RFC 9427`) z wewnętrznym EAP-TLS (`EAP-Chaining` maszyna + użytkownik)** lub czysty **EAP-TLS**: włącz `TEAP` i `EAP-TLS` w ISE `Allowed Protocols`, skonfiguruj Certificate Authentication Profile oraz wdróż profil TEAP/EAP-TLS przez Intune/GPO.',
+            feedback: 'Poprawne rozwiązanie: certyfikatowy TEAP (z wewnętrznym `EAP-TLS`) przywraca bezobsługowe SSO pod Windows Credential Guard, zachowuje łańcuchowanie maszyna+użytkownik i eliminuje ryzyko NTLM MSCHAPv2.'
           },
           'nac103-act-disable-cg': {
             label: 'Wyłącz Windows Credential Guard przez GPO (`LsaCfgFlags=0`) na laptopach finansów.',
@@ -1375,7 +1375,7 @@
           },
           'nac104-act-revert-peap': {
             label: 'Повернути інженерні ноутбуки назад на `PEAP-MSCHAPv2`.',
-            feedback: 'Порушує обмеження: повертає ризики паролів/NTLM та конфліктує з Credential Guard.'
+            feedback: 'Порушує обмеження: повертає ризики паролів/NTLM та блокує SSO/кешовані облікові дані на хостах із Credential Guard.'
           }
         },
         preconditions: [
@@ -1445,7 +1445,7 @@
           },
           'nac104-act-revert-peap': {
             label: 'Cofnij laptopy inżynierów z powrotem na `PEAP-MSCHAPv2`.',
-            feedback: 'Narusza ograniczenie: przywraca ryzyko haseł/NTLM i nie działa z Credential Guard.'
+            feedback: 'Narusza ograniczenie: przywraca ryzyko haseł/NTLM i blokuje SSO/buforowane poświadczenia przy Credential Guard.'
           }
         },
         preconditions: [

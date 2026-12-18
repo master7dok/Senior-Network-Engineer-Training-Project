@@ -288,7 +288,11 @@
       phonePlusPcAttached: Boolean(rawCtx.phonePlusPcAttached),
       voiceVlan: rawCtx.voiceVlan !== undefined ? Number(rawCtx.voiceVlan) : 120,
       criticalVlan: rawCtx.criticalVlan !== undefined ? Number(rawCtx.criticalVlan) : 900,
-      randomizedMacLaa: Boolean(rawCtx.randomizedMacLaa)
+      randomizedMacLaa: Boolean(rawCtx.randomizedMacLaa),
+      switchVlanPresent: rawCtx.switchVlanPresent !== false,
+      dhcpAvailable: rawCtx.dhcpAvailable !== false,
+      coaChannelReachable: rawCtx.coaChannelReachable !== false,
+      identityAttributesComplete: rawCtx.identityAttributesComplete !== false
     };
 
     const shadowedRules = detectShadowedRules(rules);
@@ -374,7 +378,7 @@
       stage: 'Authentication, PKI Chain, EKU & CRL/OCSP Check',
       outcome: authFailureReason && !authFailureReason.startsWith('PSN_') ? 'FAIL' : (!ctx.psnReachable || phoneConflict ? 'SKIP' : 'PASS'),
       detail: authFailureReason === 'PEAP_BLOCKED_BY_CREDENTIAL_GUARD'
-        ? 'FAILED: Windows Credential Guard blocks NTLM challenge in PEAP-MSCHAPv2! Migrate to TEAP or EAP-TLS.'
+        ? 'FAILED SSO: Windows Credential Guard blocks cached/SSO NTLMv1 and MSCHAPv2 credentials in PEAP-MSCHAPv2! Migrate to TEAP (RFC 9930 / RFC 7170) or EAP-TLS (never disable Credential Guard).'
         : authFailureReason === 'TLS_CERTIFICATE_INVALID_OR_UNTRUSTED'
           ? 'FAILED: Certificate expired, wrong Root/Issuing CA in ISE Trusted Store, or missing SAN identity.'
           : authFailureReason === 'MISSING_CLIENT_AUTH_EKU_1_3_6_1_5_5_7_3_2'
@@ -383,21 +387,29 @@
               ? 'FAILED: Certificate status returned Revoked during CRL/OCSP verification.'
               : authFailureReason === 'CRL_OCSP_UNREACHABLE_STRICT_FAIL'
                 ? 'FAILED: Strict revocation enabled and CRL/OCSP responder unreachable/timed out.'
-                : `Authentication succeeded for ${ctx.authMethod} (CRL=${ctx.crlStatus}, Cert=${ctx.tlsCertValid}).`
+                : authFailureReason
+                  ? `Blocked prior to AuthC (${authFailureReason}).`
+                  : isCertEap && ctx.crlStatus === 'unreachable-soft'
+                    ? 'Certificate Auth passed via soft-fail CRL/OCSP grace window (verify CDP reachability!).'
+                    : `Authentication succeeded for ${ctx.authMethod} (CRL=${ctx.crlStatus}, Cert=${ctx.tlsCertValid}).`
     });
 
     // Step 7: Identity, Profiling & Posture Context
+    const effectiveCertainty = !ctx.identityAttributesComplete && ctx.authMethod === 'MAB'
+      ? Math.min(ctx.profilingCertainty, 10)
+      : ctx.profilingCertainty;
     trace.push({
       step: 7,
       stage: 'Identity Group, Profiling Certainty & Posture Collection',
-      outcome: !ctx.psnReachable || authFailureReason ? 'SKIP' : 'INFO',
-      detail: `AD/Group='${ctx.adGroup}', Profile='${ctx.endpointProfile}' (Certainty=${ctx.profilingCertainty}%), Posture='${ctx.postureStatus}', MDM=${ctx.mdmCompliant}${ctx.randomizedMacLaa ? ' [WARN: Randomized LAA MAC breaks static MAB!]' : ''}.`
+      outcome: !ctx.psnReachable || authFailureReason ? 'SKIP' : (!ctx.identityAttributesComplete ? 'WARN' : 'INFO'),
+      detail: `AD/Group='${ctx.adGroup}', Profile='${ctx.endpointProfile}' (Certainty=${effectiveCertainty}%${!ctx.identityAttributesComplete ? ' [Missing Device-Sensor/DHCP attrs!]' : ''}), Posture='${ctx.postureStatus}', MDM=${ctx.mdmCompliant}${ctx.randomizedMacLaa ? ' [WARN: Randomized LAA MAC breaks static MAB!]' : ''}${!ctx.coaChannelReachable ? ' [WARN: CoA path/UDP blocked!]' : ''}.`
     });
 
     // Step 8: Ordered Authorization Rule Matching & Shadow Audit
     let matchedRule = null;
     if (!authFailureReason && ctx.psnReachable) {
-      matchedRule = rules.find((r) => ruleMatchesContext(r, ctx)) || rules[rules.length - 1];
+      const ruleEvalCtx = { ...ctx, profilingCertainty: effectiveCertainty };
+      matchedRule = rules.find((r) => ruleMatchesContext(r, ruleEvalCtx)) || rules[rules.length - 1];
     }
     trace.push({
       step: 8,
@@ -408,7 +420,9 @@
         : `Skipped AuthZ policy (${authFailureReason}).`
     });
 
-    // Final Decision Assembly
+    // Final Decision Assembly (Separating RADIUS response, Switch fallback, Port enforcement & App/DHCP path)
+    const authcPassed = !authFailureReason && ctx.psnReachable;
+    let radiusResponse = 'Access-Reject';
     let decision = 'Access-Reject';
     let vlan = null;
     let dacl = 'BLOCK_ALL';
@@ -417,63 +431,102 @@
     let matchedRuleId = matchedRule ? matchedRule.id : null;
 
     if (authFailureReason === 'PSN_UNREACHABLE_CRITICAL_AUTH') {
+      radiusResponse = 'NO_RESPONSE_TIMEOUT';
       decision = 'Critical-Auth-Fallback';
       vlan = ctx.criticalVlan;
       dacl = 'PERMIT_CRITICAL_INFRA_ACL';
       sgt = null;
+    } else if (!ctx.psnReachable) {
+      radiusResponse = 'NO_RESPONSE_TIMEOUT';
+      decision = 'Access-Reject';
     } else if (authFailureReason) {
+      radiusResponse = 'Access-Reject';
       decision = 'Access-Reject';
     } else if (matchedRule) {
+      radiusResponse = matchedRule.decision;
       decision = matchedRule.decision;
       vlan = matchedRule.vlan ?? null;
       dacl = matchedRule.dacl ?? null;
       sgt = matchedRule.sgt ?? null;
       redirectUrl = matchedRule.redirectUrl ?? null;
     }
+    const authzMatched = Boolean(authcPassed && matchedRule && matchedRule.decision === 'Access-Accept');
 
     // Step 9: RADIUS Payload Return
     trace.push({
       step: 9,
-      stage: 'RADIUS Response Attributes Compiled',
+      stage: 'RADIUS Response vs Fallback Decision',
       outcome: decision === 'Access-Accept' ? 'PASS' : (decision === 'Critical-Auth-Fallback' ? 'WARN' : 'FAIL'),
-      detail: `Response=${decision}, VLAN=${vlan ?? 'None'}, dACL=${dacl ?? 'None'}, SGT=${sgt ?? 'None'}${redirectUrl ? `, URL=${redirectUrl}` : ''}.`
+      detail: `Wire=${radiusResponse}, Outcome=${decision}, VLAN=${vlan ?? 'None'}, dACL=${dacl ?? 'None'}, SGT=${sgt ?? 'None'}${redirectUrl ? `, URL=${redirectUrl}` : ''}.`
     });
 
-    // Step 10: Switch Port Effective Enforcement
+    // Step 10: Switch Port Effective Enforcement & Downstream Connectivity Boundary
     let effectivePortAction = 'TRAFFIC_BLOCKED';
     if (decision === 'Access-Accept') {
-      effectivePortAction = redirectUrl ? 'REDIRECT_PORTAL_LIMITED' : 'PERMIT_AUTHORIZED_ACCESS';
+      if (!ctx.switchVlanPresent && vlan !== null) {
+        effectivePortAction = 'AUTH_OK_VLAN_MISSING_DROP';
+      } else {
+        effectivePortAction = redirectUrl ? 'REDIRECT_PORTAL_LIMITED' : 'PERMIT_AUTHORIZED_ACCESS';
+      }
     } else if (decision === 'Critical-Auth-Fallback') {
-      effectivePortAction = 'PERMIT_CRITICAL_AUTH_VLAN';
+      effectivePortAction = !ctx.switchVlanPresent ? 'AUTH_OK_VLAN_MISSING_DROP' : 'PERMIT_CRITICAL_AUTH_VLAN';
     } else if (ctx.enforcementMode === 'monitor') {
       effectivePortAction = 'MONITOR_MODE_PERMIT_WITH_ALERT';
     } else if (ctx.enforcementMode === 'low-impact') {
       effectivePortAction = 'LOW_IMPACT_PREAUTH_ACL_ONLY';
     }
 
+    let connectivityStatus = 'BLOCKED_AT_PORT';
+    if (effectivePortAction === 'AUTH_OK_VLAN_MISSING_DROP') {
+      connectivityStatus = 'NO_L2_VLAN_CONFIGURED';
+    } else if (effectivePortAction === 'REDIRECT_PORTAL_LIMITED') {
+      connectivityStatus = ctx.dhcpAvailable ? 'PORTAL_WALLED_GARDEN' : 'L2_PORT_UP_NO_DHCP_IP';
+    } else if (effectivePortAction === 'LOW_IMPACT_PREAUTH_ACL_ONLY') {
+      connectivityStatus = ctx.dhcpAvailable ? 'PREAUTH_INFRA_ONLY' : 'L2_PORT_UP_NO_DHCP_IP';
+    } else if (effectivePortAction.startsWith('PERMIT') || effectivePortAction.startsWith('MONITOR')) {
+      connectivityStatus = ctx.dhcpAvailable ? 'APP_PATH_ELIGIBLE' : 'L2_PORT_UP_NO_DHCP_IP';
+    }
+
+    const coaStatus = !ctx.coaChannelReachable
+      ? 'COA_UNREACHABLE_BLOCKED'
+      : (redirectUrl || postureStatus === 'non-compliant' ? 'COA_REQUIRED_POST_AUTH' : 'COA_READY');
+
     trace.push({
       step: 10,
-      stage: 'Catalyst IBNS 2.0 Effective Port Enforcement',
-      outcome: effectivePortAction.startsWith('PERMIT') || effectivePortAction.startsWith('MONITOR') ? 'PASS' : 'FAIL',
-      detail: `Effective port state: ${effectivePortAction} (${ctx.enforcementMode} mode).`
+      stage: 'Catalyst IBNS 2.0 Enforcement & DHCP/Connectivity Boundary',
+      outcome: (effectivePortAction.startsWith('PERMIT') || effectivePortAction.startsWith('MONITOR')) && ctx.dhcpAvailable ? 'PASS' : (effectivePortAction === 'AUTH_OK_VLAN_MISSING_DROP' || !ctx.dhcpAvailable ? 'WARN' : 'FAIL'),
+      detail: `Port=${effectivePortAction} (${ctx.enforcementMode}), L3/DHCP=${connectivityStatus}, CoA=${coaStatus}. (Auth != VLAN != DHCP != App reachability.)`
     });
 
     let hint = '';
-    if (ctx.randomizedMacLaa && ctx.authMethod === 'MAB') {
+    if (!ctx.switchVlanPresent && (decision === 'Access-Accept' || decision === 'Critical-Auth-Fallback')) {
+      hint = `Auth succeeded (${decision}) assigning VLAN ${vlan}, yet VLAN ${vlan} is missing on the Catalyst switch — traffic drops until switch VLAN/trunk database is synced!`;
+    } else if (!ctx.dhcpAvailable && (effectivePortAction.startsWith('PERMIT') || effectivePortAction.startsWith('MONITOR'))) {
+      hint = '802.1X/NAC authorized the port cleanly, yet DHCP/relay is unreachable so the endpoint lacks an IPv4 lease and application connectivity.';
+    } else if (!ctx.coaChannelReachable) {
+      hint = 'CoA channel (UDP 1700/3799 or non-SNAT path) is blocked — dynamic quarantine or posture transitions will stall despite valid authentication.';
+    } else if (ctx.randomizedMacLaa && ctx.authMethod === 'MAB') {
       hint = 'Randomized LAA MAC address detected under MAB: disable private Wi-Fi/wired MAC randomization on managed SSID/devices and enforce EAP-TLS/TEAP.';
     } else if (authFailureReason === 'PEAP_BLOCKED_BY_CREDENTIAL_GUARD') {
-      hint = 'Windows Credential Guard blocks NTLM hashes inside PEAP-MSCHAPv2; migrate supplicants to certificate-based EAP-TLS or TEAP chaining.';
+      hint = 'Windows Credential Guard blocks cached/SSO NTLMv1 and MSCHAPv2 hashes in PEAP; migrate SSO profiles to EAP-TLS or TEAP chaining (do not weaken LsaCfgFlags).';
     } else if (shadowedRules.length > 0 && matchedRuleId === 'rule-broad-mab-catchall') {
       hint = `Policy shadowing hit! Move '${matchedRuleId}' BELOW specific OT/Printer profiling rules or narrow its conditions.`;
     } else if (authFailureReason === 'MISSING_CLIENT_AUTH_EKU_1_3_6_1_5_5_7_3_2') {
       hint = 'Regenerate certificate template with Enhanced Key Usage Client Authentication (1.3.6.1.5.5.7.3.2).';
     } else if (authFailureReason === 'PSN_UNREACHABLE_PORT_DROP') {
-      hint = 'Add AAA_DOWN class-map in IBNS 2.0 activating CRITICAL_DATA_VLAN service-template when ISE PSNs time out.';
+      hint = 'No RADIUS response from ISE PSNs and no AAA_DOWN handler: add CRITICAL_DATA_VLAN service-template in IBNS 2.0.';
+    } else if (!ctx.identityAttributesComplete && ctx.authMethod === 'MAB') {
+      hint = 'Incomplete Device-Sensor / DHCP profiling attributes lowered certainty below rule threshold; verify ip helper-address & accounting.';
     }
 
     return {
       decision,
+      radiusResponse,
+      authcPassed,
+      authzMatched,
       effectivePortAction,
+      connectivityStatus,
+      coaStatus,
       vlan,
       dacl,
       sgt,
@@ -483,7 +536,12 @@
       shadowedRules,
       traceSteps: trace,
       troubleshootingHint: hint,
-      summary: `${decision} -> Port State: ${effectivePortAction}${vlan ? ` (VLAN ${vlan})` : ''}${matchedRuleId ? ` via ${matchedRuleId}` : ''}`
+      modelBoundaries: {
+        isEducationalModel: true,
+        separatesRadiusResponseFromFallback: true,
+        separatesAuthFromVlanAndDhcp: true
+      },
+      summary: `${decision} [${radiusResponse}] -> Port: ${effectivePortAction} | Net: ${connectivityStatus}${vlan ? ` (VLAN ${vlan})` : ''}${matchedRuleId ? ` via ${matchedRuleId}` : ''}`
     };
   }
 
@@ -527,9 +585,9 @@
       options: ['Access-Reject / TRAFFIC_BLOCKED', 'Access-Accept / PERMIT_AUTHORIZED_ACCESS', 'Critical-Auth-Fallback'],
       answerId: 'Access-Reject / TRAFFIC_BLOCKED',
       explanation: {
-        en: 'Credential Guard isolates NTLM hashes inside virtualization-based security so MSCHAPv2 fails inside PEAP—producing `Access-Reject` and blocking the `closed` port. Fix: migrate to TEAP or EAP-TLS.',
-        uk: 'Credential Guard ізолює NTLM-хеші у VBS, тому MSCHAPv2 усередині PEAP зривається з `Access-Reject` і порт `closed` блокується. Рішення: міграція на TEAP або EAP-TLS.',
-        pl: 'Credential Guard izoluje skróty NTLM w VBS, więc MSCHAPv2 w PEAP zwraca `Access-Reject` i port `closed` zostaje zablokowany. Naprawa: migracja do TEAP lub EAP-TLS.'
+        en: 'Credential Guard blocks cached/SSO NTLMv1 and MSCHAPv2 hashes in VBS, so unattended/SSO PEAP fails with `Access-Reject` and blocks the `closed` port. Fix: migrate to TEAP (`RFC 9930` / `RFC 7170`) or EAP-TLS rather than disabling Credential Guard.',
+        uk: 'Credential Guard блокує кешовані/SSO NTLMv1 та MSCHAPv2 хеші у VBS, тому безшовний SSO PEAP зривається з `Access-Reject` і порт `closed` блокується. Рішення: міграція на TEAP (`RFC 9930` / `RFC 7170`) або EAP-TLS замість вимкнення Credential Guard.',
+        pl: 'Credential Guard blokuje buforowane/SSO skróty NTLMv1 i MSCHAPv2 w VBS, więc bezobsługowe SSO PEAP zwraca `Access-Reject` i port `closed` zostaje zablokowany. Naprawa: migracja do TEAP (`RFC 9930` / `RFC 7170`) lub EAP-TLS bez wyłączania Credential Guard.'
       }
     },
     {
@@ -648,15 +706,15 @@
     {
       id: 'flow-teap-chaining',
       title: {
-        en: '02. TEAP (RFC 7170) Machine + User EAP Chaining Under Credential Guard',
-        uk: '02. TEAP (RFC 7170): ланцюгова автентифікація машини й користувача під Credential Guard',
-        pl: '02. TEAP (RFC 7170): łańcuchowe uwierzytelnianie maszyny i użytkownika pod Credential Guard'
+        en: '02. TEAP (RFC 9930 / hist. RFC 7170) Machine + User EAP Chaining Under Credential Guard',
+        uk: '02. TEAP (RFC 9930 / іст. RFC 7170): ланцюгова автентифікація машини й користувача під Credential Guard',
+        pl: '02. TEAP (RFC 9930 / hist. RFC 7170): łańcuchowe uwierzytelnianie maszyny i użytkownika pod Credential Guard'
       },
       steps: [
         { from: 'Supplicant', to: 'ISE PSN', proto: 'EAPoL-Start -> TEAP Outer TLS Tunnel', port: 'UDP 1812', summary: 'Windows 11 supplicant negotiates TEAP (Method Type 55) TLS 1.2/1.3 outer encrypted tunnel.' },
         { from: 'Supplicant', to: 'ISE PSN', proto: 'TEAP Inner EAP #1: Machine EAP-TLS', port: 'TLS Tunnel', summary: 'Inside tunnel, Windows presents computer certificate (`Domain Computers`); ISE records Machine=Passed.' },
         { from: 'ISE PSN', to: 'Supplicant', proto: 'TEAP Request Inner EAP #2 (Intermediate-Result TLV)', port: 'TLS Tunnel', summary: 'ISE acknowledges machine auth and requests user authentication inside the same TEAP session.' },
-        { from: 'Supplicant', to: 'ISE PSN', proto: 'TEAP Inner EAP #2: User EAP-TLS (No NTLM!)', port: 'TLS Tunnel', summary: 'Windows presents user certificate (avoiding MSCHAPv2 blocked by Credential Guard) + Crypto-Binding TLV.' },
+        { from: 'Supplicant', to: 'ISE PSN', proto: 'TEAP Inner EAP #2: User EAP-TLS (No SSO NTLM)', port: 'TLS Tunnel', summary: 'Windows presents user certificate (avoiding MSCHAPv2 SSO credentials blocked by Credential Guard) + Crypto-Binding TLV.' },
         { from: 'ISE PSN', to: 'Switch', proto: 'RADIUS Access-Accept (`EapChainingResult = User and Machine both succeeded`)', port: 'UDP 1812', summary: 'AuthZ rule matches compound identity (`Corp-Machine + Corp-User`) and assigns privileged SGT + VLAN 110.' }
       ]
     },
@@ -806,6 +864,30 @@
     }
   ];
 
+  function getFlowStepChallengeOptions(scenarioId, stepIndex) {
+    const scen = PACKET_FLOW_SCENARIOS.find((s) => s.id === scenarioId);
+    if (!scen) throw new Error(`Unknown packet flow scenario: ${scenarioId}`);
+    if (!Number.isInteger(stepIndex) || stepIndex < 0 || stepIndex >= scen.steps.length) {
+      throw new Error(`Invalid stepIndex ${stepIndex} for ${scenarioId}`);
+    }
+    const targetStep = scen.steps[stepIndex];
+    const distractors = [];
+    const seen = new Set([targetStep.proto]);
+    for (const s of PACKET_FLOW_SCENARIOS) {
+      for (const st of s.steps) {
+        if (!seen.has(st.proto)) {
+          seen.add(st.proto);
+          distractors.push(st);
+          if (distractors.length === 2) break;
+        }
+      }
+      if (distractors.length === 2) break;
+    }
+    const raw = [targetStep, ...distractors];
+    const shift = (stepIndex + scenarioId.length) % raw.length;
+    return raw.map((_, i) => raw[(i + shift) % raw.length]);
+  }
+
   function gradeFlowStepChallenge(scenarioId, stepIndex, chosenSummary) {
     const scen = PACKET_FLOW_SCENARIOS.find((s) => s.id === scenarioId);
     if (!scen) throw new Error(`Unknown packet flow scenario: ${scenarioId}`);
@@ -830,7 +912,7 @@
     en: {
       title: 'Enterprise NAC Policy & 802.1X Sequence Simulator (Offline Workbench)',
       desc: 'Deterministic educational simulator for Cisco ISE / IBNS 2.0 policy evaluation, rule reordering, policy shadowing detection, PKI/EKU/CRL failures, Critical-Auth survivability, and 802.1X packet flows.',
-      disclaimer: 'Not Cisco ISE or live Catalyst hardware — Original Educational Simulator. Verify exact Catalyst 9000 C3PL, TCAM, and ISE 3.4 limits in an isolated lab before cutover.',
+      disclaimer: 'Not Cisco ISE or live Catalyst hardware — Original Educational Simulator. Separates ISE RADIUS AuthZ (Accept/Reject) vs no-response fallback, port enforcement, and VLAN/DHCP/app reachability; verify Catalyst 9000 C3PL, TCAM & ISE limits in a lab.',
       jumpNav: 'NAC workbench sections',
       navNames: ['1. Policy Decision Simulator', '2. Shadowing & Rule Drills (5)', '3. 802.1X Packet Flow Trainer (12)'],
       panels: [
@@ -886,7 +968,7 @@
     uk: {
       title: 'Симулятор політик NAC та послідовностей 802.1X (Офлайн-тренажер)',
       desc: 'Детермінований навчальний симулятор для перевірки логіки Cisco ISE / IBNS 2.0, перевпорядкування правил, виявлення перекриття (Policy Shadowing), збоїв PKI/EKU/CRL, Critical-Auth і трас кадрів 802.1X.',
-      disclaimer: 'Це НЕ реальний Cisco ISE чи комутатор Catalyst — авторський навчальний симулятор. Завжди перевіряйте ліміти C3PL, TCAM та ISE 3.4 в ізольованій лабораторії перед впровадженням.',
+      disclaimer: 'Це НЕ реальний Cisco ISE чи комутатор Catalyst — авторський навчальний симулятор. Розділяє RADIUS AuthZ (Accept/Reject) від таймауту без відповіді, реакції порту та VLAN/DHCP-доступності; перевіряйте ліміти C3PL, TCAM і ISE в лабораторії.',
       jumpNav: 'Розділи тренажера NAC',
       navNames: ['1. Симулятор політик NAC', '2. Тренажер Shadowing та IBNS 2.0 (5)', '3. Послідовності пакетів 802.1X (12)'],
       panels: [
@@ -942,7 +1024,7 @@
     pl: {
       title: 'Symulator Polityk NAC i Sekwencji 802.1X (Warsztat Offline)',
       desc: 'Deterministyczny symulator edukacyjny oceny polityk Cisco ISE / IBNS 2.0, zmiany kolejności reguł, wykrywania przesłaniania reguł (Policy Shadowing), awarii PKI/EKU/CRL, przetrwania Critical-Auth i przepływów 802.1X.',
-      disclaimer: 'To NIE jest żywy Cisco ISE ani przełącznik Catalyst — autorski symulator edukacyjny. Przed wdrożeniem zweryfikuj limity C3PL, TCAM i ISE 3.4 w izolowanym laboratorium.',
+      disclaimer: 'To NIE jest żywy Cisco ISE ani przełącznik Catalyst — autorski symulator edukacyjny. Rozróżnia RADIUS AuthZ (Accept/Reject) od braku odpowiedzi, akcji portu oraz dostępności VLAN/DHCP; zweryfikuj limity C3PL, TCAM i ISE w laboratorium.',
       jumpNav: 'Sekcje warsztatu NAC',
       navNames: ['1. Symulator Polityk NAC', '2. Wyzwania Shadowing i IBNS 2.0 (5)', '3. Trener Pakietów 802.1X (12)'],
       panels: [
@@ -1109,7 +1191,7 @@
             <label for="nac-auth-method">${safeEsc(lb.authMethod)}</label>
             <select id="nac-auth-method">
               <option value="EAP-TLS">EAP-TLS</option>
-              <option value="TEAP">TEAP (RFC 7170)</option>
+              <option value="TEAP">TEAP (RFC 9930 / 7170)</option>
               <option value="PEAP">PEAP-MSCHAPv2</option>
               <option value="MAB">MAB</option>
               <option value="WebAuth">WebAuth (CWA)</option>
@@ -1385,13 +1467,12 @@
       if (currentFlowStep < 0) currentFlowStep = 0;
       const cur = scen.steps[currentFlowStep];
       const hasNext = currentFlowStep + 1 < scen.steps.length;
-      const nextStep = hasNext ? scen.steps[currentFlowStep + 1] : null;
-      const distractors = PACKET_FLOW_SCENARIOS.flatMap((s) => s.steps).filter((st) => st.proto !== (nextStep && nextStep.proto)).slice(0, 2);
+      const challengeOptions = challengeMode && hasNext ? getFlowStepChallengeOptions(scen.id, currentFlowStep + 1) : [];
 
       const challengeHtml = challengeMode && hasNext
         ? `<div class="nac-flow-card">
             <p><b>${safeEsc(lb.predictPrompt)}</b></p>
-            <select id="nac-flow-guess">${[nextStep, ...distractors].map((o) => `<option value="${safeEsc(o.proto)}">${safeEsc(o.proto)} (${safeEsc(o.from)} -> ${safeEsc(o.to)})</option>`).join('')}</select>
+            <select id="nac-flow-guess">${challengeOptions.map((o) => `<option value="${safeEsc(o.proto)}">${safeEsc(o.proto)} (${safeEsc(o.from)} -> ${safeEsc(o.to)})</option>`).join('')}</select>
             <button type="button" class="btn" id="nac-flow-check">${safeEsc(t.checkStepBtn)}</button>
             <p id="nac-flow-guess-res" role="status"></p>
           </div>`
@@ -1435,6 +1516,7 @@
     detectShadowedRules,
     evaluateNacDecision,
     gradePolicyDrill,
+    getFlowStepChallengeOptions,
     gradeFlowStepChallenge,
     renderNacTools
   };

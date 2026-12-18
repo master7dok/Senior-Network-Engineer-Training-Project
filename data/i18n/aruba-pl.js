@@ -961,7 +961,7 @@ window.LEARNING_I18N.pl.vendors['aruba'] = {
 
     'clearpass-dot1x-eaptls-radsec-coa': {
       title: '802.1X, MAC Auth (MAB), EAP-TLS, RadSec (TCP 2083) i RADIUS CoA',
-      overview: 'Produkcyjne wdrożenia 802.1X w latach 2026–2027 zdecydowanie odchodzą od hasłowego PEAP-MSCHAPv2 (blokowanego przez Windows Credential Guard i wycofywanie starszego TLS) na rzecz certyfikatowego **EAP-TLS** przesyłanego w szyfrowanym tunelu **RadSec (TCP 2083)** oraz dynamicznego **RADIUS CoA (UDP 3799)** do natychmiastowej kwarantanny i zmiany ról.',
+      overview: 'Produkcyjne wdrożenia 802.1X w latach 2026–2027 zdecydowanie odchodzą od hasłowego PEAP-MSCHAPv2 (którego buforowane poświadczenia SSO NTLMv1/MSCHAPv2 są blokowane przez Windows Credential Guard, obok wycofywania starszego TLS) na rzecz certyfikatowego **EAP-TLS** przesyłanego w szyfrowanym tunelu **RadSec (TCP 2083)** oraz dynamicznego **RADIUS CoA (UDP 3799)** do natychmiastowej kwarantanny i zmiany ról.',
       keyConcepts: [
         {
           term: 'EAP-TLS (Wzajemne uwierzytelnianie certyfikatami)',
@@ -1016,7 +1016,7 @@ window.LEARNING_I18N.pl.vendors['aruba'] = {
       interviewQA: [
         {
           q: 'Dlaczego w latach 2026–2027 rezygnuje się z PEAP-MSCHAPv2 na rzecz EAP-TLS?',
-          a: 'PEAP-MSCHAPv2 bazuje na starszych skrótach NT haseł, jest blokowany przez Windows Credential Guard i bezhasłowe konta Entra ID oraz naraża na ataki Evil-Twin przy braku walidacji certyfikatu serwera. EAP-TLS wykorzystuje wzajemne certyfikaty X.509 (dystrybuowane przez Intune/SCEP/PKI), eliminując hasła i gwarantując kryptograficzną tożsamość.',
+          a: 'PEAP-MSCHAPv2 bazuje na starszych skrótach NT haseł — przy Windows Credential Guard buforowane uwierzytelnianie SSO i maszynowe jest blokowane (wymuszając ręczne monity lub zrywając SSO, a wyłączanie Credential Guard jest niezgodne z hardeningiem), zawodzi dla bezhasłowych kont Entra ID i naraża na ataki Evil-Twin przy braku walidacji certyfikatu serwera. EAP-TLS wykorzystuje wzajemne certyfikaty X.509 (Intune/SCEP/PKI), eliminując hasła i gwarantując kryptograficzną tożsamość.',
           difficulty: 'Senior'
         },
         {
@@ -1045,7 +1045,7 @@ window.LEARNING_I18N.pl.vendors['aruba'] = {
       keyConcepts: [
         {
           term: 'TACACS+ vs RADIUS w administracji urządzeniami',
-          detail: 'TACACS+ działa na TCP 49, szyfruje CAŁY ładunek pakietu (nie tylko hasło) i rozdziela Authentication, Authorization oraz Accounting — umożliwiając dopuszczanie lub blokowanie pojedynczych poleceń CLI (np. zezwól na `show`, zablokuj `write erase`).'
+          detail: 'Klasyczny TACACS+ (RFC 8907) działa na TCP 49, zachowuje 12-bajtowy jawny nagłówek, stosuje obfuskację MD5 XOR ciała pakietu (nie pełne szyfrowanie kryptograficzne; chroń w zaufanej sieci/IPsec lub wdrażaj RFC 9887 TACACS+ over TLS 1.3) i rozdziela Authentication, Authorization oraz Accounting — umożliwiając dopuszczanie lub blokowanie pojedynczych poleceń CLI (np. zezwól na `show`, zablokuj `write erase`).'
         },
         {
           term: 'Poziomy uprawnień i grupy TACACS+ w AOS-CX',

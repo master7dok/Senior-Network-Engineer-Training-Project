@@ -34,6 +34,31 @@ const OVERCLAIM_RULES = [
   { id: 'AUTO_RESOLVES', re: /\bautomatically\s+resolves\s+(all|any|the\s+outage)\b/i, severity: 'manualReviewRequired' },
   { id: 'IMPOSSIBLE_CLAIM', re: /\b(impossible\s+to\s+(fail|loop|drop|break))\b/i, severity: 'potentialInconsistencies', exemptRe: /\bvirtually\s+impossible\b/i },
   { id: 'ALWAYS_NEVER_ABS', re: /\b(always\s+guarantees|never\s+drops\s+a\s+packet|never\s+fails)\b/i, severity: 'potentialInconsistencies' },
+  { id: 'TACACS_FULL_ENCRYPTION_MYTH', re: /\btacacs\+?\b[^.?!]{0,80}\b(?:encrypts|ciphers)\s+(?:the\s+)?entire\s+(?:packet|payload|body)\b/i, severity: 'potentialInconsistencies', exemptRe: /\bobfuscation\b|\bnot\s+(?:true\s+)?(?:encryption|cryptographic)\b|\b12-byte\b|\bheader\b/i },
+  { id: 'TACACS_KEYSTROKE_MYTH', re: /\b(?:tcp|tacacs\+?)\b[^.?!]{0,80}\bper\s+(?:single\s+)?(?:cli\s+)?keystroke\b/i, severity: 'potentialInconsistencies', exemptRe: /\bnot\b.*\bkeystroke\b|\bsubmitted\b/i },
+  { id: 'RADIUS_PASSWORD_ONLY_MYTH', re: /\bradius\s+(?:only\s+encrypts|encrypts\s+only)\s+(?:the\s+)?password\b/i, severity: 'potentialInconsistencies', exemptRe: /\btunnel-password\b|\battr(?:ibute)?\s*69\b|\bmd5\b/i },
+  { id: 'CREDENTIAL_GUARD_BLANKET_BREAK', re: /\bcredential\s+guard\b[^.?!]{0,90}\b(?:breaks\s+completely|completely\s+(?:stops|breaks)\s+(?:working|all))\b/i, severity: 'potentialInconsistencies', exemptRe: /\bsso\b|\bcached\b|\bsaved\b/i },
+];
+
+const RFC_LIFECYCLE_RULES = [
+  {
+    code: 'RFC_LIFECYCLE_OBSOLETED',
+    re: /\bRFC\s*7170\b/i,
+    contextOkRe: /\bRFC\s*9930\b|\bhistorical\b|\blegacy\b|\bobsolete[sd]?\b|\bsuperseded\b/i,
+    detail: 'Cites RFC 7170 without noting it was obsoleted in Feb 2026 by RFC 9930 (or marking it historical/vendor baseline).',
+  },
+  {
+    code: 'RFC_LIFECYCLE_SUPERSEDED',
+    re: /\bRFC\s*4851\b/i,
+    contextOkRe: /\bdeprecated\b|\blegacy\b|\bhistorical\b|\bsuperseded\b|\breplaced\b|\bTEAP\b|\bRFC\s*9930\b|\bRFC\s*7170\b/i,
+    detail: 'Cites EAP-FAST (RFC 4851) without noting legacy/superseded context relative to TEAP.',
+  },
+  {
+    code: 'RFC_LIFECYCLE_SECURITY_CAVEAT',
+    re: /\bRFC\s*8907\b/i,
+    contextOkRe: /\bobfuscat\w*\b|\bcleartext\b|\bunencrypted\b|\bmd5\b|\bRFC\s*9887\b|\btls\s*1\.3\b/i,
+    detail: 'Cites TACACS+ RFC 8907 without security caveats (12-byte cleartext header, MD5 XOR obfuscation, or RFC 9887 TLS 1.3).',
+  },
 ];
 
 const CYRILLIC_RE = /[\u0400-\u04FF]/;
@@ -357,6 +382,22 @@ function auditCurriculum(input = {}) {
       }
     }
 
+    // 9b. RFC lifecycle & security-caveat review queue (historically valid mentions with context are exempted)
+    const topicCombinedText = [
+      t.title,
+      t.designBrief,
+      t.overview,
+      ...(t.keyConcepts || []).map((k) => `${k.term} ${k.detail}`),
+      ...archTexts,
+      ...(t.interviewQA || []).map((q) => `${q.q} ${q.a}`),
+      ...(t.references || []).map((r) => `${r.label} ${r.url}`),
+    ].filter(Boolean).join('\n');
+    for (const rfcRule of RFC_LIFECYCLE_RULES) {
+      if (rfcRule.re.test(topicCombinedText) && !rfcRule.contextOkRe.test(topicCombinedText)) {
+        addFinding('manualReviewRequired', rfcRule.code, loc, rfcRule.detail);
+      }
+    }
+
     // 10. Localization parity, empty translation, improper fallback & Cyrillic leak
     for (const lang of ['uk', 'pl']) {
       const tr = i18n[lang]?.vendors?.[v.id]?.topics?.[t.id];
@@ -484,6 +525,9 @@ function auditCurriculum(input = {}) {
       VAGUE_CLI_PLATFORM: 'CLI platform label missing clear OS/tool token',
       MISSING_PLATFORM_VERSION: 'CLI platform label lacks explicit OS release number',
       GENERIC_REFERENCE_URL: 'Reference link points to a root/portal page rather than a direct article',
+      RFC_LIFECYCLE_OBSOLETED: 'Obsoleted RFC cited without replacement RFC or historical/release caveat',
+      RFC_LIFECYCLE_SUPERSEDED: 'Superseded RFC cited without legacy/replacement context',
+      RFC_LIFECYCLE_SECURITY_CAVEAT: 'Protocol RFC cited without required wire security caveat',
     };
     for (const [bucket, codes] of Object.entries(categoryBreakdown)) {
       for (const [code, cnt] of Object.entries(codes)) {
@@ -552,4 +596,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { auditCurriculum, GENERIC_REF_DOMAINS, STATIC_LIMITATIONS };
+module.exports = { auditCurriculum, GENERIC_REF_DOMAINS, STATIC_LIMITATIONS, OVERCLAIM_RULES, RFC_LIFECYCLE_RULES };

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T21:16:08.970Z",
+  "generatedAt": "2026-12-18T21:34:54.513Z",
   "topicsAudited": 988,
   "vendorsAudited": 12,
   "counts": {
@@ -34,7 +34,7 @@
   ],
   "desktopExportCheck": {
     "exists": true,
-    "bytes": 10669902,
+    "bytes": 10677832,
     "missingTopicsCount": 0,
     "missingSample": [],
     "suspiciousUndefined": true

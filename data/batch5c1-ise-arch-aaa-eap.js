@@ -1601,7 +1601,7 @@ show logging | include DOT1X|MAB|AUTHMGR|RADIUS
         'Dissect RADIUS wire anatomy—RFC 2865/2866/3579 packet headers, HMAC-MD5 Message-Authenticator hardening against Blast-RADIUS (CVE-2024-3596), standard IETF attributes, and Cisco VSA AV-pairs.',
       tags: ['RADIUS', 'RFC 2865', 'RFC 3579', 'Message-Authenticator', 'Blast-RADIUS', 'Cisco AV-Pair', 'VSA', 'UDP 1812'],
       overview:
-        'Despite decades of service, classic UDP RADIUS (`1812` Authentication / `1813` Accounting, superseding legacy `1645/1646`) remains widely misunderstood at the wire level. Unlike TLS-encrypted protocols, classic RADIUS encrypts ONLY the `User-Password` (`Attr 2`) field via an XOR MD5 stream—leaving usernames, MAC addresses, `NAS-IP-Address`, `EAP-Message`, VLANs, and Cisco Vendor-Specific Attributes (`Vendor 9`) completely readable in packet captures, and relying on `Message-Authenticator` (`Attr 80`) to defeat packet forgery and Blast-RADIUS (`CVE-2024-3596`) MD5 prefix-collision attacks.',
+        'Despite decades of service, classic UDP RADIUS (`1812` Authentication / `1813` Accounting, superseding legacy `1645/1646`) remains widely misunderstood at the wire level. Unlike TLS-encrypted protocols, classic UDP RADIUS hides ONLY specific attributes—`User-Password` (`Attr 2`, RFC 2865 MD5 XOR) and `Tunnel-Password` (`Attr 69`, RFC 2868 MD5+Salt)—leaving usernames, MAC addresses, `NAS-IP-Address`, `Tunnel-Private-Group-ID` VLAN tags, and Cisco Vendor-Specific Attributes (`Vendor 9`) completely readable in packet captures (while Tunneled EAP methods such as `EAP-TLS`/`PEAP`/`TEAP` protect inner credentials inside an EAP-layer TLS tunnel). Integrity relies on `Message-Authenticator` (`Attr 80`, RFC 3579) to defeat Blast-RADIUS (`CVE-2024-3596`), whereas full packet confidentiality requires **RadSec** (`RFC 6614` TLS / `RFC 7360` DTLS).',
       keyConcepts: [
         {
           term: 'RADIUS Packet Anatomy (`Code`, `Identifier`, `Length`, `16-Byte Authenticator`)',
@@ -1738,8 +1738,8 @@ radius server ISE-PSN-1
           difficulty: 'Senior'
         },
         {
-          q: 'Why is classic UDP RADIUS considered cleartext even though engineers configure a pre-shared secret between Catalyst switches and ISE?',
-          a: 'The RADIUS shared secret is only used for computing packet authenticators and XOR-obfuscating the `User-Password (2)` attribute in PAP requests. Every other attribute—including `User-Name`, `Calling-Station-Id`, `Framed-IP-Address`, `Tunnel-Private-Group-ID`, and `EAP-Message`—transits the network completely unencrypted unless wrapped in RadSec (`TLS/DTLS`).',
+          q: 'Why is classic UDP RADIUS considered cleartext-metadata even though engineers configure a pre-shared secret between Catalyst switches and ISE?',
+          a: 'The RADIUS shared secret is used for packet authenticators, `Message-Authenticator` (`Attr 80`, RFC 3579) HMAC-MD5 integrity, MD5-XOR hiding of `User-Password (2)` (`RFC 2865`) in PAP, and MD5+Salt hiding of `Tunnel-Password (69)` (`RFC 2868`). Every outer control attribute—including `User-Name`, `Calling-Station-Id`, `Framed-IP-Address`, and `Tunnel-Private-Group-ID`—transits the wire unencrypted (though tunneled EAP methods protect inner EAP credentials via TLS), so full packet confidentiality requires **RadSec** (`RFC 6614` TLS or `RFC 7360` DTLS).',
           difficulty: 'Senior'
         },
         {
@@ -1787,15 +1787,15 @@ radius server ISE-PSN-1
     aaaSub,
     {
       id: 'nac-radsec-dtls-radius-tls2083',
-      title: 'RadSec (RADIUS over TLS — RFC 6614 & DTLS): TCP/2083 Encryption, PKI & CoA Mechanics',
+      title: 'RadSec (RADIUS over TLS RFC 6614 & DTLS RFC 7360): TCP/2083 Encryption, PKI & CoA Mechanics',
       level: 'Principal',
       studyTime: '2.5h',
       reviewDate: '2026-12-18',
       designBrief:
-        'Replace cleartext UDP/MD5 RADIUS with RadSec (RFC 6614) over TCP/2083 TLS or UDP/2083 DTLS on IOS-XE 17.15 and Cisco ISE 3.4 using mutual X.509 certificate authentication and shared-connection CoA.',
-      tags: ['RadSec', 'RFC 6614', 'TCP 2083', 'DTLS', 'ISE 3.4', 'PKI', 'mTLS', 'Blast-RADIUS'],
+        'Replace cleartext-metadata UDP/MD5 RADIUS with RadSec TLS (RFC 6614, TCP/2083) or DTLS (RFC 7360, UDP/2083) on IOS-XE 17.15 and Cisco ISE 3.4 using mutual X.509 certificate authentication and shared-connection CoA.',
+      tags: ['RadSec', 'RFC 6614', 'RFC 7360', 'TCP 2083', 'DTLS', 'ISE 3.4', 'PKI', 'mTLS', 'Blast-RADIUS'],
       overview:
-        'As enterprises extend NAC across untrusted SD-WAN circuits, Internet breakouts, and cloud-hosted ISE PSNs, unencrypted UDP/1812 RADIUS becomes untenable—exposing user/MAC attributes in cleartext, suffering UDP IP fragmentation drops, and relying on weak MD5 shared secrets vulnerable to Blast-RADIUS. **RadSec (RFC 6614)** encapsulates full RADIUS Authentication, Accounting, and Dynamic Authorization (`CoA`) inside a mutually authenticated **TLS (`TCP/2083`)** or **DTLS (`UDP/2083`)** session with fixed standardized secret `radsec`.',
+        'As enterprises extend NAC across untrusted SD-WAN circuits, Internet breakouts, and cloud-hosted ISE PSNs, unencrypted UDP/1812 RADIUS becomes untenable—exposing user/MAC attributes in cleartext, suffering UDP IP fragmentation drops, and relying on weak MD5 shared secrets vulnerable to Blast-RADIUS. **RadSec (`RFC 6614` TLS over `TCP/2083` / `RFC 7360` DTLS over `UDP/2083`)** encapsulates full RADIUS Authentication, Accounting, and Dynamic Authorization (`CoA`) inside a mutually authenticated TLS/DTLS session with fixed standardized secret `radsec`/`radius/dtls`.',
       keyConcepts: [
         {
           term: 'RadSec Transport (`TCP/2083` TLS vs `UDP/2083` DTLS)',
@@ -1887,7 +1887,7 @@ show logging application ise-psc.log tail | include RADSEC
         title: 'Classic UDP RADIUS vs RadSec TLS (`TCP/2083`) vs RadSec DTLS (`UDP/2083`)',
         headers: ['Architecture Dimension', 'Classic UDP RADIUS (`1812/1813`)', 'RadSec TLS (`TCP/2083`)', 'RadSec DTLS (`UDP/2083`)'],
         rows: [
-          ['Payload Confidentiality', 'Password only (attributes cleartext)', 'Full TLS encryption (RFC 6614)', 'Full DTLS encryption'],
+          ['Payload Confidentiality', 'Password/Tunnel-Pwd hidden only (metadata cleartext; EAP TLS only for inner tunnel)', 'Full TLS encryption (RFC 6614)', 'Full DTLS encryption (RFC 7360)'],
           ['Blast-RADIUS Mitigation', 'Requires `Message-Authenticator`', 'Cryptographically immune inside TLS', 'Cryptographically immune inside DTLS'],
           ['NAT / Firewall CoA Behavior', 'Separate reverse `UDP/1700` required', 'Rides inside outbound `TCP/2083` socket', 'Uses established DTLS session / NAT state'],
           ['Lossy WAN Behavior', 'Retransmit timers per request', 'TCP head-of-line blocking under packet loss', 'No TCP HoL blocking; best for noisy WANs']
@@ -1954,6 +1954,10 @@ show logging application ise-psc.log tail | include RADSEC
         {
           label: 'RFC 6614: Transport Layer Security (TLS) Encryption for RADIUS',
           url: 'https://www.rfc-editor.org/info/rfc6614'
+        },
+        {
+          label: 'RFC 7360: Datagram Transport Layer Security (DTLS) as a Transport Layer for RADIUS',
+          url: 'https://www.rfc-editor.org/info/rfc7360/'
         },
         {
           label: 'Cisco Catalyst 9300 Configuring RadSec (IOS-XE 17.15)',
@@ -2173,20 +2177,20 @@ show device-tracking database interface GigabitEthernet1/0/14
       studyTime: '2.5h',
       reviewDate: '2026-12-18',
       designBrief:
-        'Engineer rock-solid TACACS+ (RFC 8907) Device Administration with TCP/49 single-connection reuse, exact sequence-state mechanics, Shell Profiles, regex Command Set pitfalls, and break-glass local fallback.',
-      tags: ['TACACS+', 'RFC 8907', 'TCP 49', 'Command Sets', 'Shell Profile', 'Single-Connection', 'Device Admin', 'RBAC'],
+        'Engineer rock-solid TACACS+ (RFC 8907 & RFC 9887 over TLS 1.3) Device Administration with TCP/49 single-connection reuse, exact sequence-state mechanics, Shell Profiles, regex Command Set pitfalls, and break-glass local fallback.',
+      tags: ['TACACS+', 'RFC 8907', 'RFC 9887', 'TCP 49', 'Command Sets', 'Shell Profile', 'Single-Connection', 'Device Admin', 'RBAC'],
       overview:
-        'While RADIUS dominates endpoint access, **TACACS+ (RFC 8907)** governs infrastructure CLI/API device administration because it runs reliably over `TCP/49`, encrypts the entire packet body rather than just the password, and decouples **Authentication**, **per-command Authorization**, and **Accounting**. Yet subtle mistakes in IOS-XE `method-list` ordering, omitting `aaa authorization config-commands`, miswriting ISE `Command Set` regexes, or misunderstanding `single-connection` socket resets routinely lock engineers out of switches or leave Tier-1 operators with unintended root config rights.',
+        'While RADIUS dominates endpoint access, **TACACS+ (`RFC 8907` / modern TLS extension `RFC 9887`)** governs infrastructure CLI/API device administration because it runs reliably over `TCP/49`, decouples **Authentication**, **per-command Authorization**, and **Accounting**, and shields the body (via MD5 XOR obfuscation in `RFC 8907` or full TLS 1.3 encryption in `RFC 9887`) rather than only a single password field. Yet subtle mistakes in IOS-XE `method-list` ordering, omitting `aaa authorization config-commands`, miswriting ISE `Command Set` regexes, or misunderstanding `single-connection` socket resets routinely lock engineers out of switches or leave Tier-1 operators with unintended root config rights.',
       keyConcepts: [
         {
-          term: 'RFC 8907 Wire Anatomy (`12-Byte Cleartext Header` + `MD5-Obfuscated Body`)',
+          term: 'RFC 8907 Wire Anatomy (`12-Byte Cleartext Header` + `MD5-Obfuscated Body` vs `RFC 9887` TLS 1.3)',
           detail:
-            'TACACS+ uses a 12-byte unencrypted header (`version=0xC0/0xC1`, `type=1/2/3` AuthN/AuthZ/Acct, `seq_no`, `flags` [`UNENCRYPTED`, `SINGLE_CONNECT`], `session_id`, `length`) followed by a payload obfuscated via iterated MD5 pseudo-random pad (`session_id + key + version + seq_no`). Because RFC 8907 obfuscation uses MD5, FIPS/zero-trust policies wrap `TCP/49` inside management VRFs, IPsec, or TLS transport.'
+            'Classic TACACS+ (`RFC 8907` Sec 4.5 & 10.1) uses an **unencrypted 12-byte cleartext header** (`version=0xC0/0xC1`, `type=1/2/3`, `seq_no`, `flags` [`UNENCRYPTED`, `SINGLE_CONNECT`], `session_id`, `length`) followed by a body using iterated MD5 XOR pseudo-random pad **obfuscation**—explicitly NOT true cryptographic encryption and lacking integrity/replay protection! Management VRFs isolate *routing* only (NOT payload confidentiality); protect RFC 8907 inside IPsec/trusted OOB links or deploy **`RFC 9887` TACACS+ over TLS 1.3 (`TCP/300`)**.'
         },
         {
           term: '`single-connection` Persistent Socket Reuse vs Per-Command TCP Teardown',
           detail:
-            'Without `single-connection`, every single CLI keystroke (`show run`, `conf t`, `interface ...`) opens a brand-new `TCP/49` 3-way handshake and closes it—generating massive socket churn on ISE PSNs during Ansible/Netmiko runs! `single-connection` multiplexes commands over one persistent `TCP/49` socket (using distinct `session_id`s).'
+            'Without `single-connection`, every submitted CLI command (`show run`, `conf t`, `interface ...`) triggers an AuthZ/Acct AAA transaction that opens and closes a new `TCP/49` 3-way handshake—generating massive socket churn on ISE PSNs during Ansible/Netmiko runs! (Note: individual typed keystrokes stay inside the SSH channel to the switch.) `single-connection` multiplexes AAA transactions over one persistent `TCP/49` socket (using distinct `session_id`s).'
         },
         {
           term: 'Shell Profiles (`priv-lvl`, `custom attributes`) vs Command Sets (First-Match Regex)',
@@ -2207,7 +2211,7 @@ show device-tracking database interface GigabitEthernet1/0/14
       architectureDetails: [
         'Architecture & Interview Explanation: Walk through the three independent TACACS+ phases when an engineer SSHs to a Catalyst switch: (1) `AuthN` validates AD password/MFA via `VTY_AUTH`, (2) `AuthZ EXEC` checks `Shell Profile` assigning `priv-lvl=15` (or `priv-lvl=1`), (3) `AuthZ Commands 15` sends EVERY command + arguments (including config sub-commands if `config-commands` is enabled!) to ISE Command Set evaluation, and (4) `Acct Commands 15` logs both successes and rejected attempts to MnT.',
         'Preconditions: Ensure `ISE Device Admin` license is active and Device Admin persona is enabled on target PSNs; verify `TCP/49` reachability from `Loopback0`/management VRF to PSNs; stage local emergency admin user (`secret 9` scrypt/type-9 hash!) BEFORE enabling `aaa authorization` on VTY lines; test a second SSH window while keeping the original SSH session open!',
-        'Platform Limits: Unencrypted TACACS+ (RFC 8907) uses MD5 XOR obfuscation rather than AES/TLS—requiring dedicated management network isolation or IPsec/TLS wrapping under strict NIST/FIPS compliance. `Command Sets` evaluate regex strictly against exact IOS/NX-OS expanded command tokens (`configure terminal`, NOT `conf t`—the switch expands abbreviations before sending the `TACACS+ AUTHOR REQUEST`).',
+        'Platform Limits: Classic TACACS+ (`RFC 8907` Sections 4.5 & 10.1) leaves a 12-byte cleartext header and applies MD5 XOR body obfuscation rather than AES/TLS with integrity checks—a Management VRF provides routing segmentation, NOT payload confidentiality, so FIPS/NIST compliance requires IPsec transport wrapping or **`RFC 9887` TACACS+ over TLS 1.3 (`TCP/300`)**. `Command Sets` evaluate regex strictly against exact IOS/NX-OS expanded command tokens (`configure terminal`, NOT `conf t`—the switch expands abbreviations before sending the `TACACS+ AUTHOR REQUEST`).',
         'Operational Risk Warning: Never apply `aaa authorization commands 15 default group TACACS_GRP` without `local` or `if-authenticated` fallback AND never remove your open SSH session before validating `show` + `configure terminal` authorization in a separate parallel SSH session—a broken Command Set (`Permit` missing `exit`/`show`) can lock out active admins instantaneously.',
         'Deterministic Rollback: Keep an active SSH session open during AAA edits (`configure terminal` -> `aaa ...`) or use IOS-XE `configure replace ... revert trigger timer 5`! If a Command Set typo locks out `conf t` over VTY, connect via out-of-band console (`CONSOLE_AUTH` checks `local` first), remove or revert the `aaa authorization` line, and restore clean policy on ISE.'
       ],
@@ -2328,7 +2332,7 @@ test aaa group ISE_TAC_GRP netops_user <TEST_PASS> new-code
         },
         {
           q: 'What security limitation exists natively inside the RFC 8907 TACACS+ wire protocol itself, and how do enterprise architects mitigate it?',
-          a: 'RFC 8907 encrypts the TACACS+ body using a legacy iterated MD5 XOR keystream (and leaves the 12-byte header unencrypted), failing modern FIPS 140-3 and zero-trust cryptography requirements. Enterprise designs isolate TACACS+ inside dedicated out-of-band Management VRFs/IPsec tunnels or adopt TACACS+ over TLS (`TCP/300`) as supported by modern ISE/IOS-XE releases.',
+          a: 'Per RFC 8907 Sections 4.5 & 10.1, classic TACACS+ leaves its 12-byte header completely cleartext and relies on legacy iterated MD5 XOR obfuscation (explicitly NOT cryptographic encryption, and lacking message integrity or replay protection—and a Management VRF only isolates routing, NOT packet inspection on the wire). Enterprise designs must therefore encapsulate TACACS+ inside IPsec/trusted isolated OOB links or migrate to **`RFC 9887` TACACS+ over TLS 1.3 (`TCP/300`)** once supported across controller/switch software releases.',
           difficulty: 'Principal'
         }
       ],
@@ -2346,8 +2350,12 @@ test aaa group ISE_TAC_GRP netops_user <TEST_PASS> new-code
       },
       references: [
         {
-          label: 'RFC 8907: The Terminal Access Controller Access-Control System Plus (TACACS+) Protocol',
-          url: 'https://www.rfc-editor.org/info/rfc8907'
+          label: 'RFC 8907: The Terminal Access Controller Access-Control System Plus (TACACS+) Protocol (Sec 4.5 & 10)',
+          url: 'https://www.rfc-editor.org/rfc/rfc8907.html'
+        },
+        {
+          label: 'RFC 9887: TACACS+ over TLS 1.3',
+          url: 'https://www.rfc-editor.org/info/rfc9887/'
         },
         {
           label: 'Cisco Catalyst 9300 Configuring TACACS+ (IOS-XE 17.15)',
@@ -2754,25 +2762,30 @@ openssl x509 -in client_device.pem -noout -text | grep -E "Subject:|DNS:|Princip
     aaaSub,
     {
       id: 'nac-teap-eap-chaining-migration',
-      title: 'TEAP (RFC 7170) & EAP Chaining: Crypto-Binding TLVs & PEAP/EAP-FAST Migration',
+      title: 'TEAP (RFC 9930 / RFC 7170) & EAP Chaining: Crypto-Binding TLVs, PAC Removal & PEAP Migration',
       level: 'Principal',
       studyTime: '3h',
       reviewDate: '2026-12-18',
       designBrief:
-        'Architect TEAP (RFC 7170) with Machine + User EAP Chaining in Cisco ISE 3.4—demystifying Phase 1/2 tunnels, Intermediate-Result & Crypto-Binding TLVs, Windows 11 native TEAP vs AnyConnect NAM, and safe migration from PEAP-MSCHAPv2/EAP-FAST.',
-      tags: ['TEAP', 'RFC 7170', 'EAP Chaining', 'Crypto-Binding TLV', 'ISE 3.4', 'Credential Guard', 'PEAP Migration'],
+        'Architect TEAP (RFC 9930, obsoleting historical RFC 7170) with Machine + User EAP Chaining in Cisco ISE 3.4—covering Phase 1/2 tunnels, Intermediate-Result & Crypto-Binding TLVs, RFC 7170 -> RFC 9930 changes, Credential Guard SSO impacts, and vendor release caveats.',
+      tags: ['TEAP', 'RFC 9930', 'RFC 7170', 'RFC 9427', 'EAP Chaining', 'Crypto-Binding TLV', 'ISE 3.4', 'Credential Guard', 'PEAP Migration'],
       overview:
-        'Classic single-pass `802.1X` authenticates *either* the computer at boot *or* the signed-in user—creating a dangerous blind spot where an employee logs into a personal unmanaged laptop with domain credentials, OR an attacker boots a stolen corporate laptop without valid user posture. **TEAP (Tunnel Extensible Authentication Protocol, RFC 7170)** solves this inside one outer TLS tunnel by sequentially executing **Inner Method 1 (Machine)** and **Inner Method 2 (User)** (`EAP Chaining`) sealed via cryptographic `Crypto-Binding TLV`—replacing deprecated `EAP-FAST` and `PEAP-MSCHAPv2` cleanly on Windows 11 Credential Guard fleets.',
+        'Classic single-pass `802.1X` authenticates *either* the computer at boot *or* the signed-in user—creating a dangerous blind spot where an employee logs into a personal unmanaged laptop with domain credentials, OR an attacker boots a stolen corporate laptop without valid user posture. **TEAP (Tunnel Extensible Authentication Protocol)** solves this inside one outer TLS tunnel by sequentially executing **Inner Method 1 (Machine)** and **Inner Method 2 (User)** (`EAP Chaining`) sealed via cryptographic `Crypto-Binding TLV`. Originally specified in **RFC 7170** (2014), TEAP was formally replaced in February 2026 by **RFC 9930** (which **obsoletes RFC 7170** and **updates RFC 9427**)—though deployed Cisco ISE 3.4 and Windows 11 builds currently implement the `RFC 7170` + `RFC 9427` TLS 1.3 behavior until vendor updates adopt `RFC 9930` clarifications.',
       keyConcepts: [
         {
           term: 'Phase 1 Outer TLS Tunnel & Phase 2 Sequential TLVs',
           detail:
-            'TEAP Phase 1 establishes an encrypted TLS 1.2/1.3 tunnel (server X.509 cert authentication—eliminating EAP-FAST anonymous Diffie-Hellman PAC risks!). Inside Phase 2, TEAP executes multiple sequential inner EAP conversations (`EAP-Payload TLV`) for Machine and User separated by `Intermediate-Result TLV` and finalized by `Result TLV`.'
+            'TEAP Phase 1 establishes an encrypted TLS 1.2/1.3 tunnel (server X.509 cert authentication—eliminating EAP-FAST anonymous Diffie-Hellman risks!). Inside Phase 2, TEAP executes multiple sequential inner EAP conversations (`EAP-Payload TLV`) for Machine and User separated by `Intermediate-Result TLV` and finalized by `Result TLV`.'
+        },
+        {
+          term: '`RFC 9930` (Feb 2026) vs Historical `RFC 7170` & Vendor Support Caveat',
+          detail:
+            '**RFC 9930** obsoletes RFC 7170 and updates RFC 9427: (1) resolves `IMSK`/`S-IMCK`/`Crypto-Binding` compound-key ambiguities from Sec 5 & 6.2.5 and updates Appendix C diagrams, (2) aligns inner `EAP-MSCHAPv2` derivation with EAP-FAST, (3) **removes all PAC provisioning** (never implemented), (4) strengthens inner/outer identity privacy guidance, and (5) deprecates TLS 1.0/1.1 (`RFC 8996`). Do NOT assume every deployed Cisco ISE or Windows build automatically applies RFC 9930 updates—verify vendor release notes.'
         },
         {
           term: '`Crypto-Binding TLV` (Defeating Tunnel-Splicing / MITM Attacks)',
           detail:
-            'Prevents an attacker from tricking a legitimate endpoint into completing an inner EAP exchange inside an attacker-controlled outer tunnel (`Asokan` tunnel-splicing attack). Both ISE and the supplicant compute a `Compound MAC` combining the outer TLS key material (`EMS`/`MSK`) with each inner EAP `MSK`/`EMSK` inside `Crypto-Binding TLV`—mismatch aborts immediately.'
+            'Prevents an attacker from tricking a legitimate endpoint into completing an inner EAP exchange inside an attacker-controlled outer tunnel (`Asokan` tunnel-splicing attack). Both ISE and the supplicant compute a `Compound MAC` combining outer TLS key material with each inner EAP `MSK`/`EMSK` inside `Crypto-Binding TLV`—mismatch aborts immediately.'
         },
         {
           term: 'EAP Chaining Outcomes in ISE 3.4 Authorization Policies',
@@ -2780,9 +2793,9 @@ openssl x509 -in client_device.pem -noout -text | grep -E "Subject:|DNS:|Princip
             'ISE exposes granular `Session:EapChainingResult` conditions: `User and Machine both succeeded` (full corporate VLAN + SGT), `Machine succeeded and User failed` (pre-login / restricted AD GPO/SCCM access), `User succeeded and Machine failed` (unmanaged personal device -> quarantine/BYOD SGT), and `Both failed`.'
         },
         {
-          term: 'Windows 11 Native TEAP Supplicant vs Cisco Secure Client NAM',
+          term: 'Windows 11 Native TEAP Supplicant & Credential Guard SSO Nuance',
           detail:
-            'Windows 10 (2004+) and Windows 11 include a native Microsoft TEAP supplicant supporting `EAP-TLS` + `EAP-TLS` or `EAP-MSCHAPv2` chaining (note: **Windows Credential Guard blocks inner `MSCHAPv2`**, making **TEAP + dual Machine/User `EAP-TLS` certs** mandatory!). Cisco Secure Client NAM also supports rich TEAP chaining and pre-logon UX.'
+            'Windows 10 (2004+) and Windows 11 include a native Microsoft TEAP supplicant supporting `EAP-TLS` + `EAP-TLS` or `EAP-MSCHAPv2` chaining. Crucially, **Windows Credential Guard blocks cached/SSO NTLMv1 and MSCHAPv2 credentials** (forcing interactive prompts or failing unattended SSO/machine profiles)—making **TEAP + dual Machine/User `EAP-TLS` certs** mandatory in enterprise fleets.'
         },
         {
           term: 'Zero-Disruption Migration Strategy (`PEAP/EAP-FAST -> TEAP`)',
@@ -2791,10 +2804,10 @@ openssl x509 -in client_device.pem -noout -text | grep -E "Subject:|DNS:|Princip
         }
       ],
       architectureDetails: [
-        'Architecture & Interview Explanation: Explain clearly why TEAP (`RFC 7170`) is NOT just "PEAP with a new name": (1) TEAP standardizes **Compound Authentication (`EAP Chaining`)** cleanly at the IETF protocol layer so ISE evaluates BOTH machine identity and user identity in a single authorization decision, (2) TEAP mandates `Crypto-Binding TLVs` cryptographically tying inner `MSK`s to the outer TLS tunnel, and (3) TEAP paired with dual `EAP-TLS` inner certs survives **Windows 11 Credential Guard** where `PEAP-MSCHAPv2` completely dies.',
-        'Preconditions: Deploy **both** Machine certificates (`host/fqdn`) and User certificates (`UPN`) to corporate endpoints via AD CS auto-enrollment or Intune SCEP/PKCS; verify Windows 11 builds (`22H2+`) and patch Cisco ISE (`3.2+` / `3.4` recommended for TEAP TLS 1.3 and Windows native TEAP interoperability quirks); configure ISE `Allowed Protocols` with `Allow TEAP` + `Allow EAP-TLS` inner method.',
-        'Platform Limits: Older macOS/iOS native supplicants historically lacked full RFC 7170 Machine+User EAP Chaining parity compared to Windows 11 / Cisco Secure Client NAM (forcing macOS fleets to use `EAP-TLS` device certs or NAM); additionally, executing two sequential inner `EAP-TLS` exchanges inside one outer TLS tunnel increases certificate payload size—making `Framed-MTU` tuning (`1300B`) essential!',
-        'Operational Risk Warning: Enabling `Require Cryptobinding` or `TEAP Basic Password Auth` mismatched against Windows Credential Guard—or forgetting an authorization rule for `Machine succeeded and User failed` during pre-Windows-logon GPO boot—blocks domain login scripts, SCCM patching, and user sign-in on newly rebooted laptops!',
+        'Architecture & Interview Explanation: Explain both the protocol evolution (`RFC 7170` historical baseline -> `RFC 9930` Feb 2026 standard updating `RFC 9427`) AND why TEAP is NOT "PEAP with a new name": (1) TEAP standardizes **Compound Authentication (`EAP Chaining`)** so ISE evaluates Machine + User identity in one authorization decision, (2) TEAP mandates `Crypto-Binding TLVs` (`IMSK`/`S-IMCK` derivations clarified in `RFC 9930` to eliminate legacy interop bugs), and (3) TEAP paired with dual `EAP-TLS` inner certs eliminates Windows Credential Guard SSO/saved-hash failures without weakening `LsaCfgFlags`. Always note vendor release lag: ISE 3.4 and Windows 11 shipped under `RFC 7170` + `RFC 9427` before `RFC 9930`.',
+        'Preconditions: Deploy **both** Machine certificates (`host/fqdn`) and User certificates (`UPN`) to corporate endpoints via AD CS auto-enrollment or Intune SCEP/PKCS; verify Windows 11 builds (`22H2+`) and patch Cisco ISE (`3.2+` / `3.4` recommended for TEAP TLS 1.3 per RFC 9427 and Windows native TEAP interoperability fixes); configure ISE `Allowed Protocols` with `Allow TEAP` + `Allow EAP-TLS` inner method (never disable Credential Guard as a workaround).',
+        'Platform Limits: Older macOS/iOS native supplicants historically lacked Machine+User EAP Chaining parity compared to Windows 11 / Cisco Secure Client NAM (forcing macOS fleets to use `EAP-TLS` device certs or NAM); executing two sequential inner `EAP-TLS` exchanges inside one outer TLS tunnel increases certificate payload size—making `Framed-MTU` tuning (`1300B`) essential! Also check per-vendor release notes before relying on `RFC 9930` inner MSCHAPv2 or removed-PAC edge behavior.',
+        'Operational Risk Warning: Configuring TEAP inner `EAP-MSCHAPv2` under Windows Credential Guard (which blocks cached/SSO MSCHAPv2 hashes and interrupts automated SSO logins)—or forgetting an authorization rule for `Machine succeeded and User failed` during pre-Windows-logon GPO boot—blocks domain login scripts, SCCM patching, and user sign-in on newly rebooted laptops!',
         'Deterministic Rollback: Keep `PEAP` / `EAP-TLS` enabled inside ISE `Allowed Protocols` and preserve existing `Non-TEAP` Authorization rules underneath TEAP rules during rollout; if a Windows update or driver bug breaks TEAP on a pilot OU, revert the GPO/Intune `802.1X` XML profile back to `EAP-TLS` (machine-only) while troubleshooting `ise-psc.log` TEAP TLV dumps.'
       ],
       cliConfigs: [
@@ -2803,12 +2816,12 @@ openssl x509 -in client_device.pem -noout -text | grep -E "Subject:|DNS:|Princip
           platform: 'Cisco ISE 3.4 Policy Architecture',
           code: `! === Simulated IOS-XE / ISE CLI Output (offline model) ===
 ! --- 1. ISE Allowed Protocols: CORP_TEAP_PROTOCOLS ---
-!   [x] Allow TEAP
-!       Outer TLS: Allow TLS 1.2 + TLS 1.3
+!   [x] Allow TEAP (ISE 3.4 RFC 7170 + RFC 9427 TLS 1.3; RFC 9930 target standard)
+!       Outer TLS: Allow TLS 1.2 + TLS 1.3 (TLS 1.0/1.1 deprecated per RFC 8996)
 !       Inner Methods: [x] Allow EAP-TLS (Machine + User)
-!                      [ ] EAP-MSCHAPv2 (Disabled - Credential Guard incompatible)
-!       [x] Require Cryptobinding (RFC 7170)
-!       [x] Basic Password Auth: Disabled
+!                      [ ] EAP-MSCHAPv2 (Disabled - Credential Guard SSO conflict)
+!       [x] Require Cryptobinding
+!       [x] Basic Password Auth / Anonymous PAC Provisioning: Disabled
 !
 ! --- 2. ISE Authorization Policy Evaluation (Top-Down) ---
 !   Rule 1: TEAP_Corp_Machine_AND_User
@@ -2829,7 +2842,7 @@ openssl x509 -in client_device.pem -noout -text | grep -E "Subject:|DNS:|Princip
           platform: 'Cisco ISE 3.4 + Windows 11 Native Supplicant',
           code: `# === Verify Windows 11 Wired 802.1X Profile & Credential Guard State ===
 netsh lan show profiles
-# Look for: Authentication Mode = User or Computer, EAP Type = TEAP (RFC 7170)
+# Look for: Authentication Mode = User or Computer, EAP Type = TEAP (Method 55; RFC 9930 / hist. RFC 7170)
 !
 ! === Simulated IOS-XE / ISE CLI Output (offline model) ===
 ! --- ISE Live Log: TEAP EAP-Chaining Sequence (Session 0A0A320A00001812) ---
@@ -2844,49 +2857,54 @@ netsh lan show profiles
       expected:
         'Simulated evidence: ISE Live Log completes TEAP Phase 1 outer TLS 1.3 tunnel, sequentially validates Inner Method 1 (`host/LT-0482.corp.example`) and Inner Method 2 (`alice.kowalski@corp.example`), verifies `Crypto-Binding TLV` Compound MACs, and matches `TEAP_Corp_Machine_AND_User` (`SGT=10`).',
       comparisonTable: {
-        title: 'TEAP (RFC 7170) vs PEAP-MSCHAPv2 vs EAP-FAST vs Standalone EAP-TLS',
-        headers: ['Feature / Property', 'PEAPv0 / MSCHAPv2', 'EAP-FAST (RFC 4851)', 'Standalone EAP-TLS', 'TEAP (RFC 7170)'],
+        title: 'TEAP Standard Evolution (`RFC 7170` vs `RFC 9930` [Feb 2026]) & Protocol Comparison',
+        headers: ['Specification / Feature', 'RFC 7170 (Historical 2014)', 'RFC 9930 (Current Feb 2026, Updates RFC 9427)', 'ISE 3.4 / Windows 11 Operational Reality'],
         rows: [
-          ['Standardization', 'Proprietary/Informational', 'Cisco Legacy (Deprecated)', 'IETF Standard (RFC 5216/9190)', 'IETF Standard (RFC 7170)'],
-          ['Machine + User Chaining', 'No (Single pass only)', 'Yes (Legacy PAC-based)', 'No (Either Machine OR User)', 'Yes (Standardized Chaining)'],
-          ['Windows Credential Guard', 'FAILS (blocks NTLM/MSCHAPv2)', 'Deprecated', 'Full Support', 'Full Support (via Inner EAP-TLS)'],
-          ['Tunnel Binding Security', 'Optional/Weak in legacy configs', 'PAC-bound', 'Single-layer TLS', 'Mandatory `Crypto-Binding TLV`']
+          ['Status & TLS Versions', 'Initial TEAPv1; allowed TLS 1.2 (later TLS 1.3 via RFC 9427)', 'Obsoletes RFC 7170; deprecates TLS 1.0/1.1 (`RFC 8996`); integrates TLS 1.3 (`RFC 9427`)', 'ISE 3.4 supports TLS 1.2/1.3 per RFC 9427; Windows/vendor `RFC 9930` uptake varies by patch level'],
+          ['`IMSK`/`S-IMCK` & Crypto-Binding', 'Section 5 / 6.2.5 ambiguities caused real-world vendor mismatches', 'Clarifies `IMSK`/`S-IMCK`/`Compound MAC` math & updates Appendix C flows', 'Always test target ISE + Windows/NAM build pair before mass rollout'],
+          ['Inner `EAP-MSCHAPv2` & CredGuard', 'Key derivation mismatched EAP-FAST in edge implementations', 'Aligns inner MSCHAPv2 derivation with EAP-FAST; Credential Guard still blocks SSO hashes', 'Use inner `EAP-TLS` (Machine + User); Credential Guard blocks cached SSO MSCHAPv2'],
+          ['PAC Provisioning & Privacy', 'Defined PAC TLVs & EAP-FAST-style provisioning', '**Removes all PAC mechanisms** (never implemented) & adds identity privacy guidance', 'Enterprise ISE 3.4 deployments use X.509 certs (`EAP-TLS` inner), zero PACs']
         ]
       },
       troubleshooting: [
         {
           symptom:
-            'Windows 11 laptops authenticate cleanly at login screen (`Machine Only`) yet fail with `User failed` right after user enters Windows password',
+            'Windows 11 laptops authenticate cleanly at login screen (`Machine Only`) yet fail unattended SSO or prompt unexpectedly (`User failed`) right after user sign-in',
           causes: [
-            'Windows Credential Guard blocked inner `EAP-MSCHAPv2` configured inside the TEAP profile instead of using inner `EAP-TLS` User Certificates.',
+            'Windows Credential Guard blocked cached/SSO NTLMv1 or `EAP-MSCHAPv2` credentials inside the TEAP profile instead of using inner `EAP-TLS` User Certificates.',
             'Or user certificate had missing `UPN` in `SAN` or lacked auto-enrollment before first cached domain logon.'
           ],
           resolution: [
-            'Switch TEAP Inner Method 2 from `EAP-MSCHAPv2` to `EAP-TLS` (User Certificate) in Windows XML/Intune profile, verify user cert `SAN UPN` matches AD `userPrincipalName`, and ensure `Rule 2 (PreLogon)` allows AD DC reachability.'
+            'Switch TEAP Inner Method 2 from `EAP-MSCHAPv2` to `EAP-TLS` (User Certificate) in Windows XML/Intune profile (never disable Credential Guard), verify user cert `SAN UPN` matches AD `userPrincipalName`, and ensure `Rule 2 (PreLogon)` allows AD DC reachability.'
           ]
         },
         {
           symptom:
             'TEAP fails midway through Phase 2 with ISE error `12834 Crypto-Binding TLV mismatch` or `TEAP tunnel negotiation failed`',
           causes: [
-            'Outdated Windows 10 build or mismatched third-party supplicant failed RFC 7170 Compound MAC calculation against ISE.',
+            'Mismatched supplicant vs ISE `IMSK`/`S-IMCK` Compound MAC derivation (`RFC 7170` Sec 5/6.2.5 interop ambiguity addressed by `RFC 9930`).',
             'Or an outer TLS proxy/inspection device or MTU fragment drop corrupted Phase 2 TLV packets.'
           ],
           resolution: [
-            'Confirm OS build (`Windows 11 22H2+` / patched Cisco Secure Client NAM), verify `Framed-MTU` (`<= 1300B`) if traversing WAN/IPsec, and inspect `prrt-JNI.log` for exact TLV failure step.'
+            'Confirm patched OS + ISE software release pair (`Windows 11 22H2+` / Cisco Secure Client NAM + patched ISE 3.4), verify `Framed-MTU` (`<= 1300B`) if traversing WAN/IPsec, and inspect `prrt-JNI.log` for exact TLV failure step.'
           ]
         }
       ],
       interviewQA: [
         {
           q: 'How does TEAP `Crypto-Binding TLV` mathematically stop an Asokan MITM tunnel-splicing attack?',
-          a: 'Even if an attacker relays an endpoint’s inner EAP-TLS exchange through a rogue outer tunnel, the attacker does not hold BOTH the legitimate outer TLS Master Secret and the inner EAP `MSK`/`EMSK`. `Crypto-Binding TLV` computes a Compound MAC derived from both outer and inner secrets—so any spliced tunnel fails verification and aborts immediately.',
+          a: 'Even if an attacker relays an endpoint’s inner EAP-TLS exchange through a rogue outer tunnel, the attacker does not hold BOTH the legitimate outer TLS Master Secret and the inner EAP `MSK`/`EMSK`. `Crypto-Binding TLV` computes a Compound MAC derived from both outer and inner secrets (whose `IMSK`/`S-IMCK` derivation was clarified in RFC 9930)—so any spliced tunnel fails verification and aborts immediately.',
           difficulty: 'Principal'
         },
         {
           q: 'Why must enterprises deploying Windows 11 with Credential Guard configure TEAP with inner `EAP-TLS` rather than inner `EAP-MSCHAPv2`?',
-          a: 'Windows Credential Guard isolates NTLM/NT password hashes inside VBS virtualization-based security and refuses to pass NTLM challenge-responses to supplicant MSCHAPv2 engines. Using `EAP-TLS` certificates for BOTH Machine and User inner methods inside TEAP eliminates MSCHAPv2 completely while preserving full compound Machine+User identity.',
+          a: 'Windows Credential Guard isolates NTLM/NT password secrets inside VBS virtualization-based security and blocks sending cached/SSO NTLMv1 and MSCHAPv2 credentials—breaking seamless SSO/machine logins or forcing repeated manual credential prompts, while disabling Credential Guard is unsafe. Using `EAP-TLS` certificates for BOTH Machine and User inner methods inside TEAP eliminates MSCHAPv2 SSO failures while preserving full compound identity.',
           difficulty: 'Senior'
+        },
+        {
+          q: 'What changed between historical RFC 7170 (2014) and RFC 9930 (February 2026) for TEAP, and why does release validation still matter?',
+          a: 'RFC 9930 obsoletes RFC 7170 and updates RFC 9427 by clarifying `IMSK`/`S-IMCK`/`Crypto-Binding` derivations that previously caused multi-vendor interoperability bugs, aligning inner `EAP-MSCHAPv2` derivation with EAP-FAST, removing all unused PAC provisioning, updating Appendix C call flows, and deprecating TLS 1.0/1.1 (`RFC 8996`). However, existing ISE 3.4 and Windows 11 builds were shipped around RFC 7170 + RFC 9427, so engineers must verify exact vendor patch/release support rather than assuming instant RFC 9930 behavior.',
+          difficulty: 'Principal'
         },
         {
           q: 'What happens to a freshly booted corporate laptop at the Windows Ctrl+Alt+Del logon screen if an engineer forgets to write an ISE Authorization Policy rule for `Machine succeeded and User failed`?',
@@ -2895,34 +2913,42 @@ netsh lan show profiles
         },
         {
           q: 'Why should an enterprise migrating from `EAP-FAST` to `TEAP` disable `Anonymous Diffie-Hellman` PAC provisioning?',
-          a: 'Legacy `EAP-FAST Phase 0` auto-provisioned PACs using unauthenticated anonymous Diffie-Hellman (`ADH`), allowing an active MITM attacker to impersonate ISE and capture credentials. TEAP validates the ISE PSN using full X.509 server certificates in Phase 1 before any inner credentials or chaining tokens flow.',
+          a: 'Legacy `EAP-FAST Phase 0` auto-provisioned PACs using unauthenticated anonymous Diffie-Hellman (`ADH`), allowing an active MITM attacker to impersonate ISE and capture credentials. TEAP validates the ISE PSN using full X.509 server certificates in Phase 1 before any inner credentials flow—and RFC 9930 formally removes all legacy PAC mechanisms.',
           difficulty: 'Senior'
         }
       ],
       labExercise: {
-        title: 'Lab: Deploy TEAP (RFC 7170) Machine+User EAP Chaining & Pre-Logon Policy',
+        title: 'Lab: Deploy TEAP (RFC 9930 / RFC 7170) Machine+User EAP Chaining & Pre-Logon Policy',
         objectives: [
-          'Configure TEAP with inner `EAP-TLS` (Machine + User) in ISE 3.4.',
+          'Configure TEAP with inner `EAP-TLS` (Machine + User) in ISE 3.4 and document RFC 7170 -> RFC 9930 differences.',
           'Validate pre-logon `Machine Only` vs post-logon `Both Succeeded` CoA transitions.'
         ],
         steps: [
-          'Enable `Allow TEAP` with `EAP-TLS` inner method and `Require Cryptobinding` in ISE `Allowed Protocols`.',
+          'Enable `Allow TEAP` with `EAP-TLS` inner method and `Require Cryptobinding` in ISE `Allowed Protocols` (disabling inner `MSCHAPv2` and PAC provisioning).',
           'Create Authorization Rules matching `EapChainingResult = Machine succeeded and User failed` (AD/DNS dACL) above `User and Machine both succeeded` (Full SGT 10).',
           'Boot a Windows 11 test VM, observe `Machine Only` authorization at the login screen, sign in with a domain user carrying a UPN cert, and confirm ISE elevates to `Full SGT 10`.'
         ]
       },
       references: [
         {
-          label: 'RFC 7170: Tunnel Extensible Authentication Protocol (TEAP) Version 1',
+          label: 'RFC 9930: Tunnel Extensible Authentication Protocol (TEAP) (Obsoletes RFC 7170, Feb 2026)',
+          url: 'https://www.rfc-editor.org/rfc/rfc9930.html'
+        },
+        {
+          label: 'RFC 9427: TLS-Based Extensible Authentication Protocol (EAP) Types for Use with TLS 1.3',
+          url: 'https://www.rfc-editor.org/info/rfc9427/'
+        },
+        {
+          label: 'RFC 7170 (Historical): Tunnel Extensible Authentication Protocol (TEAP) Version 1',
           url: 'https://www.rfc-editor.org/info/rfc7170'
+        },
+        {
+          label: 'Microsoft Docs: Windows Defender Credential Guard Considerations and Known Issues',
+          url: 'https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/considerations-known-issues'
         },
         {
           label: 'Cisco ISE 3.3 Administrator Guide — Secure Wired Access',
           url: 'https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_secure_wired_access.html'
-        },
-        {
-          label: 'Cisco Catalyst 9300 Configuring IEEE 802.1x Port-Based Authentication (IOS-XE 17.15)',
-          url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html'
         }
       ]
     },
@@ -2956,7 +2982,7 @@ netsh lan show profiles
         {
           term: '`PEAPv0 / EAP-MSCHAPv2` & Evil-Twin Relay / Credential Guard Failures',
           detail:
-            'Wraps inner `MSCHAPv2` inside TLS, yet MSCHAPv2 relies on single-DES / unsalted MD4 NT hashes—meaning if an endpoint skips validating the RADIUS server cert (`Do not verify server identity`), an attacker rogue AP/switch captures MSCHAPv2 challenge-responses and cracks the AD password offline (`hashcat`). Also blocked by Windows Credential Guard.'
+            'Wraps inner `MSCHAPv2` inside TLS, yet MSCHAPv2 relies on single-DES / unsalted MD4 NT hashes—meaning if an endpoint skips validating the RADIUS server cert (`Do not verify server identity`), an attacker rogue AP/switch captures MSCHAPv2 challenge-responses and cracks the AD password offline (`hashcat`). Cached SSO/machine NTLM exchanges are also blocked by Windows Credential Guard.'
         },
         {
           term: '`PEAP-GTC` (Generic Token Card) & `EAP-FAST` (RFC 4851)',
@@ -3038,8 +3064,8 @@ interface GigabitEthernet1/0/22
         headers: ['Auth Protocol', 'Primary Cryptographic / Operational Flaw', 'Breaks Modern OS?', 'Recommended Remediation'],
         rows: [
           ['`EAP-MD5`', 'No outer TLS; offline dictionary crack; zero MSK keys', 'Unsupported on Wi-Fi / modern MDMs', 'Disable globally; migrate to `EAP-TLS` or `MAB+dACL`'],
-          ['`PEAPv0/MSCHAPv2`', 'Weak NT hash; Evil-Twin capture if server cert unchecked', 'Fails Win11 Credential Guard', 'Migrate to `TEAP` or `EAP-TLS`'],
-          ['`EAP-FAST`', 'Phase 0 anonymous DH PAC risk; Cisco-proprietary', 'No native Windows/macOS built-in', 'Migrate to open standard `TEAP` (RFC 7170)'],
+          ['`PEAPv0/MSCHAPv2`', 'Weak NT hash; Evil-Twin capture if server cert unchecked', 'Fails SSO/cached Auth with Win11 Credential Guard', 'Migrate to `TEAP` or `EAP-TLS`'],
+          ['`EAP-FAST`', 'Phase 0 anonymous DH PAC risk; Cisco-proprietary', 'No native Windows/macOS built-in', 'Migrate to open standard `TEAP` (RFC 9930 / hist. 7170)'],
           ['Plain `MAB`', 'Zero cryptography; MAC easily spoofed from label', 'Works on all headless NICs', 'Enforce `Profiler` anomaly + `dACL` + `DAI`/`IPSG`']
         ]
       },
@@ -3204,7 +3230,7 @@ netsh lan show profiles
 ! PS C:\\> netsh lan show interfaces
 !   Name                   : Ethernet
 !   State                  : Authentication succeeded.
-!   EAP Type               : TEAP (RFC 7170)
+!   EAP Type               : TEAP (RFC 9930 / hist. RFC 7170)
 !   Profile                : CORP-WIRED-TEAP
 !
 ! --- macOS MDM .mobileconfig Critical Keys (com.apple.firstactiveethernet.managed) ---

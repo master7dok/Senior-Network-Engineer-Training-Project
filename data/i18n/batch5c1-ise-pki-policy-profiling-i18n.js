@@ -1059,9 +1059,9 @@
             'ISE 3.4 підтримує `EAP-TLS 1.3` (`RFC 9190`) і `TEAP` поверх TLS 1.3 — виключаючи слабкий обмін RSA, CBC-шифри та скорочуючи затримку рукостискання до 1-RTT. Параметр `Allow Weak Ciphers` (`RC4`, `3DES`, TLS 1.0/1.1) має залишатися суворо вимкненим, окрім ізольованих карантинних винятків для застарілого медичного/OT-обладнання.'
         },
         {
-          term: '`Allow TEAP` (`RFC 7170`) Chaining і контроль внутрішніх методів',
+          term: '`Allow TEAP` (`RFC 9930` / історичний `RFC 7170`) Chaining і контроль внутрішніх методів',
           detail:
-            'У Allowed Protocols профіль `TEAP` окремо керує дозволами на внутрішні методи `Allow EAP-TLS` і `Allow EAP-MSCHAPv2`, опцією `EAP Chaining` (послідовна перевірка `Machine + User` в одному тунелі) та `Allow Anonymous Provisioning` (яку слід тримати ВИМКНЕНОЮ в мережах із розгортанням сертифікатів через MDM).'
+            'У Allowed Protocols профіль `TEAP` окремо керує дозволами на внутрішні методи `Allow EAP-TLS` і `Allow EAP-MSCHAPv2`, опцією `EAP Chaining` та `Allow Anonymous Provisioning` (тримайте ВИМКНЕНОЮ; RFC 9930 [лютий 2026] замінив RFC 7170 і видалив механізми PAC, а ISE 3.4 зараз слідує RFC 7170 + RFC 9427 TLS 1.3).'
         },
         {
           term: 'Ізоляція `Process Host Lookup` для MAB проти `PAP` у Guest/VPN',
@@ -1071,7 +1071,7 @@
       ],
       architectureDetails: [
         'Архітектура та пояснення на співбесіді: покажіть, як `Allowed Protocols` працює **криптографічним фільтром допуску** між вибором Policy Set і оцінюванням правил AuthC. Підкресліть, як `Preferred EAP Protocol` економить раунди EAP (усуває `Nak`), а вимкнення `Process Host Lookup` у 802.1X Policy Set гарантує, що жоден MAB-пакет не прослизне до корпоративного набору.',
-        'Передумови: перевірте готовність supplicant на Windows 11, macOS, iOS, Android і Linux (`wpa_supplicant`) до `TLS 1.2`/`TLS 1.3` та `TEAP` (`RFC 7170`) перед вимкненням `PEAP` чи старих версій TLS; переконайтеся, що серверні сертифікати `EAP-TLS`/`TEAP` мають SHA-256+ і RSA-2048+ / ECDSA P-256+.',
+        'Передумови: перевірте готовність supplicant на Windows 11, macOS, iOS, Android і Linux (`wpa_supplicant`) до `TLS 1.2`/`TLS 1.3` та `TEAP` (цільовий `RFC 9930` / база `RFC 7170` + `RFC 9427`) перед вимкненням `PEAP` чи старих версій TLS; переконайтеся, що серверні сертифікати `EAP-TLS`/`TEAP` мають SHA-256+ і RSA-2048+ / ECDSA P-256+.',
         'Обмеження платформи: старі вбудовані Wi-Fi-принтери, складські сканери або термінали на Windows CE не підтримують `TLS 1.2`/`1.3` і `TEAP` — для них доведеться залишити окремий ізольований Policy Set із `TLS 1.2` (або замінити пристрої). Крім того, `EAP-TLS 1.3` потребує клієнтів, сумісних із деривацією ключів за RFC 9190 (`Windows 11 22H2+`, `macOS 13+`, `wpa_supplicant 2.10+`).',
         'Попередження про операційний ризик: глобальне зняття `Allow PEAP` у чинному `Default Network Access` до підтвердження, що 100% робочих станцій мігрували на `EAP-TLS`/`TEAP`, викличе миттєве падіння всього кампусного Wi-Fi та дротового доступу! Так само увімкнення `Allow Anonymous Provisioning` у `TEAP` або `EAP-FAST` відкриває анонімне отримання PAC/сертифікатів без контролю.',
         'Детермінований відкат: клонуйте `Default Network Access` у нові окремі обʼєкти (`AP_CORP_DOT1X`, `AP_CORP_MAB`) замість редагування вбудованого профілю Cisco. Якщо вимкнення `PEAP` або увімкнення `TLS 1.3` зламало сегмент клієнтів, поверніть випадаючий список у Policy Set назад на перехідний `AP_TRANSITION_PEAP_TLS` за 15 секунд.'
@@ -1088,7 +1088,7 @@
         rows: [
           ['`EAP-TLS` (TLS 1.2/1.3)', 'Взаємна X.509-автентифікація (сильна)', 'Корпоративні Wired і Wireless Policy Sets', 'Вимагає справної PKI/MDM та синхронного NTP'],
           ['`TEAP` (`EAP-TLS` inner)', 'TLS-тунель + EAP Chaining (ПК + користувач)', 'Windows 11 / сучасний корпоративний 802.1X', 'Застарілі сканери/принтери не підтримують TEAP'],
-          ['`PEAP-MSCHAPv2`', 'TLS за серверним сертифікатом + NTLM-хеш', 'Лише тимчасовий Policy Set міграції', 'Ламається під Credential Guard; вразливий без закріплення серверного сертифіката'],
+          ['`PEAP-MSCHAPv2`', 'TLS за серверним сертифікатом + NTLM-хеш', 'Лише тимчасовий Policy Set міграції', 'Credential Guard блокує кешований SSO; вразливий без закріплення сертифіката'],
           ['`Process Host Lookup` (MAB)', 'Відкрита MAC-адреса (нуль криптографії)', 'Виключно окремі набори `Wired_MAB` / `CWA`', 'Дозволяє підміну MAC, якщо увімкнути в корпоративному 802.1X'],
           ['`EAP-MD5` / `PAP` / `Weak Ciphers`', 'Застарілі / відкриті / слабкі шифри', '`PAP` ЛИШЕ у CWA Portal; `MD5` НІКОЛИ', 'Тривіальний офлайн-перебір та загроза downgrade']
         ]
@@ -1133,7 +1133,7 @@
         },
         {
           q: 'Чому `Allow EAP-MD5` та `Allow PAP/ASCII` мусять завжди бути вимкненими у корпоративних дротових 802.1X Allowed Protocols профілях?',
-          a: '`EAP-MD5` не забезпечує взаємної автентифікації сервера, передає challenge/response, вразливі до офлайн-перебору, і не генерує ключів шифрування для Wi-Fi/MACsec; `PAP` передає пароль у RADIUS лише під обфускацією MD5 із спільним секретом, обходячи сертифікати й захист Windows Credential Guard.',
+          a: '`EAP-MD5` не забезпечує взаємної автентифікації сервера, передає challenge/response, вразливі до офлайн-перебору, і не генерує ключів шифрування для Wi-Fi/MACsec; `PAP` приховує `User-Password` (`Attr 2`) у класичному UDP RADIUS лише через MD5 XOR зі спільним секретом, обходячи сертифікати й захист Credential Guard SSO.',
           difficulty: 'Principal'
         }
       ],
@@ -1173,9 +1173,9 @@
             'ISE 3.4 wspiera `EAP-TLS 1.3` (`RFC 9190`) oraz `TEAP` po TLS 1.3 — eliminując słabą wymianę kluczy RSA i szyfry CBC oraz skracając handshake do 1-RTT. Opcja `Allow Weak Ciphers` (`RC4`, `3DES`, TLS 1.0/1.1) musi pozostać bezwzględnie wyłączona poza izolowanymi wyjątkami dla starego sprzętu medycznego/OT.'
         },
         {
-          term: '`Allow TEAP` (`RFC 7170`) Chaining i kontrola metod wewnętrznych',
+          term: '`Allow TEAP` (`RFC 9930` / historyczny `RFC 7170`) Chaining i kontrola metod wewnętrznych',
           detail:
-            'Wewnątrz Allowed Protocols sekcja `TEAP` kontroluje niezależnie metody `Allow EAP-TLS` i `Allow EAP-MSCHAPv2`, opcję `EAP Chaining` (połączona walidacja `Machine + User` w jednej sesji TLS) oraz `Allow Anonymous Provisioning` (które powinno pozostać WYŁĄCZONE przy dystrybucji certyfikatów przez MDM).'
+            'Wewnątrz Allowed Protocols sekcja `TEAP` kontroluje niezależnie `Allow EAP-TLS` i `Allow EAP-MSCHAPv2`, opcję `EAP Chaining` oraz `Allow Anonymous Provisioning` (WYŁĄCZONE; RFC 9930 [luty 2026] zastąpił RFC 7170 i usunął mechanizmy PAC, a ISE 3.4 opiera się na RFC 7170 + RFC 9427 TLS 1.3).'
         },
         {
           term: 'Izolacja `Process Host Lookup` dla MAB vs `PAP` w Guest/VPN',
@@ -1185,7 +1185,7 @@
       ],
       architectureDetails: [
         'Architektura i odpowiedź rekrutacyjna: pokaż, jak `Allowed Protocols` pełni rolę **kryptograficznego filtra dostępu** między wyborem Policy Set a ewaluacją reguł AuthC. Wyjaśnij, że `Preferred EAP Protocol` skraca liczbę rund EAP (eliminuje `Nak`), a wyłączenie `Process Host Lookup` w Policy Set 802.1X gwarantuje, że ruch MAB nigdy nie przejmie korporacyjnego zestawu reguł.',
-        'Warunki wstępne: zweryfikuj gotowość supplicantów na Windows 11, macOS, iOS, Android i Linux (`wpa_supplicant`) pod kątem `TLS 1.2`/`TLS 1.3` i `TEAP` (`RFC 7170`) przed wyłączeniem `PEAP` czy starszych wersji TLS; upewnij się, że certyfikaty serwerowe `EAP-TLS`/`TEAP` używają SHA-256+ oraz RSA-2048+ / ECDSA P-256+.',
+        'Warunki wstępne: zweryfikuj gotowość supplicantów na Windows 11, macOS, iOS, Android i Linux (`wpa_supplicant`) pod kątem `TLS 1.2`/`TLS 1.3` i `TEAP` (docelowy `RFC 9930` / baza `RFC 7170` + `RFC 9427`) przed wyłączeniem `PEAP` czy starszych wersji TLS; upewnij się, że certyfikaty serwerowe `EAP-TLS`/`TEAP` używają SHA-256+ oraz RSA-2048+ / ECDSA P-256+.',
         'Ograniczenia platformy: starsze drukarki Wi-Fi, skanery magazynowe czy terminale Windows CE nie wspierają `TLS 1.2`/`1.3` ani `TEAP` — wymagają odizolowanego Policy Set z `TLS 1.2` lub wymiany sprzętu. Ponadto `EAP-TLS 1.3` wymaga klientów zgodnych z wyprowadzaniem kluczy wg RFC 9190 (`Windows 11 22H2+`, `macOS 13+`, `wpa_supplicant 2.10+`).',
         'Ostrzeżenie o ryzyku operacyjnym: wyłączenie `Allow PEAP` w globalnie używanym `Default Network Access` bez potwierdzenia, że 100% urządzeń końcowych przeszło na `EAP-TLS`/`TEAP`, wywoła natychmiastowy paraliż całego Wi-Fi i sieci kablowej w kampusie! Także włączenie `Allow Anonymous Provisioning` w `TEAP` lub `EAP-FAST` otwiera nieautoryzowaną ścieżkę wydawania PAC/certyfikatów.',
         'Deterministyczny rollback: klonuj `Default Network Access` do nowych dedykowanych profili (`AP_CORP_DOT1X`, `AP_CORP_MAB`) zamiast modyfikować wbudowany profil Cisco. Jeśli usunięcie `PEAP` lub włączenie `TLS 1.3` zablokuje część urządzeń, przełącz listę w Policy Set z powrotem na przejściowy profil `AP_TRANSITION_PEAP_TLS` w 15 sekund.'
@@ -1202,7 +1202,7 @@
         rows: [
           ['`EAP-TLS` (TLS 1.2/1.3)', 'Obustronne uwierzytelnienie X.509 (Silne)', 'Korporacyjne Policy Sets Wired i Wireless', 'Wymaga sprawnego PKI/MDM i zsynchronizowanego NTP'],
           ['`TEAP` (`EAP-TLS` inner)', 'Tunel TLS + EAP Chaining (PC + User)', 'Windows 11 / nowoczesny korporacyjny 802.1X', 'Starsze skanery i drukarki odrzucają negocjację TEAP'],
-          ['`PEAP-MSCHAPv2`', 'TLS po stronie serwera + wewnętrzny skrót NTLM', 'Wyłącznie przejściowy Policy Set migracji', 'Nie działa z Credential Guard; ryzyko przy braku pinowania certyfikatu serwera'],
+          ['`PEAP-MSCHAPv2`', 'TLS po stronie serwera + wewnętrzny skrót NTLM', 'Wyłącznie przejściowy Policy Set migracji', 'Credential Guard blokuje buforowany SSO; ryzyko bez pinowania certyfikatu serwera'],
           ['`Process Host Lookup` (MAB)', 'Jawny adres MAC (Zero kryptografii)', 'Tylko dedykowane zestawy `Wired_MAB` / `CWA`', 'Umożliwia spoofing MAC przy dopuszczeniu w zestawie 802.1X'],
           ['`EAP-MD5` / `PAP` / `Weak Ciphers`', 'Przestarzałe / jawne / słabe TLS', '`PAP` TYLKO w CWA Portal; `MD5` NIGDY', 'Trywialne łamanie offline oraz podatność na downgrade']
         ]
@@ -1247,7 +1247,7 @@
         },
         {
           q: 'Dlaczego opcje `Allow EAP-MD5` oraz `Allow PAP/ASCII` muszą pozostać wyłączone w korporacyjnych przewodowych profilach 802.1X Allowed Protocols?',
-          a: '`EAP-MD5` nie uwierzytelnia wzajemnie serwera, przesyła skróty challenge/response podatne na ataki słownikowe offline i nie generuje materiału kluczowego dla szyfrowania Wi-Fi/MACsec; `PAP` wysyła poświadczenia w RADIUS zabezpieczone jedynie MD5 ze wspólnym sekretem, omijając zaufanie PKI i Windows Credential Guard.',
+          a: '`EAP-MD5` nie uwierzytelnia wzajemnie serwera, przesyła skróty challenge/response podatne na ataki słownikowe offline i nie generuje materiału kluczowego dla szyfrowania Wi-Fi/MACsec; `PAP` ukrywa `User-Password` (`Attr 2`) w klasycznym UDP RADIUS jedynie przez MD5 XOR ze wspólnym sekretem, omijając zaufanie PKI i ochronę Credential Guard SSO.',
           difficulty: 'Principal'
         }
       ],

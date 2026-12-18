@@ -21,7 +21,7 @@
     'nac-sim-ad-join-broken':
       'Allow AD Domain Controller RPC/Kerberos/LDAP/Netlogon ports cleanly from every PSN, monitor ISE `AD Runtime Diagnostics` machine-account secure channel health daily, and automate pre-expiry machine password checks.',
     'nac-sim-peap-cred-guard':
-      'Retire PEAP-MSCHAPv2 across Windows 11 Credential Guard fleets in favor of certificate-based **EAP-TLS** or **TEAP (RFC 7170)** with machine + user certificates deployed via Intune SCEP/EST or AD CS auto-enrollment.',
+      'Retire PEAP-MSCHAPv2 across Windows 11 Credential Guard fleets in favor of certificate-based **EAP-TLS** or **TEAP (RFC 9930 / historical RFC 7170)** with machine + user certificates deployed via Intune SCEP/EST or AD CS auto-enrollment (never weaken `LsaCfgFlags=0`).',
     'nac-sim-eaptls-san-eku':
       'Standardize AD CS / Intune SCEP templates with explicit `Client Authentication (1.3.6.1.5.5.7.3.2)` EKU, exact AD-matched SAN `UPN`/`dNSName`, and ISE Certificate Authentication Profile `Subject Alternative Name` mapping.',
     'nac-sim-crl-ocsp-outage':
@@ -1133,12 +1133,12 @@
     // 103. PEAP-MSCHAPv2 blocked by Windows Credential Guard -> TEAP remediation
     makeScenario({
       id: 'nac-sim-peap-cred-guard',
-      title: 'Windows 11 Credential Guard Silently Breaks Legacy PEAP-MSCHAPv2 802.1X After OS Refresh',
+      title: 'Windows 11 Credential Guard Breaks PEAP-MSCHAPv2 SSO & Machine-Cached 802.1X After OS Refresh',
       severity: 'P1 - Critical',
-      vendorDomain: 'Cisco ISE 3.4 / Windows 11 Credential Guard / TEAP',
+      vendorDomain: 'Cisco ISE 3.4 / Windows 11 Credential Guard / TEAP (RFC 9930)',
       stage1: {
         ticketSummary:
-          'Following a security baseline rollout enabling Windows 11 Enterprise `Virtualization-Based Security` + `Credential Guard` across 600 finance laptops, patched laptops immediately fail wired and wireless `802.1X` (`PEAP-MSCHAPv2`) while unpatched Windows 10 laptops still connect cleanly.',
+          'Following a security baseline rollout enabling Windows 11 Enterprise `Virtualization-Based Security` + `Credential Guard` across 600 finance laptops, patched laptops fail seamless/cached wired and wireless `802.1X` (`PEAP-MSCHAPv2`) SSO and machine profiles (forcing interactive prompts or lockouts), while unpatched Windows 10 laptops still connect seamlessly.',
         reportedTopology:
           'Windows 11 24H2 Laptops -> Catalyst 9300 / C9800 -> `ISE-PSN-01` (Allowed Protocols: `PEAP-MSCHAPv2` only). Intune/AD CS PKI is already deployed in the tenant.',
         initialConstraints:
@@ -1156,10 +1156,10 @@
             '# (Simulated evidence)\n' +
             'SecurityServicesRunning: {1, 2}   <-- 1=Credential Guard ACTIVE!\n' +
             'EapHost Event ID 2002:\n' +
-            '  EAP method PEAP (MS-CHAPv2) failed: Windows Defender Credential Guard does not allow using cached NTLMv1/MSCHAPv2 password hashes.\n' +
-            '  User must supply interactive credentials or migrate to certificate-based EAP-TLS / TEAP.',
+            '  EAP method PEAP (MS-CHAPv2) failed SSO: Windows Defender Credential Guard blocks cached/SSO NTLMv1 and MSCHAPv2 credentials.\n' +
+            '  User receives manual prompt (cannot save creds) or migrate to certificate-based EAP-TLS / TEAP.',
           analysis:
-            'High-signal hit: By design, Windows Credential Guard isolates LSA secrets inside VBS and **forbids MSCHAPv2 NTLM challenge-response Single Sign-On**! Patched Windows 11 endpoints intentionally block `PEAP-MSCHAPv2` (`Event 2002`).'
+            'High-signal hit: By design, Windows Credential Guard isolates LSA secrets inside VBS and **blocks SSO / saved NTLMv1 and MSCHAPv2 credentials**! Unattended machine/user SSO `PEAP-MSCHAPv2` profiles fail or pop unsavable manual prompts (do NOT recommend disabling Credential Guard as a general fix).'
         },
         {
           id: 'nac103-probe-ise-live',
@@ -1172,9 +1172,9 @@
             '# (Simulated evidence)\n' +
             'ISE Live Log:\n' +
             '  Selected Allowed Protocol: Default_PEAP_Only (Allow PEAP + EAP-MSCHAPv2; EAP-TLS & TEAP DISABLED!)\n' +
-            '  12508 EAP-PEAP failed — Supplicant aborted inner EAP-MSCHAPv2 immediately after Phase 1 TLS tunnel setup.',
+            '  12508 EAP-PEAP failed — Supplicant aborted unattended inner EAP-MSCHAPv2 SSO after Phase 1 TLS tunnel setup.',
           analysis:
-            'High-signal confirmation: ISE `Default_PEAP_Only` Allowed Protocols profile explicitly disables `EAP-TLS` and `TEAP` (`RFC 7170`), forcing Windows 11 clients into `PEAP-MSCHAPv2` where Credential Guard kills it.'
+            'High-signal confirmation: ISE `Default_PEAP_Only` Allowed Protocols profile explicitly disables `EAP-TLS` and `TEAP` (`RFC 9930` / `RFC 7170`), forcing Windows 11 clients into `PEAP-MSCHAPv2` where Credential Guard blocks SSO credential use.'
         },
         {
           id: 'nac103-probe-ad-pwd',
@@ -1186,7 +1186,7 @@
             '# (Simulated evidence)\n' +
             'User account j.kowalski valid and unlocked in AD.',
           analysis:
-            'Unhelpful probe (+6 min MTTR): The user’s password works; Credential Guard blocks Windows from extracting the NTLM hash for MSCHAPv2 inside PEAP.'
+            'Unhelpful probe (+6 min MTTR): The user’s password works; Credential Guard prevents Windows from supplying cached/SSO NTLM credentials inside PEAP-MSCHAPv2.'
         },
         {
           id: 'nac103-probe-switch-dot1x',
@@ -1204,10 +1204,10 @@
       stage3Hypotheses: [
         {
           id: 'nac103-hyp-1',
-          label: 'Windows 11 Credential Guard blocks `PEAP-MSCHAPv2` SSO hash access by design (`Event 2002`), and ISE `Allowed Protocols` has `TEAP`/`EAP-TLS` disabled.',
+          label: 'Windows 11 Credential Guard blocks cached/SSO `PEAP-MSCHAPv2` credentials by design (`Event 2002`), and ISE `Allowed Protocols` has `TEAP`/`EAP-TLS` disabled.',
           isCorrect: true,
           feedback:
-            'Confirmed by Stage 2 evidence: `SecurityServicesRunning` shows Credential Guard (`1`), `EapHost` logs MSCHAPv2 blocked, and ISE `Allowed Protocols` only permits `PEAP-MSCHAPv2`.'
+            'Confirmed by Stage 2 evidence: `SecurityServicesRunning` shows Credential Guard (`1`), `EapHost` blocks SSO MSCHAPv2, and ISE `Allowed Protocols` only permits `PEAP-MSCHAPv2`.'
         },
         {
           id: 'nac103-hyp-2',
@@ -1228,10 +1228,10 @@
         actions: [
           {
             id: 'nac103-act-safe',
-            label: 'Migrate 802.1X to **TEAP (`RFC 7170`) with EAP-TLS inner chaining** (Machine Cert + User Cert) or pure **EAP-TLS**: enable `Allow TEAP` (inner `EAP-TLS`, `EAP-Chaining`) and `Allow EAP-TLS` in ISE `Allowed Protocols`, build Certificate Authentication Profile rules in ISE, and push the TEAP/EAP-TLS Wired & Wi-Fi Intune/GPO profile to Windows 11 endpoints.',
+            label: 'Migrate 802.1X to **TEAP (`RFC 9930` / ISE `RFC 7170` + `RFC 9427`) with EAP-TLS inner chaining** (Machine Cert + User Cert) or pure **EAP-TLS**: enable `Allow TEAP` (inner `EAP-TLS`, `EAP-Chaining`) and `Allow EAP-TLS` in ISE `Allowed Protocols`, build Certificate Authentication Profile rules in ISE, and push the TEAP/EAP-TLS Wired & Wi-Fi Intune/GPO profile to Windows 11 endpoints.',
             isSafe: true,
             feedback:
-              'Correct deterministic fix: TEAP (`EAP-TLS` inner method for machine + user chaining) works natively with Windows Credential Guard, preserves user+machine posture differentiation, and eliminates MSCHAPv2 NTLM exposure.'
+              'Correct deterministic fix: TEAP (`EAP-TLS` inner method for machine + user chaining) restores zero-touch SSO under Windows Credential Guard, preserves user+machine posture differentiation, and eliminates MSCHAPv2 NTLM exposure.'
           },
           {
             id: 'nac103-act-disable-cg',
@@ -1385,7 +1385,7 @@
             label: 'Switch engineering laptops back to `PEAP-MSCHAPv2` permanently.',
             isSafe: false,
             feedback:
-              'Violates constraint: reintroduces password/NTLM risk and fails on Windows Credential Guard hosts.'
+              'Violates constraint: reintroduces password/NTLM risk and blocks SSO/cached credentials on Windows Credential Guard hosts.'
           }
         ],
         preconditions: [

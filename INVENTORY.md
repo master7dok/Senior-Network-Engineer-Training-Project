@@ -5,7 +5,7 @@ Before and after counts use the 17469d4 checkout and the additive curriculum mod
 |Domain|Topics|Interview Q&A|Blocks|Troubleshooting|Labs|Design|PL / UK topic overlays|Remaining topics|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 |Core & Cross-Vendor Engineering|27 → 70|36 → 138|43 → 129|28 → 81|27 → 70|0 → 11|70 / 70|0|
-|Cisco Systems|17 → 268|30 → 912|23 → 528|29 → 481|17 → 268|7 → 219|268 / 268|0|
+|Cisco Systems|17 → 268|30 → 913|23 → 528|29 → 481|17 → 268|7 → 219|268 / 268|0|
 |HPE Aruba Networking|14 → 54|28 → 117|21 → 101|23 → 77|14 → 54|0 → 13|54 / 54|0|
 |Palo Alto Networks|15 → 83|27 → 186|16 → 152|16 → 107|15 → 83|0 → 24|83 / 83|0|
 |Fortinet|7 → 113|9 → 351|7 → 338|7 → 146|7 → 113|0 → 40|113 / 113|0|
@@ -16,7 +16,7 @@ Before and after counts use the 17469d4 checkout and the additive curriculum mod
 |Application and Security Services|0 → 108|0 → 278|0 → 218|0 → 176|0 → 108|0 → 75|108 / 108|0|
 |Network Automation|0 → 42|0 → 110|0 → 84|0 → 54|0 → 42|0 → 14|42 / 42|0|
 |Kubernetes, Cilium & Network SRE|0 → 35|0 → 111|0 → 70|0 → 70|0 → 35|0 → 35|35 / 35|0|
-|Total|106 → 988|172 → 2648|140 → 2032|135 → 1508|106 → 988|7 → 542|988 / 988|0|
+|Total|106 → 988|172 → 2649|140 → 2032|135 → 1508|106 → 988|7 → 542|988 / 988|0|
 
 ## Procedure labels
 
@@ -31,7 +31,7 @@ Display hints from command-context.js are pattern matches across all blocks. Eac
 
 The diagnostic quiz contributes 40 additional multiple-choice questions with explanations.
 
-The Academy role deck adds 100 predicted prompts and the timed interviews add 57 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 2845 of 2845 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
+The Academy role deck adds 100 predicted prompts and the timed interviews add 57 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 2846 of 2846 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
 
 A conservative command-pattern check finds 264 new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. The incident modules pair exercises with verification. The 5 ENCOR trace exercises and 6 scored evidence reviews are counted separately from embedded interview questions. A like-for-like executable CLI count is unavailable for legacy mixed blocks.
 
@@ -39,9 +39,9 @@ Matched topic IDs: core-ospfv3-ipv6-design, ipv6-ptb, ra-forwarding, ecmp-hash-s
 
 ## Reference coverage
 
-Distinct new topic reference URLs after removing section anchors: 1079. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
+Distinct new topic reference URLs after removing section anchors: 1084. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
 
-### Pending review (675)
+### Pending review (680)
 
 - <https://anta.arista.com/stable>
 - <https://aristanetworks.github.io/cloudvision-apis/>
@@ -306,6 +306,7 @@ Distinct new topic reference URLs after removing section anchors: 1079. Review s
 - <https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831348(v=ws.11)>
 - <https://learn.microsoft.com/en-us/windows-server/networking/core-network-guide/cncg/server-certs/server-certificate-deployment>
 - <https://learn.microsoft.com/en-us/windows-server/networking/core-network-guide/cncg/server-certs/server-certificate-deployment-overview>
+- <https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/considerations-known-issues>
 - <https://letsencrypt.org/2024/12/05/ending-ocsp/>
 - <https://letsencrypt.org/docs/challenge-types/>
 - <https://letsencrypt.org/docs/ct-logs/>
@@ -699,6 +700,7 @@ Distinct new topic reference URLs after removing section anchors: 1079. Review s
 - <https://www.rfc-editor.org/info/rfc7030>
 - <https://www.rfc-editor.org/info/rfc7170>
 - <https://www.rfc-editor.org/info/rfc7323/>
+- <https://www.rfc-editor.org/info/rfc7360/>
 - <https://www.rfc-editor.org/info/rfc7761/>
 - <https://www.rfc-editor.org/info/rfc8200/>
 - <https://www.rfc-editor.org/info/rfc8212/>
@@ -708,16 +710,19 @@ Distinct new topic reference URLs after removing section anchors: 1079. Review s
 - <https://www.rfc-editor.org/info/rfc8402/>
 - <https://www.rfc-editor.org/info/rfc8446/>
 - <https://www.rfc-editor.org/info/rfc8894>
-- <https://www.rfc-editor.org/info/rfc8907>
 - <https://www.rfc-editor.org/info/rfc8986/>
 - <https://www.rfc-editor.org/info/rfc9000/>
 - <https://www.rfc-editor.org/info/rfc9114/>
 - <https://www.rfc-editor.org/info/rfc9190>
 - <https://www.rfc-editor.org/info/rfc9293/>
+- <https://www.rfc-editor.org/info/rfc9427/>
 - <https://www.rfc-editor.org/info/rfc9438/>
+- <https://www.rfc-editor.org/info/rfc9887/>
 - <https://www.rfc-editor.org/rfc/rfc4607.html>
 - <https://www.rfc-editor.org/rfc/rfc6960>
 - <https://www.rfc-editor.org/rfc/rfc8446>
+- <https://www.rfc-editor.org/rfc/rfc8907.html>
+- <https://www.rfc-editor.org/rfc/rfc9930.html>
 
 ### Opened primary source (239)
 

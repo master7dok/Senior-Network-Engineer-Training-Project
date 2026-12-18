@@ -236,7 +236,7 @@ def analyze_ise_auth_trends(doc: dict[str, Any]) -> IseAuthTrendReport:
         "CRL_OR_OCSP_TIMEOUT": "Check HTTP CRL/OCSP responder reachability from PSN and enable cached CRL grace window in ISE CAP.",
         "WRONG_SHARED_SECRET": "Align RADIUS shared secret on NAD ('radius server ... key') and ISE Network Device configuration.",
         "UNKNOWN_NAD_IP": "Add NAD loopback IP ('ip radius source-interface') to ISE Network Devices or Network Device Group.",
-        "CREDENTIAL_GUARD_MSCHAPV2": "Migrate Windows 11 Credential Guard endpoints from PEAP-MSCHAPv2 to EAP-TLS or TEAP.",
+        "CREDENTIAL_GUARD_MSCHAPV2": "Migrate Windows 11 Credential Guard SSO endpoints from PEAP-MSCHAPv2 to EAP-TLS or TEAP (RFC 9930 / RFC 7170) rather than disabling Credential Guard.",
         "EAP_OR_CERT_OTHER": "Inspect EAP-TLS client certificate chain, CAP identity extraction, and supplicant logs.",
     }
 

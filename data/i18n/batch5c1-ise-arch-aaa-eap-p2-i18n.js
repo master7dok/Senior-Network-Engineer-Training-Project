@@ -999,7 +999,7 @@
       designBrief:
         'Розберіть анатомію дротового протоколу RADIUS — заголовки пакетів RFC 2865/2866/3579, захист HMAC-MD5 Message-Authenticator від Blast-RADIUS (CVE-2024-3596), стандартні атрибути IETF та Cisco VSA AV-пари.',
       overview:
-        'Попри десятиліття експлуатації, класичний UDP RADIUS (`1812` Authentication / `1813` Accounting, що замінив застарілі `1645/1646`) часто неправильно розуміють на рівні кадрів у мережі. На відміну від захищених TLS протоколів, класичний RADIUS шифрує ЛИШЕ поле `User-Password` (`Attr 2`) через потік XOR MD5 — залишаючи імена користувачів, MAC-адреси, `NAS-IP-Address`, `EAP-Message`, VLAN та Cisco Vendor-Specific Attributes (`Vendor 9`) повністю відкритими у перехопленнях пакетів, і покладається на `Message-Authenticator` (`Attr 80`) для захисту від підробки пакетів та атак MD5-колізій із вибраним префіксом Blast-RADIUS (`CVE-2024-3596`).',
+        'Попри десятиліття експлуатації, класичний UDP RADIUS (`1812` Authentication / `1813` Accounting, що замінив застарілі `1645/1646`) часто неправильно розуміють на рівні кадрів у мережі. На відміну від TLS-тунелів, класичний UDP RADIUS приховує ЛИШЕ окремі поля — `User-Password` (`Attr 2`, RFC 2865 MD5 XOR) та `Tunnel-Password` (`Attr 69`, RFC 2868 MD5+Salt) — залишаючи імена користувачів, MAC-адреси, `NAS-IP-Address`, теги VLAN і Cisco VSA (`Vendor 9`) відкритими у перехопленнях пакетів (хоча тунельні методи EAP, як-от `EAP-TLS`/`PEAP`/`TEAP`, захищають внутрішні облікові дані у TLS на рівні EAP). Цілісність покладається на `Message-Authenticator` (`Attr 80`, RFC 3579) проти Blast-RADIUS (`CVE-2024-3596`), а повну конфіденційність дає **RadSec** (`RFC 6614` TLS / `RFC 7360` DTLS).',
       keyConcepts: [
         {
           term: 'Анатомія пакета RADIUS (`Code`, `Identifier`, `Length`, `16-Byte Authenticator`)',
@@ -1087,8 +1087,8 @@
           difficulty: 'Senior'
         },
         {
-          q: 'Чому класичний UDP RADIUS вважається відкритим текстом (cleartext), попри налаштування спільного ключа (pre-shared secret) між комутаторами Catalyst та ISE?',
-          a: 'Спільний секрет RADIUS використовується лише для обчислення автентифікаторів пакетів та XOR-обфускації атрибута `User-Password (2)` у запитах PAP. Усі інші атрибути — включно з `User-Name`, `Calling-Station-Id`, `Framed-IP-Address`, `Tunnel-Private-Group-ID` та `EAP-Message` — передаються мережею абсолютно нешифрованими, якщо не загорнуті в RadSec (`TLS/DTLS`).',
+          q: 'Чому класичний UDP RADIUS вважається незахищеним щодо метаданих (cleartext metadata), попри налаштування спільного ключа (pre-shared secret) між комутаторами Catalyst та ISE?',
+          a: 'Спільний секрет RADIUS використовується для автентифікаторів пакетів, HMAC-MD5 цілісності `Message-Authenticator` (`Attr 80`, RFC 3579), MD5-XOR приховування `User-Password (2)` (`RFC 2865`) у PAP та MD5+Salt приховування `Tunnel-Password (69)` (`RFC 2868`). Усі зовнішні службові атрибути — `User-Name`, `Calling-Station-Id`, `Framed-IP-Address`, `Tunnel-Private-Group-ID` — передаються без шифрування (хоча внутрішні дані EAP захищаються власним TLS-тунелем), тому повна конфіденційність потребує **RadSec** (`RFC 6614` TLS або `RFC 7360` DTLS).',
           difficulty: 'Senior'
         },
         {
@@ -1115,7 +1115,7 @@
       designBrief:
         'Przeanalizuj anatomię pakietów RADIUS — nagłówki RFC 2865/2866/3579, zabezpieczenie HMAC-MD5 Message-Authenticator przeciwko Blast-RADIUS (CVE-2024-3596), standardowe atrybuty IETF oraz Cisco VSA AV-Pairs.',
       overview:
-        'Pomimo dziesięcioleci służby klasyczny UDP RADIUS (`1812` Authentication / `1813` Accounting, zastępujący starsze `1645/1646`) pozostaje powszechnie źle rozumiany na poziomie ramek sieciowych. W przeciwieństwie do protokołów chronionych TLS klasyczny RADIUS szyfruje WYŁĄCZNIE pole `User-Password` (`Attr 2`) strumieniem XOR MD5 — pozostawiając nazwy użytkowników, adresy MAC, `NAS-IP-Address`, `EAP-Message`, sieci VLAN oraz Cisco Vendor-Specific Attributes (`Vendor 9`) całkowicie czytelne w zrzutach pakietów i polegając na `Message-Authenticator` (`Attr 80`) w obronie przed fałszowaniem pakietów oraz atakami kolizji MD5 Blast-RADIUS (`CVE-2024-3596`).',
+        'Pomimo dziesięcioleci służby klasyczny UDP RADIUS (`1812` Authentication / `1813` Accounting, zastępujący starsze `1645/1646`) pozostaje powszechnie źle rozumiany na poziomie ramek sieciowych. W przeciwieństwie do tuneli TLS klasyczny UDP RADIUS ukrywa WYŁĄCZNIE wybrane atrybuty — `User-Password` (`Attr 2`, RFC 2865 MD5 XOR) oraz `Tunnel-Password` (`Attr 69`, RFC 2868 MD5+Salt) — pozostawiając nazwy użytkowników, adresy MAC, `NAS-IP-Address`, VLAN oraz Cisco VSA (`Vendor 9`) czytelne w zrzutach pakietów (podczas gdy tunelowane metody EAP takie jak `EAP-TLS`/`PEAP`/`TEAP` chronią poświadczenia wewnętrzne przez TLS na warstwie EAP). Integralność opiera się na `Message-Authenticator` (`Attr 80`, RFC 3579) przeciw Blast-RADIUS (`CVE-2024-3596`), a pełną poufność zapewnia **RadSec** (`RFC 6614` TLS / `RFC 7360` DTLS).',
       keyConcepts: [
         {
           term: 'Anatomia pakietu RADIUS (`Code`, `Identifier`, `Length`, `16-Byte Authenticator`)',
@@ -1203,8 +1203,8 @@
           difficulty: 'Senior'
         },
         {
-          q: 'Dlaczego klasyczny UDP RADIUS uznaje się za protokół przesyłający dane jawnym tekstem, mimo że inżynierowie konfigurują wspólny sekret między przełącznikami Catalyst a ISE?',
-          a: 'Wspólny sekret RADIUS służy wyłącznie do obliczania autentykatorów pakietów oraz zaciemniania XOR samego atrybutu `User-Password (2)` w żądaniach PAP. Każdy inny atrybut — w tym `User-Name`, `Calling-Station-Id`, `Framed-IP-Address`, `Tunnel-Private-Group-ID` oraz `EAP-Message` — wędruje przez sieć całkowicie bez szyfrowania, o ile nie jest otoczony tunelem RadSec (`TLS/DTLS`).',
+          q: 'Dlaczego klasyczny UDP RADIUS uznaje się za protokół z jawnymi metadanymi, mimo że inżynierowie konfigurują wspólny sekret między przełącznikami Catalyst a ISE?',
+          a: 'Wspólny sekret RADIUS służy do obliczania autentykatorów pakietów, integralności HMAC-MD5 `Message-Authenticator` (`Attr 80`, RFC 3579), ukrywania `User-Password (2)` (`RFC 2865`) w PAP oraz `Tunnel-Password (69)` (`RFC 2868`). Zewnętrzne atrybuty kontrolne — `User-Name`, `Calling-Station-Id`, `Framed-IP-Address`, `Tunnel-Private-Group-ID` — wędrują bez szyfrowania (choć metody tunelowe EAP chronią dane wewnętrzne przez TLS), więc pełna poufność wymaga **RadSec** (`RFC 6614` TLS lub `RFC 7360` DTLS).',
           difficulty: 'Senior'
         },
         {
@@ -1235,11 +1235,11 @@
     'cisco',
     'nac-radsec-dtls-radius-tls2083',
     {
-      title: 'RadSec (RADIUS поверх TLS — RFC 6614 і DTLS): шифрування TCP/2083, PKI та механіка CoA',
+      title: 'RadSec (RADIUS поверх TLS RFC 6614 і DTLS RFC 7360): шифрування TCP/2083, PKI та механіка CoA',
       designBrief:
-        'Замініть відкритий UDP/MD5 RADIUS на RadSec (RFC 6614) поверх TCP/2083 TLS або UDP/2083 DTLS на IOS-XE 17.15 і Cisco ISE 3.4 зі взаємною X.509-автентифікацією за сертифікатами та CoA усередині спільного зʼєднання.',
+        'Замініть відкритий щодо метаданих UDP/MD5 RADIUS на RadSec TLS (RFC 6614, TCP/2083) або DTLS (RFC 7360, UDP/2083) на IOS-XE 17.15 і Cisco ISE 3.4 зі взаємною X.509-автентифікацією та CoA усередині спільного зʼєднання.',
       overview:
-        'Коли підприємства розширюють NAC через недовірені канали SD-WAN, локальні виходи в Інтернет і хмарні ISE PSN, нешифрований UDP/1812 RADIUS стає неприйнятним — відкриваючи атрибути користувачів/MAC у відкритому вигляді, втрачаючи фрагментовані пакети UDP та спираючись на слабкі спільні секрети MD5, вразливі до Blast-RADIUS. **RadSec (RFC 6614)** інкапсулює повні RADIUS Authentication, Accounting і Dynamic Authorization (`CoA`) усередині взаємно автентифікованої сесії **TLS (`TCP/2083`)** або **DTLS (`UDP/2083`)** із фіксованим стандартизованим секретом `radsec`.',
+        'Коли підприємства розширюють NAC через недовірені канали SD-WAN, локальні виходи в Інтернет і хмарні ISE PSN, нешифрований UDP/1812 RADIUS стає неприйнятним — відкриваючи атрибути користувачів/MAC у відкритому вигляді, втрачаючи фрагментовані пакети UDP та спираючись на слабкі спільні секрети MD5, вразливі до Blast-RADIUS. **RadSec (`RFC 6614` TLS поверх `TCP/2083` / `RFC 7360` DTLS поверх `UDP/2083`)** інкапсулює повні RADIUS Authentication, Accounting і Dynamic Authorization (`CoA`) усередині взаємно автентифікованої сесії TLS/DTLS із фіксованим стандартизованим секретом `radsec`.',
       keyConcepts: [
         {
           term: 'Транспорт RadSec (`TCP/2083` TLS проти `UDP/2083` DTLS)',
@@ -1284,7 +1284,7 @@
         title: 'Класичний UDP RADIUS проти RadSec TLS (`TCP/2083`) проти RadSec DTLS (`UDP/2083`)',
         headers: ['Вимір архітектури', 'Класичний UDP RADIUS (`1812/1813`)', 'RadSec TLS (`TCP/2083`)', 'RadSec DTLS (`UDP/2083`)'],
         rows: [
-          ['Конфіденційність корисного навантаження', 'Лише пароль (атрибути відкритим текстом)', 'Повне шифрування TLS (RFC 6614)', 'Повне шифрування DTLS'],
+          ['Конфіденційність корисного навантаження', 'Приховано лише пароль/Tunnel-Pwd (метадані відкриті; TLS лише для внутрішнього EAP)', 'Повне шифрування TLS (RFC 6614)', 'Повне шифрування DTLS (RFC 7360)'],
           ['Захист від Blast-RADIUS', 'Потрібен `Message-Authenticator`', 'Криптографічно невразливий усередині TLS', 'Криптографічно невразливий усередині DTLS'],
           ['Поведінка CoA за NAT / Firewall', 'Потрібен окремий зворотний `UDP/1700`', 'Передається у вихідному сокеті `TCP/2083`', 'Використовує встановлену сесію DTLS / стан NAT'],
           ['Поведінка у втратному WAN', 'Таймери ретрансмісії для кожного запиту', 'Блокування head-of-line у TCP за втрати пакетів', 'Без TCP HoL-блокування; оптимально для шумних WAN']
@@ -1349,11 +1349,11 @@
       }
     },
     {
-      title: 'RadSec (RADIUS over TLS — RFC 6614 i DTLS): szyfrowanie TCP/2083, PKI oraz mechanika CoA',
+      title: 'RadSec (RADIUS over TLS RFC 6614 i DTLS RFC 7360): szyfrowanie TCP/2083, PKI oraz mechanika CoA',
       designBrief:
-        'Zastąp nieszyfrowany UDP/MD5 RADIUS protokołem RadSec (RFC 6614) po TCP/2083 TLS lub UDP/2083 DTLS na IOS-XE 17.15 i Cisco ISE 3.4 z wzajemnym uwierzytelnianiem certyfikatów X.509 oraz CoA we wspólnym połączeniu.',
+        'Zastąp nieszyfrowany pod kątem metadanych UDP/MD5 RADIUS protokołem RadSec TLS (RFC 6614, TCP/2083) lub DTLS (RFC 7360, UDP/2083) na IOS-XE 17.15 i Cisco ISE 3.4 z wzajemnym uwierzytelnianiem certyfikatów X.509 oraz CoA we wspólnym połączeniu.',
       overview:
-        'Gdy przedsiębiorstwa rozciągają NAC na niezaufane łącza SD-WAN, wyjścia do Internetu i chmurowe węzły ISE PSN, nieszyfrowany UDP/1812 RADIUS staje się nieakceptowalny — ujawnia atrybuty użytkowników/MAC jawnym tekstem, cierpi na gubienie pofragmentowanych pakietów UDP i polega na słabych kluczach współdzielonych MD5 podatnych na Blast-RADIUS. **RadSec (RFC 6614)** kapsułkuje cały ruch RADIUS Authentication, Accounting i Dynamic Authorization (`CoA`) wewnątrz wzajemnie uwierzytelnionej sesji **TLS (`TCP/2083`)** lub **DTLS (`UDP/2083`)** ze stałym standardowym sekretem `radsec`.',
+        'Gdy przedsiębiorstwa rozciągają NAC na niezaufane łącza SD-WAN, wyjścia do Internetu i chmurowe węzły ISE PSN, nieszyfrowany UDP/1812 RADIUS staje się nieakceptowalny — ujawnia atrybuty użytkowników/MAC jawnym tekstem, cierpi na gubienie pofragmentowanych pakietów UDP i polega na słabych kluczach współdzielonych MD5 podatnych na Blast-RADIUS. **RadSec (`RFC 6614` TLS przez `TCP/2083` / `RFC 7360` DTLS przez `UDP/2083`)** kapsułkuje cały ruch RADIUS Authentication, Accounting i Dynamic Authorization (`CoA`) wewnątrz wzajemnie uwierzytelnionej sesji TLS/DTLS ze stałym standardowym sekretem `radsec`.',
       keyConcepts: [
         {
           term: 'Transport RadSec (`TCP/2083` TLS vs `UDP/2083` DTLS)',
@@ -1398,7 +1398,7 @@
         title: 'Klasyczny UDP RADIUS vs RadSec TLS (`TCP/2083`) vs RadSec DTLS (`UDP/2083`)',
         headers: ['Wymiar architektury', 'Klasyczny UDP RADIUS (`1812/1813`)', 'RadSec TLS (`TCP/2083`)', 'RadSec DTLS (`UDP/2083`)'],
         rows: [
-          ['Poufność ładunku', 'Tylko hasło (atrybuty jawnym tekstem)', 'Pełne szyfrowanie TLS (RFC 6614)', 'Pełne szyfrowanie DTLS'],
+          ['Poufność ładunku', 'Ukryte tylko hasło/Tunnel-Pwd (metadane jawne; TLS tylko dla wewnętrznego EAP)', 'Pełne szyfrowanie TLS (RFC 6614)', 'Pełne szyfrowanie DTLS (RFC 7360)'],
           ['Obrona przed Blast-RADIUS', 'Wymaga `Message-Authenticator`', 'Kryptograficznie odporny wewnątrz TLS', 'Kryptograficznie odporny wewnątrz DTLS'],
           ['Zachowanie CoA za NAT / Firewall', 'Wymaga osobnego zwrotnego `UDP/1700`', 'Podróżuje w wychodzącym gnieździe `TCP/2083`', 'Wykorzystuje zestawioną sesję DTLS / stan NAT'],
           ['Zachowanie na stratnym WAN', 'Timery retransmisji per żądanie', 'Blokowanie head-of-line w TCP przy stracie pakietów', 'Brak blokady TCP HoL; najlepsze na zaszumione łącza WAN']
@@ -1711,19 +1711,19 @@
     {
       title: 'Внутрішня будова протоколу TACACS+ (RFC 8907): Single-Connect TCP/49, Shell Profiles і регулярні вирази Command Sets',
       designBrief:
-        'Побудуйте безвідмовне адміністрування пристроїв TACACS+ (RFC 8907) із повторним використанням єдиного зʼєднання TCP/49, точною механікою станів послідовності, Shell Profiles, пастками regex у Command Sets та аварійним локальним резервом (break-glass).',
+        'Побудуйте безвідмовне адміністрування пристроїв TACACS+ (RFC 8907 та RFC 9887 over TLS 1.3) із повторним використанням єдиного зʼєднання TCP/49, точною механікою станів послідовності, Shell Profiles, пастками regex у Command Sets та аварійним локальним резервом (break-glass).',
       overview:
-        'Тоді як RADIUS домінує в доступі кінцевих пристроїв, **TACACS+ (RFC 8907)** керує CLI/API адмініструванням інфраструктури, оскільки працює надійно поверх `TCP/49`, шифрує весь корпус пакета, а не лише пароль, і розділяє **Authentication**, **покомандну Authorization** та **Accounting**. Проте дрібні помилки у порядку `method-list` в IOS-XE, пропуск `aaa authorization config-commands`, хибні regex у ISE `Command Set` або нерозуміння скидання сокета `single-connection` регулярно блокують інженерам доступ до комутаторів або залишають операторам першої лінії небажані права root-конфігурації.',
+        'Тоді як RADIUS домінує в доступі кінцевих пристроїв, **TACACS+ (`RFC 8907` / сучасне TLS-розширення `RFC 9887`)** керує CLI/API адмініструванням інфраструктури, оскільки працює надійно поверх `TCP/49`, розділяє **Authentication**, **покомандну Authorization** та **Accounting** і приховує корпус пакета (через обфускацію MD5 XOR у `RFC 8907` або повне шифрування TLS 1.3 у `RFC 9887`), а не лише поле пароля. Проте дрібні помилки у порядку `method-list` в IOS-XE, пропуск `aaa authorization config-commands`, хибні regex у ISE `Command Set` або нерозуміння скидання сокета `single-connection` регулярно блокують інженерам доступ до комутаторів або залишають операторам першої лінії небажані права root-конфігурації.',
       keyConcepts: [
         {
-          term: 'Дротова анатомія RFC 8907 (`12-байтовий відкритий заголовок` + `MD5-обфусковане тіло`)',
+          term: 'Дротова анатомія RFC 8907 (`12-байтовий відкритий заголовок` + `MD5-обфусковане тіло` проти `RFC 9887` TLS 1.3)',
           detail:
-            'TACACS+ використовує 12-байтовий нешифрований заголовок (`version=0xC0/0xC1`, `type=1/2/3` AuthN/AuthZ/Acct, `seq_no`, `flags` [`UNENCRYPTED`, `SINGLE_CONNECT`], `session_id`, `length`), за яким іде корисне навантаження, обфусковане ітеративним псевдовипадковим блоком MD5 (`session_id + key + version + seq_no`). Оскільки обфускація RFC 8907 спирається на MD5, політики FIPS/zero-trust загортають `TCP/49` у менеджмент-VRF, IPsec або TLS-транспорт.'
+            'Класичний TACACS+ (`RFC 8907` розд. 4.5 та 10.1) використовує **нешифрований 12-байтовий відкритий заголовок** (`version=0xC0/0xC1`, `type=1/2/3`, `seq_no`, `flags`, `session_id`, `length`) і тіло з ітеративною MD5 XOR-обфускацією — це НЕ криптографічне шифрування, і воно не дає захисту цілісності чи повторів! Management VRF ізолює лише *маршрутизацію* (НЕ конфіденційність трафіку); загортайте RFC 8907 у IPsec або розгортайте **`RFC 9887` TACACS+ over TLS 1.3 (`TCP/300`)**.'
         },
         {
-          term: 'Постійне повторне використання сокета `single-connection` проти розриву TCP на кожну команду',
+          term: 'Постійне повторне використання сокета `single-connection` проти розриву TCP на кожну надіслану команду',
           detail:
-            'Без `single-connection` кожне окреме натискання клавіші CLI (`show run`, `conf t`, `interface ...`) відкриває нове 3-крокове рукостискання `TCP/49` і закриває його — створюючи величезний шторм сокетів на ISE PSN під час запусків Ansible/Netmiko! `single-connection` мультиплексує команди в межах одного постійного сокета `TCP/49` (із різними `session_id`).'
+            'Без `single-connection` кожна надіслана CLI-команда (`show run`, `conf t`, `interface ...`) ініціює AAA-транзакцію, яка відкриває й закриває нове 3-крокове рукостискання `TCP/49` — створюючи шторм сокетів на ISE PSN під час запусків Ansible/Netmiko! (Окремі натискання клавіш рухаються всередині каналу SSH до комутатора.) `single-connection` мультиплексує AAA-транзакції через один постійний сокет `TCP/49` (із різними `session_id`).'
         },
         {
           term: 'Shell Profiles (`priv-lvl`, `custom attributes`) проти Command Sets (regex за першим збігом)',
@@ -1744,7 +1744,7 @@
       architectureDetails: [
         'Архітектура та пояснення на співбесіді: пройдіть три незалежні фази TACACS+, коли інженер підключається через SSH до комутатора Catalyst: (1) `AuthN` перевіряє пароль AD/MFA через `VTY_AUTH`, (2) `AuthZ EXEC` перевіряє `Shell Profile`, призначаючи `priv-lvl=15` (або `priv-lvl=1`), (3) `AuthZ Commands 15` надсилає КОЖНУ команду + аргументи (включно з підкомандами конфігурації, якщо ввімкнено `config-commands`!) на оцінку Command Set в ISE, а (4) `Acct Commands 15` журналює як дозволені, так і відхилені спроби на MnT.',
         'Передумови: переконайтеся, що активна ліцензія `ISE Device Admin` та персона Device Admin увімкнена на цільових PSN; перевірте доступність `TCP/49` із `Loopback0`/менеджмент-VRF до PSN; заздалегідь створіть локального аварійного адміністратора (хеш scrypt/type-9 `secret 9`!) ДО ввімкнення `aaa authorization` на лініях VTY; тестуйте друге SSH-вікно, тримаючи початкову SSH-сесію відкритою!',
-        'Обмеження платформи: нешифрований TACACS+ (RFC 8907) використовує ітеративну обфускацію MD5 XOR замість AES/TLS — що вимагає ізоляції в окремих позасмугових Management VRF/тунелях IPsec або переходу на TACACS+ over TLS (`TCP/300`), що підтримується сучасними випусками ISE/IOS-XE за суворих вимог NIST/FIPS. `Command Sets` перевіряють regex суворо за розгорнутими токенами команд IOS/NX-OS (`configure terminal`, а НЕ `conf t` — комутатор розгортає скорочення перед надсиланням `TACACS+ AUTHOR REQUEST`).',
+        'Обмеження платформи: класичний TACACS+ (`RFC 8907` розд. 4.5 та 10.1) має відкритий 12-байтовий заголовок і MD5 XOR-обфускацію тіла замість AES/TLS із перевіркою цілісності — Management VRF дає лише маршрутизаційну сегментацію, а не конфіденційність, тож вимоги NIST/FIPS потребують IPsec-транспорту або **`RFC 9887` TACACS+ over TLS 1.3 (`TCP/300`)**. `Command Sets` перевіряють regex суворо за розгорнутими токенами команд IOS/NX-OS (`configure terminal`, а НЕ `conf t` — комутатор розгортає скорочення перед надсиланням `TACACS+ AUTHOR REQUEST`).',
         'Попередження про операційний ризик: ніколи не застосовуйте `aaa authorization commands 15 default group TACACS_GRP` без резерву `local` чи `if-authenticated` і ніколи не закривайте активну SSH-сесію до перевірки авторизації `show` + `configure terminal` в окремій паралельній SSH-сесії — помилковий Command Set (у `Permit` забули `exit`/`show`) миттєво заблокує чинних адміністраторів.',
         'Детермінований відкат: тримайте активну SSH-сесію відкритою під час змін AAA (`configure terminal` -> `aaa ...`) або використовуйте `configure replace ... revert trigger timer 5` в IOS-XE! Якщо одрук у Command Set заблокував `conf t` через VTY, підключіться через позасмугову консоль (`CONSOLE_AUTH` спершу перевіряє `local`), видаліть або відкотіть рядок `aaa authorization` і відновіть чисту політику на ISE.'
       ],
@@ -1805,7 +1805,7 @@
         },
         {
           q: 'Яке обмеження безпеки закладено нативно в самому дротовому протоколі TACACS+ RFC 8907 і як корпоративні архітектори його компенсують?',
-          a: 'RFC 8907 шифрує тіло TACACS+ застарілим ітеративним потоковим ключем MD5 XOR (а 12-байтовий заголовок взагалі залишає відкритим), не відповідаючи сучасним вимогам криптографії FIPS 140-3 і zero-trust. Корпоративні дизайни ізолюють TACACS+ усередині виділених позасмугових Management VRF/тунелів IPsec або впроваджують TACACS+ поверх TLS (`TCP/300`), що підтримується в сучасних випусках ISE/IOS-XE.',
+          a: 'Згідно з RFC 8907 розд. 4.5 та 10.1 класичний TACACS+ залишає 12-байтовий заголовок відкритим і використовує ітеративну обфускацію MD5 XOR (що прямо НЕ є криптографічним шифруванням і позбавлена перевірки цілісності й захисту від повтору — а Management VRF ізолює лише маршрутизацію, а не дані в кабелі). Корпоративні проєкти загортають TACACS+ у IPsec/ізольовані OOB-мережі або впроваджують **`RFC 9887` TACACS+ поверх TLS 1.3 (`TCP/300`)** за наявності підтримки в релізах ПЗ.',
           difficulty: 'Principal'
         }
       ],
@@ -1825,19 +1825,19 @@
     {
       title: 'Wewnętrzna budowa protokołu TACACS+ (RFC 8907): Single-Connect TCP/49, Shell Profiles i wyrażenia regularne Command Sets',
       designBrief:
-        'Zaprojektuj niezawodną administrację urządzeniami przez TACACS+ (RFC 8907) z ponownym użyciem pojedynczego połączenia TCP/49, precyzyjną mechaniką stanów sekwencji, Shell Profiles, pułapkami regex w Command Sets oraz awaryjnym lokalnym dostępem break-glass.',
+        'Zaprojektuj niezawodną administrację urządzeniami przez TACACS+ (RFC 8907 oraz RFC 9887 over TLS 1.3) z ponownym użyciem pojedynczego połączenia TCP/49, precyzyjną mechaniką stanów sekwencji, Shell Profiles, pułapkami regex w Command Sets oraz awaryjnym lokalnym dostępem break-glass.',
       overview:
-        'Podczas gdy RADIUS dominuje w dostępie punktów końcowych, **TACACS+ (RFC 8907)** zarządza administracją CLI/API infrastruktury, ponieważ działa niezawodnie przez `TCP/49`, szyfruje całą zawartość pakietu zamiast samego hasła i rozdziela **Authentication**, **autoryzację per polecenie** oraz **Accounting**. Jednak drobne błędy w kolejności `method-list` w IOS-XE, pominięcie `aaa authorization config-commands`, błędne wyrażenia regularne w ISE `Command Set` lub niezrozumienie resetów gniazd `single-connection` rutynowo odcinają inżynierów od przełączników albo zostawiają operatorom pierwszej linii niepożądane uprawnienia pełnej konfiguracji.',
+        'Podczas gdy RADIUS dominuje w dostępie punktów końcowych, **TACACS+ (`RFC 8907` / nowsze rozszerzenie TLS `RFC 9887`)** zarządza administracją CLI/API infrastruktury, ponieważ działa niezawodnie przez `TCP/49`, rozdziela **Authentication**, **autoryzację per polecenie** oraz **Accounting** i osłania ciało pakietu (obfuskacją MD5 XOR w `RFC 8907` lub pełnym szyfrowaniem TLS 1.3 w `RFC 9887`) zamiast samego hasła. Jednak drobne błędy w kolejności `method-list` w IOS-XE, pominięcie `aaa authorization config-commands`, błędne wyrażenia regularne w ISE `Command Set` lub niezrozumienie resetów gniazd `single-connection` rutynowo odcinają inżynierów od przełączników albo zostawiają operatorom pierwszej linii niepożądane uprawnienia pełnej konfiguracji.',
       keyConcepts: [
         {
-          term: 'Anatomia pakietu RFC 8907 (`12-bajtowy nagłówek jawny` + `ciało zaciemnione MD5`)',
+          term: 'Anatomia pakietu RFC 8907 (`12-bajtowy nagłówek jawny` + `ciało zaciemnione MD5` vs `RFC 9887` TLS 1.3)',
           detail:
-            'TACACS+ wykorzystuje 12-bajtowy nieszyfrowany nagłówek (`version=0xC0/0xC1`, `type=1/2/3` AuthN/AuthZ/Acct, `seq_no`, `flags` [`UNENCRYPTED`, `SINGLE_CONNECT`], `session_id`, `length`), po którym następuje ładunek zaciemniony iterowanym pseudolosowym blokiem MD5 (`session_id + key + version + seq_no`). Ponieważ obfuskacja RFC 8907 opiera się na MD5, polityki FIPS/zero-trust otaczają `TCP/49` sieciami Management VRF, IPsec lub transportem TLS.'
+            'Klasyczny TACACS+ (`RFC 8907` sek. 4.5 i 10.1) używa **nieszyfrowanego 12-bajtowego jawnego nagłówka** (`version=0xC0/0xC1`, `type=1/2/3`, `seq_no`, `flags`, `session_id`, `length`) oraz ciała z iterowaną obfuskacją MD5 XOR — NIE jest to szyfrowanie kryptograficzne i nie zapewnia integralności ani ochrony przed powtórzeniem! Management VRF izoluje wyłącznie *routing* (NIE poufność na kablu); otocz RFC 8907 przez IPsec lub wdróż **`RFC 9887` TACACS+ over TLS 1.3 (`TCP/300`)**.'
         },
         {
-          term: 'Stałe współdzielenie gniazda `single-connection` vs zrywanie TCP dla każdego polecenia',
+          term: 'Stałe współdzielenie gniazda `single-connection` vs zrywanie TCP dla każdego wysłanego polecenia',
           detail:
-            'Bez `single-connection` każde naciśnięcie Enter w CLI (`show run`, `conf t`, `interface ...`) otwiera zupełnie nowy 3-etapowy uścisk `TCP/49` i go zamyka — generując gigantyczne zużycie gniazd na węzłach ISE PSN podczas skryptów Ansible/Netmiko! `single-connection` multipleksuje polecenia przez jedno stałe gniazdo `TCP/49` (używając osobnych `session_id`).'
+            'Bez `single-connection` każde zatwierdzone polecenie CLI (`show run`, `conf t`, `interface ...`) wyzwala transakcję AAA otwierającą i zamykającą nowy 3-etapowy uścisk `TCP/49` — generując zużycie gniazd na węzłach ISE PSN przy skryptach Ansible/Netmiko! (Pojedyncze znaki wędrują wewnątrz sesji SSH do przełącznika.) `single-connection` multipleksuje transakcje AAA przez jedno stałe gniazdo `TCP/49` (używając osobnych `session_id`).'
         },
         {
           term: 'Shell Profiles (`priv-lvl`, `custom attributes`) vs Command Sets (regex pierwszego dopasowania)',
@@ -1858,7 +1858,7 @@
       architectureDetails: [
         'Architektura i odpowiedź rekrutacyjna: prześledź trzy niezależne fazy TACACS+, gdy inżynier loguje się przez SSH na przełącznik Catalyst: (1) `AuthN` sprawdza hasło AD/MFA poprzez `VTY_AUTH`, (2) `AuthZ EXEC` weryfikuje `Shell Profile` przydzielający `priv-lvl=15` (lub `priv-lvl=1`), (3) `AuthZ Commands 15` wysyła KAŻDE polecenie + argumenty (w tym podpolecenia konfiguracji, jeśli włączono `config-commands`!) do ewaluacji Command Set w ISE, a (4) `Acct Commands 15` loguje zarówno udane, jak i odrzucone próby na MnT.',
         'Warunki wstępne: upewnij się, że aktywna jest licencja `ISE Device Admin` oraz persona Device Admin została włączona na docelowych PSN; zweryfikuj osiągalność `TCP/49` z `Loopback0`/Management VRF do PSN; przygotuj lokalnego użytkownika awaryjnego (`secret 9` hash scrypt/type-9!) PRZED włączeniem `aaa authorization` na liniach VTY; przetestuj drugie okno SSH, utrzymując oryginalną sesję SSH otwartą!',
-        'Ograniczenia platformy: nieszyfrowany TACACS+ (RFC 8907) stosuje zaciemnianie MD5 XOR zamiast AES/TLS — co wymusza wydzieloną sieć zarządzającą (OOB Management VRF/tunele IPsec) albo wdrożenie TACACS+ over TLS (`TCP/300`) wspieranego przez nowoczesne wydania ISE/IOS-XE w środowiskach o rygorze NIST/FIPS. `Command Sets` oceniają regex wyłącznie względem pełnych rozwiniętych tokenów poleceń IOS/NX-OS (`configure terminal`, a NIE `conf t` — przełącznik rozwija skróty przed wysłaniem `TACACS+ AUTHOR REQUEST`).',
+        'Ograniczenia platformy: nieszyfrowany TACACS+ (`RFC 8907` sek. 4.5 i 10.1) zachowuje 12-bajtowy jawny nagłówek i stosuje obfuskację MD5 XOR zamiast AES/TLS z kontrolą integralności — Management VRF separuje jedynie routing, a nie poufność pakietu, więc standardy NIST/FIPS wymagają tunelu IPsec lub **`RFC 9887` TACACS+ over TLS 1.3 (`TCP/300`)**. `Command Sets` oceniają regex wyłącznie względem pełnych rozwiniętych tokenów poleceń IOS/NX-OS (`configure terminal`, a NIE `conf t` — przełącznik rozwija skróty przed wysłaniem `TACACS+ AUTHOR REQUEST`).',
         'Ostrzeżenie o ryzyku operacyjnym: nigdy nie aplikuj `aaa authorization commands 15 default group TACACS_GRP` bez zabezpieczenia `local` lub `if-authenticated` i nigdy nie zamykaj otwartej sesji SSH przed sprawdzeniem autoryzacji `show` + `configure terminal` w osobnej równoległej sesji SSH — uszkodzony Command Set (pominięte `exit`/`show` w `Permit`) natychmiast odcina zalogowanych administratorów.',
         'Deterministyczny rollback: utrzymuj aktywną sesję SSH podczas zmian AAA (`configure terminal` -> `aaa ...`) lub użyj `configure replace ... revert trigger timer 5` w IOS-XE! Jeśli literówka w Command Set zablokuje `conf t` po VTY, połącz się przez konsolę OOB (`CONSOLE_AUTH` sprawdza najpierw `local`), usuń lub wycofaj linię `aaa authorization` i przywróć poprawną politykę w ISE.'
       ],
@@ -1919,7 +1919,7 @@
         },
         {
           q: 'Jakie ograniczenie bezpieczeństwa istnieje natywnie w samym protokole sieciowym TACACS+ RFC 8907 i jak architekci korporacyjni je mitygują?',
-          a: 'RFC 8907 szyfruje ciało TACACS+ za pomocą przestarzałego iterowanego klucza strumieniowego MD5 XOR (a 12-bajtowy nagłówek zostawia jawny), nie spełniając współczesnych wymogów kryptograficznych FIPS 140-3 i zero-trust. Projekty korporacyjne izolują TACACS+ wewnątrz dedykowanych pozapasmowych sieci Management VRF/tuneli IPsec lub wdrażają TACACS+ over TLS (`TCP/300`) wspierany przez nowoczesne wydania ISE/IOS-XE.',
+          a: 'Zgodnie z RFC 8907 sek. 4.5 i 10.1 klasyczny TACACS+ pozostawia 12-bajtowy nagłówek jawny i wykorzystuje iterowaną obfuskację MD5 XOR (która wprost NIE jest szyfrowaniem kryptograficznym i nie chroni integralności ani przed powtórzeniem — a Management VRF izoluje tylko routing, nie ruch w sieci). Projekty korporacyjne otaczają TACACS+ tunelami IPsec/wydzieloną siecią OOB lub przechodzą na **`RFC 9887` TACACS+ over TLS 1.3 (`TCP/300`)** zgodnie z obsługą wydań oprogramowania.',
           difficulty: 'Principal'
         }
       ],

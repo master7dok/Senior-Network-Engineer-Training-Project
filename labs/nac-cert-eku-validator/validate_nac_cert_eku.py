@@ -5,7 +5,7 @@ Complements expiry/CRL auditors by validating:
 - Extended Key Usage OIDs: 1.3.6.1.5.5.7.3.2 (Client Auth) vs 1.3.6.1.5.5.7.3.1 (Server Auth)
 - KeyUsage bits: digitalSignature, RSA keyEncipherment, ECDSA RFC 5480 compliance, non-CA leaf guard
 - Cisco ISE Certificate Authentication Profile (CAP) SAN UPN / DNS extraction & AD Binary Comparison
-- TEAP (RFC 7170) Machine + User EAP-Chaining certificate pairs
+- TEAP (RFC 9930 / historical RFC 7170) Machine + User EAP-Chaining certificate pairs
 """
 
 from __future__ import annotations
@@ -404,7 +404,7 @@ def validate_nac_cert_eku(doc: dict[str, Any]) -> NacCertEkuReport:
             )
         )
 
-    # 4. TEAP (RFC 7170) Machine + User EKU Pairing Validation
+    # 4. TEAP (RFC 9930 / historical RFC 7170) Machine + User EKU Pairing Validation
     for pair_id, members in sorted(teap_groups.items()):
         machines = [m for m in members if m["role"] == "teap_machine"]
         users = [m for m in members if m["role"] == "teap_user"]

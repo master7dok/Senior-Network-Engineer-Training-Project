@@ -1568,7 +1568,7 @@ show aaa authentication port-access interface all client-status`
               level: 'Principal',
               studyTime: '3.5h',
               tags: ['802.1X', 'MAB', 'EAP-TLS', 'RadSec', 'CoA', 'RFC-5176', 'RFC-6614'],
-              overview: 'Production 802.1X deployments in 2026–2027 have moved decisively away from password-based PEAP-MSCHAPv2 (broken by Windows Credential Guard and legacy TLS deprecation) toward certificate-based **EAP-TLS** over encrypted **RadSec (TCP 2083)**, paired with dynamic **RADIUS CoA (UDP 3799)** for real-time quarantine and role transitions.',
+              overview: 'Production 802.1X deployments in 2026–2027 have moved decisively away from password-based PEAP-MSCHAPv2 (whose SSO/cached NTLMv1 and MSCHAPv2 credentials are blocked by Windows Credential Guard, alongside legacy TLS deprecation) toward certificate-based **EAP-TLS** over encrypted **RadSec (TCP 2083)**, paired with dynamic **RADIUS CoA (UDP 3799)** for real-time quarantine and role transitions.',
               keyConcepts: [
                 {
                   term: 'EAP-TLS (Mutual Certificate Authentication)',
@@ -1652,7 +1652,7 @@ show radius dyn-authorization`
               interviewQA: [
                 {
                   q: 'Why is PEAP-MSCHAPv2 being phased out in favor of EAP-TLS in 2026–2027?',
-                  a: 'PEAP-MSCHAPv2 relies on NT-hash challenge/response which is incompatible with modern passwordless/Windows Credential Guard security, breaks when cloud-only Entra ID users have no on-prem AD password, and exposes user logins to Evil-Twin phishing if clients skip server cert validation. EAP-TLS uses mutual X.509 certificates (pushed via Intune/SCEP/PKI), eliminating password dependency and enabling true cryptographic identity.',
+                  a: 'PEAP-MSCHAPv2 relies on NT-hash challenge/response which loses cached SSO and machine credentials under Windows Credential Guard (forcing interactive credential prompts or failed enterprise SSO; disabling Credential Guard violates OS hardening), breaks when cloud-only Entra ID users have no on-prem AD password, and exposes user logins to Evil-Twin phishing if clients skip server cert validation. EAP-TLS uses mutual X.509 certificates (pushed via Intune/SCEP/PKI), eliminating password dependency and enabling true cryptographic identity.',
                   difficulty: 'Senior'
                 },
                 {
@@ -1690,7 +1690,7 @@ show radius dyn-authorization`
               keyConcepts: [
                 {
                   term: 'TACACS+ vs RADIUS for Device Admin',
-                  detail: 'TACACS+ uses TCP 49, encrypts the ENTIRE payload (not just password), and separates Authentication, Authorization, and Accounting—allowing per-command CLI whitelisting/blacklisting (e.g., permitting `show` while blocking `write erase`).'
+                  detail: 'Classic TACACS+ (RFC 8907) uses TCP 49, leaves a 12-byte cleartext header, applies MD5 XOR body obfuscation (not modern cryptographic encryption; protect inside trusted management/IPsec paths or migrate to RFC 9887 TACACS+ over TLS 1.3), and separates Authentication, Authorization, and Accounting—allowing per-command CLI whitelisting/blacklisting (e.g., permitting `show` while blocking `write erase`).'
                 },
                 {
                   term: 'AOS-CX TACACS+ Privilege Levels & Groups',

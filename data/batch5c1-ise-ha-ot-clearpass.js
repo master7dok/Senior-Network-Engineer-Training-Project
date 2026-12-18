@@ -624,7 +624,7 @@ show aaa servers
         rows: [
           ['Initial Auth Method', 'Open + MAB -> CWA Portal', '802.1X PEAP-MSCHAPv2 (or PSK) -> CWA'],
           ['OS Supplicant Friction', 'Low; clean switchover from Onboarding to Secure', 'High; Windows/macOS often cache PEAP creds & stall'],
-          ['Windows Credential Guard Impact', 'Immune (onboarding uses HTTPS AD/SAML, final uses EAP-TLS)', 'Broken if PEAP-MSCHAPv2 used before EAP-TLS!'],
+          ['Windows Credential Guard Impact', 'Immune (onboarding uses HTTPS AD/SAML, final uses EAP-TLS)', 'SSO/cached hashes fail if PEAP-MSCHAPv2 used before EAP-TLS!'],
           ['MAC Randomization Sensitivity', 'Moderate (needs `.mobileconfig` + SAN GUID check)', 'High if MAC changes mid-CoA on same SSID']
         ]
       },
@@ -655,7 +655,7 @@ show aaa servers
       interviewQA: [
         {
           q: 'Why does Single-SSID BYOD onboarding frequently confuse Windows/macOS supplicants and cause prolonged Wi-Fi drops compared to Dual-SSID BYOD onboarding?',
-          a: 'Single-SSID requires the OS supplicant to first join via PEAP-MSCHAPv2 (which also breaks under Windows Credential Guard), obtain a CWA browser redirect, download an NSP profile rewriting the *exact same SSID* to `EAP-TLS`, and survive a mid-flight RADIUS CoA. Windows/macOS supplicants frequently hold stale PEAP state or hang during SSID profile overwrite, whereas Dual-SSID keeps onboarding isolated from `Corp-Secure` EAP-TLS.',
+          a: 'Single-SSID requires the OS supplicant to first join via PEAP-MSCHAPv2 (whose cached SSO NTLM credentials are blocked under Windows Credential Guard), obtain a CWA browser redirect, download an NSP profile rewriting the *exact same SSID* to `EAP-TLS`, and survive a mid-flight RADIUS CoA. Windows/macOS supplicants frequently hold stale PEAP state or hang during SSID profile overwrite, whereas Dual-SSID keeps onboarding isolated from `Corp-Secure` EAP-TLS.',
           difficulty: 'Senior'
         },
         {
@@ -3132,7 +3132,7 @@ show dot1x all summary
         'Architecture'
       ],
       overview:
-        'Enterprise architects regularly evaluate or operate both **Cisco ISE 3.4** and **HPE Aruba ClearPass Policy Manager (CPPM 6.12)**. While superficially both speak standard `RADIUS` (`RFC 2865`) and `TACACS+` (`RFC 8907`), their internal policy evaluation pipelines differ fundamentally: Cisco ISE binds `Policy Sets` -> first-match `Authentication Policy` (`Identity Source Sequences`) -> `Authorization Policy` returning compound `Authorization Profiles` (`dACLs`, `TrustSec SGTs`), whereas ClearPass isolates **Authentication**, **Role Mapping** (`Tips:Role` multi-match tagging), and **Enforcement Policy** (`First Applicable` vs `Evaluate All` returning multiple stacked Enforcement Profiles, such as `VLAN + DUR + Context Action`). Understanding these architectural divergences prevents fragile RFP assumptions and botched policy translations.',
+        'Enterprise architects regularly evaluate or operate both **Cisco ISE 3.4** and **HPE Aruba ClearPass Policy Manager (CPPM 6.12)**. While superficially both speak standard `RADIUS` (`RFC 2865`, `RadSec` `RFC 6614`) and `TACACS+` (`RFC 8907`, whose MD5 XOR body obfuscation and 12-byte cleartext header require IPsec/trusted management paths or `RFC 9887` TLS 1.3), their internal policy evaluation pipelines differ fundamentally: Cisco ISE binds `Policy Sets` -> first-match `Authentication Policy` (`Identity Source Sequences`) -> `Authorization Policy` returning compound `Authorization Profiles` (`dACLs`, `TrustSec SGTs`), whereas ClearPass isolates **Authentication**, **Role Mapping** (`Tips:Role` multi-match tagging), and **Enforcement Policy** (`First Applicable` vs `Evaluate All` returning multiple stacked Enforcement Profiles, such as `VLAN + DUR + Context Action`). Understanding these architectural divergences prevents fragile RFP assumptions and botched policy translations.',
       keyConcepts: [
         {
           term: 'ISE `Policy Sets` (`AuthC` + `AuthZ`) vs ClearPass 4-Stage Service Pipeline',

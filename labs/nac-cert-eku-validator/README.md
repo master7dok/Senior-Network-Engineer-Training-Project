@@ -4,7 +4,7 @@
 
 ## Business Objective
 
-Prevent mass EAP-TLS and TEAP (`RFC 7170`) authentication rejections caused by inverted Extended Key Usage (`1.3.6.1.5.5.7.3.2` Client Auth vs `1.3.6.1.5.5.7.3.1` Server Auth), missing `digitalSignature` / incompatible ECC `keyEncipherment` KeyUsage bits, SAN `UPN`/`DNS` extraction mismatches in Cisco ISE Certificate Authentication Profiles (CAP), and incomplete TEAP machine+user pairs. (Complements expiry/CRL labs `cert-expiry-audit` and `pki-chain-crl-ocsp-auditor`.)
+Prevent mass EAP-TLS and TEAP (`RFC 9930` / historical `RFC 7170`) authentication rejections caused by inverted Extended Key Usage (`1.3.6.1.5.5.7.3.2` Client Auth vs `1.3.6.1.5.5.7.3.1` Server Auth), missing `digitalSignature` / incompatible ECC `keyEncipherment` KeyUsage bits, SAN `UPN`/`DNS` extraction mismatches in Cisco ISE Certificate Authentication Profiles (CAP), and incomplete TEAP machine+user pairs. (Complements expiry/CRL labs `cert-expiry-audit` and `pki-chain-crl-ocsp-auditor`.)
 
 ## Execution Status & Offline Notice
 

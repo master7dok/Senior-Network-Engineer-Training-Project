@@ -591,7 +591,7 @@
         rows: [
           ['Початковий метод автентифікації', 'Open + MAB -> портал CWA', '802.1X PEAP-MSCHAPv2 (або PSK) -> CWA'],
           ['Тертя супліканта ОС', 'Низьке; чистий перехід з Onboarding на Secure', 'Високе; Windows/macOS кешують PEAP і зависають'],
-          ['Вплив Windows Credential Guard', 'Стійкий (онбординг через HTTPS AD/SAML, фінал EAP-TLS)', 'Ламається, якщо до EAP-TLS використовується PEAP-MSCHAPv2!'],
+          ['Вплив Windows Credential Guard', 'Стійкий (онбординг через HTTPS AD/SAML, фінал EAP-TLS)', 'Кешований SSO провалюється, якщо до EAP-TLS іде PEAP-MSCHAPv2!'],
           ['Чутливість до рандомізації MAC', 'Помірна (потрібен `.mobileconfig` + перевірка SAN GUID)', 'Висока, якщо MAC змінюється посеред CoA на тому ж SSID']
         ]
       },
@@ -622,7 +622,7 @@
       interviewQA: [
         {
           q: 'Чому Single-SSID онбординг BYOD часто збиває з пантелику супліканти Windows/macOS і спричиняє тривалі обриви Wi-Fi порівняно з Dual-SSID?',
-          a: 'Single-SSID вимагає, щоб суплікант ОС спершу підключився через PEAP-MSCHAPv2 (який до того ж ламається з Windows Credential Guard), отримав браузерний редирект CWA, завантажив NSP-профіль для перезапису *того самого SSID* на `EAP-TLS` і пережив RADIUS CoA на льоту. Супліканти Windows/macOS часто тримають застарілий стан PEAP або зависають під час перезапису профілю SSID, тоді як Dual-SSID ізолює онбординг від `Corp-Secure` EAP-TLS.',
+          a: 'Single-SSID вимагає, щоб суплікант ОС спершу підключився через PEAP-MSCHAPv2 (кешовані SSO-дані NTLM якого блокуються при Windows Credential Guard), отримав браузерний редирект CWA, завантажив NSP-профіль для перезапису *того самого SSID* на `EAP-TLS` і пережив RADIUS CoA на льоту. Супліканти Windows/macOS часто тримають застарілий стан PEAP або зависають під час перезапису профілю SSID, тоді як Dual-SSID ізолює онбординг від `Corp-Secure` EAP-TLS.',
         },
         {
           q: 'Як рандомізація MAC-адрес в iOS/Android ламає облік RegisteredDevices і квоти My Devices в ISE, та як профілі NSP нейтралізують цю проблему?',
@@ -702,7 +702,7 @@
         rows: [
           ['Początkowa metoda uwierzytelniania', 'Open + MAB -> Portal CWA', '802.1X PEAP-MSCHAPv2 (lub PSK) -> CWA'],
           ['Problemy suplikanta OS', 'Niskie; czyste przejście z Onboarding na Secure', 'Wysokie; Windows/macOS buforują dane PEAP i zawieszają się'],
-          ['Wpływ Windows Credential Guard', 'Odporny (onboarding przez HTTPS AD/SAML, docelowo EAP-TLS)', 'Zrywa się, gdy przed EAP-TLS użyto PEAP-MSCHAPv2!'],
+          ['Wpływ Windows Credential Guard', 'Odporny (onboarding przez HTTPS AD/SAML, docelowo EAP-TLS)', 'Buforowany SSO zawodzi, gdy przed EAP-TLS użyto PEAP-MSCHAPv2!'],
           ['Wrażliwość na randomizację MAC', 'Umiarkowana (wymaga `.mobileconfig` + kontroli SAN GUID)', 'Wysoka przy zmianie MAC w trakcie CoA na tym samym SSID']
         ]
       },
@@ -733,7 +733,7 @@
       interviewQA: [
         {
           q: 'Dlaczego onboarding BYOD w modelu Single-SSID często dezorientuje suplikanty Windows/macOS i powoduje długie rozłączenia Wi-Fi w porównaniu z Dual-SSID?',
-          a: 'Model Single-SSID wymaga, aby suplikant najpierw połączył się przez PEAP-MSCHAPv2 (co dodatkowo nie działa z Windows Credential Guard), otrzymał przekierowanie CWA w przeglądarce, pobrał profil NSP nadpisujący *ten sam SSID* na `EAP-TLS` i przetrwał w locie RADIUS CoA. Suplikanty Windows/macOS często utrzymują nieaktualny stan PEAP albo zawieszają się podczas nadpisywania profilu SSID, podczas gdy Dual-SSID izoluje onboarding od docelowego `Corp-Secure` EAP-TLS.',
+          a: 'Model Single-SSID wymaga, aby suplikant najpierw połączył się przez PEAP-MSCHAPv2 (którego buforowane dane SSO NTLM są blokowane przy Windows Credential Guard), otrzymał przekierowanie CWA w przeglądarce, pobrał profil NSP nadpisujący *ten sam SSID* na `EAP-TLS` i przetrwał w locie RADIUS CoA. Suplikanty Windows/macOS często utrzymują nieaktualny stan PEAP albo zawieszają się podczas nadpisywania profilu SSID, podczas gdy Dual-SSID izoluje onboarding od docelowego `Corp-Secure` EAP-TLS.',
         },
         {
           q: 'W jaki sposób randomizacja adresów MAC w iOS/Android psuje śledzenie RegisteredDevices oraz limity My Devices w ISE i jak profile NSP temu przeciwdziałają?',

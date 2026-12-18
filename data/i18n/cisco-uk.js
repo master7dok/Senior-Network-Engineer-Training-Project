@@ -1104,8 +1104,8 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     'ibns2-c3pl-eap-teap': {
       title: 'IBNS 2.0 (C3PL) на IOS-XE та сучасні потоки EAP (EAP-TLS, TEAP)',
       designBrief:
-        'Проєктування паралельних шаблонів IBNS 2.0 C3PL на Catalyst 9000 із ланцюговою автентифікацією EAP-TLS/TEAP (RFC 7170) в ISE 3.4, міграція з PEAP при Credential Guard і детермінований перехід Monitor -> Low-Impact -> Closed.',
-      overview: 'Застарілий IBNS 1.0 (`authentication order dot1x mab`) не може одночасно запускати 802.1X та MAB або гнучко реагувати на події відмови. Catalyst 9000 під IOS-XE 17.15 використовує IBNS 2.0 на базі Cisco Common Classification Policy Language (C3PL) разом із Cisco ISE 3.4, що підтримує EAP-TLS і TEAP (RFC 7170) для Zero-Trust ланцюгової автентифікації машини та користувача.',
+        'Проєктування паралельних шаблонів IBNS 2.0 C3PL на Catalyst 9000 із ланцюговою автентифікацією EAP-TLS/TEAP (RFC 9930, що замінив історичний RFC 7170) в ISE 3.4, міграція з PEAP при Credential Guard SSO і детермінований перехід Monitor -> Low-Impact -> Closed.',
+      overview: 'Застарілий IBNS 1.0 (`authentication order dot1x mab`) не може одночасно запускати 802.1X та MAB або гнучко реагувати на події відмови. Catalyst 9000 під IOS-XE 17.15 використовує IBNS 2.0 на базі Cisco Common Classification Policy Language (C3PL) разом із Cisco ISE 3.4, що підтримує EAP-TLS і TEAP (стандартизовано в RFC 9930 [лютий 2026], який замінив RFC 7170 і оновив RFC 9427; поточні ISE 3.4 та Windows 11 реалізують поведінку RFC 7170 + RFC 9427 TLS 1.3 до впровадження оновлень RFC 9930) для Zero-Trust ланцюгової автентифікації машини та користувача.',
       keyConcepts: [
         {
           term: 'IBNS 2.0 (C3PL)',
@@ -1120,8 +1120,8 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
           detail: 'Взаємна сертифікатна автентифікація всередині TLS 1.2/1.3. І ISE, і пристрій перевіряють сертифікати X.509 — повний захист від фішингу облікових даних і перебору MSCHAPv2.'
         },
         {
-          term: 'TEAP (Tunnel EAP — RFC 7170)',
-          detail: 'Сучасний рекомендований Cisco тунельований EAP на заміну застарілого EAP-FAST та PEAP-MSCHAPv2 (який ламається під Windows Credential Guard). Підтримує EAP Chaining: перевірку І сертифіката машини, І облікових даних/сертифіката користувача в єдиному тунелі TLS.'
+          term: 'TEAP (Tunnel EAP — RFC 9930 / історичний RFC 7170)',
+          detail: 'Сучасний тунельований стандарт IETF на заміну застарілого EAP-FAST та парольного PEAP-MSCHAPv2 (кешовані SSO-хеші NTLMv1/MSCHAPv2 якого блокуються під Windows Credential Guard). RFC 9930 (лютий 2026) замінив RFC 7170, прибрав невикористовуваний PAC та уніфікував TLS 1.3 (`RFC 9427`); підтримує EAP Chaining сертифікатів машини й користувача в єдиному тунелі TLS.'
         },
         {
           term: 'Critical Auth (AAA-Down)',
@@ -1130,7 +1130,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
       ],
       architectureDetails: [
         'Паралельний проти послідовного IBNS 2.0: запис `10 authenticate using dot1x priority 10` та `20 authenticate using mab priority 20` в одному блоці `event session-started` запускає ОБИДВА методи одночасно — усуваючи 90-секундне очікування таймауту EAPOL перед переходом принтерів/камер на MAB!',
-        'У середовищах Windows 11 з увімкненим Credential Guard застарілий PEAP-MSCHAPv2 не працює, оскільки Windows блокує передачу NTLM-хешів через MSCHAPv2. Перехід на EAP-TLS або TEAP (зовнішній TLS + внутрішній EAP-TLS для машини та користувача) є обов’язковим стандартом 2026–2027 років.',
+        'У середовищах Windows 11 з увімкненим Credential Guard (типово на сумісних Enterprise/Education) `PEAP-MSCHAPv2` SSO та машинні сценарії зриваються, бо Windows блокує передачу кешованих/SSO облікових даних NTLMv1 і MSCHAPv2 (вимагаючи інтерактивного введення чи ламаючи безшовний вхід; вимикати Credential Guard через `LsaCfgFlags=0` заборонено). Перехід на EAP-TLS або TEAP (зовнішній TLS + внутрішній EAP-TLS для машини й користувача) є обовʼязковим стандартом 2026–2027 років.',
         'ISE 3.4 додає підтримку TLS 1.3 для TEAP, розширені шифри FIPS, автоматизацію REST API та Zero-Touch патчування.',
         'Завжди налаштовуйте `ip radius source-interface Loopback0`, `radius-server dead-criteria time 5 tries 3` та `automate-tester` для детермінованого виявлення відмови PSN і перемикання.',
         'Передумови, обмеження платформи та відкат: перевіряйте ліміти C3PL та ємність сесій на моделях Catalyst 9200/9300/9500 (~2k–32k залежно від SKU) до масового впровадження; тримайте налаштованим повернення окремого порту в Monitor Mode (<10 с на інцидент).'
@@ -1154,7 +1154,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         {
           symptom: 'Ноутбуки Windows 11 масово не проходять 802.1X після оновлення політик безпеки ОС',
           causes: [
-            'Увімкнено Windows Credential Guard, що блокує застарілу автентифікацію PEAP-MSCHAPv2.'
+            'Увімкнено Windows Credential Guard, що блокує передачу кешованих/SSO облікових даних NTLMv1 і MSCHAPv2 для застарілих профілів `PEAP-MSCHAPv2`.'
           ],
           resolution: [
             'Переведіть клієнтів Windows та ISE Allowed Protocols на EAP-TLS або TEAP із внутрішнім методом EAP-TLS (через сертифікати ADCS / Intune SCEP/PKCS).'
@@ -1164,7 +1164,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
       interviewQA: [
         {
           q: 'Чому TEAP з EAP Chaining витісняє PEAP-MSCHAPv2 у корпоративних впровадженнях Cisco ISE 3.4?',
-          a: 'PEAP-MSCHAPv2 спирається на вразливі NTLM-хеші й повністю ламається при активному Windows Credential Guard. TEAP (RFC 7170) будує захищений тунель TLS (аж до TLS 1.3 в ISE 3.4) та виконує EAP Chaining — перевіряючи І корпоративний сертифікат пристрою, І ідентичність користувача в одній сесії, даючи точні політики ISE на кшталт "Domain Computer + Domain User" проти "BYOD".',
+          a: 'PEAP-MSCHAPv2 спирається на вразливий обмін NTLM, а при активному Windows Credential Guard кешовані SSO-хеші NTLMv1/MSCHAPv2 блокуються (зриваючи безшовний вхід або провокуючи повторні запити пароля; вимикати Credential Guard небезпечно). TEAP (RFC 9930, що замінив історичний RFC 7170; перевіряйте підтримку оновлень у версіях ISE 3.4/Windows) будує захищений тунель TLS (до TLS 1.3 за RFC 9427) і виконує EAP Chaining сертифіката машини та користувача в одній сесії.',
           difficulty: 'Principal'
         },
         {
@@ -1270,8 +1270,8 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
       overview: 'Захист CLI/API доступу до мережевої інфраструктури вимагає централізованого TACACS+ із гранульованою авторизацією команд та аудитом — а не спільних локальних паролів `enable`. Крім того, старші мережеві інженери часто проєктують або мігрують між Cisco ISE та HPE Aruba ClearPass, що вимагає точного знання їхніх технічних відмінностей.',
       keyConcepts: [
         {
-          term: 'TACACS+ (TCP 49) проти RADIUS (UDP 1812/1813)',
-          detail: 'TACACS+ шифрує УВЕСЬ корисний вміст пакета і розділяє автентифікацію, авторизацію (кожної команди!) та облік — стандарт для Device Administration. RADIUS шифрує лише атрибут пароля та об’єднує AuthN+AuthZ — стандарт для Network Access.'
+          term: 'TACACS+ (TCP 49) проти RADIUS (UDP 1812/1813 / RadSec 2083)',
+          detail: 'Класичний TACACS+ (RFC 8907) використовує TCP 49, залишає 12-байтовий відкритий заголовок, застосовує MD5 XOR-обфускацію тіла (не справжнє криптографічне шифрування; RFC 9887 вводить TACACS+ over TLS 1.3) та розділяє AuthN, покомандну AuthZ і Acct для Device Admin. Класичний UDP RADIUS захищає `User-Password` (`Attr 2`, RFC 2865) / `Tunnel-Password` (`Attr 69`, RFC 2868), забезпечує цілісність через `Message-Authenticator` (`Attr 80`, RFC 3579) і шифрує внутрішні облікові дані в TLS при EAP-TLS/PEAP/TEAP, а повне шифрування пакета дає `RadSec` (`RFC 6614` TLS / `RFC 7360` DTLS на порту `2083`).'
         },
         {
           term: 'Shell Profile та Command Sets',
@@ -1285,7 +1285,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
       architectureDetails: [
         'Персони ISE 3.4: PAN (Policy Administration Node — Active/Standby БД конфігурацій), MnT (Monitoring & Troubleshooting — логи/інтерфейс CoA), PSN (Policy Service Node — обробка RADIUS/TACACS+/Profiling) та pxGrid (обмін контекстом із фаєрволами/SIEM).',
         'Зважайте на `aaa authorization config-commands`: без цієї команди на IOS-XE `aaa authorization commands 15` перевіряє лише команди режиму Exec (наприклад, `configure terminal`) і пропускає підкоманди всередині `interface` чи `router bgp`!',
-        'Завжди прив’язуйте `ip tacacs source-interface Loopback0` та налаштовуйте `single-connection` у сучасному IOS-XE 17.x + ISE 3.4, щоб повторно використовувати постійний сокет TCP 49 для всієї сесії замість відкриття нового TCP на кожну команду.',
+        'Завжди прив’язуйте `ip tacacs source-interface Loopback0` та налаштовуйте `single-connection` у сучасному IOS-XE 17.x + ISE 3.4, щоб повторно використовувати постійний сокет TCP 49 для всієї сесії замість відкриття нового TCP на кожну надіслану CLI-команду (окремі натискання клавіш передаються всередині SSH). Памʼятайте: RFC 8907 має відкритий 12-байтовий заголовок і MD5-обфускацію, а Management VRF дає лише маршрутизаційну ізоляцію, а не шифрування — для конфіденційності застосовуйте IPsec або TACACS+ over TLS (`RFC 9887`, TCP 300).',
         'Попередження про ризик і відкат: ніколи не ставте TACACS+ вище `local` на `CONSOLE_AUTH` і завжди тестуйте нові Shell/Command Sets у другій SSH-сесії, тримаючи першу авторизовану консоль відкритою.'
       ],
       cliTitles: [
@@ -1300,7 +1300,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
           ['Архітектура кластера', 'Окремі персони: PAN (2), MnT (2), PSN (до 50), pxGrid', 'Publisher + Subscribers (однорідні вузли політик + Insight)'],
           ['Модель ліцензування', 'Строкові Essentials / Advantage / Premier (за кількістю точок) + аддон Device Admin', 'Access (безстрокова/підписна за точками) + OnGuard/Onboard/TACACS+ включені в Access'],
           ['Мультивендорна підтримка', 'Сильна стандартна підтримка RADIUS; найглибші функції (dACL/TrustSec/IBNS 2.0) під Cisco', 'Вендор-незалежний за задумом; багаті нативні словники/CoA/DUR для Cisco, Aruba, Juniper, Arista'],
-          ['EAP Chaining / TEAP', 'Нативний TEAP (RFC 7170) з TLS 1.3 (3.4) та AnyConnect/Cisco Secure Client', 'Нативний TEAP (6.11+) + агент ClearPass OnGuard (постійний або разовий)'],
+          ['EAP Chaining / TEAP', 'Нативний TEAP (ISE 3.4 реалізує RFC 7170 + RFC 9427 TLS 1.3; RFC 9930 замінив 7170 у 2026 р.)', 'Нативний TEAP (6.11+) + агент ClearPass OnGuard (постійний або разовий)'],
           ['Мікросегментація', 'Глибокі TrustSec SGT, матриці SGACL, нативна інтеграція SD-Access / Catalyst Center', 'Downloadable User Roles (DUR) для AOS-CX/AOS-10, динамічні VLAN/ACL, контекст фаєрволам'],
           ['Device Admin (TACACS+)', 'Вбудований Work Center (вимагає ліцензію Device Admin); гранульовані Shell/Command sets', 'Вбудований сервіс TACACS+ (входить без окремої ліцензії Device Admin у сучасних рівнях)'],
           ['Автоматизація та обмін даними', 'pxGrid 2.0, OpenAPI REST API, Ansible `cisco.ise`, хмарне розгортання AWS/Azure/OCI', 'REST API, Extension Store (Slack/ServiceNow/CrowdStrike), ClearPass Policy Manager API'],
@@ -1322,7 +1322,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
       interviewQA: [
         {
           q: 'Чому мережеві інженери використовують TACACS+ замість RADIUS для керування CLI маршрутизаторів і комутаторів?',
-          a: 'RADIUS шифрує лише атрибут пароля і поєднує автентифікацію з авторизацією — він не може авторизувати окремі CLI-команди (`show` проти `conf t` проти `reload`). TACACS+ працює поверх надійного TCP 49, шифрує весь пакет і розділяє AuthN, AuthZ та Acct, дозволяючи ISE/ClearPass контролювати та логувати кожну окрему команду.',
+          a: 'RADIUS поєднує автентифікацію з авторизацією і не має стандартизованої покомандної авторизації CLI, а класичний UDP RADIUS приховує лише `User-Password`/`Tunnel-Password` (при цьому `Message-Authenticator` захищає цілісність, а `RadSec` RFC 6614/7360 шифрує весь канал). TACACS+ працює по TCP 49 і розділяє AuthN, покомандну AuthZ та Acct, дозволяючи ISE/ClearPass контролювати кожну команду — але через 12-байтовий відкритий заголовок і MD5 XOR-обфускацію RFC 8907 потребує ізольованого довіреного каналу/IPsec або переходу на TLS 1.3 (`RFC 9887`).',
           difficulty: 'Senior'
         },
         {

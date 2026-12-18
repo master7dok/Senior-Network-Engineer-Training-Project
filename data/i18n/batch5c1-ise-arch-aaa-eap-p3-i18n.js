@@ -513,16 +513,21 @@
     'cisco',
     'nac-teap-eap-chaining-migration',
     {
-      title: 'TEAP (RFC 7170) та EAP Chaining: Crypto-Binding TLVs і міграція з PEAP/EAP-FAST',
+      title: 'TEAP (RFC 9930 / RFC 7170) та EAP Chaining: Crypto-Binding TLVs, видалення PAC і міграція з PEAP/EAP-FAST',
       designBrief:
-        'Спроєктуйте TEAP (RFC 7170) з Machine + User EAP Chaining у Cisco ISE 3.4 — розбираючи тунелі Phase 1/2, Intermediate-Result і Crypto-Binding TLVs, нативний TEAP у Windows 11 проти AnyConnect NAM та безпечну міграцію з PEAP-MSCHAPv2/EAP-FAST.',
+        'Спроєктуйте TEAP (RFC 9930, що замінив історичний RFC 7170) із Machine + User EAP Chaining у Cisco ISE 3.4 — розбираючи тунелі Phase 1/2, Intermediate-Result і Crypto-Binding TLVs, зміни RFC 7170 -> RFC 9930, вплив Credential Guard SSO та особливості версій ПЗ.',
       overview:
-        'Класичний однопрохідний `802.1X` автентифікує *або* компʼютер при завантаженні, *або* користувача після входу — утворюючи небезпечну сліпу зону, коли співробітник входить на особистий некерований ноутбук із доменними обліковими даними, АБО зловмисник завантажує викрадений корпоративний ноутбук без валідного входу користувача. **TEAP (Tunnel Extensible Authentication Protocol, RFC 7170)** вирішує це в межах одного зовнішнього тунелю TLS, послідовно виконуючи **Inner Method 1 (Machine)** та **Inner Method 2 (User)** (`EAP Chaining`), скріплені криптографічним `Crypto-Binding TLV` — чисто замінюючи застарілі `EAP-FAST` і `PEAP-MSCHAPv2` на парках Windows 11 із Credential Guard.',
+        'Класичний однопрохідний `802.1X` автентифікує *або* компʼютер при завантаженні, *або* користувача після входу — утворюючи небезпечну сліпу зону, коли співробітник входить на особистий некерований ноутбук із доменними обліковими даними, АБО зловмисник завантажує викрадений корпоративний ноутбук без валідного входу користувача. **TEAP (Tunnel Extensible Authentication Protocol)** вирішує це в межах одного зовнішнього тунелю TLS, послідовно виконуючи **Inner Method 1 (Machine)** та **Inner Method 2 (User)** (`EAP Chaining`), скріплені криптографічним `Crypto-Binding TLV`. Початково описаний у **RFC 7170** (2014), TEAP був формально замінений у лютому 2026 р. на **RFC 9930** (який **замінює RFC 7170** та **оновлює RFC 9427**) — водночас розгорнуті Cisco ISE 3.4 і Windows 11 наразі дотримуються поведінки `RFC 7170` + `RFC 9427` TLS 1.3 до виходу оновлень вендорів.',
       keyConcepts: [
         {
           term: 'Зовнішній тунель TLS Phase 1 та послідовні TLV Phase 2',
           detail:
             'TEAP Phase 1 встановлює зашифрований тунель TLS 1.2/1.3 (із перевіркою X.509 сертифіката сервера — без ризиків анонімного Diffie-Hellman PAC з EAP-FAST!). Усередині Phase 2 TEAP виконує кілька послідовних внутрішніх обмінів EAP (`EAP-Payload TLV`) для Machine та User, розділених `Intermediate-Result TLV` і завершених `Result TLV`.'
+        },
+        {
+          term: '`RFC 9930` (лютий 2026) проти історичного `RFC 7170` та застереження щодо версій ПЗ',
+          detail:
+            '**RFC 9930** замінює RFC 7170 і оновлює RFC 9427: (1) усуває неоднозначності деривації `IMSK`/`S-IMCK`/`Crypto-Binding` із розд. 5 і 6.2.5 та оновлює діаграми Appendix C, (2) узгоджує `EAP-MSCHAPv2` з EAP-FAST, (3) **повністю прибирає PAC-провіженінг** (не реалізовувався), (4) посилює рекомендації приватності ідентичності та (5) оголошує TLS 1.0/1.1 застарілими (`RFC 8996`). Не припускайте автоматичної підтримки всіх змін RFC 9930 у чинних релізах ISE чи Windows — перевіряйте Release Notes.'
         },
         {
           term: '`Crypto-Binding TLV` (захист від атак зрощування тунелів / MITM)',
@@ -535,9 +540,9 @@
             'ISE надає точні умови `Session:EapChainingResult`: `User and Machine both succeeded` (повний корпоративний VLAN + SGT), `Machine succeeded and User failed` (до входу в ОС / обмежений доступ до AD GPO/SCCM), `User succeeded and Machine failed` (некерований особистий пристрій -> карантинний/BYOD SGT) і `Both failed`.'
         },
         {
-          term: 'Нативний суплікант TEAP у Windows 11 проти Cisco Secure Client NAM',
+          term: 'Нативний суплікант TEAP у Windows 11 і нюанс Windows Credential Guard SSO',
           detail:
-            'Windows 10 (2004+) і Windows 11 містять вбудований суплікант Microsoft TEAP із підтримкою ланцюжка `EAP-TLS` + `EAP-TLS` або `EAP-MSCHAPv2` (зауважте: **Windows Credential Guard блокує внутрішній `MSCHAPv2`**, що робить **TEAP + подвійні сертифікати Machine/User `EAP-TLS`** обовʼязковими!). Cisco Secure Client NAM також підтримує розширений TEAP chaining та інтерфейс pre-logon.'
+            'Windows 10 (2004+) і Windows 11 містять вбудований суплікант Microsoft TEAP із підтримкою ланцюжка `EAP-TLS` + `EAP-TLS` або `EAP-MSCHAPv2`. Важливо: **Windows Credential Guard блокує кешовані/SSO облікові дані NTLMv1 і MSCHAPv2** (змушуючи вводити пароль інтерактивно або зриваючи автоматичні SSO/машинні профілі) — тому **TEAP + подвійні сертифікати Machine/User `EAP-TLS`** є обовʼязковими в корпоративних парках.'
         },
         {
           term: 'Безперервна стратегія міграції (`PEAP/EAP-FAST -> TEAP`)',
@@ -546,10 +551,10 @@
         }
       ],
       architectureDetails: [
-        'Архітектура та пояснення на співбесіді: чітко поясніть, чому TEAP (`RFC 7170`) — це НЕ просто «PEAP під новою назвою»: (1) TEAP стандартизує **Compound Authentication (`EAP Chaining`)** на рівні протоколу IETF, щоб ISE оцінював ОБИДВІ ідентичності — машини і користувача — в єдиному рішенні авторизації, (2) TEAP вимагає `Crypto-Binding TLVs`, які криптографічно привʼязують внутрішні `MSK` до зовнішнього тунелю TLS, і (3) TEAP у парі з подвійними внутрішніми сертифікатами `EAP-TLS` бездоганно працює під **Windows 11 Credential Guard**, де `PEAP-MSCHAPv2` повністю відмовляє.',
-        'Передумови: розгорніть **обидва** типи сертифікатів — Machine (`host/fqdn`) та User (`UPN`) — на корпоративних хостах через автореєстрацію AD CS або Intune SCEP/PKCS; перевірте збірки Windows 11 (`22H2+`) і встановіть патчі Cisco ISE (рекомендовано `3.2+` / `3.4` задля сумісності TEAP TLS 1.3 та нативного TEAP Windows); налаштуйте ISE `Allowed Protocols` із `Allow TEAP` + внутрішнім методом `Allow EAP-TLS`.',
-        'Обмеження платформи: старіші нативні супліканти macOS/iOS історично не мали повної паритетності RFC 7170 Machine+User EAP Chaining порівняно з Windows 11 / Cisco Secure Client NAM (змушуючи парки macOS використовувати сертифікати пристроїв `EAP-TLS` або NAM); крім того, виконання двох послідовних внутрішніх обмінів `EAP-TLS` в одному зовнішньому тунелі TLS збільшує розмір корисного навантаження сертифікатів — що робить налаштування `Framed-MTU` (`1300B`) критичним!',
-        'Попередження про операційний ризик: увімкнення `Require Cryptobinding` або `TEAP Basic Password Auth` із конфліктом проти Windows Credential Guard — чи відсутність правила авторизації для `Machine succeeded and User failed` під час завантаження GPO до входу користувача в Windows — блокує сценарії входу в домен, патчі SCCM і вхід користувача на щойно перезавантажених ноутбуках!',
+        'Архітектура та пояснення на співбесіді: поясніть і еволюцію стандарту (`RFC 7170` -> `RFC 9930` лютий 2026, що оновлює `RFC 9427`), І чому TEAP — не просто «PEAP під новою назвою»: (1) TEAP стандартизує **Compound Authentication (`EAP Chaining`)**, щоб ISE оцінював Machine + User в єдиному рішенні, (2) TEAP вимагає `Crypto-Binding TLVs` (`IMSK`/`S-IMCK` уточнено в `RFC 9930`), і (3) TEAP із внутрішніми сертифікатами `EAP-TLS` усуває збої SSO під Windows Credential Guard без ослаблення `LsaCfgFlags`. Враховуйте затримку випусків ПЗ: ISE 3.4 і Windows 11 побудовані на `RFC 7170` + `RFC 9427`.',
+        'Передумови: розгорніть **обидва** типи сертифікатів — Machine (`host/fqdn`) та User (`UPN`) — через AD CS або Intune SCEP/PKCS; перевірте збірки Windows 11 (`22H2+`) і патчі Cisco ISE (`3.2+` / `3.4` для TLS 1.3 за RFC 9427); налаштуйте ISE `Allowed Protocols` із `Allow TEAP` + внутрішнім `Allow EAP-TLS` (ніколи не вимикайте Credential Guard як обхідний шлях).',
+        'Обмеження платформи: старіші нативні супліканти macOS/iOS історично не мали повної паритетності Machine+User EAP Chaining порівняно з Windows 11 / Cisco Secure Client NAM; виконання двох обмінів `EAP-TLS` в одному тунелі TLS збільшує навантаження сертифікатів — налаштовуйте `Framed-MTU` (`1300B`) та перевіряйте примітки до релізу щодо `RFC 9930`.',
+        'Попередження про операційний ризик: конфігурація TEAP із внутрішнім `EAP-MSCHAPv2` під Windows Credential Guard (що блокує кешовані/SSO хеші MSCHAPv2) — чи відсутність правила авторизації для `Machine succeeded and User failed` під час pre-logon GPO — блокує сценарії входу в домен і вхід користувача після перезавантаження!',
         'Детермінований відкат: тримайте `PEAP` / `EAP-TLS` увімкненими в ISE `Allowed Protocols` і збережіть наявні правила авторизації `Non-TEAP` нижче правил TEAP під час розгортання; якщо оновлення Windows чи баг драйвера порушить роботу TEAP у пілотному OU, поверніть XML-профіль `802.1X` у GPO/Intune на `EAP-TLS` (лише машина), паралельно аналізуючи дампи TEAP TLV у `ise-psc.log`.'
       ],
       cliTitles: [
@@ -559,32 +564,32 @@
       expected:
         'Simulated evidence: ISE Live Log завершує зовнішній тунель TEAP Phase 1 TLS 1.3, послідовно перевіряє Inner Method 1 (`host/LT-0482.corp.example`) та Inner Method 2 (`alice.kowalski@corp.example`), звіряє Compound MAC у `Crypto-Binding TLV` і спрацьовує на `TEAP_Corp_Machine_AND_User` (`SGT=10`).',
       comparisonTable: {
-        title: 'Порівняння TEAP (RFC 7170), PEAP-MSCHAPv2, EAP-FAST та окремого EAP-TLS',
-        headers: ['Властивість / функція', 'PEAPv0 / MSCHAPv2', 'EAP-FAST (RFC 4851)', 'Окремий EAP-TLS', 'TEAP (RFC 7170)'],
+        title: 'Еволюція стандарту TEAP (`RFC 7170` проти `RFC 9930` [лютий 2026]) та порівняння протоколів',
+        headers: ['Специфікація / Властивість', 'RFC 7170 (Історичний 2014)', 'RFC 9930 (Чинний лютий 2026, оновлює RFC 9427)', 'Практика ISE 3.4 / Windows 11'],
         rows: [
-          ['Стандартизація', 'Пропрієтарний/Інформаційний', 'Застарілий Cisco (Deprecated)', 'Стандарт IETF (RFC 5216/9190)', 'Стандарт IETF (RFC 7170)'],
-          ['Ланцюжок Machine + User', 'Ні (лише один прохід)', 'Так (застарілі PAC)', 'Ні (лише Machine АБО User)', 'Так (стандартизований Chaining)'],
-          ['Windows Credential Guard', 'ВІДМОВА (блокує NTLM/MSCHAPv2)', 'Застарілий', 'Повна підтримка', 'Повна підтримка (через внутрішній EAP-TLS)'],
-          ['Безпека привʼязки тунелю', 'Опціональна/Слабка в старих конф.', 'Привʼязана до PAC', 'Одношаровий TLS', 'Обовʼязковий `Crypto-Binding TLV`']
+          ['Статус і версії TLS', 'Початковий TEAPv1; TLS 1.2 (далі TLS 1.3 за RFC 9427)', 'Замінює RFC 7170; забороняє TLS 1.0/1.1 (`RFC 8996`); інтегрує TLS 1.3 (`RFC 9427`)', 'ISE 3.4 підтримує TLS 1.2/1.3 за RFC 9427; підтримка змін RFC 9930 залежить від патчів'],
+          ['`IMSK`/`S-IMCK` і Crypto-Binding', 'Неоднозначності розд. 5 / 6.2.5 спричиняли збої сумісності', 'Уточнює математику `IMSK`/`S-IMCK`/`Compound MAC` та оновлює схеми Appendix C', 'Обовʼязково тестуйте конкретну пару збірок ISE + Windows/NAM перед запуском'],
+          ['Внутрішній `EAP-MSCHAPv2` та CredGuard', 'Деривація ключів розходилася з EAP-FAST у окремих стеках', 'Узгоджує деривацію з EAP-FAST; Credential Guard усе одно блокує SSO-хеші', 'Використовуйте внутрішній `EAP-TLS` (Machine + User); CredGuard блокує кешований SSO MSCHAPv2'],
+          ['PAC-провіженінг і приватність', 'Містив PAC TLV у стилі EAP-FAST', '**Видаляє всі механізми PAC** і додає вимоги приватності ідентичності', 'У корпоративному ISE 3.4 працюють X.509 сертифікати (`EAP-TLS` inner) без PAC']
         ]
       },
       troubleshooting: [
         {
           symptom:
-            'Ноутбуки Windows 11 чисто проходять автентифікацію на екрані входу (`Machine Only`), але зазнають невдачі з `User failed` одразу після введення пароля користувача Windows',
+            'Ноутбуки Windows 11 чисто проходять автентифікацію на екрані входу (`Machine Only`), але зривають автоматичний SSO або видають неочікуваний запит пароля (`User failed`) одразу після входу користувача',
           causes: [
-            'Windows Credential Guard заблокував внутрішній `EAP-MSCHAPv2`, налаштований у профілі TEAP замість внутрішніх сертифікатів користувача `EAP-TLS`.',
+            'Windows Credential Guard заблокував кешовані/SSO облікові дані NTLMv1 або `EAP-MSCHAPv2` у профілі TEAP замість внутрішніх сертифікатів користувача `EAP-TLS`.',
             'Або сертифікат користувача не містив `UPN` у `SAN` чи не встиг автозареєструватися до першого кешованого входу в домен.'
           ],
           resolution: [
-            'Перемкніть TEAP Inner Method 2 з `EAP-MSCHAPv2` на `EAP-TLS` (User Certificate) у профілі Windows XML/Intune, перевірте збіг `SAN UPN` сертифіката користувача з `userPrincipalName` в AD і переконайтеся, що `Rule 2 (PreLogon)` надає доступ до AD DC.'
+            'Перемкніть TEAP Inner Method 2 з `EAP-MSCHAPv2` на `EAP-TLS` (User Certificate) у профілі Windows XML/Intune (не вимикайте Credential Guard), перевірте збіг `SAN UPN` сертифіката користувача з `userPrincipalName` в AD і переконайтеся, що `Rule 2 (PreLogon)` надає доступ до AD DC.'
           ]
         },
         {
           symptom:
             'TEAP зазнає збою посеред Phase 2 з помилкою ISE `12834 Crypto-Binding TLV mismatch` або `TEAP tunnel negotiation failed`',
           causes: [
-            'Застаріла збірка Windows 10 або несумісний сторонній суплікант невірно обчислили Compound MAC за RFC 7170 для ISE.',
+            'Невідповідність деривації `IMSK`/`S-IMCK` Compound MAC між суплікантом та ISE (неоднозначності `RFC 7170` розд. 5/6.2.5, усунуті в `RFC 9930`).',
             'Або проміжний TLS-проксі/інспекція чи втрата фрагментів MTU пошкодили пакети Phase 2 TLV.'
           ],
           resolution: [
@@ -600,8 +605,13 @@
         },
         {
           q: 'Чому підприємства, які впроваджують Windows 11 із Credential Guard, повинні налаштовувати TEAP із внутрішнім `EAP-TLS`, а не внутрішнім `EAP-MSCHAPv2`?',
-          a: 'Windows Credential Guard ізолює хеші паролів NTLM/NT усередині VBS (захисту на базі віртуалізації) і відмовляється передавати виклики-відповіді NTLM рушіям MSCHAPv2 супліканта. Використання сертифікатів `EAP-TLS` для ОБОХ внутрішніх методів Machine та User у TEAP повністю усуває MSCHAPv2, зберігаючи комплексну ідентичність Machine+User.',
+          a: 'Windows Credential Guard ізолює секрети паролів NTLM/NT у VBS і блокує надсилання кешованих/SSO облікових даних NTLMv1 і MSCHAPv2 — зриваючи безшовний вхід SSO або змушуючи щоразу вводити пароль вручну, причому вимкнення Credential Guard небезпечне. Використання сертифікатів `EAP-TLS` для ОБОХ внутрішніх методів Machine та User у TEAP усуває збої MSCHAPv2 SSO.',
           difficulty: 'Senior'
+        },
+        {
+          q: 'Що змінилося між історичним RFC 7170 (2014) та RFC 9930 (лютий 2026) для TEAP і чому перевірка патчів ПЗ усе ще обовʼязкова?',
+          a: 'RFC 9930 замінює RFC 7170 та оновлює RFC 9427: уточнює деривації `IMSK`/`S-IMCK`/`Crypto-Binding`, що спричиняли помилки сумісності, узгоджує `EAP-MSCHAPv2` з EAP-FAST, прибирає весь невикористовуваний PAC-провіженінг, оновлює схеми Appendix C та виводить TLS 1.0/1.1 (`RFC 8996`). Проте чинні випуски ISE 3.4 і Windows 11 орієнтовані на RFC 7170 + RFC 9427, тому необхідно перевіряти релізи вендора.',
+          difficulty: 'Principal'
         },
         {
           q: 'Що відбувається зі щойно завантаженим корпоративним ноутбуком на екрані входу Windows Ctrl+Alt+Del, якщо інженер забув створити правило політики авторизації ISE для `Machine succeeded and User failed`?',
@@ -615,7 +625,7 @@
         }
       ],
       labExercise: {
-        title: 'Лабораторна: Розгортання TEAP (RFC 7170) Machine+User EAP Chaining та Pre-Logon політики',
+        title: 'Лабораторна: Розгортання TEAP (RFC 9930 / RFC 7170) Machine+User EAP Chaining та Pre-Logon політики',
         objectives: [
           'Налаштувати TEAP із внутрішнім `EAP-TLS` (Machine + User) в ISE 3.4.',
           'Перевірити перехід CoA від pre-logon `Machine Only` до post-logon `Both Succeeded`.'
@@ -628,16 +638,21 @@
       }
     },
     {
-      title: 'TEAP (RFC 7170) i EAP Chaining: Crypto-Binding TLV oraz migracja z PEAP/EAP-FAST',
+      title: 'TEAP (RFC 9930 / RFC 7170) i EAP Chaining: Crypto-Binding TLV, usunięcie PAC oraz migracja z PEAP/EAP-FAST',
       designBrief:
-        'Zaprojektuj TEAP (RFC 7170) z mechanizmem Machine + User EAP Chaining w Cisco ISE 3.4 — zgłębiając tunele Phase 1/2, struktury Intermediate-Result oraz Crypto-Binding TLV, natywny TEAP w Windows 11 vs AnyConnect NAM i bezpieczną migrację z PEAP-MSCHAPv2/EAP-FAST.',
+        'Zaprojektuj TEAP (RFC 9930, który zastąpił historyczny RFC 7170) z mechanizmem Machine + User EAP Chaining w Cisco ISE 3.4 — zgłębiając tunele Phase 1/2, struktury Intermediate-Result oraz Crypto-Binding TLV, zmiany RFC 7170 -> RFC 9930, wpływ Credential Guard SSO i zachowanie wersji oprogramowania.',
       overview:
-        'Klasyczny jednoprzebiegowy `802.1X` uwierzytelnia *albo* komputer przy starcie, *albo* zalogowanego użytkownika — tworząc groźną lukę, gdy pracownik loguje się na prywatnym niezarządzanym laptopie poświadczeniami domenowymi LUB atakujący uruchamia skradziony laptop firmowy bez ważnej sesji użytkownika. **TEAP (Tunnel Extensible Authentication Protocol, RFC 7170)** rozwiązuje ten problem w jednym zewnętrznym tunelu TLS przez sekwencyjne wykonanie **Inner Method 1 (Machine)** i **Inner Method 2 (User)** (`EAP Chaining`), spiętych kryptograficznie przez `Crypto-Binding TLV` — czysto zastępując przestarzałe `EAP-FAST` oraz `PEAP-MSCHAPv2` na flotach Windows 11 z Credential Guard.',
+        'Klasyczny jednoprzebiegowy `802.1X` uwierzytelnia *albo* komputer przy starcie, *albo* zalogowanego użytkownika — tworząc groźną lukę, gdy pracownik loguje się na prywatnym niezarządzanym laptopie poświadczeniami domenowymi LUB atakujący uruchamia skradziony laptop firmowy bez ważnej sesji użytkownika. **TEAP (Tunnel Extensible Authentication Protocol)** rozwiązuje ten problem w jednym zewnętrznym tunelu TLS przez sekwencyjne wykonanie **Inner Method 1 (Machine)** i **Inner Method 2 (User)** (`EAP Chaining`), spiętych kryptograficznie przez `Crypto-Binding TLV`. Pierwotnie zdefiniowany w **RFC 7170** (2014), TEAP został w lutym 2026 zastąpiony przez **RFC 9930** (który **zastępuje RFC 7170** i **aktualizuje RFC 9427**) — przy czym obecne wydania Cisco ISE 3.4 i Windows 11 realizują zachowanie `RFC 7170` + `RFC 9427` TLS 1.3 do czasu wdrożenia aktualizacji producentów.',
       keyConcepts: [
         {
           term: 'Zewnętrzny tunel TLS Phase 1 oraz sekwencyjne struktury TLV Phase 2',
           detail:
             'TEAP Phase 1 zestawia szyfrowany tunel TLS 1.2/1.3 (uwierzytelnienie certyfikatem X.509 serwera — eliminujące ryzyko anonimowego Diffie-Hellman PAC w EAP-FAST!). Wewnątrz Phase 2 TEAP wykonuje wiele sekwencyjnych wewnętrznych wymian EAP (`EAP-Payload TLV`) dla Machine i User, rozdzielonych przez `Intermediate-Result TLV` oraz sfinalizowanych przez `Result TLV`.'
+        },
+        {
+          term: '`RFC 9930` (luty 2026) vs historyczny `RFC 7170` oraz zastrzeżenia wersji oprogramowania',
+          detail:
+            '**RFC 9930** zastępuje RFC 7170 i aktualizuje RFC 9427: (1) wyjaśnia dwuznaczności wyprowadzania `IMSK`/`S-IMCK`/`Crypto-Binding` z sek. 5 i 6.2.5 oraz uaktualnia diagramy Appendix C, (2) ujednolica `EAP-MSCHAPv2` z EAP-FAST, (3) **usuwa całkowicie mechanizmy PAC** (nigdy niewdrożone), (4) dodaje wytyczne prywatności tożsamości i (5) wycofuje TLS 1.0/1.1 (`RFC 8996`). Nie zakładaj automatycznej adopcji wszystkich poprawek RFC 9930 w istniejącym ISE czy Windows — zweryfikuj dokumentację wydania.'
         },
         {
           term: '`Crypto-Binding TLV` (ochrona przed atakiem splatania tuneli / MITM)',
@@ -650,9 +665,9 @@
             'ISE udostępnia precyzyjne warunki `Session:EapChainingResult`: `User and Machine both succeeded` (pełny korporacyjny VLAN + SGT), `Machine succeeded and User failed` (przed logowaniem / ograniczony dostęp do AD GPO/SCCM), `User succeeded and Machine failed` (niezarządzane urządzenie prywatne -> kwarantanna/BYOD SGT) oraz `Both failed`.'
         },
         {
-          term: 'Natywny suplikant TEAP w Windows 11 vs Cisco Secure Client NAM',
+          term: 'Natywny suplikant TEAP w Windows 11 i niuans Windows Credential Guard SSO',
           detail:
-            'Windows 10 (2004+) i Windows 11 zawierają wbudowanego suplikanta Microsoft TEAP wspierającego łączenie `EAP-TLS` + `EAP-TLS` lub `EAP-MSCHAPv2` (uwaga: **Windows Credential Guard blokuje wewnętrzne `MSCHAPv2`**, przez co **TEAP + podwójne certyfikaty Machine/User `EAP-TLS`** są obowiązkowe!). Cisco Secure Client NAM również obsługuje rozbudowane łańcuchowanie TEAP oraz obsługę pre-logon.'
+            'Windows 10 (2004+) i Windows 11 zawierają wbudowanego suplikanta Microsoft TEAP wspierającego łączenie `EAP-TLS` + `EAP-TLS` lub `EAP-MSCHAPv2`. Uwaga: **Windows Credential Guard blokuje buforowane/SSO poświadczenia NTLMv1 i MSCHAPv2** (wymuszając ręczne logowanie lub zrywając bezobsługowe profile SSO/maszyny) — dlatego **TEAP + podwójne certyfikaty Machine/User `EAP-TLS`** są standardem w przedsiębiorstwach.'
         },
         {
           term: 'Bezprzerwowa strategia migracji (`PEAP/EAP-FAST -> TEAP`)',
@@ -661,10 +676,10 @@
         }
       ],
       architectureDetails: [
-        'Architektura i odpowiedź rekrutacyjna: wyjaśnij wyraźnie, dlaczego TEAP (`RFC 7170`) NIE jest po prostu „PEAP pod nową nazwą”: (1) TEAP standaryzuje **Compound Authentication (`EAP Chaining`)** w warstwie protokołu IETF, dzięki czemu ISE ocenia ZARÓWNO tożsamość maszyny, jak i użytkownika w jednej decyzji autoryzacji, (2) TEAP wymusza `Crypto-Binding TLVs` kryptograficznie wiążące wewnętrzne `MSK` z zewnętrznym tunelem TLS oraz (3) TEAP w parze z podwójnymi wewnętrznymi certyfikatami `EAP-TLS` działa bezawaryjnie przy **Windows 11 Credential Guard**, gdzie `PEAP-MSCHAPv2` całkowicie przestaje działać.',
-        'Warunki wstępne: wdróż **zarówno** certyfikaty Machine (`host/fqdn`), jak i User (`UPN`) na stacjach korporacyjnych przez autorejestrację AD CS lub Intune SCEP/PKCS; zweryfikuj kompilacje Windows 11 (`22H2+`) oraz załataj Cisco ISE (zalecane `3.2+` / `3.4` dla niuansów TEAP TLS 1.3 i natywnego TEAP Windows); skonfiguruj `Allowed Protocols` ISE z `Allow TEAP` + wewnętrzną metodą `Allow EAP-TLS`.',
-        'Ograniczenia platformy: starsze natywne suplikanty macOS/iOS historycznie nie dorównywały pełnej zgodności RFC 7170 Machine+User EAP Chaining obecnej w Windows 11 / Cisco Secure Client NAM (zmuszając floty macOS do stosowania certyfikatów urządzeń `EAP-TLS` lub NAM); ponadto wykonanie dwóch kolejnych wewnętrznych wymian `EAP-TLS` w jednym zewnętrznym tunelu TLS zwiększa rozmiar łańcucha certyfikatów — czyniąc dostrojenie `Framed-MTU` (`1300B`) niezbędnym!',
-        'Ostrzeżenie o ryzyku operacyjnym: włączenie `Require Cryptobinding` albo `TEAP Basic Password Auth` w konflikcie z Windows Credential Guard — bądź przeoczenie reguły autoryzacji dla `Machine succeeded and User failed` podczas startu GPO przed zalogowaniem użytkownika Windows — blokuje skrypty logowania domenowego, aktualizacje SCCM i logowanie użytkownika na świeżo zrestartowanych laptopach!',
+        'Architektura i odpowiedź rekrutacyjna: przedstaw zarówno ewolucję standardu (`RFC 7170` -> `RFC 9930` luty 2026 aktualizujący `RFC 9427`), jak i powód, dla którego TEAP NIE jest „PEAP pod nową nazwą”: (1) TEAP standaryzuje **Compound Authentication (`EAP Chaining`)**, dzięki czemu ISE ocenia maszynową i użytkową tożsamość w jednej decyzji, (2) TEAP wymusza `Crypto-Binding TLVs` (`IMSK`/`S-IMCK` doprecyzowane w `RFC 9930`), oraz (3) TEAP z dwoma wewnętrznymi certyfikatami `EAP-TLS` usuwa awarie SSO pod Windows Credential Guard bez osłabiania `LsaCfgFlags`. Pamiętaj o poślizgu wdrożeń: ISE 3.4 i Windows 11 bazują na `RFC 7170` + `RFC 9427`.',
+        'Warunki wstępne: wdróż **zarówno** certyfikaty Machine (`host/fqdn`), jak i User (`UPN`) na stacjach korporacyjnych przez AD CS lub Intune SCEP/PKCS; zweryfikuj kompilacje Windows 11 (`22H2+`) oraz łatki Cisco ISE (`3.2+` / `3.4` dla TLS 1.3 wg RFC 9427); skonfiguruj `Allowed Protocols` ISE z `Allow TEAP` + wewnętrzną metodą `Allow EAP-TLS` (nigdy nie wyłączaj Credential Guard jako obejścia).',
+        'Ograniczenia platformy: starsze natywne suplikanty macOS/iOS historycznie nie zapewniały pełnej zgodności Machine+User EAP Chaining obecnej w Windows 11 / Cisco Secure Client NAM; dwie kolejne wymiany `EAP-TLS` w jednym tunelu TLS zwiększają rozmiar łańcucha certyfikatów — wymagając strojenia `Framed-MTU` (`1300B`) oraz weryfikacji notatek wydania pod kątem `RFC 9930`.',
+        'Ostrzeżenie o ryzyku operacyjnym: konfiguracja TEAP z wewnętrznym `EAP-MSCHAPv2` pod Windows Credential Guard (który blokuje buforowane/SSO skróty MSCHAPv2) — bądź pominięcie reguły autoryzacji dla `Machine succeeded and User failed` przed logowaniem Windows — blokuje skrypty logowania domenowego i logowanie użytkownika po restarcie!',
         'Deterministyczny rollback: pozostaw `PEAP` / `EAP-TLS` włączone w `Allowed Protocols` ISE i zachowaj istniejące reguły autoryzacji `Non-TEAP` poniżej reguł TEAP w trakcie wdrażania; jeśli aktualizacja Windows lub błąd sterownika zepsuje TEAP w pilotażowym OU, przywróć profil XML `802.1X` w GPO/Intune z powrotem na `EAP-TLS` (tylko maszyna), analizując zrzuty TEAP TLV w `ise-psc.log`.'
       ],
       cliTitles: [
@@ -674,32 +689,32 @@
       expected:
         'Simulated evidence: ISE Live Log zestawia zewnętrzny tunel TLS 1.3 TEAP Phase 1, sekwencyjnie waliduje Inner Method 1 (`host/LT-0482.corp.example`) oraz Inner Method 2 (`alice.kowalski@corp.example`), weryfikuje sumy Compound MAC w `Crypto-Binding TLV` i dopasowuje `TEAP_Corp_Machine_AND_User` (`SGT=10`).',
       comparisonTable: {
-        title: 'TEAP (RFC 7170) vs PEAP-MSCHAPv2 vs EAP-FAST vs samodzielny EAP-TLS',
-        headers: ['Cecha / Właściwość', 'PEAPv0 / MSCHAPv2', 'EAP-FAST (RFC 4851)', 'Samodzielny EAP-TLS', 'TEAP (RFC 7170)'],
+        title: 'Ewolucja standardu TEAP (`RFC 7170` vs `RFC 9930` [luty 2026]) i porównanie protokołów',
+        headers: ['Specyfikacja / Cecha', 'RFC 7170 (Historyczny 2014)', 'RFC 9930 (Obecny luty 2026, aktualizuje RFC 9427)', 'Praktyka ISE 3.4 / Windows 11'],
         rows: [
-          ['Standaryzacja', 'Własnościowy/Informacyjny', 'Przestarzały Cisco (Deprecated)', 'Standard IETF (RFC 5216/9190)', 'Standard IETF (RFC 7170)'],
-          ['Łańcuchowanie Machine + User', 'Nie (tylko pojedynczy przebieg)', 'Tak (przestarzałe PAC)', 'Nie (tylko Machine LUB User)', 'Tak (ustandaryzowany Chaining)'],
-          ['Windows Credential Guard', 'ZAWODZI (blokuje NTLM/MSCHAPv2)', 'Przestarzały', 'Pełne wsparcie', 'Pełne wsparcie (przez wewnętrzny EAP-TLS)'],
-          ['Bezpieczeństwo wiązania tunelu', 'Opcjonalne/Słabe w starych konf.', 'Powiązane z PAC', 'Jednowarstwowy TLS', 'Obowiązkowy `Crypto-Binding TLV`']
+          ['Status i wersje TLS', 'Początkowy TEAPv1; TLS 1.2 (później TLS 1.3 z RFC 9427)', 'Zastępuje RFC 7170; wycofuje TLS 1.0/1.1 (`RFC 8996`); integruje TLS 1.3 (`RFC 9427`)', 'ISE 3.4 wspiera TLS 1.2/1.3 wg RFC 9427; wdrożenie zmian RFC 9930 zależy od łatek'],
+          ['`IMSK`/`S-IMCK` i Crypto-Binding', 'Niejednoznaczności sek. 5 / 6.2.5 powodowały błędy zgodności', 'Prezycuje matematykę `IMSK`/`S-IMCK`/`Compound MAC` i aktualizuje diagramy Appendix C', 'Zawsze testuj docelową parę wydań ISE + Windows/NAM przed masowym wdrożeniem'],
+          ['Wewnętrzny `EAP-MSCHAPv2` i CredGuard', 'Wyprowadzanie kluczy różniło się od EAP-FAST w części stosów', 'Wyrównuje wyprowadzanie z EAP-FAST; Credential Guard nadal blokuje SSO NTLM', 'Stosuj wewnętrzny `EAP-TLS` (Machine + User); CredGuard blokuje buforowany SSO MSCHAPv2'],
+          ['Mechanizm PAC i prywatność', 'Definiował PAC TLV w stylu EAP-FAST', '**Usuwa wszystkie mechanizmy PAC** i dodaje wytyczne prywatności tożsamości', 'Korporacyjny ISE 3.4 używa certyfikatów X.509 (`EAP-TLS` inner) bez PAC']
         ]
       },
       troubleshooting: [
         {
           symptom:
-            'Laptopy Windows 11 uwierzytelniają się poprawnie na ekranie logowania (`Machine Only`), lecz zawodzą z komunikatem `User failed` zaraz po wpisaniu hasła użytkownika Windows',
+            'Laptopy Windows 11 uwierzytelniają się poprawnie na ekranie logowania (`Machine Only`), lecz zrywają automatyczne SSO lub wymuszają ponowne wpisanie hasła (`User failed`) zaraz po zalogowaniu',
           causes: [
-            'Windows Credential Guard zablokował wewnętrzny `EAP-MSCHAPv2` skonfigurowany w profilu TEAP zamiast wewnętrznych certyfikatów użytkownika `EAP-TLS`.',
+            'Windows Credential Guard zablokował buforowane/SSO poświadczenia NTLMv1 lub `EAP-MSCHAPv2` w profilu TEAP zamiast wewnętrznych certyfikatów użytkownika `EAP-TLS`.',
             'Lub certyfikat użytkownika nie posiadał `UPN` w `SAN` albo nie zdążył przejść autorejestracji przed pierwszym buforowanym logowaniem domenowym.'
           ],
           resolution: [
-            'Przełącz TEAP Inner Method 2 z `EAP-MSCHAPv2` na `EAP-TLS` (User Certificate) w profilu Windows XML/Intune, potwierdź zgodność `SAN UPN` certyfikatu użytkownika z `userPrincipalName` w AD i upewnij się, że `Rule 2 (PreLogon)` zezwala na ruch do kontrolera AD DC.'
+            'Przełącz TEAP Inner Method 2 z `EAP-MSCHAPv2` na `EAP-TLS` (User Certificate) w profilu Windows XML/Intune (nigdy nie wyłączaj Credential Guard), potwierdź zgodność `SAN UPN` certyfikatu użytkownika z `userPrincipalName` w AD i upewnij się, że `Rule 2 (PreLogon)` zezwala na ruch do kontrolera AD DC.'
           ]
         },
         {
           symptom:
             'TEAP przerywa w połowie Phase 2 z błędem ISE `12834 Crypto-Binding TLV mismatch` lub `TEAP tunnel negotiation failed`',
           causes: [
-            'Przestarzała kompilacja Windows 10 lub niezgodny suplikant zewnętrzny błędnie wyliczyły Compound MAC według RFC 7170 dla ISE.',
+            'Niezgodne wyliczanie `IMSK`/`S-IMCK` Compound MAC między suplikantem a ISE (dwuznaczności `RFC 7170` sek. 5/6.2.5 rozwiązane w `RFC 9930`).',
             'Lub pośredniczące urządzenie proxy/inspekcji TLS albo utrata pofragmentowanego pakietu MTU uszkodziła pakiety TLV Phase 2.'
           ],
           resolution: [
@@ -715,8 +730,13 @@
         },
         {
           q: 'Dlaczego przedsiębiorstwa wdrażające Windows 11 z Credential Guard muszą konfigurować TEAP z wewnętrznym `EAP-TLS` zamiast `EAP-MSCHAPv2`?',
-          a: 'Windows Credential Guard izoluje skróty haseł NTLM/NT w wirtualizowanym środowisku VBS i odmawia przekazywania odpowiedzi NTLM do silników MSCHAPv2 suplikanta. Zastosowanie certyfikatów `EAP-TLS` dla OBU wewnętrznych metod Machine i User w TEAP całkowicie eliminuje MSCHAPv2 przy zachowaniu pełnej złożonej tożsamości Machine+User.',
+          a: 'Windows Credential Guard izoluje sekrety haseł NTLM/NT w VBS i blokuje przekazywanie buforowanych/SSO poświadczeń NTLMv1 i MSCHAPv2 — zrywając bezobsługowe logowanie SSO lub wymuszając ręczne monity o hasło, podczas gdy wyłączenie Credential Guard osłabia ochronę. Certyfikaty `EAP-TLS` dla OBU metod wewnętrznych Machine i User w TEAP usuwają błędy SSO MSCHAPv2.',
           difficulty: 'Senior'
+        },
+        {
+          q: 'Co zmieniło się między historycznym RFC 7170 (2014) a RFC 9930 (luty 2026) w TEAP i dlaczego nadal trzeba sprawdzać wersje wydań?',
+          a: 'RFC 9930 zastępuje RFC 7170 i aktualizuje RFC 9427, precyzując wyprowadzanie `IMSK`/`S-IMCK`/`Crypto-Binding` (które powodowało błędy zgodności między dostawcami), wyrównując `EAP-MSCHAPv2` z EAP-FAST, usuwając nieużywany PAC-provisioning, poprawiając diagramy Appendix C i wycofując TLS 1.0/1.1 (`RFC 8996`). Jednak istniejące wydania ISE 3.4 i Windows 11 bazują na RFC 7170 + RFC 9427, więc należy weryfikować notatki wydania.',
+          difficulty: 'Principal'
         },
         {
           q: 'Co dzieje się ze świeżo uruchomionym laptopem korporacyjnym na ekranie logowania Windows Ctrl+Alt+Del, jeśli inżynier zapomni reguły polityki autoryzacji ISE dla `Machine succeeded and User failed`?',
@@ -730,7 +750,7 @@
         }
       ],
       labExercise: {
-        title: 'Laboratorium: Wdrożenie TEAP (RFC 7170) Machine+User EAP Chaining i polityki Pre-Logon',
+        title: 'Laboratorium: Wdrożenie TEAP (RFC 9930 / RFC 7170) Machine+User EAP Chaining i polityki Pre-Logon',
         objectives: [
           'Skonfigurować TEAP z wewnętrznym `EAP-TLS` (Machine + User) w ISE 3.4.',
           'Zweryfikować przejścia CoA z trybu pre-logon `Machine Only` do post-logon `Both Succeeded`.'
@@ -765,7 +785,7 @@
         {
           term: '`PEAPv0 / EAP-MSCHAPv2`, перехоплення Evil-Twin та збої Credential Guard',
           detail:
-            'Загортає внутрішній `MSCHAPv2` у TLS, однак MSCHAPv2 покладається на одинарний DES і несолені хеші MD4 NT — якщо клієнт пропускає перевірку сертифіката RADIUS-сервера (`Do not verify server identity`), підроблена точка доступу чи комутатор перехоплює виклик-відповідь MSCHAPv2 та розшифровує пароль AD офлайн (`hashcat`). Також блокується Windows Credential Guard.'
+            'Загортає внутрішній `MSCHAPv2` у TLS, однак MSCHAPv2 покладається на одинарний DES і несолені хеші MD4 NT — якщо клієнт пропускає перевірку сертифіката RADIUS-сервера (`Do not verify server identity`), підроблена точка доступу чи комутатор перехоплює виклик-відповідь MSCHAPv2 та розшифровує пароль AD офлайн (`hashcat`). Кешовані SSO/машинні обміни NTLM також блокуються Windows Credential Guard.'
         },
         {
           term: '`PEAP-GTC` (Generic Token Card) та `EAP-FAST` (RFC 4851)',
@@ -801,8 +821,8 @@
         headers: ['Протокол автентифікації', 'Головна криптографічна / операційна вада', 'Ламається на сучасних ОС?', 'Рекомендоване виправлення'],
         rows: [
           ['`EAP-MD5`', 'Немає зовнішнього TLS; словниковий злам; без ключів MSK', 'Не підтримується на Wi-Fi / MDM', 'Вимкнути глобально; мігрувати на `EAP-TLS` або `MAB+dACL`'],
-          ['`PEAPv0/MSCHAPv2`', 'Слабкий NT-хеш; перехоплення Evil-Twin без перевірки сертифіката', 'Не працює з Win11 Credential Guard', 'Мігрувати на `TEAP` або `EAP-TLS`'],
-          ['`EAP-FAST`', 'Ризик анонімного DH PAC у Phase 0; пропрієтарний Cisco', 'Немає вбудованого в Windows/macOS', 'Мігрувати на відкритий стандарт `TEAP` (RFC 7170)'],
+          ['`PEAPv0/MSCHAPv2`', 'Слабкий NT-хеш; перехоплення Evil-Twin без перевірки сертифіката', 'Блокує SSO/кеш у Win11 Credential Guard', 'Мігрувати на `TEAP` або `EAP-TLS`'],
+          ['`EAP-FAST`', 'Ризик анонімного DH PAC у Phase 0; пропрієтарний Cisco', 'Немає вбудованого в Windows/macOS', 'Мігрувати на відкритий стандарт `TEAP` (RFC 9930 / іст. 7170)'],
           ['Звичайний `MAB`', 'Нульова криптографія; MAC легко підробити з наклейки', 'Працює на всіх headless NIC', 'Примусово вмикати `Profiler` anomaly + `dACL` + `DAI`/`IPSG`']
         ]
       },
@@ -879,7 +899,7 @@
         {
           term: '`PEAPv0 / EAP-MSCHAPv2`, przechwytywanie Evil-Twin i błędy Credential Guard',
           detail:
-            'Opakowuje wewnętrzny `MSCHAPv2` w TLS, lecz MSCHAPv2 opiera się na pojedynczym DES i niesolonych skrótach MD4 NT — więc jeśli stacja pominie walidację certyfikatu serwera RADIUS (`Do not verify server identity`), fałszywy punkt dostępowy lub przełącznik przechwytuje wymianę MSCHAPv2 i łamie hasło AD offline (`hashcat`). Blokowany również przez Windows Credential Guard.'
+            'Opakowuje wewnętrzny `MSCHAPv2` w TLS, lecz MSCHAPv2 opiera się na pojedynczym DES i niesolonych skrótach MD4 NT — więc jeśli stacja pominie walidację certyfikatu serwera RADIUS (`Do not verify server identity`), fałswywy punkt dostępowy lub przełącznik przechwytuje wymianę MSCHAPv2 i łamie hasło AD offline (`hashcat`). Buforowane logowanie SSO/maszynowe NTLM blokuje też Windows Credential Guard.'
         },
         {
           term: '`PEAP-GTC` (Generic Token Card) oraz `EAP-FAST` (RFC 4851)',
@@ -915,8 +935,8 @@
         headers: ['Protokół uwierzytelniania', 'Główna wada kryptograficzna / operacyjna', 'Zawodzi na nowoczesnych OS?', 'Zalecana naprawa'],
         rows: [
           ['`EAP-MD5`', 'Brak zewnętrznego TLS; słownikowe łamanie offline; brak kluczy MSK', 'Brak wsparcia w Wi-Fi / MDM', 'Wyłącz globalnie; migruj do `EAP-TLS` lub `MAB+dACL`'],
-          ['`PEAPv0/MSCHAPv2`', 'Słaby skrót NT; przechwycenie Evil-Twin bez sprawdzenia certyfikatu', 'Zawodzi przy Win11 Credential Guard', 'Migruj do `TEAP` lub `EAP-TLS`'],
-          ['`EAP-FAST`', 'Ryzyko anonimowego DH PAC w Phase 0; własnościowy Cisco', 'Brak wbudowanej obsługi Windows/macOS', 'Migruj do otwartego standardu `TEAP` (RFC 7170)'],
+          ['`PEAPv0/MSCHAPv2`', 'Słaby skrót NT; przechwycenie Evil-Twin bez sprawdzenia certyfikatu', 'Blokuje SSO/bufor przy Win11 Credential Guard', 'Migruj do `TEAP` lub `EAP-TLS`'],
+          ['`EAP-FAST`', 'Ryzyko anonimowego DH PAC w Phase 0; własnościowy Cisco', 'Brak wbudowanej obsługi Windows/macOS', 'Migruj do otwartego standardu `TEAP` (RFC 9930 / hist. 7170)'],
           ['Zwykły `MAB`', 'Zero kryptografii; MAC łatwy do sklonowania z etykiety', 'Działa na każdym headless NIC', 'Wymuszaj anomalię `Profiler` + `dACL` + `DAI`/`IPSG`']
         ]
       },
