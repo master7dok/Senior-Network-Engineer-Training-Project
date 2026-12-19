@@ -1,0 +1,20 @@
+{
+  "authoritative_count": 4,
+  "pages": [
+    {
+      "offset": 1,
+      "limit": 2,
+      "response": [
+        { "id": "d1", "hostname": "SW-01", "serialNumber": "FOC1" },
+        { "id": "d2", "hostname": "SW-02", "serialNumber": "FOC2" }
+      ]
+    },
+    {
+      "offset": 3,
+      "limit": 2,
+      "response": [
+        { "id": "d2", "hostname": "SW-02", "serialNumber": "FOC2" }
+      ]
+    }
+  ]
+}

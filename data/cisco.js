@@ -3303,6 +3303,7 @@ show gnxi state`
               title: 'Catalyst Center Assurance, Embedded Packet Capture (EPC) & IOS-XE Packet-Trace',
               level: 'Senior',
               studyTime: '2.5 hrs',
+              designBrief: 'Combine Catalyst Center 2.3.7.x Assurance telemetry, Path Trace, and SWIM lifecycle context with on-box Catalyst 9000 EPC/FED punt counters and Catalyst 8000 QFP Packet-Trace to isolate silent drops inside switch/router ASICs.',
               tags: ['Catalyst Center', 'Assurance', 'SWIM', 'EPC', 'Packet-Trace', 'FED', 'QFP'],
               overview: 'Senior engineers cannot afford to wait for someone to drive to a remote branch with a Wireshark laptop and SPAN tap. Mastering Catalyst Center Assurance/SWIM workflows alongside on-box IOS-XE Embedded Packet Capture (EPC) and data-plane Packet-Trace/FED diagnostics lets you isolate drops directly inside the switch or router ASIC.',
               keyConcepts: [
@@ -3326,6 +3327,8 @@ show gnxi state`
               architectureDetails: [
                 'EPC Best Practice on Catalyst 9000: ALWAYS bind a narrow `access-list` (or `match ipv4 ...`) and cap `buffer size` (e.g., 10–50 MB) + `limit duration 60` so capturing high-throughput 10G/25G links does not exhaust switch DRAM or overload the CPU punt path!',
                 'Control-Plane EPC: Adding `control-plane` instead of an interface captures packets punted to the switch CPU (STP BPDUs, LACP, OSPF, ARP, RADIUS)—invaluable when physical ports look clean but control protocols fail.',
+                'Precondition & Risk Warning: Never bind unfiltered EPC on 10G/25G/100G interfaces under load without an explicit ACL and buffer/duration limits (`monitor capture MY_CAP access-list ... buffer size 20 limit duration 60`), and verify Assurance scores remain directional only rather than proving application reachability.',
+                'Deterministic Rollback: Stop and remove temporary captures immediately (`monitor capture MY_CAP stop`, `no monitor capture MY_CAP`), clear QFP debug conditions (`no debug platform condition all`), and verify CPU returns to baseline via `show processes cpu sorted`.',
                 'Catalyst 9000 UADP Hardware Drop Counters: When EPC sees packets entering an interface but never leaving, check `show platform hardware fed switch active qos queue stats` (buffer tail-drops) and `show platform software fed switch active drop` / `punt cause summary` to pinpoint ACL/QoS/security ASIC drops.'
               ],
               cliConfigs: [
@@ -3396,10 +3399,15 @@ no debug platform condition all`
                   'Verify `no monitor capture MY_CAP` removes the capture point cleanly.'
                 ]
               },
+              expected: 'Simulated evidence: `monitor capture MY_CAP` exports matched ACL flows cleanly without overloading CPU punts, while `show platform packet-trace summary` pins the exact QFP drop feature and `show platform software fed switch active punt cause summary` isolates ASIC punts.',
               references: [
                 {
                   label: 'Cisco Catalyst 9000 IOS XE 17.15 Network Management — Embedded Packet Capture',
                   url: 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/nmgmt/b_1712_nmgmt_9300_cg/configuring_packet_capture.html'
+                },
+                {
+                  label: 'Cisco Catalyst Assurance User Guide, Release 2.3.7.x',
+                  url: 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center-assurance/2-3-7/b_cisco_catalyst_assurance_2_3_7_ug.html'
                 }
               ]
             }

@@ -1,0 +1,7 @@
+{
+  "appliance_sku": "DN3-HW-APL",
+  "sites": [
+    { "siteCode": "PL-S01-MFG", "devices": 2000, "physical_ports": 52000, "concurrent_endpoints": 18000, "netflow_sec": 12000, "poe_headroom_pct": 11.5 },
+    { "siteCode": "DE-S07-RND", "devices": 2000, "physical_ports": 32000, "concurrent_endpoints": 14000, "netflow_sec": 10000, "poe_headroom_pct": 34.0 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "netbox": [
+    { "hostname": "PL-S01-MFG-SW01", "serial": "FOC2401001X", "siteCode": "PL-S01-MFG", "status": "active" },
+    { "hostname": "PL-S01-MFG-SW20", "serial": "FOC2409999X", "siteCode": "PL-S01-MFG", "status": "planned" },
+    { "hostname": "DE-S07-RND-SW02", "serial": "FOC2402002X", "siteCode": "DE-S07-RND", "status": "active" },
+    { "hostname": "FR-S26-OFC-SW03", "serial": "FOC2403003X", "siteCode": "FR-S26-OFC", "status": "active" }
+  ],
+  "catalyst_center": [
+    { "hostname": "PL-S01-MFG-SW01", "serialNumber": "FOC2401001X, FOC2401002X", "siteCode": "PL-S01-MFG", "collectionStatus": "Managed" },
+    { "hostname": "DE-S07-RND-SW02", "serialNumber": "FOC2402999RMA", "siteCode": "DE-S07-RND", "collectionStatus": "Managed" },
+    { "hostname": "FR-S26-OFC-SW03", "serialNumber": null, "siteCode": "FR-S26-OFC", "collectionStatus": "Partial Collection Failure" },
+    { "hostname": "ACQ-LEGACY-09-SW1", "serialNumber": "FOC1999111X", "siteCode": "UNASSIGNED", "collectionStatus": "Managed" }
+  ]
+}

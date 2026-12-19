@@ -212,6 +212,7 @@ show platform hardware fed switch active fwd-asic resource tcam utilization
       title: 'Catalyst Center Assurance, PnP Onboarding & Streaming Telemetry APIs',
       level: 'Senior',
       studyTime: '2.5 hrs',
+      designBrief: 'Master Catalyst Center 2.3.7.x / 3.x Zero-Touch PnP onboarding (Option 43 / DNS / SUDI), telemetry subscriptions (SNMPv3, Syslog, NetFlow, gRPC MDT), Assurance health score caveats, and TLS-verified Intent APIs.',
       tags: ['Catalyst Center', 'Assurance', 'PnP', 'Telemetry', 'REST API', 'NETCONF', 'Event Webhook'],
       overview: 'Cisco Catalyst Center (formerly DNA Center) 2.3.7+ unifies Zero-Touch Plug and Play (PnP) provisioning, Assurance health scoring, and Intent APIs/Webhooks. Engineers must understand how PnP discovery (DHCP Option 43 / DNS `pnpserver`), device telemetry subscription (SNMP/Syslog/NetFlow/gRPC MDT), and northbound REST/Webhook APIs work together—and how to isolate failures without breaking production telemetry.',
       keyConcepts: [
@@ -261,17 +262,18 @@ show telemetry ietf subscription all`
         },
         {
           title: 'Catalyst Center Northbound Intent API (Token + Client Health Query)',
-          platform: 'REST API / curl (Simulated Example)',
-          code: `# 1. Obtain X-Auth-Token from Catalyst Center
-curl -k -X POST https://catcenter.corp.local/dna/system/api/v1/auth/token \
-  -u "api-readonly:<PASSWORD>"
+          platform: 'REST API / curl (Simulated Example — Always Verify Corp CA in Production)',
+          code: `# 1. Obtain X-Auth-Token from Catalyst Center (use --cacert in production; avoid blind -k)
+curl --cacert /etc/ssl/certs/corp-ca.pem -X POST https://catcenter.corp.example/dna/system/api/v1/auth/token \
+  -u "\${CATC_USER}:\${CATC_PASS}"
 
 # 2. Query Assurance Network Health (using X-Auth-Token)
-curl -k -X GET "https://catcenter.corp.local/dna/intent/api/v1/network-health" \
+curl --cacert /etc/ssl/certs/corp-ca.pem -X GET "https://catcenter.corp.example/dna/intent/api/v1/network-health" \
   -H "X-Auth-Token: <JWT_TOKEN>" \
   -H "Accept: application/json"`
         }
       ],
+      expected: 'Simulated evidence: `show pnp trace` confirms Option 43 server binding via TCP/443 SUDI mutual auth, `show telemetry ietf subscription all` confirms active gRPC receivers, and green Assurance health scores still require external DNS/firewall/L3 verification before certifying application SLA.',
       troubleshooting: [
         {
           symptom: 'New Catalyst 9300 boots into PnP but never appears in Catalyst Center Unclaimed Devices',
@@ -328,12 +330,12 @@ curl -k -X GET "https://catcenter.corp.local/dna/intent/api/v1/network-health" \
       },
       references: [
         {
-          label: 'Cisco Catalyst Center 2.3.7.x Assurance User Guide',
-          url: 'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html'
+          label: 'Cisco Catalyst Assurance User Guide, Release 2.3.7.x',
+          url: 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center-assurance/2-3-7/b_cisco_catalyst_assurance_2_3_7_ug.html'
         },
         {
-          label: 'Cisco Catalyst Center Network Plug and Play Solution Guide',
-          url: 'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html'
+          label: 'Cisco Network Plug and Play Troubleshooting Guide for Catalyst Center',
+          url: 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/tech_notes/pnp-troubleshooting.html'
         }
       ]
     }

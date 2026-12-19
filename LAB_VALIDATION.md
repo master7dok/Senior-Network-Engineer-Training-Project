@@ -1,13 +1,13 @@
 # Laboratory Validation Ledger (`LAB_VALIDATION.md`)
 
 **Verification Environment:** Windows 11 Workstation · Node.js `v24.19.0` · Python `3.15.3` (`python3.15`) · Headless Chrome  
-**Last Audit Date:** 2026-12-18
+**Last Audit Date:** 2026-12-19
 
 ---
 
 ## 1. Downloadable Practical & Automation Lab Packages (`labs/`)
 
-| Package Path | Technology Scope | Host Prerequisites | Execution Status (`2026-12-18`) | Automated Test Hook |
+| Package Path | Technology Scope | Host Prerequisites | Execution Status (`2026-12-19`) | Automated Test Hook |
 | :--- | :--- | :--- | :--- | :--- |
 | `labs/linux/` | Linux netns, `tc tbf`/`netem`, VLAN, VXLAN (`link.sh`) | Linux VM (`iproute2`, `tc`, root/netns) | **Requires Linux VM** (unexecuted on Windows host) | Static reference in `core.js` |
 | `labs/frr/` | Dual-AS FRRouting eBGP (`r1.conf`, `r2.conf`) | Docker / FRR / Containerlab | **Emulator config** (config artifact only on Windows) | Static download in `app.js` |
@@ -65,10 +65,25 @@
 | `labs/nac-radius-acct-analyzer/` | RADIUS `Acct-Interim-Interval`, stale zombie sessions, `UDP 1813` vs `CoA-NAK` NAT mismatch auditor | Python 3.11+ stdlib | **`test_radius_acct_analyzer.py` Locally executed (7/7 PASS)** | `python-test.cjs` |
 | `labs/nac-dyn-vlan-validator/` | Access-switch local VLAN DB, `Voice Domain` CDP/LLDP-MED, `CTS SGT` & `CMD 0x8909` MTU (`>=1526B`) auditor | Python 3.11+ stdlib | **`test_nac_dyn_vlan_validator.py` Locally executed (7/7 PASS)** | `python-test.cjs` |
 | `labs/nac-migration-readiness/` | 50-site / 2,000-switch / 40,000-endpoint Monitor -> Low-Impact -> Closed cutover readiness assessor | Python 3.11+ stdlib | **`test_nac_migration_readiness.py` Locally executed (7/7 PASS)** | `python-test.cjs` |
+| `labs/catc-aruba-central-normalizer/` | Normalize Cisco Catalyst Center & HPE Aruba Central multi-vendor device inventory schemas | Python 3.11+ stdlib | **`test_aruba_central_normalizer.py` Locally executed (2/2 PASS)** | `python-test.cjs` |
+| `labs/catc-capacity-dashboard-builder/` | Build multi-site port, PoE, CPU/memory & Assurance capacity rollup dashboard payload | Python 3.11+ stdlib | **`test_capacity_dashboard.py` Locally executed (2/2 PASS)** | `python-test.cjs` |
+| `labs/catc-change-report-generator/` | Generate executive & operator post-change validation summaries from synthetic run data | Python 3.11+ stdlib | **`test_change_report_generator.py` Locally executed (2/2 PASS)** | `python-test.cjs` |
+| `labs/catc-event-webhook-processor/` | Parse, deduplicate & route Catalyst Center Assurance/SWIM webhook event payloads | Python 3.11+ stdlib | **`test_event_webhook_processor.py` Locally executed (2/2 PASS)** | `python-test.cjs` |
+| `labs/catc-health-trend-analyzer/` | Analyze site/device health score trends and flag chronic degradations across windows | Python 3.11+ stdlib | **`test_health_trend_analyzer.py` Locally executed (2/2 PASS)** | `python-test.cjs` |
+| `labs/catc-inventory-collector/` | Paginated offline Catalyst Center collector (`limit<=500`, `/count` check, token & `429` retry) | Python 3.11+ stdlib | **`test_catc_inventory_collector.py` Locally executed (5/5 PASS)** | `python-test.cjs` |
+| `labs/catc-lifecycle-reporter/` | Track EoS/EoL, LDOS, software drift & hardware refresh backlog across 50 sites | Python 3.11+ stdlib | **`test_lifecycle_reporter.py` Locally executed (2/2 PASS)** | `python-test.cjs` |
+| `labs/catc-logical-physical-reconciler/` | Reconcile logical stack/SVL parent records against physical chassis/member serial numbers | Python 3.11+ stdlib | **`test_logical_physical_reconciler.py` Locally executed (3/3 PASS)** | `python-test.cjs` |
+| `labs/catc-multisite-config-compliance/` | Evaluate multi-site intended-vs-observed config compliance and baseline exceptions | Python 3.11+ stdlib | **`test_multisite_compliance.py` Locally executed (2/2 PASS)** | `python-test.cjs` |
+| `labs/catc-netbox-reconciler/` | Reconcile Catalyst Center inventory against NetBox SoT without destructive auto-deletes or silent duplicate overwrites | Python 3.11+ stdlib | **`test_catc_netbox_reconciler.py` Locally executed (5/5 PASS)** | `python-test.cjs` |
+| `labs/catc-pagination-validator/` | Audit REST API `limit`/`offset`/`/count` pagination parity and silent `500`-item truncation | Python 3.11+ stdlib | **`test_catc_pagination_validator.py` Locally executed (5/5 PASS)** | `python-test.cjs` |
+| `labs/catc-stack-svl-validator/` | Validate StackWise & StackWise Virtual inventory consistency across member switches | Python 3.11+ stdlib | **`test_stack_svl_validator.py` Locally executed (2/2 PASS)** | `python-test.cjs` |
+| `labs/catc-swim-compliance-analyzer/` | Analyze fleet IOS-XE image compliance against golden versions and platform exceptions | Python 3.11+ stdlib | **`test_swim_compliance_analyzer.py` Locally executed (3/3 PASS)** | `python-test.cjs` |
+| `labs/catc-swim-readiness-engine/` | Evaluate SWIM pre-flight readiness (`flash`, Install mode, uncommitted packages, freeze window) | Python 3.11+ stdlib | **`test_swim_readiness_engine.py` Locally executed (5/5 PASS)** | `python-test.cjs` |
+| `labs/catc-topology-graph-builder/` | Build CDP/LLDP topology adjacency graphs, shortest-path impact & stale-link anomalies | Python 3.11+ stdlib | **`test_catc_topology_graph.py` Locally executed (2/2 PASS)** | `python-test.cjs` |
 
 ---
 
 ## 2. Verification & Classification Integrity Rules
 
-- **`Locally executed`:** All **51** automated Python `unittest` suites inside `python-test.cjs` (**`324`** unit tests total across `51` files: `256` baseline/Batch 1–5B + `68` Batch 5C.1 NAC) + `37` inline fixture checks (`22` automation + `8` workshop + `4` vendor Python + `3` Node) + `ospf-mtu` (`6/6`) + `phase3` (`5/5`) = **`335` Python unit tests + `37` fixture checks** verified directly on Windows 11 with Python `3.15.3` (`python3.15 -B`), plus **`15/15`** Cisco calculator/drill unit tests (`node cisco-tools.test.cjs`), **`38/38`** interactive routing simulator/calculator unit tests (`node routing-tools.test.cjs`), **`10/10`** interactive NAC policy/802.1X unit tests (`node nac-tools.test.cjs`), and **`20/20`** synthetic defect-detection & clean regression checks (`node content-quality-audit.test.cjs`).
-- **`Simulated` / `Virtual Appliance` / `Emulator tested`:** Proprietary firewall/switch/router/ISE/ClearPass CLI and Live Log sessions, Catalyst 9200–9600/8300/ASR1K/ISE 3.4/F5/Check Point/Zscaler/Infoblox/Cloudflare/Akamai/Netskope/BlueCat/PKI outputs, E2E AWS/K8s traces, `#/academy/routing` solvers, `#/academy/nac` simulators, and `#/academy/tshoot` `125`-scenario evidence remain explicitly marked **`Simulated evidence`**. Live proprietary appliances and Docker/Containerlab FRR kernel tests (`labs/frr-proxmox-routing-labs/`, `labs/ospf-mtu/`, `labs/bgp-leak/`) were not executed on this Windows workstation (`Device tested: 0`).
+- **`Locally executed`:** All **66** automated Python `unittest` suites inside `python-test.cjs` (**`368`** unit tests total across `66` files: `324` baseline/Batch 1–5C.1 + `44` Batch 5C.2 Catalyst Center after Phase A QA hardening) + `37` inline fixture checks (`22` automation + `8` workshop + `4` vendor Python + `3` Node) + `ospf-mtu` (`6/6`) + `phase3` (`5/5`) = **`379` Python unit tests + `37` fixture checks** verified directly on Windows 11 with Python `3.15.3` (`python3.15 -B`), plus **`15/15`** Cisco calculator/drill unit tests (`node cisco-tools.test.cjs`), **`38/38`** interactive routing simulator/calculator unit tests (`node routing-tools.test.cjs`), **`32/32`** interactive NAC policy/802.1X unit tests (`node nac-tools.test.cjs`), **`65/65`** interactive Catalyst Center workbench unit tests (`node catc-tools.test.cjs`), and **`25/25`** synthetic defect-detection & clean regression checks (`node content-quality-audit.test.cjs`).
+- **`Simulated` / `Virtual Appliance` / `Emulator tested`:** Proprietary firewall/switch/router/ISE/ClearPass/Catalyst Center CLI, API JSON, GUI, and Live Log sessions, Catalyst 9200–9600/8300/ASR1K/ISE 3.4/Catalyst Center `2.3.7.x`/`3.x`/F5/Check Point/Zscaler/Infoblox/Cloudflare/Akamai/Netskope/BlueCat/PKI outputs, E2E AWS/K8s traces, `#/academy/routing` solvers, `#/academy/nac` simulators, `#/academy/catalyst-center` interactive tabs, and `#/academy/tshoot` `155`-scenario evidence remain explicitly marked **`Simulated evidence`**. Live proprietary appliances and Docker/Containerlab FRR kernel tests (`labs/frr-proxmox-routing-labs/`, `labs/ospf-mtu/`, `labs/bgp-leak/`) were not executed on this Windows workstation (`Device tested: 0`).

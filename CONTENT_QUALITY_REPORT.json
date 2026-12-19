@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T21:34:54.513Z",
-  "topicsAudited": 988,
+  "generatedAt": "2026-12-19T09:08:40.965Z",
+  "topicsAudited": 1048,
   "vendorsAudited": 12,
   "counts": {
     "confirmedErrors": 0,
     "potentialInconsistencies": 0,
     "manualReviewRequired": 0,
-    "missingInformation": 559,
+    "missingInformation": 555,
     "informationalWarnings": 987
   },
   "categoryBreakdown": {
@@ -14,8 +14,8 @@
     "potentialInconsistencies": {},
     "manualReviewRequired": {},
     "missingInformation": {
-      "MISSING_DESIGN_BRIEF": 446,
-      "MISSING_EXPECTED_OUTPUT": 113
+      "MISSING_DESIGN_BRIEF": 444,
+      "MISSING_EXPECTED_OUTPUT": 111
     },
     "informationalWarnings": {
       "MISSING_PLATFORM_VERSION": 283,
@@ -34,7 +34,7 @@
   ],
   "desktopExportCheck": {
     "exists": true,
-    "bytes": 10677832,
+    "bytes": 11456204,
     "missingTopicsCount": 0,
     "missingSample": [],
     "suspiciousUndefined": true
@@ -612,26 +612,6 @@
       {
         "code": "MISSING_EXPECTED_OUTPUT",
         "location": "cisco/programmability-telemetry/yang-mdt-gnmi/netconf-restconf-gnmi-mdt",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/programmability-telemetry/cat-center-epc-packet-trace/catalyst-center-epc-packet-trace",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/programmability-telemetry/cat-center-epc-packet-trace/catalyst-center-epc-packet-trace",
-        "detail": "Topic has CLI configurations but lacks expected verification summary."
-      },
-      {
-        "code": "MISSING_DESIGN_BRIEF",
-        "location": "cisco/programmability-telemetry/cat-center-epc-packet-trace/cisco-catcenter-assurance",
-        "detail": "Topic has no structured designBrief."
-      },
-      {
-        "code": "MISSING_EXPECTED_OUTPUT",
-        "location": "cisco/programmability-telemetry/cat-center-epc-packet-trace/cisco-catcenter-assurance",
         "detail": "Topic has CLI configurations but lacks expected verification summary."
       },
       {
@@ -3489,12 +3469,12 @@
       {
         "code": "VAGUE_CLI_PLATFORM",
         "location": "cisco/programmability-telemetry/cat-center-epc-packet-trace/cisco-catcenter-assurance#cli[1]",
-        "detail": "Platform \"REST API / curl (Simulated Example)\" lacks clear OS/tool identifier."
+        "detail": "Platform \"REST API / curl (Simulated Example — Always Verify Corp CA in Production)\" lacks clear OS/tool identifier."
       },
       {
         "code": "MISSING_PLATFORM_VERSION",
         "location": "cisco/programmability-telemetry/cat-center-epc-packet-trace/cisco-catcenter-assurance#cli[1]",
-        "detail": "Platform \"REST API / curl (Simulated Example)\" omits explicit OS/software version."
+        "detail": "Platform \"REST API / curl (Simulated Example — Always Verify Corp CA in Production)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",

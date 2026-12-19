@@ -1,0 +1,9 @@
+{
+  "events": [
+    { "eventId": "DEVICE_UNREACHABLE", "deviceName": "PL-S01-MFG-SW10", "severity": 1 },
+    { "eventId": "DEVICE_UNREACHABLE", "deviceName": "PL-S01-MFG-SW10", "severity": 1 },
+    { "eventId": "AP_DISCONNECTED", "deviceName": "PL-S01-MFG-AP01", "parentSwitch": "PL-S01-MFG-SW10", "severity": 2 },
+    { "eventId": "AP_DISCONNECTED", "deviceName": "PL-S01-MFG-AP02", "parentSwitch": "PL-S01-MFG-SW10", "severity": 2 },
+    { "eventId": "SWIM_IMAGE_DISTRIBUTED", "deviceName": "PL-S01-MFG-SW02", "severity": 4 }
+  ]
+}

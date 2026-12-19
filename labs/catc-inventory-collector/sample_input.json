@@ -1,0 +1,10 @@
+{
+  "reported_count": 5,
+  "devices": [
+    { "id": "uuid-01", "hostname": "PL-S01-MFG-SW01", "managementIpAddress": "10.240.0.1", "softwareVersion": "17.12.4", "reachabilityStatus": "Reachable", "collectionStatus": "Managed" },
+    { "id": "uuid-02", "hostname": "PL-S01-MFG-SW02", "managementIpAddress": "10.240.0.2", "softwareVersion": "17.12.4", "reachabilityStatus": "Reachable", "collectionStatus": "Managed" },
+    { "id": "uuid-03", "hostname": "DE-S07-RND-SW01", "managementIpAddress": "10.240.1.1", "softwareVersion": null, "reachabilityStatus": "Reachable", "collectionStatus": "Partial Collection Failure" },
+    { "id": "uuid-04", "hostname": "FR-S26-OFC-SW01", "managementIpAddress": "10.240.2.1", "softwareVersion": "17.9.4a", "reachabilityStatus": "Reachable", "collectionStatus": "Managed" },
+    { "id": "uuid-05", "hostname": "JP-S46-MFG-SW01", "managementIpAddress": "10.240.3.1", "softwareVersion": "17.12.4", "reachabilityStatus": "Reachable", "collectionStatus": "Managed" }
+  ]
+}

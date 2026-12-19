@@ -1,0 +1,11 @@
+{
+  "change_id": "CHG-2026-SWIM-EMEA-01",
+  "pre_snapshots": [
+    { "hostname": "PL-S01-MFG-SW03", "softwareVersion": "17.9.4a", "ospfFull": 2, "bgpEstablished": 2, "lacpBundled": 4 },
+    { "hostname": "PL-S01-MFG-SW11", "softwareVersion": "17.9.4a", "ospfFull": 0, "bgpEstablished": 0, "lacpBundled": 2 }
+  ],
+  "post_snapshots": [
+    { "hostname": "PL-S01-MFG-SW03", "softwareVersion": "17.12.4", "targetVersion": "17.12.4", "ospfFull": 2, "bgpEstablished": 2, "lacpBundled": 4 },
+    { "hostname": "PL-S01-MFG-SW11", "softwareVersion": "17.12.4", "targetVersion": "17.12.4", "ospfFull": 0, "bgpEstablished": 0, "lacpBundled": 1 }
+  ]
+}

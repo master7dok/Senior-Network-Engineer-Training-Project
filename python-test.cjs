@@ -92,7 +92,22 @@ for(const labTest of [
  'labs/nac-endpoint-inventory-recon/test_nac_endpoint_recon.py',
  'labs/nac-radius-acct-analyzer/test_radius_acct_analyzer.py',
  'labs/nac-dyn-vlan-validator/test_nac_dyn_vlan_validator.py',
- 'labs/nac-migration-readiness/test_nac_migration_readiness.py'
+ 'labs/nac-migration-readiness/test_nac_migration_readiness.py',
+ 'labs/catc-aruba-central-normalizer/test_aruba_central_normalizer.py',
+ 'labs/catc-capacity-dashboard-builder/test_capacity_dashboard.py',
+ 'labs/catc-change-report-generator/test_change_report_generator.py',
+ 'labs/catc-event-webhook-processor/test_event_webhook_processor.py',
+ 'labs/catc-health-trend-analyzer/test_health_trend_analyzer.py',
+ 'labs/catc-inventory-collector/test_catc_inventory_collector.py',
+ 'labs/catc-lifecycle-reporter/test_lifecycle_reporter.py',
+ 'labs/catc-logical-physical-reconciler/test_logical_physical_reconciler.py',
+ 'labs/catc-multisite-config-compliance/test_multisite_compliance.py',
+ 'labs/catc-netbox-reconciler/test_catc_netbox_reconciler.py',
+ 'labs/catc-pagination-validator/test_catc_pagination_validator.py',
+ 'labs/catc-stack-svl-validator/test_stack_svl_validator.py',
+ 'labs/catc-swim-compliance-analyzer/test_swim_compliance_analyzer.py',
+ 'labs/catc-swim-readiness-engine/test_swim_readiness_engine.py',
+ 'labs/catc-topology-graph-builder/test_catc_topology_graph.py'
 ]){
  execFileSync(process.env.PYTHON||'python3',['-B',require('node:path').join(__dirname,labTest)],{cwd:__dirname,encoding:'utf8',timeout:15000})
  console.log('PASS',labTest)

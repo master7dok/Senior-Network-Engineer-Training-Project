@@ -1,0 +1,21 @@
+{
+  "golden_rules": {
+    "global_required": ["logging host 10.255.20.50", "snmp-server group CATC_V3 v3 priv"],
+    "site_required": {
+      "PL-S01-MFG": ["ntp server 10.250.10.21 prefer"]
+    },
+    "forbidden": ["snmp-server community public", "transport input telnet"]
+  },
+  "devices": [
+    {
+      "hostname": "PL-S01-MFG-SW01",
+      "siteCode": "PL-S01-MFG",
+      "runningConfig": "! Last configuration change at 12:00 UTC\nntp clock-period 17179886\nntp server 10.250.10.21 prefer\nlogging host 10.255.20.50\nsnmp-server group CATC_V3 v3 priv\n"
+    },
+    {
+      "hostname": "PL-S01-MFG-SW09",
+      "siteCode": "PL-S01-MFG",
+      "runningConfig": "logging host 10.255.20.50\nsnmp-server community public RO\n"
+    }
+  ]
+}

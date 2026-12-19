@@ -1,0 +1,9 @@
+{
+  "catalyst_center": [
+    { "hostname": "PL-S01-MFG-SW01", "managementIpAddress": "10.240.0.1", "platformId": "C9300-48UXM, C9300-48UXM", "serialNumber": "FOC2401001X, FOC2401002X", "softwareVersion": "17.12.4", "siteCode": "PL-S01-MFG", "collectionStatus": "Managed" }
+  ],
+  "aruba_central": [
+    { "name": "PL-S01-MFG-VSX1", "ip_address": "10.240.0.51", "model": "JL658A", "serial": "SG12345001", "firmware_version": "10.13.1000", "site": "PL-S01-MFG", "status": "Up" },
+    { "name": "PL-S01-MFG-VSX2", "ip_address": "10.240.0.52", "model": "JL658A", "serial": "SG12345002", "firmware_version": "10.13.1000", "site": "PL-S01-MFG", "status": "Down" }
+  ]
+}

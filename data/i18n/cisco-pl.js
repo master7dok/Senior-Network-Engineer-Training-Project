@@ -1415,6 +1415,7 @@ window.LEARNING_I18N.pl.vendors['cisco'] = {
     },
     'catalyst-center-epc-packet-trace': {
       title: 'Catalyst Center Assurance, Embedded Packet Capture (EPC) i IOS-XE Packet-Trace',
+      designBrief: 'Połącz telemetrię Catalyst Center 2.3.7.x Assurance, Path Trace oraz kontekst SWIM z lokalnymi licznikami EPC/FED na Catalyst 9000 i QFP Packet-Trace na Catalyst 8000 w celu izolacji cichych strat wewnątrz układów ASIC.',
       overview: 'Starszy inżynier nie może czekać, aż ktoś pojedzie do oddziału z laptopem z Wiresharkiem i tapem SPAN. Połączenie Catalyst Center Assurance/SWIM z wbudowanym w IOS-XE Embedded Packet Capture (EPC) oraz diagnostyką płaszczyzny danych Packet-Trace/FED pozwala zlokalizować odrzucenia pakietów bezpośrednio wewnątrz układu ASIC przełącznika lub routera.',
       keyConcepts: [
         {

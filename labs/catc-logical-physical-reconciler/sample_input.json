@@ -1,0 +1,7 @@
+{
+  "devices": [
+    { "hostname": "PL-S01-MFG-SW01", "platformId": "C9606R, C9606R", "serialNumber": "FXS2401001A, FXS2401002A", "expectedMemberCount": 2, "collectionStatus": "Managed", "siteCode": "PL-S01-MFG" },
+    { "hostname": "PL-S01-MFG-SW11", "platformId": "C9300-48UXM, C9300-48P", "serialNumber": "FOC2402001X, FOC2402002X, FOC2402003X", "expectedMemberCount": 3, "collectionStatus": "Managed", "siteCode": "PL-S01-MFG" },
+    { "hostname": "DE-S07-RND-SW04", "platformId": "C9300-48UXM", "serialNumber": "FOC2402003X", "expectedMemberCount": 2, "collectionStatus": "Partial Collection Failure", "siteCode": "DE-S07-RND" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "devices": [
+    { "hostname": "PL-S01-MFG-SW01", "memory_pct_daily": [48, 49, 48, 50, 49], "crc_daily": [0, 0, 0, 0, 0] },
+    { "hostname": "DE-S07-RND-SW02", "memory_pct_daily": [58, 65, 72, 79, 86], "crc_daily": [2, 15, 34, 88, 140] },
+    { "hostname": "MX-S40-MFG-SW05", "memory_pct_daily": [45, null, null, 46, null], "crc_daily": [] }
+  ]
+}

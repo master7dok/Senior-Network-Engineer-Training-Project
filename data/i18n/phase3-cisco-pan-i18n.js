@@ -262,6 +262,7 @@
   // ===========================================================================
   reg('uk', 'cisco', 'cisco-catcenter-assurance', {
     title: 'Catalyst Center Assurance, PnP Onboarding та API потокової телеметрії',
+    designBrief: 'Опануйте Zero-Touch PnP підключення у Catalyst Center 2.3.7.x / 3.x (Option 43 / DNS / SUDI), підписки телеметрії (SNMPv3, Syslog, NetFlow, gRPC MDT), межі індексів Assurance і TLS-захищені Intent API.',
     overview: 'Cisco Catalyst Center (раніше DNA Center) 2.3.7+ об’єднує автоматичне підключення Zero-Touch Plug and Play (PnP), оцінку здоров’я Assurance та Intent API/Webhooks. Інженери мають розуміти взаємодію виявлення PnP (DHCP Option 43 / DNS `pnpserver`), підписок телеметрії (SNMP/Syslog/NetFlow/gRPC MDT) та північних REST/Webhook API — і вміти локалізувати збої без порушення робочої телеметрії.',
     keyConcepts: [
       {
@@ -351,6 +352,7 @@
 
   reg('pl', 'cisco', 'cisco-catcenter-assurance', {
     title: 'Catalyst Center Assurance, onboarding PnP i API telemetrii strumieniowej',
+    designBrief: 'Opanuj onboarding Zero-Touch PnP w Catalyst Center 2.3.7.x / 3.x (Option 43 / DNS / SUDI), subskrypcje telemetrii (SNMPv3, Syslog, NetFlow, gRPC MDT), ograniczenia ocen Assurance oraz bezpieczne TLS Intent API.',
     overview: 'Cisco Catalyst Center (dawniej DNA Center) 2.3.7+ łączy automatyczne wdrażanie Zero-Touch Plug and Play (PnP), ocenę kondycji Assurance oraz Intent API/Webhooks. Inżynierowie muszą rozumieć współpracę mechanizmu PnP (DHCP Option 43 / DNS `pnpserver`), subskrypcji telemetrii (SNMP/Syslog/NetFlow/gRPC MDT) oraz północnych interfejsów REST/Webhook API — a także izolować awarie bez zakłócania produkcyjnej telemetrii.',
     keyConcepts: [
       {

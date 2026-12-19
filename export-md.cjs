@@ -178,7 +178,7 @@ w('# Senior Network Engineer Hub — Complete English Knowledge Base, Project St
 w('');
 w(`- **Export Date:** ${new Date().toISOString().slice(0, 10)}`);
 w(`- **Language:** English (Canonical Source; full UI + content overlays also exist in Ukrainian \`uk\` and Polish \`pl\`)`);
-w(`- **Git Branch / Last Commit / Local Status:** \`${gitBranch}\` @ \`${gitHead}\` (Working tree: \`${modCount}\` modified, \`${untrackCount}\` untracked, \`${delCount}\` deleted — Batch 5A Enterprise Cisco Campus & Lifecycle Expansion built atop Batch 4.5 checkpoint)`);
+w(`- **Git Branch / Last Commit / Local Status:** \`${gitBranch}\` @ \`${gitHead}\` (Working tree: \`${modCount}\` modified, \`${untrackCount}\` untracked, \`${delCount}\` deleted — Batch 5C.2 Cisco Catalyst Center Enterprise Engineering built atop Batch 5C.1 checkpoint)`);
 w(`- **Vendors / Domains:** ${hub.vendors.length}`);
 w(`- **Total Deep-Dive Topics:** ${totalTopics} (${totalCategories} categories, ${totalSubcategories} subcategories, ${totalQA} topic Q&As / ${uniquePrompts.size} unique normalized prompts across all banks, ${totalBlocks} CLI/config blocks, ${totalTroubleshooting} troubleshooting scenarios, ${totalDesigns} design briefs)`);
 w(`- **Cross-Vendor Production Incidents (\`PHASE_CASES\`):** ${(ctx.PHASE_CASES || []).length}`);
@@ -235,7 +235,7 @@ w('');
 // =========================================================================
 w('## Part 0 — Project Engineering State, Architecture & AI Handoff Brief');
 w('');
-w('This section is generated directly from the live repository source files and runtime registries so any AI assistant or developer reading this single file immediately understands the exact architecture, verified Batch 4.5 checkpoint state, lab suite inventory, honest remaining backlogs (`SERVICES_EXPANSION_BACKLOG.md`, `CISCO_EXPERT_BACKLOG.md`), and non-destructive continuation constraints.');
+w('This section is generated directly from the live repository source files and runtime registries so any AI assistant or developer reading this single file immediately understands the exact architecture, verified Batch 5C.1/5C.2 checkpoint state, interactive workbenches, lab suite inventory, honest remaining backlogs (`SERVICES_EXPANSION_BACKLOG.md`, `CISCO_EXPERT_BACKLOG.md`), and non-destructive continuation constraints.');
 w('');
 
 w('### 0.1 Git Checkpoint, Workspace Status & Release Hygiene');
@@ -893,6 +893,26 @@ w('');
 });
 
 // =========================================================================
+// INTERACTIVE WORKBENCHES & SIMULATION ENGINE SPECIFICATIONS
+// =========================================================================
+w('### Interactive Simulation Workbenches & Algorithm Specifications (`catc-tools.js`, `nac-tools.js`, `routing-tools.js`, `cisco-tools.js`)');
+w('');
+w('#### Catalyst Center Enterprise Engineering Workbench (`catc-tools.js` · Route: `#/academy/catalyst-center`)');
+w('- **Synthetic Dataset Architecture (100% Offline, Deterministic PRNG Seed `20261218`):**');
+w('  - Generates `50` sites across `10` countries (`PL`, `DE`, `CZ`, `NL`, `UK`, `FR`, `US`, `MX`, `SG`, `JP`; `EMEA`/`AMER`/`APAC`), `2,000` logical switches (`C9300-48UXM`, `C9200L-48P-4X`, `IE-3400-8T2S`, `C9500-48Y4C`, `C9606R`), `>3,000` physical StackWise/SVL chassis records, and `2,000` wireless APs (`4,000` logical devices total).');
+w('  - Intentionally injects realistic brownfield defects: M&A legacy site naming outlier (`ACQ-LEGACY-09`), duplicate serials (`FOC9999DUPL`), duplicate management IP (`10.240.0.10`), `Unassigned` devices, `Partial Collection Failure` / `Unreachable` states, sub-`2.5x` stack-member flash shortages, and EoSW (`17.3.6`) software drift.');
+w('- **Algorithms, Invariants & Simulated Limitations:**');
+w('  1. **Intent API Playground (`executeSimulatedApiRequest`):** Enforces 1-based pagination (`offset >= 1`), `limit <= 500` ceiling, exact `/network-device/count` parity (`4,000`), and models `13` failure scenarios (`401`, `403`, `400`, `404`, `429 Retry-After: 5`, `503`, `504`, `202 async-accepted`, `200 isError: true`, `partial-response` omitting `3,500` items). Emitted Python examples enforce `os.environ` secrets and `verify=CA_BUNDLE`.');
+w('  2. **Logical-to-Physical Inventory Explorer & External Reconciler (`summarizeInventory`, `reconcileExternalInventory`, `exportInventoryCSV/JSON`):** Splits comma-delimited `serialNumber` strings (`"SN1, SN2"`) per chassis while quoting CSV multi-serials per RFC 4180 and classifying external CMDB mismatches without issuing blind auto-deletes.');
+w('  3. **SWIM 15-State FSM & Wave Planner (`canTransitionSwimState`, `planSwimCampaign`, `simulateSwimDeviceWorkflow`):** Strictly enforces valid state transitions (blocking `Distribution Failed -> Activation Scheduled / Completed`), separates daytime WAN-throttled image pre-staging from maintenance-window activation math, partitions `Pilot / Wave-A / Wave-B`, and covers `11` fault modes including `insufficient-flash`, `reconnect-timeout` (`Recovery Required`), and `post-routing-fail`.');
+w('  4. **CDP/LLDP Physical vs Logical Topology Explorer (`computeShortestPath`):** Contrasts collapsed logical EtherChannel abstractions against physical member links across `PL-S01-MFG` and `DE-S07-RND`, executes BFS shortest-path recalculation under simulated link cuts, and surfaces `port-channel-member-loss`, `unexpected-link-speed` (`100M` on 1G trunks), `stale-cdp`, `one-sided-neighbor`, and duplicate-hostname anomalies.');
+w('  5. **Evidence-Based Compliance Scorer (`scoreDeviceCompliance`):** Starts at `100` and deducts documented rule penalties (`Config Drift -20`, `Unsupported SW -20`, `Missing Redundancy -15`, `Missing Backup -10`, `Insufficient Flash -10`, `VLAN Mismatch -10`, `EoSW -10`, `Missing Description -5`), pairing numeric score with hard gate blockers and Expected/Observed/Diff/Rollback evidence.');
+w('- **Explicit Limitations & Test Coverage (`catc-tools.test.cjs`):** 100% offline synthetic simulation (`Device tested: 0`); does not contact real Cisco Catalyst Center APIs or claim exact real-hardware boot timings or uniform hardware feature parity across IOS-XE builds. Verified by `12` automated unit tests in `catc-tools.test.cjs` and end-to-end Chromium interactions in `browser-test.cjs`.');
+w('');
+w('- **Related Interactive Simulators:** `cisco-tools.js` (`#/academy/cisco`: 7 Catalyst/SVL/PoE/QoS calculators + STP trainer), `routing-tools.js` (`#/academy/routing`: BGP 13-step, OSPF E1/E2/N1/N2, LPM, Subnetting, BFD/QoS/Redistribution tools), `nac-tools.js` (`#/academy/nac`: 802.1X/EAP/MAB/TEAP Policy Set evaluator & flow trainer).');
+w('');
+
+// =========================================================================
 // DETAILED LABS & PYTHON AUTOMATION PACKAGES
 // =========================================================================
 w('### Downloadable Executable Lab Packages & Python Automation Suites (`labs/`)');
@@ -942,8 +962,8 @@ function labExecStatus(dirName, files) {
   return hasTestPy ? 'Python 3.11+ stdlib `unittest` **Locally executed** (`PASS` in `python-test.cjs`)' : 'Static artifact';
 }
 
-// 1. Master 19-Lab Inventory Matrix
-w(`#### Master Lab Package Matrix (${labDirs.length} Directories)`);
+// 1. Master Lab Inventory Matrix
+w(`#### Master Downloadable Lab Package Matrix (${labDirs.length} Directories)`);
 w('');
 w('| Package | Category | Files (`labs/<dir>/`) | Wired Topics & Academy | Automated Test Hook & Status |');
 w('| --- | --- | --- | --- | --- |');

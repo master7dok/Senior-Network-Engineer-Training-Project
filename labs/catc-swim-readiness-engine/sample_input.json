@@ -1,0 +1,24 @@
+{
+  "switches": [
+    {
+      "hostname": "PL-S01-MFG-SW10",
+      "collectionStatus": "Managed",
+      "installMode": true,
+      "manualBoot": false,
+      "unsavedConfigDiff": false,
+      "haDegraded": false,
+      "imageSizeMb": 1240,
+      "flashFreeMbByMember": { "flash-1": 4200, "flash-2": 4100 }
+    },
+    {
+      "hostname": "PL-S01-MFG-SW12",
+      "collectionStatus": "Managed",
+      "installMode": true,
+      "manualBoot": false,
+      "unsavedConfigDiff": true,
+      "haDegraded": false,
+      "imageSizeMb": 1240,
+      "flashFreeMbByMember": { "flash-1": 4200, "flash-2": 4200, "flash-3": 1400 }
+    }
+  ]
+}

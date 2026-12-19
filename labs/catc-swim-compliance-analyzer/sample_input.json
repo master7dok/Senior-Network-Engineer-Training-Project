@@ -1,0 +1,15 @@
+{
+  "golden_catalog": {
+    "C9300-48UXM": "17.12.4",
+    "C9500-48Y4C": "17.12.4",
+    "IE-3400-8T2S": "17.12.4"
+  },
+  "site_exceptions": {
+    "PL-S01-MFG:IE-3400-8T2S": "17.9.4a"
+  },
+  "devices": [
+    { "hostname": "PL-S01-MFG-SW35", "siteCode": "PL-S01-MFG", "platformId": "IE-3400-8T2S", "softwareVersion": "17.9.4a", "collectionStatus": "Managed" },
+    { "hostname": "DE-S07-RND-SW01", "siteCode": "DE-S07-RND", "platformId": "C9300-48UXM", "softwareVersion": "17.6.5", "collectionStatus": "Managed" },
+    { "hostname": "MX-S40-MFG-SW08", "siteCode": "MX-S40-MFG", "platformId": "C9300-48UXM", "softwareVersion": null, "collectionStatus": "Partial Collection Failure" }
+  ]
+}

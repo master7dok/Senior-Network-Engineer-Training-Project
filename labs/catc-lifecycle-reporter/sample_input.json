@@ -1,0 +1,13 @@
+{
+  "reference_year": 2027,
+  "eol_catalog": {
+    "WS-C3850-48P": { "eosw_year": 2022, "ldos_year": 2025 },
+    "C9300-48UXM":  { "eosw_year": 2030, "ldos_year": 2033 },
+    "C9200-48P":    { "eosw_year": 2027, "ldos_year": 2030 }
+  },
+  "devices": [
+    { "hostname": "PL-S01-MFG-SW01", "siteCode": "PL-S01-MFG", "platformId": "C9300-48UXM, C9300-48UXM" },
+    { "hostname": "ACQ-OLD-SW09",    "siteCode": "ACQ-LEGACY", "platformId": "WS-C3850-48P" },
+    { "hostname": "DE-S06-OFC-SW04", "siteCode": "DE-S06-OFC", "platformId": "C9200-48P" }
+  ]
+}

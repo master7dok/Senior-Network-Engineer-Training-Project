@@ -14,6 +14,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     cisco:['Cisco Expert Hub','Ekspert Cisco i Narzędzia','Експертний хаб Cisco'],
     routing:['Routing & BGP/OSPF Simulators','Symulatory Routing & BGP/OSPF','Симулятори маршрутизації BGP/OSPF'],
     nac:['NAC Policy & 802.1X Simulators','Symulatory Polityk NAC i 802.1X','Симулятори політик NAC та 802.1X'],
+    'catalyst-center':['Catalyst Center Workbench','Laboratorium Catalyst Center','Стенд Catalyst Center'],
     cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],
     projects:['Architecture & Migrations','Architektura i migracje','Архітектура та міграції'],
     panels:['Mock interviews','Rozmowy próbne','Пробні співбесіди'],
@@ -78,6 +79,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   if(track==='cisco'&&typeof window.renderCiscoTools==='function')return window.renderCiscoTools(work,state,esc,note)
   if(track==='routing'&&typeof window.renderRoutingTools==='function')return window.renderRoutingTools(work,state,esc,note)
   if(track==='nac'&&typeof window.renderNacTools==='function')return window.renderNacTools(work,state,esc,note)
+  if(track==='catalyst-center'&&typeof window.renderCatcTools==='function')return window.renderCatcTools(work,state,esc,note)
   if(track==='projects'){
     const projI18n=(window.LEARNING_I18N&&window.LEARNING_I18N[state.lang]&&window.LEARNING_I18N[state.lang].academyProjects)||{}
     const sec=projI18n.sections||{}
@@ -207,7 +209,22 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
       ['labs/nac-endpoint-inventory-recon/','NAC Endpoint Profiling & CMDB Reconciler','reconcile_nac_endpoints.py','sample_input.json'],
       ['labs/nac-radius-acct-analyzer/','RADIUS Accounting Interim & Zombie Auditor','analyze_radius_acct.py','sample_input.json'],
       ['labs/nac-dyn-vlan-validator/','Dynamic VLAN, Voice VLAN & SGT Matrix Checker','validate_dyn_vlans.py','sample_input.json'],
-      ['labs/nac-migration-readiness/','50-Site Monitor-to-Closed Readiness Assessor','assess_nac_migration.py','sample_input.json']
+      ['labs/nac-migration-readiness/','50-Site Monitor-to-Closed Readiness Assessor','assess_nac_migration.py','sample_input.json'],
+      ['labs/catc-aruba-central-normalizer/','CatC + Aruba Central Schema Normalizer','normalize_catc_aruba.py','sample_input.json'],
+      ['labs/catc-capacity-dashboard-builder/','50-Site Capacity & Hardware Role Dashboard Builder','build_capacity_dashboard.py','sample_input.json'],
+      ['labs/catc-change-report-generator/','SWIM & Template Pre/Post Change Evidence Generator','generate_change_report.py','sample_input.json'],
+      ['labs/catc-event-webhook-processor/','Catalyst Center Webhook Deduplicator & SIEM Router','process_catc_webhooks.py','sample_input.json'],
+      ['labs/catc-health-trend-analyzer/','Device Health Multi-Week Memory & CRC Trend Analyzer','analyze_health_trends.py','sample_input.json'],
+      ['labs/catc-inventory-collector/','4,000-Device Paginated Inventory & /count Collector','collect_catc_inventory.py','sample_input.json'],
+      ['labs/catc-lifecycle-reporter/','EoSW / EoL Lifecycle & Golden Refresh Reporter','generate_lifecycle_report.py','sample_input.json'],
+      ['labs/catc-logical-physical-reconciler/','StackWise/SVL Logical-to-Physical Chassis Reconciler','reconcile_logical_physical.py','sample_input.json'],
+      ['labs/catc-multisite-config-compliance/','50-Site NTP/Syslog/SNMPv3/RADIUS Drift Auditor','check_multisite_compliance.py','sample_input.json'],
+      ['labs/catc-netbox-reconciler/','Non-Destructive NetBox vs CatC SSOT Conflict Classifier','reconcile_catc_netbox.py','sample_input.json'],
+      ['labs/catc-pagination-validator/','1-Based Offset Pagination & /count Integrity Validator','validate_catc_pagination.py','sample_input.json'],
+      ['labs/catc-stack-svl-validator/','StackWise & C9500 SVL Serial/Member Health Validator','validate_stack_svl.py','sample_input.json'],
+      ['labs/catc-swim-compliance-analyzer/','Golden Software Compliance & PID Variance Analyzer','analyze_swim_compliance.py','sample_input.json'],
+      ['labs/catc-swim-readiness-engine/','2,000-Switch Flash (2.5x) & SWIM Readiness Engine','evaluate_swim_readiness.py','sample_input.json'],
+      ['labs/catc-topology-graph-builder/','Physical vs Logical Topology Anomaly & Diversity Auditor','build_catc_topology.py','sample_input.json']
     ]
     const archTitle=sec.architecture?`${sec.architecture} (${archList.length})`:`Enterprise Architecture Assignments (${archList.length})`
     const migTitle=sec.migrations?`${sec.migrations} (${migList.length})`:`Multi-Wave Migration Projects (${migList.length})`

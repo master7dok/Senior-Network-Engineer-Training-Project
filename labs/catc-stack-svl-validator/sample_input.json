@@ -1,0 +1,17 @@
+{
+  "clusters": [
+    {
+      "hostname": "PL-S01-MFG-SW03",
+      "mode": "SVL",
+      "members": [{ "id": 1, "state": "Ready" }, { "id": 2, "state": "Ready" }],
+      "svlLinksUp": 2,
+      "dadLinksUp": 0
+    },
+    {
+      "hostname": "DE-S07-RND-SW11",
+      "mode": "STACKWISE",
+      "members": [{ "id": 1, "state": "Ready" }, { "id": 2, "state": "V-Mismatch" }],
+      "ringClosed": false
+    }
+  ]
+}

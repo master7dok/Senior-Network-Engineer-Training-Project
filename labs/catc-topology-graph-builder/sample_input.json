@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    { "id": "DIST-1", "hostname": "PL-S01-SW03", "role": "DISTRIBUTION" },
+    { "id": "DIST-2", "hostname": "PL-S01-SW04", "role": "DISTRIBUTION" },
+    { "id": "ACC-1",  "hostname": "RND-SW-01", "role": "ACCESS" },
+    { "id": "ACC-2",  "hostname": "RND-SW-01", "role": "ACCESS" }
+  ],
+  "links": [
+    { "id": "L1", "a": "ACC-1", "b": "DIST-1", "status": "up", "expected_mbps": 10000, "actual_mbps": 10000 },
+    { "id": "L2", "a": "ACC-1", "b": "DIST-2", "status": "down", "expected_mbps": 10000, "actual_mbps": 0 },
+    { "id": "L3", "a": "ACC-2", "b": "DIST-1", "status": "up", "expected_mbps": 1000, "actual_mbps": 100, "stale_cache": true }
+  ]
+}
