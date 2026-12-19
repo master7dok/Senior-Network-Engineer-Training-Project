@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "source": "synthetic-lab",
+    "note": "Simulated survey measurement points — not live Ekahau/AP captures"
+  },
+  "measurements": [
+    {
+      "point_id": "OFFICE-P01",
+      "zone": "OFFICE-F1",
+      "band": "5GHz",
+      "ap_readings": [
+        {
+          "ap_name": "AP-F1-01",
+          "dl_rssi_dbm": -58,
+          "ul_rssi_dbm": -61,
+          "noise_floor_dbm": -95,
+          "ap_tx_dbm": 14,
+          "client_tx_dbm": 12
+        },
+        {
+          "ap_name": "AP-F1-02",
+          "dl_rssi_dbm": -66,
+          "ul_rssi_dbm": -69,
+          "noise_floor_dbm": -95,
+          "ap_tx_dbm": 14,
+          "client_tx_dbm": 12
+        }
+      ]
+    },
+    {
+      "point_id": "OFFICE-P02",
+      "zone": "OFFICE-F1",
+      "band": "5GHz",
+      "ap_readings": [
+        {
+          "ap_name": "AP-F1-01",
+          "dl_rssi_dbm": -64,
+          "ul_rssi_dbm": -75,
+          "noise_floor_dbm": -95,
+          "ap_tx_dbm": 23,
+          "client_tx_dbm": 11
+        },
+        {
+          "ap_name": "AP-F1-02",
+          "dl_rssi_dbm": -73,
+          "ul_rssi_dbm": -81,
+          "noise_floor_dbm": -95,
+          "ap_tx_dbm": 23,
+          "client_tx_dbm": 11
+        }
+      ]
+    },
+    {
+      "point_id": "WH-AISLE-01",
+      "zone": "WAREHOUSE",
+      "band": "5GHz",
+      "ap_readings": [
+        {
+          "ap_name": "AP-WH-01",
+          "dl_rssi_dbm": -66,
+          "ul_rssi_dbm": -69,
+          "noise_floor_dbm": -86,
+          "ap_tx_dbm": 17,
+          "client_tx_dbm": 14
+        }
+      ]
+    },
+    {
+      "point_id": "WH-CORNER-02",
+      "zone": "WAREHOUSE",
+      "band": "5GHz",
+      "ap_readings": [
+        {
+          "ap_name": "AP-WH-02",
+          "dl_rssi_dbm": -74,
+          "ul_rssi_dbm": -77,
+          "noise_floor_dbm": -95,
+          "ap_tx_dbm": 17,
+          "client_tx_dbm": 14
+        },
+        {
+          "ap_name": "AP-WH-03",
+          "dl_rssi_dbm": -79,
+          "ul_rssi_dbm": -82,
+          "noise_floor_dbm": -95,
+          "ap_tx_dbm": 17,
+          "client_tx_dbm": 14
+        }
+      ]
+    }
+  ]
+}

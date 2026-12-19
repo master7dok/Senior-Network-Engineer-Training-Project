@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-19T09:08:40.965Z",
-  "topicsAudited": 1048,
+  "generatedAt": "2026-12-19T09:48:56.386Z",
+  "topicsAudited": 1148,
   "vendorsAudited": 12,
   "counts": {
     "confirmedErrors": 0,
     "potentialInconsistencies": 0,
     "manualReviewRequired": 0,
     "missingInformation": 555,
-    "informationalWarnings": 987
+    "informationalWarnings": 993
   },
   "categoryBreakdown": {
     "confirmedErrors": {},
@@ -18,10 +18,10 @@
       "MISSING_EXPECTED_OUTPUT": 111
     },
     "informationalWarnings": {
-      "MISSING_PLATFORM_VERSION": 283,
+      "MISSING_PLATFORM_VERSION": 286,
       "MISSING_RISK_OR_PREREQ": 470,
       "MISSING_ROLLBACK_NOTE": 119,
-      "VAGUE_CLI_PLATFORM": 112,
+      "VAGUE_CLI_PLATFORM": 115,
       "MISSING_LAB_PREREQUISITES": 3
     }
   },
@@ -32,13 +32,7 @@
     "Interactive web-portal UI/JS-SPA documentation accuracy where automated HTTP checks only verify 200 shell or login redirects.",
     "Runtime Linux kernel namespace, Containerlab FRR/cEOS, eBPF dataplane, and physical transceiver/PoE behavior (requires Linux/hardware labs)."
   ],
-  "desktopExportCheck": {
-    "exists": true,
-    "bytes": 11456204,
-    "missingTopicsCount": 0,
-    "missingSample": [],
-    "suspiciousUndefined": true
-  },
+  "desktopExportCheck": null,
   "findings": {
     "confirmedErrors": [],
     "potentialInconsistencies": [],
@@ -3875,6 +3869,36 @@
         "code": "MISSING_RISK_OR_PREREQ",
         "location": "cisco/practice-cat-spare-matrix/incident-labs/cat-bgp-export",
         "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "VAGUE_CLI_PLATFORM",
+        "location": "cisco/enterprise-wireless-rf-masterclass/wifi-rf-physics-planning/wifi-rf-spectrum-nonwifi-interference#cli[1]",
+        "detail": "Platform \"Sidekick / CleanAir Operational Runbook (Simulated)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/enterprise-wireless-rf-masterclass/wifi-rf-physics-planning/wifi-rf-spectrum-nonwifi-interference#cli[1]",
+        "detail": "Platform \"Sidekick / CleanAir Operational Runbook (Simulated)\" omits explicit OS/software version."
+      },
+      {
+        "code": "VAGUE_CLI_PLATFORM",
+        "location": "cisco/enterprise-wireless-rf-masterclass/wifi-rf-physics-planning/wifi-rf-calculation-assumptions-limits#cli[0]",
+        "detail": "Platform \"Design Sign-Off Specification (Simulated Template)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/enterprise-wireless-rf-masterclass/wifi-rf-physics-planning/wifi-rf-calculation-assumptions-limits#cli[0]",
+        "detail": "Platform \"Design Sign-Off Specification (Simulated Template)\" omits explicit OS/software version."
+      },
+      {
+        "code": "VAGUE_CLI_PLATFORM",
+        "location": "cisco/enterprise-wireless-rf-masterclass/wifi-troubleshooting-masterclass/wifi-ts-not-wireless-root-cause#cli[1]",
+        "detail": "Platform \"NOC Bridge Triage Summary (Simulated)\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/enterprise-wireless-rf-masterclass/wifi-troubleshooting-masterclass/wifi-ts-not-wireless-root-cause#cli[1]",
+        "detail": "Platform \"NOC Bridge Triage Summary (Simulated)\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",

@@ -1,0 +1,59 @@
+{
+  "site": "EU-FRA-CAMPUS01 (Synthetic Lab)",
+  "note": "Planning assumptions for CW9166/CW9176/CW9178; verify exact SKU datasheets prior to build.",
+  "switches": [
+    {
+      "switch_id": "sw-fl1-bt-ok",
+      "poe_port_class": "802.3bt_60w",
+      "input_voltage_v": 230,
+      "ambient_temp_c": 26,
+      "chassis_overhead_w": 510,
+      "max_poe_budget_w": 2880,
+      "non_ap_load_w": 120,
+      "psus": [{"watts_230v": 1900}, {"watts_230v": 1900}],
+      "ap_groups": [
+        {"model": "CW9166I", "count": 10, "usb_enabled": false},
+        {"model": "CW9176I", "count": 8, "usb_enabled": false}
+      ]
+    },
+    {
+      "switch_id": "sw-fl2-115v-warn",
+      "poe_port_class": "802.3at",
+      "input_voltage_v": 115,
+      "ambient_temp_c": 44,
+      "chassis_overhead_w": 450,
+      "max_poe_budget_w": 1800,
+      "non_ap_load_w": 60,
+      "psus": [{"watts_230v": 1900, "watts_115v": 1500}, {"watts_230v": 1900, "watts_115v": 1500}],
+      "ap_groups": [
+        {"model": "CW9178I", "count": 16, "usb_enabled": true}
+      ]
+    },
+    {
+      "switch_id": "sw-fl3-n1-fail",
+      "poe_port_class": "802.3bt_90w",
+      "input_voltage_v": 230,
+      "ambient_temp_c": 30,
+      "chassis_overhead_w": 510,
+      "max_poe_budget_w": 3200,
+      "non_ap_load_w": 150,
+      "psus": [{"watts_230v": 1900}, {"watts_230v": 1900}],
+      "ap_groups": [
+        {"model": "CW9178I", "count": 24, "usb_enabled": true}
+      ]
+    },
+    {
+      "switch_id": "sw-idf-af-bad",
+      "poe_port_class": "802.3af",
+      "input_voltage_v": 230,
+      "ambient_temp_c": 24,
+      "chassis_overhead_w": 278,
+      "max_poe_budget_w": 740,
+      "non_ap_load_w": 0,
+      "psus": [{"watts_230v": 715}],
+      "ap_groups": [
+        {"model": "CW9166D1", "count": 6, "usb_enabled": false}
+      ]
+    }
+  ]
+}

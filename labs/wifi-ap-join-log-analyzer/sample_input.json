@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "source": "synthetic-lab",
+    "note": "Simulated C9800/CAPWAP join failure signatures — NOT captured from live hardware"
+  },
+  "logs": [
+    {
+      "timestamp": "2026-12-19T08:00:01Z",
+      "ap_name": "AP-BER-F1-10",
+      "ap_mac": "02:53:00:aa:00:10",
+      "message": "Simulated: MIC certificate expired due to NTP drift on AP during join"
+    },
+    {
+      "timestamp": "2026-12-19T08:00:04Z",
+      "ap_name": "AP-BER-F1-10",
+      "ap_mac": "02:53:00:aa:00:10",
+      "message": "Simulated: DTLS handshake failed with controller 192.0.2.10"
+    },
+    {
+      "timestamp": "2026-12-19T08:01:12Z",
+      "ap_name": "AP-WAW-F2-03",
+      "ap_mac": "02:53:00:bb:00:03",
+      "message": "Simulated: Missing controller IP from DHCP Option 43 TLV"
+    },
+    {
+      "timestamp": "2026-12-19T08:01:45Z",
+      "ap_name": "AP-WAW-F2-04",
+      "ap_mac": "02:53:00:bb:00:04",
+      "message": "Simulated: CAPWAP discovery request timed out on UDP 5246 to 198.51.100.10"
+    },
+    {
+      "timestamp": "2026-12-19T08:02:10Z",
+      "ap_name": "AP-HAM-WH-01",
+      "ap_mac": "02:53:00:cc:00:01",
+      "message": "Simulated: CAPWAP image download failed - checksum mismatch"
+    },
+    {
+      "timestamp": "2026-12-19T08:03:00Z",
+      "ap_name": "AP-HAM-WH-02",
+      "ap_mac": "02:53:00:cc:00:02",
+      "message": "Simulated: Regulatory domain mismatch - unsupported country code"
+    },
+    {
+      "timestamp": "2026-12-19T08:04:00Z",
+      "ap_name": "AP-OK-01",
+      "ap_mac": "02:53:00:dd:00:01",
+      "message": "Simulated: Policy tag unassigned; using default-policy-tag"
+    },
+    {
+      "timestamp": "2026-12-19T08:05:00Z",
+      "ap_name": "AP-OK-01",
+      "ap_mac": "02:53:00:dd:00:01",
+      "message": "Simulated: CAPWAP state: RUN - AP joined successfully"
+    },
+    {
+      "timestamp": "2026-12-19T08:06:00Z",
+      "ap_name": "AP-MYS-01",
+      "ap_mac": "02:53:00:ee:00:01",
+      "message": "Simulated: Unexpected vendor watchdog code 0xDEADBEEF"
+    }
+  ]
+}

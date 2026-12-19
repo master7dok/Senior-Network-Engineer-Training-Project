@@ -1,0 +1,11 @@
+{
+  "window": "2026-12-19T00:00Z/2026-12-19T01:00Z (Synthetic)",
+  "ap_metrics": [
+    {"ap_name": "NYC-AP-01", "site_id": "US-NYC-HQ", "client_count": 32, "onboarding_success_pct": 99.4, "onboarding_avg_ms": 240, "roam_success_pct": 99.1, "roam_avg_ms": 38, "retry_rate_pct": 9.5, "channel_util_pct": 28, "wired_uplink_health_pct": 100.0},
+    {"ap_name": "NYC-AP-02", "site_id": "US-NYC-HQ", "client_count": 28, "onboarding_success_pct": 98.8, "onboarding_avg_ms": 260, "roam_success_pct": 98.9, "roam_avg_ms": 42, "retry_rate_pct": 11.2, "channel_util_pct": 33, "wired_uplink_health_pct": 100.0},
+    {"ap_name": "FRA-AP-01", "site_id": "EU-FRA-WH", "client_count": 45, "onboarding_success_pct": 89.2, "onboarding_avg_ms": 1120, "roam_success_pct": 86.5, "roam_avg_ms": 195, "retry_rate_pct": 34.0, "channel_util_pct": 76, "wired_uplink_health_pct": 99.8},
+    {"ap_name": "FRA-AP-02", "site_id": "EU-FRA-WH", "client_count": 39, "onboarding_success_pct": 94.0, "onboarding_avg_ms": 620, "roam_success_pct": 93.2, "roam_avg_ms": 120, "retry_rate_pct": 27.5, "channel_util_pct": 68, "wired_uplink_health_pct": 100.0},
+    {"ap_name": "LON-AP-01", "site_id": "EU-LON-BR", "client_count": 22, "onboarding_success_pct": 82.0, "onboarding_avg_ms": 2100, "roam_success_pct": 91.0, "roam_avg_ms": 95, "retry_rate_pct": 14.0, "channel_util_pct": 39, "wired_uplink_health_pct": 84.5},
+    {"ap_name": "SIN-AP-01", "site_id": "AP-SIN-OF", "client_count": 18, "onboarding_success_pct": 98.5, "onboarding_avg_ms": 310, "roam_success_pct": 97.2, "roam_avg_ms": 68, "retry_rate_pct": 18.0, "channel_util_pct": 44, "wired_uplink_health_pct": 99.9}
+  ]
+}

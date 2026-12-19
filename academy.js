@@ -15,6 +15,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     routing:['Routing & BGP/OSPF Simulators','Symulatory Routing & BGP/OSPF','Симулятори маршрутизації BGP/OSPF'],
     nac:['NAC Policy & 802.1X Simulators','Symulatory Polityk NAC i 802.1X','Симулятори політик NAC та 802.1X'],
     'catalyst-center':['Catalyst Center Workbench','Laboratorium Catalyst Center','Стенд Catalyst Center'],
+    wireless:['Wireless & RF Workbench','Warsztat Wireless & RF','Стенд Wireless та RF'],
     cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],
     projects:['Architecture & Migrations','Architektura i migracje','Архітектура та міграції'],
     panels:['Mock interviews','Rozmowy próbne','Пробні співбесіди'],
@@ -80,6 +81,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   if(track==='routing'&&typeof window.renderRoutingTools==='function')return window.renderRoutingTools(work,state,esc,note)
   if(track==='nac'&&typeof window.renderNacTools==='function')return window.renderNacTools(work,state,esc,note)
   if(track==='catalyst-center'&&typeof window.renderCatcTools==='function')return window.renderCatcTools(work,state,esc,note)
+  if(track==='wireless'&&typeof window.renderWirelessTools==='function')return window.renderWirelessTools(work,state,esc,note)
   if(track==='projects'){
     const projI18n=(window.LEARNING_I18N&&window.LEARNING_I18N[state.lang]&&window.LEARNING_I18N[state.lang].academyProjects)||{}
     const sec=projI18n.sections||{}
@@ -224,7 +226,19 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
       ['labs/catc-stack-svl-validator/','StackWise & C9500 SVL Serial/Member Health Validator','validate_stack_svl.py','sample_input.json'],
       ['labs/catc-swim-compliance-analyzer/','Golden Software Compliance & PID Variance Analyzer','analyze_swim_compliance.py','sample_input.json'],
       ['labs/catc-swim-readiness-engine/','2,000-Switch Flash (2.5x) & SWIM Readiness Engine','evaluate_swim_readiness.py','sample_input.json'],
-      ['labs/catc-topology-graph-builder/','Physical vs Logical Topology Anomaly & Diversity Auditor','build_catc_topology.py','sample_input.json']
+      ['labs/catc-topology-graph-builder/','Physical vs Logical Topology Anomaly & Diversity Auditor','build_catc_topology.py','sample_input.json'],
+      ['labs/wifi-ap-inventory-reconciler/','Wireless AP Exact Serial/MAC Inventory Reconciler','reconcile_ap_inventory.py','sample_input.json'],
+      ['labs/wifi-channel-utilization-analyzer/','RF Channel Utilization, CCI/ACI & DFS Analyzer','analyze_channel_util.py','sample_input.json'],
+      ['labs/wifi-client-roaming-analyzer/','Client Roaming Delta, Sticky & Ping-Pong Analyzer','analyze_roaming.py','sample_input.json'],
+      ['labs/wifi-rssi-snr-auditor/','Primary/Secondary RSSI, SNR & Asymmetry Auditor','audit_rssi_snr.py','sample_input.json'],
+      ['labs/wifi-rf-profile-compliance/','EU ETSI 2.4/5/6 GHz RF Profile Compliance Checker','check_rf_profile.py','sample_input.json'],
+      ['labs/wifi-ap-join-log-analyzer/','C9800 CAPWAP/DTLS/Cert AP Join Log Triage Tool','analyze_ap_join_logs.py','sample_input.json'],
+      ['labs/wifi-radius-session-correlator/','802.1X / RADIUS / 4-Way / DHCP Timeline Correlator','correlate_radius_sessions.py','sample_input.json'],
+      ['labs/wifi-poe-capacity-planner/','Wi-Fi 6E/7 AP PoE/802.3bt & Thermal Capacity Planner','plan_wifi_poe.py','sample_input.json'],
+      ['labs/wifi-site-migration-readiness/','50-Site Cisco-to-Aruba Fail-Safe Readiness Gate','evaluate_wifi_migration.py','sample_input.json'],
+      ['labs/wifi-client-health-dashboard/','Wireless Client Health & Degraded-Site KPI Builder','build_wifi_health_dashboard.py','sample_input.json'],
+      ['labs/wifi-ssid-policy-comparator/','C9800 WLAN/Policy vs Aruba AOS 10 SSID/Role Diff','compare_ssid_policies.py','sample_input.json'],
+      ['labs/wifi-cisco-aruba-normalizer/','C9800 & Aruba Central Canonical Schema Normalizer','normalize_cisco_aruba_wifi.py','sample_input.json']
     ]
     const archTitle=sec.architecture?`${sec.architecture} (${archList.length})`:`Enterprise Architecture Assignments (${archList.length})`
     const migTitle=sec.migrations?`${sec.migrations} (${migList.length})`:`Multi-Wave Migration Projects (${migList.length})`

@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "source": "synthetic-lab",
+    "note": "Simulated roaming events — locally administered synthetic client MACs"
+  },
+  "events": [
+    {
+      "client_mac": "02:aa:00:00:01:01",
+      "device_class": "voip",
+      "timestamp_ms": 1000,
+      "from_ap": "AP-F1-01",
+      "to_ap": "AP-F1-02",
+      "from_rssi_dbm": -69,
+      "to_rssi_dbm": -60,
+      "roam_duration_ms": 48,
+      "auth_method": "802.1X",
+      "ft_80211r": true,
+      "status": "SUCCESS"
+    },
+    {
+      "client_mac": "02:aa:00:00:01:01",
+      "device_class": "voip",
+      "timestamp_ms": 15000,
+      "from_ap": "AP-F1-02",
+      "to_ap": "AP-F1-03",
+      "from_rssi_dbm": -70,
+      "to_rssi_dbm": -61,
+      "roam_duration_ms": 230,
+      "auth_method": "802.1X",
+      "ft_80211r": false,
+      "status": "SUCCESS"
+    },
+    {
+      "client_mac": "02:aa:00:00:02:02",
+      "device_class": "agv",
+      "timestamp_ms": 5000,
+      "from_ap": "AP-WH-01",
+      "to_ap": "AP-WH-02",
+      "from_rssi_dbm": -68,
+      "to_rssi_dbm": -63,
+      "roam_duration_ms": 62,
+      "auth_method": "PSK-FT",
+      "ft_80211r": true,
+      "status": "SUCCESS"
+    },
+    {
+      "client_mac": "02:aa:00:00:02:02",
+      "device_class": "agv",
+      "timestamp_ms": 9200,
+      "from_ap": "AP-WH-02",
+      "to_ap": "AP-WH-01",
+      "from_rssi_dbm": -67,
+      "to_rssi_dbm": -62,
+      "roam_duration_ms": 135,
+      "auth_method": "PSK-FT",
+      "ft_80211r": true,
+      "status": "FAILED"
+    },
+    {
+      "client_mac": "02:aa:00:00:03:03",
+      "device_class": "standard",
+      "timestamp_ms": 20000,
+      "from_ap": "AP-F2-01",
+      "to_ap": "AP-F2-02",
+      "from_rssi_dbm": -84,
+      "to_rssi_dbm": -62,
+      "roam_duration_ms": 190,
+      "auth_method": "802.1X",
+      "ft_80211r": true,
+      "status": "SUCCESS"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "site": "US-NYC-HQ01 (Synthetic Lab)",
+  "note": "RFC 5737 TEST-NET addresses and locally administered 02:xx MACs only. Simulated evidence.",
+  "events": [
+    {"session_id": "sess-ok-01", "timestamp": "2026-12-19T08:00:00.000Z", "client_mac": "02:00:5e:00:01:01", "ap_name": "AP-FL1-01", "ssid": "CORP-DOT1X", "event_type": "DOT1X_START", "nas_ip": "192.0.2.10"},
+    {"session_id": "sess-ok-01", "timestamp": "2026-12-19T08:00:00.040Z", "client_mac": "02:00:5e:00:01:01", "ap_name": "AP-FL1-01", "ssid": "CORP-DOT1X", "event_type": "RADIUS_ACCESS_REQUEST", "radius_server": "198.51.100.11", "nas_ip": "192.0.2.10"},
+    {"session_id": "sess-ok-01", "timestamp": "2026-12-19T08:00:00.110Z", "client_mac": "02:00:5e:00:01:01", "ap_name": "AP-FL1-01", "ssid": "CORP-DOT1X", "event_type": "RADIUS_ACCESS_ACCEPT", "radius_server": "198.51.100.11", "vlan": 120},
+    {"session_id": "sess-ok-01", "timestamp": "2026-12-19T08:00:00.150Z", "client_mac": "02:00:5e:00:01:01", "ap_name": "AP-FL1-01", "ssid": "CORP-DOT1X", "event_type": "FOUR_WAY_HANDSHAKE_OK", "vlan": 120},
+    {"session_id": "sess-ok-01", "timestamp": "2026-12-19T08:00:00.180Z", "client_mac": "02:00:5e:00:01:01", "ap_name": "AP-FL1-01", "ssid": "CORP-DOT1X", "event_type": "DHCP_DISCOVER"},
+    {"session_id": "sess-ok-01", "timestamp": "2026-12-19T08:00:00.390Z", "client_mac": "02:00:5e:00:01:01", "ap_name": "AP-FL1-01", "ssid": "CORP-DOT1X", "event_type": "DHCP_ACK", "vlan": 120, "assigned_ip": "203.0.113.41"},
+
+    {"session_id": "sess-eap-fail-02", "timestamp": "2026-12-19T08:01:00.000Z", "client_mac": "02:00:5e:00:01:02", "ap_name": "AP-FL1-02", "ssid": "CORP-DOT1X", "event_type": "DOT1X_START", "nas_ip": "192.0.2.10"},
+    {"session_id": "sess-eap-fail-02", "timestamp": "2026-12-19T08:01:00.050Z", "client_mac": "02:00:5e:00:01:02", "ap_name": "AP-FL1-02", "ssid": "CORP-DOT1X", "event_type": "RADIUS_ACCESS_REQUEST", "radius_server": "198.51.100.11"},
+    {"session_id": "sess-eap-fail-02", "timestamp": "2026-12-19T08:01:00.145Z", "client_mac": "02:00:5e:00:01:02", "ap_name": "AP-FL1-02", "ssid": "CORP-DOT1X", "event_type": "RADIUS_ACCESS_REJECT", "radius_server": "198.51.100.11", "reason": "EAP-TLS certificate expired (ISE reason 12514)"},
+    {"session_id": "sess-eap-fail-02", "timestamp": "2026-12-19T08:01:00.160Z", "client_mac": "02:00:5e:00:01:02", "ap_name": "AP-FL1-02", "ssid": "CORP-DOT1X", "event_type": "EAP_FAILURE", "reason": "EAP-Failure sent to supplicant"},
+
+    {"session_id": "sess-rad-to-03", "timestamp": "2026-12-19T08:02:00.000Z", "client_mac": "02:00:5e:00:01:03", "ap_name": "AP-FL2-01", "ssid": "CORP-DOT1X", "event_type": "DOT1X_START"},
+    {"session_id": "sess-rad-to-03", "timestamp": "2026-12-19T08:02:00.025Z", "client_mac": "02:00:5e:00:01:03", "ap_name": "AP-FL2-01", "ssid": "CORP-DOT1X", "event_type": "RADIUS_ACCESS_REQUEST", "radius_server": "198.51.100.12"},
+    {"session_id": "sess-rad-to-03", "timestamp": "2026-12-19T08:02:06.100Z", "client_mac": "02:00:5e:00:01:03", "ap_name": "AP-FL2-01", "ssid": "CORP-DOT1X", "event_type": "RADIUS_TIMEOUT", "radius_server": "198.51.100.12", "reason": "UDP 1812 no response after retries"},
+
+    {"session_id": "sess-dhcp-fail-04", "timestamp": "2026-12-19T08:03:00.000Z", "client_mac": "02:00:5e:00:01:04", "ap_name": "AP-FL3-01", "ssid": "CORP-DOT1X", "event_type": "RADIUS_ACCESS_REQUEST", "radius_server": "198.51.100.11"},
+    {"session_id": "sess-dhcp-fail-04", "timestamp": "2026-12-19T08:03:00.090Z", "client_mac": "02:00:5e:00:01:04", "ap_name": "AP-FL3-01", "ssid": "CORP-DOT1X", "event_type": "RADIUS_ACCESS_ACCEPT", "vlan": 220},
+    {"session_id": "sess-dhcp-fail-04", "timestamp": "2026-12-19T08:03:00.140Z", "client_mac": "02:00:5e:00:01:04", "ap_name": "AP-FL3-01", "ssid": "CORP-DOT1X", "event_type": "FOUR_WAY_HANDSHAKE_OK", "vlan": 220},
+    {"session_id": "sess-dhcp-fail-04", "timestamp": "2026-12-19T08:03:00.200Z", "client_mac": "02:00:5e:00:01:04", "ap_name": "AP-FL3-01", "ssid": "CORP-DOT1X", "event_type": "DHCP_DISCOVER", "vlan": 220},
+    {"session_id": "sess-dhcp-fail-04", "timestamp": "2026-12-19T08:03:04.200Z", "client_mac": "02:00:5e:00:01:04", "ap_name": "AP-FL3-01", "ssid": "CORP-DOT1X", "event_type": "DHCP_DISCOVER", "vlan": 220, "reason": "No DHCP offer received"},
+
+    {"session_id": "sess-coa-05", "timestamp": "2026-12-19T08:04:00.000Z", "client_mac": "02:00:5e:00:01:05", "ap_name": "AP-FL3-02", "ssid": "CORP-DOT1X", "event_type": "RADIUS_ACCESS_ACCEPT", "vlan": 120, "radius_server": "198.51.100.11"},
+    {"session_id": "sess-coa-05", "timestamp": "2026-12-19T08:04:00.300Z", "client_mac": "02:00:5e:00:01:05", "ap_name": "AP-FL3-02", "ssid": "CORP-DOT1X", "event_type": "DHCP_ACK", "vlan": 120, "assigned_ip": "203.0.113.55"},
+    {"session_id": "sess-coa-05", "timestamp": "2026-12-19T08:04:10.000Z", "client_mac": "02:00:5e:00:01:05", "ap_name": "AP-FL3-02", "ssid": "CORP-DOT1X", "event_type": "COA_DISCONNECT_REQ", "radius_server": "198.51.100.11", "reason": "Posture non-compliant quarantine bounce"},
+    {"session_id": "sess-coa-05", "timestamp": "2026-12-19T08:04:10.045Z", "client_mac": "02:00:5e:00:01:05", "ap_name": "AP-FL3-02", "ssid": "CORP-DOT1X", "event_type": "COA_DISCONNECT_ACK"}
+  ]
+}

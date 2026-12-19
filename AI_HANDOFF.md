@@ -1,11 +1,16 @@
 # AI Session Handoff (`AI_HANDOFF.md`)
 
-- **Current Git Branch:** `main` (**Batch 5C.2 Cisco Catalyst Center Expert Engineering is strictly LOCAL & UNCOMMITTED** atop published `3f4f195` Batch 5C.1; Batch 5C.3 NOT started)
-- **Published Base Checkpoints:** `0242f5a` (Batch 2), `bd17a9d` (Batch 3 + 3.5 + 4), `839043a` (Batch 4.5), `985d7e0` (Batch 5A), `9a7cbb4` (Batch 5B), `7d0914c` / **`3f4f195` (Batch 5C.1 QA Release)**; external pre-Batch-5C.2 backup `<EXTERNAL_BACKUPS>/pre-batch5c2-988.tar` (`37,385,216` bytes)
-- **Active Environment:** Batch 5C.2 Cisco Catalyst Center Expert Engineering (`catalyst-center-masterclass`, `#/academy/catalyst-center`, `15` `labs/catc-*` suites) — **Local Uncommitted Checkpoint**
-- **Companion Summary:** See [CISCO_5C2_PROGRESS.md](CISCO_5C2_PROGRESS.md), [CISCO_5C1_PROGRESS.md](CISCO_5C1_PROGRESS.md), [CISCO_5B_PROGRESS.md](CISCO_5B_PROGRESS.md), [CISCO_5A_PROGRESS.md](CISCO_5A_PROGRESS.md), [HANDOVER.md](HANDOVER.md), [CONTENT_QUALITY_REPORT.md](CONTENT_QUALITY_REPORT.md), [TECHNICAL_CORRECTIONS.md](TECHNICAL_CORRECTIONS.md), [TECHNICAL_SAMPLE_REVIEW.md](TECHNICAL_SAMPLE_REVIEW.md), [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md), and [CISCO_EXPERT_BACKLOG.md](CISCO_EXPERT_BACKLOG.md).
+- **Current Git Branch:** `main` (**Batch 5C.3 Wireless & RF Engineering is strictly LOCAL & UNCOMMITTED** atop published `4c9cabd` Batch 5C.2 QA; Batch 5C.4 NOT started)
+- **Published Base Checkpoints:** `0242f5a` (Batch 2), `bd17a9d` (Batch 3 + 3.5 + 4), `839043a` (Batch 4.5), `985d7e0` (Batch 5A), `9a7cbb4` (Batch 5B), `3f4f195` (Batch 5C.1 QA), **`4c9cabd` (Batch 5C.2 + Phase A QA A1–A7)**; external backup `<EXTERNAL_BACKUPS>/post-batch5c2-release-1048.tar` (`763,771,392` bytes)
+- **Active Environment:** Batch 5C.3 Enterprise Wireless & RF Engineering (`enterprise-wireless-rf-masterclass`, `#/academy/wireless`, `12` `labs/wifi-*` suites) — **Local Uncommitted Checkpoint**
+- **Companion Summary:** See [CISCO_5C3_PROGRESS.md](CISCO_5C3_PROGRESS.md), [BATCH_5C2_QA_REPORT.md](BATCH_5C2_QA_REPORT.md), [CISCO_5C2_PROGRESS.md](CISCO_5C2_PROGRESS.md), [CISCO_5C1_PROGRESS.md](CISCO_5C1_PROGRESS.md), [CISCO_5B_PROGRESS.md](CISCO_5B_PROGRESS.md), [CISCO_5A_PROGRESS.md](CISCO_5A_PROGRESS.md), [HANDOVER.md](HANDOVER.md), [CONTENT_QUALITY_REPORT.md](CONTENT_QUALITY_REPORT.md), [TECHNICAL_CORRECTIONS.md](TECHNICAL_CORRECTIONS.md), [SERVICES_EXPANSION_BACKLOG.md](SERVICES_EXPANSION_BACKLOG.md), and [CISCO_EXPERT_BACKLOG.md](CISCO_EXPERT_BACKLOG.md).
 
-## 1. Content & Features Completed Through Batch 5C.2 (`2026-12-19`)
+## 1. Content & Features Completed Through Batch 5C.3 (`2026-12-19`)
+
+- **Batch 5C.3 Enterprise Wireless & RF Engineering (`cisco: 328 → 428`, Total: `1,048 → 1,148` Topics, Local Uncommitted atop `4c9cabd`):**
+  - **+100 Deep Wireless/RF/C9800/PCAP/Industrial/Migration/Career Topics (`gaps: 0` EN/UK/PL, `8` Subcategories in `enterprise-wireless-rf-masterclass`):** `batch5c3-wifi-rf-physics.js` (`16`), `batch5c3-wifi-ieee-security.js` (`14`), `batch5c3-c9800-arch-ops.js` (`20`), `batch5c3-wifi-tshoot-pcap.js` (`20`), `batch5c3-wifi-industrial-mig.js` (`16`), `batch5c3-wifi-career-capstones.js` (`14`) + `9` complete UK/PL overlays (`+400` Q&As, `+200` CLI blocks, `+200` faults; `0` Cyrillic in `pl`).
+  - **Interactive Wireless Workbench (`wireless-tools.js`, `#/academy/wireless`, `13/13` PASS):** 7 offline tools (RF Link Budget, ETSI/FCC Channel Plan, Airtime/Capacity, Client Journey, C9800 Tags, Evidence Triage, Fail-Safe Cisco->Aruba Migration Planner).
+  - **+35 Sims (`155 → 190`), +6 Capstones (`24 → 30`), +8 Panels (`63 → 71`), +12 Python Labs (`labs/wifi-*`, `79/79` tests PASS; `83` total `labs/` dirs, `219` downloads, `0` `__pycache__`).**
 
 - **Batch 5C.2 Cisco Catalyst Center Expert Engineering (`cisco: 268 → 328`, Total: `988 → 1,048` Topics, Local Uncommitted atop `3f4f195`):**
   - **+60 Deep Catalyst Center Topics (`gaps: 0` EN/UK/PL, `10` Subcategories in `catalyst-center-masterclass`):** [data/batch5c2-catc-arch-design-inv.js](data/batch5c2-catc-arch-design-inv.js) (`16`), [data/batch5c2-catc-api-swim.js](data/batch5c2-catc-api-swim.js) (`15`), [data/batch5c2-catc-assurance-ops.js](data/batch5c2-catc-assurance-ops.js) (`16`), and [data/batch5c2-catc-integ-career.js](data/batch5c2-catc-integ-career.js) (`13`) + `7` `batch5c2-*-i18n.js` overlays (`+240` Q&As, `+120` CLI/API/evidence blocks, `+113` fault playbooks; `37` distinct official URLs from `139` live `HTTP 200` pre-verified pool; `0` Cyrillic in `pl`).
@@ -55,8 +60,8 @@
 
 ## 3. Current Verified Inventory (`validate.cjs` / `inventory.cjs`)
 
-- **Domains / Topics:** `12` domains, `152` categories, `277` subcategories, **`1,048 / 1,048`** topics genuinely translated across EN, UK, and PL (`gaps: 0`, `cyrillicPl: 0`, `missing: 0`).
-- **Content Totals:** `2,152` CLI/config blocks, `2,889` topic interview Q&As (plus `100` `ROLE_DECK` + `40` `DIAGNOSTICS` + `63` `INTERVIEW_PANELS`), `1,048` labs/exercises, `1,621` troubleshooting playbooks, `604` design briefs, `48` `PHASE_CASES`, `9` `ENGINEERING_ROLES`, `155` `TSHOOT_SIM_SCENARIOS`, `15` `PAN_ADVANCED_EXERCISES`, `24` `ARCHITECTURE_ASSIGNMENTS`, `9` `MIGRATION_PROJECTS`, `6` `CONFIG_REVIEWS`, `6` `ENGLISH_LEADERSHIP_PHRASEBOOK` items, `86/86` roadmap items, `71` `labs/` directories (`66` `unittest` files in `python-test.cjs` + `ospf-mtu` + `phase3`).
+- **Domains / Topics:** `12` domains, `153` categories, `285` subcategories, **`1,148 / 1,148`** topics genuinely translated across EN, UK, and PL (`gaps: 0`, `cyrillicPl: 0`, `missing: 0`).
+- **Content Totals:** `2,352` CLI/config blocks, `3,289` topic interview Q&As (plus `100` `ROLE_DECK` + `40` `DIAGNOSTICS` + `71` `INTERVIEW_PANELS`), `1,148` labs/exercises, `1,821` troubleshooting playbooks, `704` design briefs, `48` `PHASE_CASES`, `9` `ENGINEERING_ROLES`, `190` `TSHOOT_SIM_SCENARIOS`, `15` `PAN_ADVANCED_EXERCISES`, `30` `ARCHITECTURE_ASSIGNMENTS`, `9` `MIGRATION_PROJECTS`, `6` `CONFIG_REVIEWS`, `6` `ENGLISH_LEADERSHIP_PHRASEBOOK` items, `86/86` roadmap items, `83` `labs/` directories (`78` `unittest` files in `python-test.cjs` + `ospf-mtu` + `phase3`).
 
 ## 4. Exact Next Continuation Point
 

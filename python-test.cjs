@@ -107,7 +107,19 @@ for(const labTest of [
  'labs/catc-stack-svl-validator/test_stack_svl_validator.py',
  'labs/catc-swim-compliance-analyzer/test_swim_compliance_analyzer.py',
  'labs/catc-swim-readiness-engine/test_swim_readiness_engine.py',
- 'labs/catc-topology-graph-builder/test_catc_topology_graph.py'
+ 'labs/catc-topology-graph-builder/test_catc_topology_graph.py',
+ 'labs/wifi-ap-inventory-reconciler/test_ap_inventory_reconciler.py',
+ 'labs/wifi-channel-utilization-analyzer/test_channel_util.py',
+ 'labs/wifi-client-roaming-analyzer/test_roaming_analyzer.py',
+ 'labs/wifi-rssi-snr-auditor/test_rssi_snr_auditor.py',
+ 'labs/wifi-rf-profile-compliance/test_rf_profile_compliance.py',
+ 'labs/wifi-ap-join-log-analyzer/test_ap_join_logs.py',
+ 'labs/wifi-radius-session-correlator/test_radius_correlator.py',
+ 'labs/wifi-poe-capacity-planner/test_wifi_poe_planner.py',
+ 'labs/wifi-site-migration-readiness/test_wifi_migration_readiness.py',
+ 'labs/wifi-client-health-dashboard/test_wifi_health_dashboard.py',
+ 'labs/wifi-ssid-policy-comparator/test_ssid_comparator.py',
+ 'labs/wifi-cisco-aruba-normalizer/test_cisco_aruba_normalizer.py'
 ]){
  execFileSync(process.env.PYTHON||'python3',['-B',require('node:path').join(__dirname,labTest)],{cwd:__dirname,encoding:'utf8',timeout:15000})
  console.log('PASS',labTest)

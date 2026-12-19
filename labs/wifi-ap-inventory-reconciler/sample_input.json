@@ -1,0 +1,107 @@
+{
+  "metadata": {
+    "source": "synthetic-lab",
+    "generated_for": "wifi-ap-inventory-reconciler",
+    "note": "RFC 5737 TEST-NET-1 IPs and locally administered synthetic MACs only"
+  },
+  "expected_aps": [
+    {
+      "ap_name": "AP-BER-F1-01",
+      "serial": "LABSN10001",
+      "base_mac": "02:53:00:01:00:01",
+      "model": "C9136I-E",
+      "site": "BER-HQ",
+      "mgmt_ip": "192.0.2.11"
+    },
+    {
+      "ap_name": "AP-BER-F1-02",
+      "serial": "LABSN10002",
+      "base_mac": "02-53-00-01-00-02",
+      "model": "C9136I-E",
+      "site": "BER-HQ",
+      "mgmt_ip": "192.0.2.12"
+    },
+    {
+      "ap_name": "AP-BER-F2-01",
+      "serial": "LABSN10003",
+      "base_mac": "0253.0001.0003",
+      "model": "C9120AXI-E",
+      "site": "BER-HQ",
+      "mgmt_ip": "192.0.2.13"
+    },
+    {
+      "ap_name": "AP-WAW-F1-01",
+      "serial": "LABSN10004",
+      "base_mac": "02:53:00:02:00:01",
+      "model": "C9120AXI-E",
+      "site": "WAW-BR",
+      "mgmt_ip": "198.51.100.11"
+    },
+    {
+      "ap_name": "AP-WAW-F1-02",
+      "serial": "LABSN10005",
+      "base_mac": "02:53:00:02:00:02",
+      "model": "C9136I-E",
+      "site": "WAW-BR",
+      "mgmt_ip": "198.51.100.12"
+    }
+  ],
+  "observed_aps": [
+    {
+      "ap_name": "AP-BER-F1-01",
+      "serial": "labsn10001",
+      "base_mac": "0253.0001.0001",
+      "model": "C9136I-E",
+      "site": "BER-HQ",
+      "mgmt_ip": "192.0.2.11"
+    },
+    {
+      "ap_name": "AP-BER-F1-02-NEW",
+      "serial": "LABSN10002",
+      "base_mac": "02:53:00:01:00:02",
+      "model": "C9136I-E",
+      "site": "BER-HQ",
+      "mgmt_ip": "192.0.2.12"
+    },
+    {
+      "ap_name": "AP-BER-F2-01",
+      "serial": "LABSN10003",
+      "base_mac": "02:53:00:01:00:99",
+      "model": "C9120AXI-E",
+      "site": "BER-HQ",
+      "mgmt_ip": "192.0.2.13"
+    },
+    {
+      "ap_name": "AP-WAW-F1-02",
+      "serial": "LABSN99999",
+      "base_mac": "02:53:00:02:00:02",
+      "model": "C9136I-E",
+      "site": "WAW-BR",
+      "mgmt_ip": "198.51.100.12"
+    },
+    {
+      "ap_name": "AP-BER-TEMP-01",
+      "serial": "LABSN20001",
+      "base_mac": "02:53:00:09:00:01",
+      "model": "C9120AXI-E",
+      "site": "BER-HQ",
+      "mgmt_ip": "192.0.2.99"
+    },
+    {
+      "ap_name": "AP-BER-DUP-A",
+      "serial": "LABSN30001",
+      "base_mac": "02:53:00:09:00:10",
+      "model": "C9136I-E",
+      "site": "BER-HQ",
+      "mgmt_ip": "192.0.2.101"
+    },
+    {
+      "ap_name": "AP-BER-DUP-B",
+      "serial": "LABSN30001",
+      "base_mac": "02:53:00:09:00:11",
+      "model": "C9136I-E",
+      "site": "BER-HQ",
+      "mgmt_ip": "192.0.2.102"
+    }
+  ]
+}

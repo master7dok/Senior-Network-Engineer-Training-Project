@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "source": "synthetic-lab",
+    "note": "Simulated EU/ETSI RF profiles — illustrative baseline violations included"
+  },
+  "profiles": [
+    {
+      "profile_name": "EU-HQ-24G-COMPLIANT",
+      "band": "2.4GHz",
+      "channel_width_mhz": 20,
+      "max_tx_eirp_dbm": 14,
+      "min_mandatory_rate_mbps": 12,
+      "channels": [1, 6, 11],
+      "deployment": "indoor"
+    },
+    {
+      "profile_name": "EU-BRANCH-24G-LEGACY",
+      "band": "2.4GHz",
+      "channel_width_mhz": 40,
+      "max_tx_eirp_dbm": 22,
+      "min_mandatory_rate_mbps": 1,
+      "channels": [1, 3, 6, 11],
+      "deployment": "indoor"
+    },
+    {
+      "profile_name": "EU-WH-5G-UNII2E-NO-DFS",
+      "band": "5GHz",
+      "channel_width_mhz": 40,
+      "max_tx_eirp_dbm": 29,
+      "min_mandatory_rate_mbps": 12,
+      "channels": [100, 104, 120, 149],
+      "dfs_enabled": false,
+      "tpc_enabled": false,
+      "deployment": "indoor"
+    },
+    {
+      "profile_name": "EU-HQ-6G-LPI-CLEAN",
+      "band": "6GHz",
+      "channel_width_mhz": 80,
+      "max_tx_eirp_dbm": 21,
+      "min_mandatory_rate_mbps": 12,
+      "channels": [5, 21, 37, 53],
+      "device_class_6ghz": "LPI",
+      "deployment": "indoor"
+    },
+    {
+      "profile_name": "EU-YARD-6G-OUTDOOR-BAD",
+      "band": "6GHz",
+      "channel_width_mhz": 80,
+      "max_tx_eirp_dbm": 25,
+      "min_mandatory_rate_mbps": 6,
+      "channels": [5, 13, 101],
+      "device_class_6ghz": "LPI",
+      "deployment": "outdoor"
+    }
+  ]
+}

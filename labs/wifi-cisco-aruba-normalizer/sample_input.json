@@ -1,0 +1,60 @@
+{
+  "note": "Synthetic Cisco C9800 and Aruba Central wireless payloads (RFC 5737 / 02:xx MACs). Simulated evidence.",
+  "cisco_c9800": {
+    "access_points": [
+      {
+        "wtp_name": "NYC-C9166-01",
+        "radio_mac": "0200.5e00.1001",
+        "serial_number": "FJC0000LAB1",
+        "model": "CW9166I-B",
+        "site_tag": "us-nyc-hq",
+        "capwap_ip": "192.0.2.21",
+        "iosxe_version": "17.12.4",
+        "ap_state": "Registered",
+        "radios": [
+          {"radio_type": "dot11bg", "channel_num": 6, "channel_width_mhz": 20, "tx_power_dbm": 11, "channel_util_pct": 22.5, "oper_state": "Up"},
+          {"radio_type": "dot11a", "channel_num": 36, "channel_width_mhz": 40, "tx_power_dbm": 14, "channel_util_pct": 31.0, "oper_state": "Up"},
+          {"radio_type": "dot11-6g", "channel_num": 37, "channel_width_mhz": 80, "tx_power_dbm": 15, "channel_util_pct": 12.0, "oper_state": "Up"}
+        ]
+      },
+      {
+        "wtp_name": "NYC-C9166-02",
+        "radio_mac": "0200.5e00.1002",
+        "serial_number": "FJC0000LAB2",
+        "model": "CW9166I-B",
+        "site_tag": "us-nyc-hq",
+        "capwap_ip": "192.0.2.22",
+        "iosxe_version": "17.12.4",
+        "ap_state": "Unregistered",
+        "radios": []
+      }
+    ],
+    "clients": [
+      {"client_mac": "02:AA:BB:00:01:01", "wtp_name": "NYC-C9166-01", "wlan_ssid": "CORP-ENT", "radio_type": "dot11-6g", "rssi": -54, "snr": 38, "ip_addr": "203.0.113.10", "vlan": 120},
+      {"client_mac": "02-AA-BB-00-01-02", "wtp_name": "NYC-C9166-01", "wlan_ssid": "CORP-ENT", "radio_type": "dot11a", "rssi": -66, "snr": 27, "ip_addr": "203.0.113.11", "vlan": 120}
+    ]
+  },
+  "aruba_central": {
+    "aps": [
+      {
+        "name": "FRA-AP655-01",
+        "macaddr": "02-00-5E-00-20-01",
+        "serial": "CN0000LAB01",
+        "model": "AP-655",
+        "site": "EU-FRA-WH",
+        "ip_address": "198.51.100.21",
+        "firmware_version": "10.6.0.2",
+        "status": "Up",
+        "radios": [
+          {"band": 0, "channel": 11, "radio_width": 20, "tx_power": 10, "utilization": 19.0, "status": "Up"},
+          {"band": 1, "channel": 100, "radio_width": 40, "tx_power": 15, "utilization": 42.5, "status": "Up"},
+          {"band": 2, "channel": 53, "radio_width": 80, "tx_power": 16, "utilization": 15.0, "status": "Up"}
+        ]
+      }
+    ],
+    "clients": [
+      {"macaddr": "02:BB:CC:00:02:01", "associated_device_name": "FRA-AP655-01", "network": "CORP-ENT", "band": "6GHz", "signal_db": -58, "snr": 34, "ip_address": "198.51.100.90", "vlan": 120},
+      {"macaddr": "02bbcc000202", "associated_device_name": "FRA-AP655-01", "network": "IOT-MPSK", "band": "2.4", "signal_db": -63, "snr": 29, "ip_address": "198.51.100.91", "vlan": 250}
+    ]
+  }
+}

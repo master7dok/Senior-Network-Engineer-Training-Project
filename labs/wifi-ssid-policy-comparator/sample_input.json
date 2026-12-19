@@ -1,0 +1,79 @@
+{
+  "note": "Synthetic Cisco C9800 vs Aruba AOS 10 SSID policy exports. Simulated evidence.",
+  "cisco_c9800_wlans": [
+    {
+      "ssid": "CORP-ENT",
+      "profile_name": "PP-CORP-DOT1X",
+      "security": "WPA3-Enterprise",
+      "pmf": "Mandatory",
+      "vlan_id": 120,
+      "ft_11r": true,
+      "aaa_override": true,
+      "client_isolation": false,
+      "bands": ["5", "6"],
+      "acl_rules": ["DENY-RFC1918-MGMT", "ALLOW-CORP-DNS", "ALLOW-CORP-HTTPS"]
+    },
+    {
+      "ssid": "GUEST-OPEN",
+      "profile_name": "PP-GUEST",
+      "security": "Enhanced-Open",
+      "pmf": "Required",
+      "vlan_id": 310,
+      "ft_11r": false,
+      "aaa_override": false,
+      "client_isolation": true,
+      "bands": ["2.4", "5", "6"],
+      "acl_rules": ["DENY-RFC1918-ALL", "ALLOW-INTERNET-HTTP-HTTPS"]
+    },
+    {
+      "ssid": "IOT-MPSK",
+      "profile_name": "PP-IOT",
+      "security": "MPSK",
+      "pmf": "Optional",
+      "vlan_id": 250,
+      "ft_11r": false,
+      "aaa_override": true,
+      "client_isolation": true,
+      "bands": ["2.4", "5"],
+      "acl_rules": ["ALLOW-IOT-BROKER-8883", "DENY-ALL"]
+    }
+  ],
+  "aruba_aos10_ssids": [
+    {
+      "ssid": "CORP-ENT",
+      "role_name": "ROLE-CORP-USER",
+      "security": "WPA2-Enterprise",
+      "pmf": "Capable",
+      "vlan_id": 120,
+      "ft_11r": false,
+      "aaa_override": true,
+      "client_isolation": false,
+      "bands": ["5", "6"],
+      "acl_rules": ["ALLOW-CORP-DNS", "ALLOW-CORP-HTTPS"]
+    },
+    {
+      "ssid": "GUEST-OPEN",
+      "role_name": "ROLE-GUEST",
+      "security": "OWE",
+      "pmf": "Required",
+      "vlan_id": 310,
+      "ft_11r": false,
+      "aaa_override": false,
+      "client_isolation": true,
+      "bands": ["2.4", "5", "6"],
+      "acl_rules": ["DENY-RFC1918-ALL", "ALLOW-INTERNET-HTTP-HTTPS"]
+    },
+    {
+      "ssid": "IOT-MPSK",
+      "role_name": "ROLE-IOT",
+      "security": "MPSK",
+      "pmf": "Optional",
+      "vlan_id": 251,
+      "ft_11r": false,
+      "aaa_override": true,
+      "client_isolation": false,
+      "bands": ["2.4", "5"],
+      "acl_rules": ["ALLOW-IOT-BROKER-8883", "DENY-ALL", "ALLOW-NTP"]
+    }
+  ]
+}
