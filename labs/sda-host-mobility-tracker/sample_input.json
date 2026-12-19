@@ -1,0 +1,116 @@
+{
+  "evidence_status": "Simulated evidence (Device tested: 0)",
+  "fabric_name": "CAMPUS-SDA-MOBILITY-01",
+  "thresholds": {
+    "flap_roam_threshold": 3,
+    "flap_window_sec": 60,
+    "dereg_grace_sec": 15,
+    "stale_cache_grace_sec": 30
+  },
+  "events": [
+    {
+      "timestamp_epoch": 1766130000,
+      "instance_id": 4099,
+      "mac": "aa:bb:cc:00:01:10",
+      "ip": "10.10.20.51",
+      "event_type": "attach",
+      "node": "EDGE-01",
+      "rloc": "10.0.0.11"
+    },
+    {
+      "timestamp_epoch": 1766130010,
+      "instance_id": 4099,
+      "mac": "aa:bb:cc:00:01:10",
+      "ip": "10.10.20.51",
+      "event_type": "roam",
+      "node": "EDGE-02",
+      "rloc": "10.0.0.12",
+      "prev_rloc": "10.0.0.11"
+    },
+    {
+      "timestamp_epoch": 1766130012,
+      "instance_id": 4099,
+      "mac": "aa:bb:cc:00:01:10",
+      "ip": "10.10.20.51",
+      "event_type": "deregister",
+      "node": "EDGE-01",
+      "rloc": "10.0.0.11"
+    },
+    {
+      "timestamp_epoch": 1766130020,
+      "instance_id": 4099,
+      "mac": "aa:bb:cc:00:01:10",
+      "ip": "10.10.20.51",
+      "event_type": "roam",
+      "node": "EDGE-01",
+      "rloc": "10.0.0.11",
+      "prev_rloc": "10.0.0.12"
+    },
+    {
+      "timestamp_epoch": 1766130022,
+      "instance_id": 4099,
+      "mac": "aa:bb:cc:00:01:10",
+      "ip": "10.10.20.51",
+      "event_type": "deregister",
+      "node": "EDGE-02",
+      "rloc": "10.0.0.12"
+    },
+    {
+      "timestamp_epoch": 1766130030,
+      "instance_id": 4099,
+      "mac": "aa:bb:cc:00:01:10",
+      "ip": "10.10.20.51",
+      "event_type": "roam",
+      "node": "EDGE-02",
+      "rloc": "10.0.0.12",
+      "prev_rloc": "10.0.0.11"
+    },
+    {
+      "timestamp_epoch": 1766130040,
+      "instance_id": 4099,
+      "mac": "aa:bb:cc:00:01:10",
+      "ip": "10.10.20.51",
+      "event_type": "roam",
+      "node": "EDGE-03",
+      "rloc": "10.0.0.13",
+      "prev_rloc": "10.0.0.12"
+    },
+    {
+      "timestamp_epoch": 1766130005,
+      "instance_id": 4099,
+      "mac": "aa:bb:cc:00:02:20",
+      "ip": "10.10.20.62",
+      "event_type": "attach",
+      "node": "EDGE-01",
+      "rloc": "10.0.0.11"
+    },
+    {
+      "timestamp_epoch": 1766130020,
+      "instance_id": 4099,
+      "mac": "aa:bb:cc:00:02:20",
+      "ip": "10.10.20.62",
+      "event_type": "roam",
+      "node": "EDGE-02",
+      "rloc": "10.0.0.12",
+      "prev_rloc": "10.0.0.11"
+    },
+    {
+      "timestamp_epoch": 1766130080,
+      "instance_id": 4099,
+      "mac": "aa:bb:cc:00:02:20",
+      "ip": "10.10.20.62",
+      "event_type": "cache_update",
+      "node": "EDGE-03",
+      "rloc": "10.0.0.11"
+    }
+  ],
+  "map_cache_snapshots": [
+    {
+      "timestamp_epoch": 1766130100,
+      "node": "BDR-01",
+      "instance_id": 4099,
+      "mac": "aa:bb:cc:00:01:10",
+      "cached_rloc": "10.0.0.12"
+    }
+  ]
+}

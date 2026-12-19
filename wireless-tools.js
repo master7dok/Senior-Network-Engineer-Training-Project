@@ -538,27 +538,129 @@
     };
   }
 
+  const JOURNEY_RELEVANT_PROBES = {
+    none: ['assoc', 'eap', 'dhcp', 'roam'],
+    'pmf-mismatch': ['assoc'],
+    'eap-cert-fail': ['assoc', 'eap', 'pcap'],
+    'radius-timeout': ['assoc', 'eap', 'switch', 'pcap'],
+    'vlan-missing': ['eap', 'switch', 'dhcp'],
+    'dhcp-exhausted': ['assoc', 'eap', 'switch', 'dhcp'],
+    'dns-blocked': ['dhcp', 'dns', 'pcap'],
+    'app-mtu-drop': ['dhcp', 'dns', 'pcap'],
+    'roam-no-11r-drop': ['eap', 'roam', 'pcap'],
+    'multi-rf-plus-dhcp': ['assoc', 'dhcp', 'roam', 'pcap'],
+    'multi-mtu-plus-no-11r': ['pcap', 'roam', 'eap']
+  };
+  const VALID_JOURNEY_PROBES = ['assoc', 'eap', 'switch', 'dhcp', 'dns', 'pcap', 'roam'];
+
   function gradeJourneyChallenge(failureMode, guessedLayer, opts = {}) {
     const mode = JOURNEY_FAILURE_MODES.find((m) => m.id === failureMode);
     if (!mode) return { ok: false, error: 'Unknown failure mode' };
+    const evalMode = ['knowledge_check', 'guided_practice', 'senior_interview', 'timed_incident'].includes(opts.mode)
+      ? opts.mode
+      : 'senior_interview';
+
     const correctPrimary = String(guessedLayer || '') === mode.rootLayer;
     const secondaryGuess = opts.secondaryLayer || '';
     const expectsSecondary = mode.secondaryLayers.length > 0;
     const correctSecondary = expectsSecondary ? mode.secondaryLayers.includes(secondaryGuess) : (!secondaryGuess || secondaryGuess === 'NONE');
-    const probesUsed = Array.isArray(opts.probesUsed) ? opts.probesUsed.length : 0;
-    const probePenalty = probesUsed > 4 ? (probesUsed - 4) * 5 : 0;
-    const rawScore = (correctPrimary ? 75 : 0) + (correctSecondary ? 25 : (expectsSecondary && !secondaryGuess ? 0 : 10)) - probePenalty;
-    const reasoningScore = Math.max(0, Math.min(100, rawScore));
+    const correct = correctPrimary && (expectsSecondary ? correctSecondary : true);
+
+    const rawProbes = Array.isArray(opts.probesUsed) ? opts.probesUsed : [];
+    const seen = new Set();
+    const uniqueProbes = [];
+    const duplicateProbes = [];
+    const invalidProbes = [];
+    for (const p of rawProbes) {
+      const k = String(p || '').trim().toLowerCase();
+      if (!VALID_JOURNEY_PROBES.includes(k)) {
+        invalidProbes.push(k);
+      } else if (seen.has(k)) {
+        duplicateProbes.push(k);
+      } else {
+        seen.add(k);
+        uniqueProbes.push(k);
+      }
+    }
+    const reqSet = new Set(JOURNEY_RELEVANT_PROBES[mode.id] || []);
+    const relevantProbes = uniqueProbes.filter((p) => reqSet.has(p));
+    const irrelevantProbes = uniqueProbes.filter((p) => !reqSet.has(p));
+    const disruptiveActions = Array.isArray(opts.disruptiveActions) ? opts.disruptiveActions.filter(Boolean) : [];
+
+    // Knowledge Check mode allows a direct correct answer
+    if (evalMode === 'knowledge_check') {
+      const kcScore = correct ? 100 : (correctPrimary ? 70 : 0);
+      return {
+        ok: true,
+        mode: evalMode,
+        correct,
+        correctPrimary,
+        correctSecondary,
+        score: kcScore,
+        reasoningScore: kcScore,
+        breakdown: { scope: correct ? 10 : 0, hypothesis: correct ? 15 : 0, evidence: correct ? 20 : 0, reasoning: correct ? 20 : 0, rootCause: correctPrimary ? 15 : 0, correctiveAction: correct ? 10 : 0, verificationRollback: correct ? 10 : 0 },
+        expectedLayer: mode.rootLayer,
+        expectedSecondaryLayers: mode.secondaryLayers,
+        wirelessCause: mode.wirelessCause,
+        probesUsed: uniqueProbes.length,
+        relevantProbes,
+        irrelevantProbes,
+        duplicateProbes,
+        invalidProbes,
+        disruptiveActions,
+        feedback: correct ? 'Knowledge check passed.' : `Expected primary layer ${mode.rootLayer}.`
+      };
+    }
+
+    // Evidence-based 7-category 100-point rubric (never rewards lucky zero-probe guessing!)
+    const hasRelevantEvidence = relevantProbes.length > 0;
+    const scope = (opts.scopeIdentified === false) ? 0 : (hasRelevantEvidence || evalMode === 'guided_practice' ? 10 : 5);
+    const hypothesis = opts.hypothesisSelected === false ? 0 : (correctPrimary ? 15 : (hasRelevantEvidence ? 8 : 0));
+    const evidenceRatio = reqSet.size > 0 ? Math.min(1, relevantProbes.length / Math.min(2, reqSet.size)) : 0;
+    const evidence = Math.round(20 * evidenceRatio);
+    const reasoning = hasRelevantEvidence
+      ? (correct ? 20 : (correctPrimary ? 14 : 6))
+      : 0;
+    const rootCause = correctPrimary ? 15 : 0;
+    const correctiveAction = hasRelevantEvidence
+      ? (opts.correctiveActionOk === false ? 0 : (correct ? 10 : (correctPrimary ? 7 : 3)))
+      : (opts.correctiveActionOk === true ? 5 : 0);
+    const verificationRollback = hasRelevantEvidence
+      ? (opts.verificationRollbackOk === false ? 0 : (correct ? 10 : 5))
+      : (opts.verificationRollbackOk === true ? 5 : 0);
+
+    const disruptivePenalty = disruptiveActions.length * 10;
+    const rawTotal = scope + hypothesis + evidence + reasoning + rootCause + correctiveAction + verificationRollback - disruptivePenalty;
+    const maxCap = (!hasRelevantEvidence && (evalMode === 'senior_interview' || evalMode === 'timed_incident')) ? 35 : 100;
+    const reasoningScore = Math.max(0, Math.min(maxCap, rawTotal));
+
+    const feedbackParts = [];
+    if (!hasRelevantEvidence) feedbackParts.push('No relevant diagnostic evidence collected — lucky guessing cannot earn full engineering reasoning credit.');
+    if (duplicateProbes.length) feedbackParts.push(`Duplicate probes ignored (0 extra credit): ${duplicateProbes.join(', ')}.`);
+    if (invalidProbes.length) feedbackParts.push(`Invalid probe IDs ignored: ${invalidProbes.join(', ')}.`);
+    if (disruptiveActions.length) feedbackParts.push(`Disruptive action penalty (-${disruptivePenalty}): ${disruptiveActions.join(', ')}.`);
+    if (correct && hasRelevantEvidence) feedbackParts.push(`Strong evidence-backed diagnosis of ${mode.rootLayer}${expectsSecondary ? ' + ' + mode.secondaryLayers.join(', ') : ''}.`);
+    else if (!correct) feedbackParts.push(`Expected primary layer ${mode.rootLayer}${expectsSecondary ? ' + secondary ' + mode.secondaryLayers.join(', ') : ''}.`);
+
     return {
       ok: true,
-      correct: correctPrimary && (expectsSecondary ? correctSecondary : true),
+      mode: evalMode,
+      correct,
       correctPrimary,
       correctSecondary,
+      score: reasoningScore,
       reasoningScore,
+      breakdown: { scope, hypothesis, evidence, reasoning, rootCause, correctiveAction, verificationRollback },
       expectedLayer: mode.rootLayer,
       expectedSecondaryLayers: mode.secondaryLayers,
       wirelessCause: mode.wirelessCause,
-      probesUsed
+      probesUsed: uniqueProbes.length,
+      relevantProbes,
+      irrelevantProbes,
+      duplicateProbes,
+      invalidProbes,
+      disruptiveActions,
+      feedback: feedbackParts.join(' ')
     };
   }
 
@@ -768,29 +870,29 @@
   // =========================================================================
   // 7. FAIL-SAFE MIGRATION PLANNER (A1 — 20 GATES, 6 STATUSES, 7 DECISIONS)
   // =========================================================================
-  const GATE_STATUSES = ['NOT_CHECKED', 'PASS', 'FAIL', 'NOT_APPLICABLE', 'STALE', 'REQUIRES_REVIEW'];
+  const GATE_STATUSES = ['NOT_CHECKED', 'PASS', 'FAIL', 'NOT_APPLICABLE', 'STALE', 'REQUIRES_REVIEW', 'UNKNOWN'];
 
   const MIGRATION_GATES = [
-    { id: 'predictiveSurvey', label: { en: 'Predictive RF survey', uk: 'Прогнозне RF-обстеження', pl: 'Predykcyjny pomiar RF' } },
-    { id: 'physicalSurvey', label: { en: 'Physical / APoS site survey', uk: 'Фізичне / APoS обстеження', pl: 'Fizyczny pomiar APoS' } },
-    { id: 'poeBudget', label: { en: 'PoE / PoE+ / UPOE budget', uk: 'Бюджет PoE / PoE+ / UPOE', pl: 'Budżet PoE / PoE+ / UPOE' } },
-    { id: 'switchportReadiness', label: { en: 'Switchport speed / cabling readiness', uk: 'Готовність портів комутаторів / кабелів', pl: 'Gotowość portów przełączników / okablowania' } },
-    { id: 'mgmtReachability', label: { en: 'Management reachability (WLC / Central)', uk: 'Доступність управління (WLC / Central)', pl: 'Dostępność zarządzania (WLC / Central)' } },
-    { id: 'dhcpReadiness', label: { en: 'DHCP scopes / relays readiness', uk: 'Готовність DHCP-пулів / relay', pl: 'Gotowość zakresów DHCP / relay' } },
-    { id: 'dnsReadiness', label: { en: 'DNS resolution readiness', uk: 'Готовність DNS', pl: 'Gotowość DNS' } },
-    { id: 'ntpSync', label: { en: 'NTP clock synchronization', uk: 'Синхронізація часу NTP', pl: 'Synchronizacja czasu NTP' } },
-    { id: 'radiusReachability', label: { en: 'RADIUS reachability (UDP 1812/1813/3799)', uk: 'Доступність RADIUS (UDP 1812/1813/3799)', pl: 'Dostępność RADIUS (UDP 1812/1813/3799)' } },
-    { id: 'certificateTrust', label: { en: 'Certificate / CA trust chain', uk: 'Довіра до сертифікатів / CA', pl: 'Zaufanie certyfikatów / CA' } },
-    { id: 'nacPolicyTested', label: { en: 'Cisco ISE or ClearPass policies tested', uk: 'Політики Cisco ISE або ClearPass перевірено', pl: 'Polityki Cisco ISE lub ClearPass przetestowane' } },
-    { id: 'ssidMapping', label: { en: 'SSID security & band mapping', uk: 'Мапінг SSID / безпеки / діапазонів', pl: 'Mapowanie SSID / bezpieczeństwa / pasm' } },
-    { id: 'vlanMapping', label: { en: 'VLAN & role mapping', uk: 'Мапінг VLAN та ролей', pl: 'Mapowanie VLAN i ról' } },
-    { id: 'firewallPolicies', label: { en: 'Firewall / ACL / QoS policies', uk: 'Політики Firewall / ACL / QoS', pl: 'Polityki Firewall / ACL / QoS' } },
-    { id: 'scannerPilot', label: { en: 'Industrial scanner pilot passed', uk: 'Пілот промислових сканерів пройдено', pl: 'Pilotaż skanerów przemysłowych zaliczony' } },
-    { id: 'voicePilot', label: { en: 'Voice / VoIP client pilot passed', uk: 'Пілот голосових клієнтів / VoIP пройдено', pl: 'Pilotaż klientów głosowych / VoIP zaliczony' } },
-    { id: 'appOwnerAcceptance', label: { en: 'Application owner acceptance', uk: 'Підтвердження власників сервісів', pl: 'Akceptacja właścicieli aplikacji' } },
-    { id: 'rollbackPreparation', label: { en: 'Rollback preparation verified', uk: 'Готовність процедури відкату (rollback)', pl: 'Przygotowanie procedury wycofania (rollback)' } },
-    { id: 'changeWindowApproval', label: { en: 'Maintenance window / CAB approval', uk: 'Затвердження вікна обслуговування / CAB', pl: 'Zatwierdzenie okna serwisowego / CAB' } },
-    { id: 'postCutoverMonitoring', label: { en: 'Post-cutover monitoring ready', uk: 'Моніторинг після перемикання готовий', pl: 'Monitoring po migracji gotowy' } }
+    { id: 'predictiveSurvey', tier: 'MANDATORY', label: { en: 'Predictive RF survey', uk: 'Прогнозне RF-обстеження', pl: 'Predykcyjny pomiar RF' } },
+    { id: 'physicalSurvey', tier: 'MANDATORY', label: { en: 'Physical / APoS site survey', uk: 'Фізичне / APoS обстеження', pl: 'Fizyczny pomiar APoS' } },
+    { id: 'poeBudget', tier: 'MANDATORY', label: { en: 'PoE / PoE+ / UPOE budget', uk: 'Бюджет PoE / PoE+ / UPOE', pl: 'Budżet PoE / PoE+ / UPOE' } },
+    { id: 'switchportReadiness', tier: 'MANDATORY', label: { en: 'Switchport speed / cabling readiness', uk: 'Готовність портів комутаторів / кабелів', pl: 'Gotowość portów przełączników / okablowania' } },
+    { id: 'mgmtReachability', tier: 'MANDATORY', label: { en: 'Management reachability (WLC / Central)', uk: 'Доступність управління (WLC / Central)', pl: 'Dostępność zarządzania (WLC / Central)' } },
+    { id: 'dhcpReadiness', tier: 'MANDATORY', label: { en: 'DHCP scopes / relays readiness', uk: 'Готовність DHCP-пулів / relay', pl: 'Gotowość zakresów DHCP / relay' } },
+    { id: 'dnsReadiness', tier: 'MANDATORY', label: { en: 'DNS resolution readiness', uk: 'Готовність DNS', pl: 'Gotowość DNS' } },
+    { id: 'ntpSync', tier: 'MANDATORY', label: { en: 'NTP clock synchronization', uk: 'Синхронізація часу NTP', pl: 'Synchronizacja czasu NTP' } },
+    { id: 'radiusReachability', tier: 'MANDATORY', label: { en: 'RADIUS reachability (UDP 1812/1813/3799)', uk: 'Доступність RADIUS (UDP 1812/1813/3799)', pl: 'Dostępność RADIUS (UDP 1812/1813/3799)' } },
+    { id: 'certificateTrust', tier: 'MANDATORY', label: { en: 'Certificate / CA trust chain', uk: 'Довіра до сертифікатів / CA', pl: 'Zaufanie certyfikatów / CA' } },
+    { id: 'nacPolicyTested', tier: 'MANDATORY', label: { en: 'Cisco ISE or ClearPass policies tested', uk: 'Політики Cisco ISE або ClearPass перевірено', pl: 'Polityki Cisco ISE lub ClearPass przetestowane' } },
+    { id: 'ssidMapping', tier: 'MANDATORY', label: { en: 'SSID security & band mapping', uk: 'Мапінг SSID / безпеки / діапазонів', pl: 'Mapowanie SSID / bezpieczeństwa / pasm' } },
+    { id: 'vlanMapping', tier: 'MANDATORY', label: { en: 'VLAN & role mapping', uk: 'Мапінг VLAN та ролей', pl: 'Mapowanie VLAN i ról' } },
+    { id: 'firewallPolicies', tier: 'MANDATORY', label: { en: 'Firewall / ACL / QoS policies', uk: 'Політики Firewall / ACL / QoS', pl: 'Polityki Firewall / ACL / QoS' } },
+    { id: 'scannerPilot', tier: 'CONDITIONAL', conditionFlag: 'hasScanners', label: { en: 'Industrial scanner pilot passed', uk: 'Пілот промислових сканерів пройдено', pl: 'Pilotaż skanerów przemysłowych zaliczony' } },
+    { id: 'voicePilot', tier: 'CONDITIONAL', conditionFlag: 'hasVoiceClients', label: { en: 'Voice / VoIP client pilot passed', uk: 'Пілот голосових клієнтів / VoIP пройдено', pl: 'Pilotaż klientów głosowych / VoIP zaliczony' } },
+    { id: 'appOwnerAcceptance', tier: 'MANDATORY', label: { en: 'Application owner acceptance', uk: 'Підтвердження власників сервісів', pl: 'Akceptacja właścicieli aplikacji' } },
+    { id: 'rollbackPreparation', tier: 'MANDATORY', label: { en: 'Rollback preparation verified', uk: 'Готовність процедури відкату (rollback)', pl: 'Przygotowanie procedury wycofania (rollback)' } },
+    { id: 'changeWindowApproval', tier: 'MANDATORY', label: { en: 'Maintenance window / CAB approval', uk: 'Затвердження вікна обслуговування / CAB', pl: 'Zatwierdzenie okna serwisowego / CAB' } },
+    { id: 'postCutoverMonitoring', tier: 'MANDATORY', label: { en: 'Post-cutover monitoring ready', uk: 'Моніторинг після перемикання готовий', pl: 'Monitoring po migracji gotowy' } }
   ];
 
   const LEGACY_GATE_MAP = {
@@ -802,16 +904,28 @@
   };
 
   function normalizeGateEntry(raw) {
-    if (raw === true) return { status: 'PASS', comment: '', verifiedAt: '' };
-    if (raw === false) return { status: 'FAIL', comment: '', verifiedAt: '' };
+    if (raw === true) return { status: 'PASS', comment: '', verifiedAt: '', contradictory: false };
+    if (raw === false) return { status: 'FAIL', comment: '', verifiedAt: '', contradictory: false };
     if (raw && typeof raw === 'object') {
-      const st = GATE_STATUSES.includes(raw.status) ? raw.status : 'NOT_CHECKED';
-      return { status: st, comment: String(raw.comment || '').trim(), verifiedAt: String(raw.verifiedAt || '').trim() };
+      const st = GATE_STATUSES.includes(raw.status) ? raw.status : (raw.status ? 'UNKNOWN' : 'NOT_CHECKED');
+      return {
+        status: st,
+        comment: String(raw.comment || '').trim(),
+        verifiedAt: String(raw.verifiedAt || '').trim(),
+        contradictory: Boolean(raw.contradictory)
+      };
     }
     if (typeof raw === 'string' && GATE_STATUSES.includes(raw)) {
-      return { status: raw, comment: '', verifiedAt: '' };
+      return { status: raw, comment: '', verifiedAt: '', contradictory: false };
     }
-    return { status: 'NOT_CHECKED', comment: '', verifiedAt: '' };
+    return { status: 'NOT_CHECKED', comment: '', verifiedAt: '', contradictory: false };
+  }
+
+  function parseWindowBound(val) {
+    if (val === undefined || val === null || val === '') return null;
+    if (typeof val === 'number' && Number.isFinite(val)) return val;
+    const ms = Date.parse(String(val));
+    return Number.isFinite(ms) ? ms / 60000 : null;
   }
 
   function planWirelessMigration(opts = {}) {
@@ -820,103 +934,223 @@
     const minutesPerAp = parseStrictNumber(opts.minutesPerAp, 'minutesPerAp', { min: 1, max: 120, defaultVal: 12 });
     const teamConcurrency = parseStrictNumber(opts.teamConcurrency, 'teamConcurrency', { min: 1, max: 40, integer: true, defaultVal: 4 });
     const rollbackReserveMinutes = parseStrictNumber(opts.rollbackReserveMinutes, 'rollbackReserveMinutes', { min: 10, max: 300, defaultVal: 45 });
+    const prepMinutes = parseStrictNumber(opts.prepMinutes, 'prepMinutes', { min: 0, max: 240, defaultVal: 0 });
+    const validationMinutes = parseStrictNumber(opts.validationMinutes, 'validationMinutes', { min: 0, max: 240, defaultVal: 0 });
+    const maxEvidenceAgeDays = parseStrictNumber(opts.maxEvidenceAgeDays, 'maxEvidenceAgeDays', { min: 1, max: 365, integer: true, defaultVal: 30 });
+    const nowMs = opts.now ? Date.parse(opts.now) : Date.now();
 
     const useLegacy = Boolean(opts.legacyMode);
     const rawGates = opts.gates || opts.readinessEvidence || {};
     const postCutoverIssue = Boolean(opts.postCutoverIssue);
     const pilotWave = Boolean(opts.pilotWave);
+    const conditions = opts.conditions || {};
+    const allowAggregateMismatch = Boolean(opts.allowAggregateMismatch);
+    const sharedTechnicians = opts.sharedTechnicians !== undefined
+      ? parseStrictNumber(opts.sharedTechnicians, 'sharedTechnicians', { min: 0, max: 200, integer: true })
+      : null;
+    const maxSimultaneousSites = opts.maxSimultaneousSites !== undefined
+      ? parseStrictNumber(opts.maxSimultaneousSites, 'maxSimultaneousSites', { min: 1, max: 50, integer: true })
+      : null;
 
-    // Build normalized 20-gate ledger (no implicit PASS ever!)
-    const gateResults = [];
+    if (sharedTechnicians !== null && sharedTechnicians === 0) {
+      return {
+        totalAps, windowMinutes, ready: false, decision: 'SPLIT_WAVE_WINDOW',
+        blockingSites: ['GLOBAL'], constraintFailures: ['ZERO_AVAILABLE_STAFF: sharedTechnicians is 0.'],
+        reasons: ['Cannot execute migration wave with 0 available technicians.'],
+        passCount: 0, mandatoryPassCount: 0, naCount: 0, totalGates: MIGRATION_GATES.length,
+        limitations: 'Fail-safe planner: zero available staff always blocks approval.'
+      };
+    }
+
+    // Legacy compatibility mode (still strictly fails closed on missing / N/A!)
     const hasModernKeys = MIGRATION_GATES.some((g) => Object.prototype.hasOwnProperty.call(rawGates, g.id));
     if (!hasModernKeys && useLegacy) {
       const legacyKeys = Object.keys(LEGACY_GATE_MAP);
-      const missingGates = legacyKeys.filter((k) => rawGates[k] !== true);
+      const invalidLegacy = legacyKeys.filter((k) => rawGates[k] === 'NOT_APPLICABLE' || (rawGates[k] && rawGates[k].status === 'NOT_APPLICABLE'));
+      const failedLegacy = legacyKeys.filter((k) => rawGates[k] === false || (rawGates[k] && rawGates[k].status === 'FAIL'));
+      const missingGates = legacyKeys.filter((k) => rawGates[k] !== true && !(rawGates[k] && rawGates[k].status === 'PASS'));
       const swapMinutes = Math.ceil(totalAps / teamConcurrency) * minutesPerAp;
-      const totalRequired = swapMinutes + rollbackReserveMinutes;
+      const totalRequired = prepMinutes + swapMinutes + validationMinutes + rollbackReserveMinutes;
       const windowFits = totalRequired <= windowMinutes;
-      const ready = missingGates.length === 0 && windowFits && !postCutoverIssue;
+      let legDecision;
+      if (postCutoverIssue) legDecision = 'ROLLBACK_REQUIRED';
+      else if (failedLegacy.length) legDecision = 'HOLD_FAILED_GATE';
+      else if (invalidLegacy.length) legDecision = 'HOLD_INVALID_EXEMPTION';
+      else if (missingGates.length) legDecision = 'HOLD_MISSING_EVIDENCE';
+      else if (!windowFits) legDecision = 'SPLIT_WAVE_WINDOW';
+      else legDecision = pilotWave ? 'GO_FOR_PILOT' : 'GO_FOR_WAVE';
       return {
         totalAps, windowMinutes, swapMinutes, rollbackReserveMinutes, totalRequiredMinutes: totalRequired,
-        windowFits, missingGates, failedGates: [], staleOrReviewGates: [], ready,
-        decision: postCutoverIssue ? 'ROLLBACK_REQUIRED' : (ready ? (pilotWave ? 'GO_FOR_PILOT' : 'GO_FOR_WAVE') : (missingGates.length ? 'HOLD_MISSING_EVIDENCE' : 'SPLIT_WAVE_WINDOW')),
-        limitations: 'Fail-safe planner: missing readiness evidence NEVER silently passes; cross-vendor seamless roaming is NOT assumed.'
+        windowFits, missingGates, failedGates: failedLegacy, invalidExemptions: invalidLegacy, staleOrReviewGates: [],
+        ready: legDecision === 'GO_FOR_WAVE' || legDecision === 'GO_FOR_PILOT',
+        decision: legDecision,
+        limitations: 'Fail-safe planner: missing/invalid readiness evidence NEVER silently passes; cross-vendor seamless roaming is NOT assumed.'
       };
     }
+
+    const gateResults = [];
+    const invalidExemptions = [];
+    const expiredGates = [];
+    const contradictoryGates = [];
 
     for (const gate of MIGRATION_GATES) {
       let entry = normalizeGateEntry(rawGates[gate.id]);
       if (!Object.prototype.hasOwnProperty.call(rawGates, gate.id) && opts.readinessEvidence) {
-        // Check legacy alias mapping only if explicitly provided as false/true
         for (const [legKey, targets] of Object.entries(LEGACY_GATE_MAP)) {
           if (targets.includes(gate.id) && Object.prototype.hasOwnProperty.call(rawGates, legKey)) {
             entry = normalizeGateEntry(rawGates[legKey]);
           }
         }
       }
-      gateResults.push({ id: gate.id, status: entry.status, comment: entry.comment, verifiedAt: entry.verifiedAt });
+      // Evidence expiry check
+      if (entry.status === 'PASS' && entry.verifiedAt) {
+        const ts = Date.parse(entry.verifiedAt);
+        if (Number.isFinite(ts) && ((nowMs - ts) / 86400000) > maxEvidenceAgeDays) {
+          entry.status = 'STALE';
+          expiredGates.push(gate.id);
+        }
+      }
+      // Contradiction check
+      if (entry.contradictory) {
+        contradictoryGates.push(gate.id);
+      }
+      // Exemption check (MANDATORY can NEVER be N/A; CONDITIONAL requires flag=false + comment >= 8 chars)
+      if (entry.status === 'NOT_APPLICABLE') {
+        if (gate.tier === 'MANDATORY') {
+          invalidExemptions.push(`${gate.id} (mandatory gate cannot be NOT_APPLICABLE)`);
+        } else if (gate.tier === 'CONDITIONAL') {
+          const condDisabled = gate.conditionFlag && conditions[gate.conditionFlag] === false;
+          if (!condDisabled || entry.comment.length < 8) {
+            invalidExemptions.push(`${gate.id} (requires ${gate.conditionFlag}=false and justification >=8 chars)`);
+          }
+        }
+      }
+      gateResults.push({ id: gate.id, tier: gate.tier, status: entry.status, comment: entry.comment, verifiedAt: entry.verifiedAt, contradictory: entry.contradictory });
     }
 
     const failedGates = gateResults.filter((g) => g.status === 'FAIL').map((g) => g.id);
-    const missingGates = gateResults.filter((g) => g.status === 'NOT_CHECKED').map((g) => g.id);
-    const staleOrReviewGates = gateResults.filter((g) => g.status === 'STALE' || g.status === 'REQUIRES_REVIEW').map((g) => g.id);
+    const missingGates = gateResults.filter((g) => g.status === 'NOT_CHECKED' || g.status === 'UNKNOWN').map((g) => g.id);
+    const staleOrReviewGates = gateResults.filter((g) => g.status === 'STALE' || g.status === 'REQUIRES_REVIEW' || g.contradictory).map((g) => g.id);
     const naCount = gateResults.filter((g) => g.status === 'NOT_APPLICABLE').length;
     const passCount = gateResults.filter((g) => g.status === 'PASS').length;
-    const naWithoutComment = gateResults.filter((g) => g.status === 'NOT_APPLICABLE' && !g.comment).map((g) => g.id);
+    const mandatoryPassCount = gateResults.filter((g) => g.tier === 'MANDATORY' && g.status === 'PASS').length;
+    const mandatoryTotal = gateResults.filter((g) => g.tier === 'MANDATORY').length;
 
     const swapMinutes = Math.ceil(totalAps / teamConcurrency) * minutesPerAp;
-    const totalRequired = swapMinutes + rollbackReserveMinutes;
-    const usableSwapMinutes = Math.max(0, windowMinutes - rollbackReserveMinutes);
+    const totalRequired = prepMinutes + swapMinutes + validationMinutes + rollbackReserveMinutes;
+    const usableSwapMinutes = Math.max(0, windowMinutes - prepMinutes - validationMinutes - rollbackReserveMinutes);
     const maxApsPerWave = Math.floor(usableSwapMinutes / minutesPerAp) * teamConcurrency;
     const recommendedWaves = maxApsPerWave > 0 ? Math.ceil(totalAps / maxApsPerWave) : null;
     const windowFits = totalRequired <= windowMinutes;
 
-    let decision;
-    if (postCutoverIssue) {
-      decision = 'ROLLBACK_REQUIRED';
-    } else if (failedGates.length > 0) {
-      decision = 'HOLD_FAILED_GATE';
-    } else if (staleOrReviewGates.length > 0) {
-      decision = 'MANUAL_REVIEW_REQUIRED';
-    } else if (missingGates.length > 0) {
-      decision = 'HOLD_MISSING_EVIDENCE';
-    } else if (!windowFits) {
-      decision = 'SPLIT_WAVE_WINDOW';
-    } else if (pilotWave) {
-      decision = 'GO_FOR_PILOT';
-    } else {
-      decision = 'GO_FOR_WAVE';
-    }
-
-    const ready = (decision === 'GO_FOR_WAVE' || decision === 'GO_FOR_PILOT');
-
-    // Optional multi-site wave breakdown
+    // Multi-site evaluation BEFORE global decision (§3)
     let sitePlans = null;
+    const blockingSites = [];
+    const constraintFailures = [];
     if (Array.isArray(opts.sites) && opts.sites.length > 0) {
+      let siteApSum = 0;
       sitePlans = opts.sites.map((s) => {
         const sName = String(s.name || 'Site').trim();
         const sAps = parseStrictNumber(s.aps, `${sName}.aps`, { min: 1, max: 5000, integer: true });
-        const sWin = parseStrictNumber(s.windowMinutes ?? windowMinutes, `${sName}.windowMinutes`, { min: 30, max: 1440, integer: true });
+        const sWin = parseStrictNumber(s.windowMinutes ?? windowMinutes, `${sName}.windowMinutes`, { min: 15, max: 1440, integer: true });
         const sConc = parseStrictNumber(s.teamConcurrency ?? teamConcurrency, `${sName}.teamConcurrency`, { min: 1, max: 40, integer: true });
-        const sSwap = Math.ceil(sAps / sConc) * minutesPerAp;
-        const sReq = sSwap + rollbackReserveMinutes;
-        const sMax = Math.floor(Math.max(0, sWin - rollbackReserveMinutes) / minutesPerAp) * sConc;
+        const sPrep = parseStrictNumber(s.prepMinutes ?? prepMinutes, `${sName}.prepMinutes`, { min: 0, max: 240 });
+        const sVal = parseStrictNumber(s.validationMinutes ?? validationMinutes, `${sName}.validationMinutes`, { min: 0, max: 240 });
+        const sRb = parseStrictNumber(s.rollbackReserveMinutes ?? rollbackReserveMinutes, `${sName}.rollbackReserveMinutes`, { min: 10, max: 300 });
+        const sMpa = parseStrictNumber(s.minutesPerAp ?? minutesPerAp, `${sName}.minutesPerAp`, { min: 1, max: 120 });
+        const sStart = parseWindowBound(s.windowStart);
+        const sEnd = sStart !== null ? (parseWindowBound(s.windowEnd) ?? sStart + sWin) : null;
+
+        siteApSum += sAps;
+        const sSwap = Math.ceil(sAps / sConc) * sMpa;
+        const sReq = sPrep + sSwap + sVal + sRb;
+        const sUsable = Math.max(0, sWin - sPrep - sVal - sRb);
+        const sMax = Math.floor(sUsable / sMpa) * sConc;
+        const sFits = sReq <= sWin && sMax > 0;
+        if (!sFits) {
+          blockingSites.push(sName);
+          constraintFailures.push(`${sName}: requires ${sReq}m (prep ${sPrep} + swap ${sSwap} + val ${sVal} + rb ${sRb}) > ${sWin}m window`);
+        }
         return {
           name: sName,
+          criticality: s.criticality || 'STANDARD',
           aps: sAps,
           windowMinutes: sWin,
           teamConcurrency: sConc,
+          prepMinutes: sPrep,
+          validationMinutes: sVal,
+          rollbackReserveMinutes: sRb,
           swapMinutes: sSwap,
           totalRequiredMinutes: sReq,
-          fits: sReq <= sWin,
+          fits: sFits,
           maxApsPerWave: sMax,
-          recommendedWaves: sMax > 0 ? Math.ceil(sAps / sMax) : null
+          recommendedWaves: sMax > 0 ? Math.ceil(sAps / sMax) : null,
+          windowStart: sStart,
+          windowEnd: sEnd
         };
       });
+
+      if (siteApSum !== totalAps && !allowAggregateMismatch) {
+        constraintFailures.push(`AP_TOTAL_MISMATCH: global totalAps=${totalAps} does not match sum of sites=${siteApSum}`);
+      }
+
+      // Check overlapping windows for shared technician double-booking & simultaneous site cap
+      for (let i = 0; i < sitePlans.length; i++) {
+        const a = sitePlans[i];
+        if (a.windowStart === null) continue;
+        const overlapping = sitePlans.filter((b) => b.windowStart !== null && a.windowStart < b.windowEnd && b.windowStart < a.windowEnd);
+        if (maxSimultaneousSites !== null && overlapping.length > maxSimultaneousSites) {
+          const msg = `MAX_SIMULTANEOUS_SITES: ${overlapping.length} overlapping sites exceed cap ${maxSimultaneousSites} (${overlapping.map((x) => x.name).join(', ')})`;
+          if (!constraintFailures.includes(msg)) constraintFailures.push(msg);
+          overlapping.forEach((x) => { if (!blockingSites.includes(x.name)) blockingSites.push(x.name); });
+        }
+        if (sharedTechnicians !== null) {
+          const neededTechs = overlapping.reduce((acc, x) => acc + x.teamConcurrency, 0);
+          if (neededTechs > sharedTechnicians) {
+            const msg = `SHARED_TECH_CONFLICT: overlapping sites need ${neededTechs} techs > sharedTechnicians=${sharedTechnicians} (${overlapping.map((x) => x.name).join(', ')})`;
+            if (!constraintFailures.includes(msg)) constraintFailures.push(msg);
+            overlapping.forEach((x) => { if (!blockingSites.includes(x.name)) blockingSites.push(x.name); });
+          }
+        }
+      }
     }
 
+    const allSitesFeasible = !sitePlans || (blockingSites.length === 0 && constraintFailures.length === 0);
+
+    let decision;
+    const reasons = [];
+    if (postCutoverIssue) {
+      decision = 'ROLLBACK_REQUIRED';
+      reasons.push('Post-cutover issue signaled — execute deterministic rollback.');
+    } else if (failedGates.length > 0) {
+      decision = 'HOLD_FAILED_GATE';
+      reasons.push(`Failed gate(s): ${failedGates.join(', ')}.`);
+    } else if (invalidExemptions.length > 0) {
+      decision = 'HOLD_INVALID_EXEMPTION';
+      reasons.push(`Invalid NOT_APPLICABLE exemption(s): ${invalidExemptions.join('; ')}.`);
+    } else if (staleOrReviewGates.length > 0) {
+      decision = 'MANUAL_REVIEW_REQUIRED';
+      reasons.push(`Stale, contradictory, or review-required gate(s): ${staleOrReviewGates.join(', ')}.`);
+    } else if (missingGates.length > 0 || mandatoryPassCount === 0) {
+      decision = 'HOLD_MISSING_EVIDENCE';
+      reasons.push(mandatoryPassCount === 0
+        ? 'Zero mandatory readiness gates passed — GO decision forbidden.'
+        : `Missing/unknown gate(s): ${missingGates.join(', ')}.`);
+    } else if (!windowFits || !allSitesFeasible) {
+      decision = 'SPLIT_WAVE_WINDOW';
+      if (!windowFits) reasons.push(`Global window shortfall: ${totalRequired}m required > ${windowMinutes}m available.`);
+      reasons.push(...constraintFailures);
+    } else if (pilotWave) {
+      decision = 'GO_FOR_PILOT';
+      reasons.push(`All ${mandatoryPassCount}/${mandatoryTotal} mandatory gates passed and constraints satisfied.`);
+    } else {
+      decision = 'GO_FOR_WAVE';
+      reasons.push(`All ${mandatoryPassCount}/${mandatoryTotal} mandatory gates passed and all site constraints satisfied.`);
+    }
+
+    const ready = (decision === 'GO_FOR_WAVE' || decision === 'GO_FOR_PILOT');
     const warnings = [];
-    if (naWithoutComment.length > 0) warnings.push(`NOT_APPLICABLE without justification comment: ${naWithoutComment.join(', ')}`);
+    if (expiredGates.length > 0) warnings.push(`Expired evidence auto-marked STALE (>${maxEvidenceAgeDays}d): ${expiredGates.join(', ')}`);
     if (!windowFits && recommendedWaves) warnings.push(`Window shortfall: split ${totalAps} APs into >=${recommendedWaves} waves (max ${maxApsPerWave} APs/wave).`);
 
     return {
@@ -924,6 +1158,8 @@
       windowMinutes,
       minutesPerAp,
       teamConcurrency,
+      prepMinutes,
+      validationMinutes,
       swapMinutes,
       rollbackReserveMinutes,
       totalRequiredMinutes: totalRequired,
@@ -931,17 +1167,25 @@
       recommendedWaves,
       windowFits,
       totalGates: MIGRATION_GATES.length,
+      mandatoryTotal,
+      mandatoryPassCount,
       passCount,
       naCount,
       gateResults,
       failedGates,
+      invalidExemptions,
+      expiredGates,
+      contradictoryGates,
       missingGates,
       staleOrReviewGates,
+      blockingSites,
+      constraintFailures,
+      reasons,
       ready,
       decision,
       sitePlans,
       warnings,
-      limitations: 'Fail-safe planner: missing, failed, stale, or review-pending readiness evidence NEVER silently passes; cross-vendor seamless roaming is NOT assumed.'
+      limitations: 'Fail-safe planner: zero passed mandatory gates, invalid exemptions, stale/contradictory evidence, or infeasible sites NEVER produce GO.'
     };
   }
 
@@ -1013,11 +1257,12 @@
         decision: 'Decision', siteBreakdown: 'Multi-Site Wave Breakdown',
         statuses: {
           NOT_CHECKED: 'NOT_CHECKED', PASS: 'PASS', FAIL: 'FAIL',
-          NOT_APPLICABLE: 'NOT_APPLICABLE', STALE: 'STALE', REQUIRES_REVIEW: 'REQUIRES_REVIEW'
+          NOT_APPLICABLE: 'NOT_APPLICABLE', STALE: 'STALE', REQUIRES_REVIEW: 'REQUIRES_REVIEW', UNKNOWN: 'UNKNOWN'
         },
         decisions: {
           GO_FOR_PILOT: 'GO_FOR_PILOT', GO_FOR_WAVE: 'GO_FOR_WAVE',
-          HOLD_MISSING_EVIDENCE: 'HOLD_MISSING_EVIDENCE', HOLD_FAILED_GATE: 'HOLD_FAILED_GATE',
+          HOLD_MISSING_EVIDENCE: 'HOLD_MISSING_EVIDENCE', HOLD_INVALID_EXEMPTION: 'HOLD_INVALID_EXEMPTION',
+          HOLD_FAILED_GATE: 'HOLD_FAILED_GATE',
           SPLIT_WAVE_WINDOW: 'SPLIT_WAVE_WINDOW', ROLLBACK_REQUIRED: 'ROLLBACK_REQUIRED',
           MANUAL_REVIEW_REQUIRED: 'MANUAL_REVIEW_REQUIRED'
         }
@@ -1087,11 +1332,12 @@
         decision: 'Рішення', siteBreakdown: 'План по майданчиках',
         statuses: {
           NOT_CHECKED: 'NOT_CHECKED', PASS: 'PASS', FAIL: 'FAIL',
-          NOT_APPLICABLE: 'NOT_APPLICABLE', STALE: 'STALE', REQUIRES_REVIEW: 'REQUIRES_REVIEW'
+          NOT_APPLICABLE: 'NOT_APPLICABLE', STALE: 'STALE', REQUIRES_REVIEW: 'REQUIRES_REVIEW', UNKNOWN: 'UNKNOWN'
         },
         decisions: {
           GO_FOR_PILOT: 'GO_FOR_PILOT', GO_FOR_WAVE: 'GO_FOR_WAVE',
-          HOLD_MISSING_EVIDENCE: 'HOLD_MISSING_EVIDENCE', HOLD_FAILED_GATE: 'HOLD_FAILED_GATE',
+          HOLD_MISSING_EVIDENCE: 'HOLD_MISSING_EVIDENCE', HOLD_INVALID_EXEMPTION: 'HOLD_INVALID_EXEMPTION',
+          HOLD_FAILED_GATE: 'HOLD_FAILED_GATE',
           SPLIT_WAVE_WINDOW: 'SPLIT_WAVE_WINDOW', ROLLBACK_REQUIRED: 'ROLLBACK_REQUIRED',
           MANUAL_REVIEW_REQUIRED: 'MANUAL_REVIEW_REQUIRED'
         }
@@ -1161,11 +1407,12 @@
         decision: 'Decyzja', siteBreakdown: 'Plan dla lokalizacji',
         statuses: {
           NOT_CHECKED: 'NOT_CHECKED', PASS: 'PASS', FAIL: 'FAIL',
-          NOT_APPLICABLE: 'NOT_APPLICABLE', STALE: 'STALE', REQUIRES_REVIEW: 'REQUIRES_REVIEW'
+          NOT_APPLICABLE: 'NOT_APPLICABLE', STALE: 'STALE', REQUIRES_REVIEW: 'REQUIRES_REVIEW', UNKNOWN: 'UNKNOWN'
         },
         decisions: {
           GO_FOR_PILOT: 'GO_FOR_PILOT', GO_FOR_WAVE: 'GO_FOR_WAVE',
-          HOLD_MISSING_EVIDENCE: 'HOLD_MISSING_EVIDENCE', HOLD_FAILED_GATE: 'HOLD_FAILED_GATE',
+          HOLD_MISSING_EVIDENCE: 'HOLD_MISSING_EVIDENCE', HOLD_INVALID_EXEMPTION: 'HOLD_INVALID_EXEMPTION',
+          HOLD_FAILED_GATE: 'HOLD_FAILED_GATE',
           SPLIT_WAVE_WINDOW: 'SPLIT_WAVE_WINDOW', ROLLBACK_REQUIRED: 'ROLLBACK_REQUIRED',
           MANUAL_REVIEW_REQUIRED: 'MANUAL_REVIEW_REQUIRED'
         }
@@ -1508,11 +1755,12 @@
           sites: parseSites($('#wf-m-sites').value),
           gates
         });
-        const badgeCls = r.ready ? 'wifi-ok' : (r.decision === 'HOLD_FAILED_GATE' || r.decision === 'ROLLBACK_REQUIRED' ? 'wifi-err' : 'wifi-warn');
+        const badgeCls = r.ready ? 'wifi-ok' : (r.decision === 'HOLD_FAILED_GATE' || r.decision === 'ROLLBACK_REQUIRED' || r.decision === 'HOLD_INVALID_EXEMPTION' ? 'wifi-err' : 'wifi-warn');
         const siteHtml = r.sitePlans
-          ? `<h4>${safeEsc(t.mig.siteBreakdown)}</h4><ul>${r.sitePlans.map((sp) => `<li><b>${safeEsc(sp.name)}</b>: ${sp.aps} APs · ${sp.totalRequiredMinutes}m / ${sp.windowMinutes}m · ${sp.fits ? 'OK' : `SPLIT (${sp.recommendedWaves}x, max ${sp.maxApsPerWave})`}</li>`).join('')}</ul>`
+          ? `<h4>${safeEsc(t.mig.siteBreakdown)}</h4><ul>${r.sitePlans.map((sp) => `<li><b>${safeEsc(sp.name)}</b>: ${sp.aps} APs · ${sp.totalRequiredMinutes}m / ${sp.windowMinutes}m · ${sp.fits ? 'OK' : `BLOCKED / SPLIT (${sp.recommendedWaves ? sp.recommendedWaves + 'x, max ' + sp.maxApsPerWave : 'window impossible'})`}</li>`).join('')}</ul>`
           : '';
-        $('#wf-m-out').innerHTML = `<p><span class="${badgeCls}">${safeEsc(t.mig.decision)}: ${safeEsc(t.mig.decisions[r.decision] || r.decision)}</span> · PASS: ${r.passCount}/${r.totalGates} · N/A: ${r.naCount} · ${safeEsc(t.mig.swap)}: ${r.swapMinutes}m + Rollback: ${r.rollbackReserveMinutes}m = <b>${r.totalRequiredMinutes}m</b> · ${safeEsc(t.mig.maxWave)}: <b>${r.maxApsPerWave}</b></p>${siteHtml}${r.warnings.length ? `<ul>${r.warnings.map((w) => `<li>${safeEsc(w)}</li>`).join('')}</ul>` : ''}<p><small>${safeEsc(r.limitations)}</small></p>`;
+        const reasonsHtml = Array.isArray(r.reasons) && r.reasons.length ? `<ul>${r.reasons.map((x) => `<li>${safeEsc(x)}</li>`).join('')}</ul>` : '';
+        $('#wf-m-out').innerHTML = `<p><span class="${badgeCls}">${safeEsc(t.mig.decision)}: ${safeEsc(t.mig.decisions[r.decision] || r.decision)}</span> · PASS: ${r.passCount}/${r.totalGates} (Mandatory: ${r.mandatoryPassCount}/${r.mandatoryTotal}) · N/A: ${r.naCount} · ${safeEsc(t.mig.swap)}: ${r.swapMinutes}m + Rollback: ${r.rollbackReserveMinutes}m = <b>${r.totalRequiredMinutes}m</b> · ${safeEsc(t.mig.maxWave)}: <b>${r.maxApsPerWave}</b></p>${reasonsHtml}${siteHtml}${r.warnings.length ? `<ul>${r.warnings.map((w) => `<li>${safeEsc(w)}</li>`).join('')}</ul>` : ''}<p><small>${safeEsc(r.limitations)}</small></p>`;
       } catch (e) { $('#wf-m-out').innerHTML = `<p><span class="wifi-err">${safeEsc(e.message)}</span></p>`; }
     };
     $('#wf-m-allpass').onclick = () => { work.querySelectorAll('.wf-gate-sel').forEach((s) => { s.value = 'PASS'; }); runMig(); };

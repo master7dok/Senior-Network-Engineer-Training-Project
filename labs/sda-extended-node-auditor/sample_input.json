@@ -1,0 +1,80 @@
+{
+  "evidence_status": "Simulated evidence (Device tested: 0)",
+  "site_name": "PLANT-OT-SDA-01",
+  "thresholds": {
+    "poe_warn_pct": 80.0
+  },
+  "parent_edges": [
+    {
+      "node": "EDGE-OT-01",
+      "permitted_vlans": [1030, 1031, 1032],
+      "bound_extended_nodes": ["IE3400-01", "IE3400-02"]
+    }
+  ],
+  "extended_nodes": [
+    {
+      "node": "IE3400-01",
+      "model": "IE-3400-8T2S-A",
+      "parent_edge": "EDGE-OT-01",
+      "uplink_trunk_vlans": [1030, 1031],
+      "poe_budget_watts": 240.0,
+      "poe_drawn_watts": 204.0,
+      "ios_xe_install_mode": true,
+      "rep": {
+        "segment_id": 10,
+        "ring_state": "closed",
+        "alt_port_present": false,
+        "edge_role": true
+      },
+      "connected_endpoints": [
+        {
+          "name": "PLC-SAFETY-LINE1",
+          "safety_plc": true,
+          "wired_only": true,
+          "wireless_allowed": false,
+          "vlan": 1031
+        }
+      ]
+    },
+    {
+      "node": "IE3400-02",
+      "model": "IE-3400-8P2S-A",
+      "parent_edge": "EDGE-OT-01",
+      "uplink_trunk_vlans": [1030, 1031, 1099],
+      "poe_budget_watts": 240.0,
+      "poe_drawn_watts": 265.0,
+      "ios_xe_install_mode": true,
+      "rep": {
+        "segment_id": 10,
+        "ring_state": "open",
+        "alt_port_present": false,
+        "edge_role": false
+      },
+      "connected_endpoints": [
+        {
+          "name": "PLC-SAFETY-LINE2",
+          "safety_plc": true,
+          "wired_only": false,
+          "wireless_allowed": true,
+          "vlan": 1031
+        }
+      ]
+    },
+    {
+      "node": "IE3400-03",
+      "model": "IE-3400-8T2S-E",
+      "parent_edge": "EDGE-OT-01",
+      "uplink_trunk_vlans": [1030],
+      "poe_budget_watts": 120.0,
+      "poe_drawn_watts": 60.0,
+      "ios_xe_install_mode": false,
+      "rep": {
+        "segment_id": 10,
+        "ring_state": "closed",
+        "alt_port_present": false,
+        "edge_role": false
+      },
+      "connected_endpoints": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "evidence_status": "Simulated evidence (Device tested: 0)",
+  "fabric_name": "campus-hq-isis-underlay",
+  "min_underlay_mtu": 9100,
+  "routers": [
+    {
+      "hostname": "core-01",
+      "net": "49.0001.1000.0000.0001.00",
+      "loopback0": "10.255.0.1/32",
+      "metric_style": "wide",
+      "loopback0_passive": true
+    },
+    {
+      "hostname": "border-cp-01",
+      "net": "49.0001.1000.0000.0010.00",
+      "loopback0": "10.255.0.10/32",
+      "metric_style": "wide",
+      "loopback0_passive": true
+    },
+    {
+      "hostname": "edge-01",
+      "net": "49.0002.1000.0000.0010.00",
+      "loopback0": "10.255.0.10/32",
+      "metric_style": "narrow",
+      "loopback0_passive": false
+    },
+    {
+      "hostname": "edge-02",
+      "net": "49.0001.1000.0000.0020.00",
+      "loopback0": "10.255.0.20/24",
+      "metric_style": "transition",
+      "loopback0_passive": true
+    }
+  ],
+  "links": [
+    {
+      "link_id": "core-01_to_border-cp-01",
+      "a_node": "core-01",
+      "b_node": "border-cp-01",
+      "a_mtu": 9100,
+      "b_mtu": 9100,
+      "adjacency_state": "Up",
+      "network_type": "point-to-point",
+      "bfd_enabled": true
+    },
+    {
+      "link_id": "core-01_to_edge-01",
+      "a_node": "core-01",
+      "b_node": "edge-01",
+      "a_mtu": 9100,
+      "b_mtu": 1500,
+      "adjacency_state": "Init",
+      "network_type": "broadcast",
+      "bfd_enabled": false
+    },
+    {
+      "link_id": "core-01_to_edge-02",
+      "a_node": "core-01",
+      "b_node": "edge-02",
+      "a_mtu": 9000,
+      "b_mtu": 9000,
+      "adjacency_state": "Up",
+      "network_type": "point-to-point",
+      "bfd_enabled": false
+    }
+  ]
+}

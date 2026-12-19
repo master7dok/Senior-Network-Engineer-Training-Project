@@ -1,0 +1,24 @@
+{
+  "evidence_status": "Simulated evidence (Device tested: 0)",
+  "fabric_name": "campus-hq-trustsec-matrix",
+  "target_mode": "enforce",
+  "sgts": [
+    { "tag": 0, "name": "Unknown", "zone": "unknown" },
+    { "tag": 4, "name": "Corp_Users", "zone": "corp" },
+    { "tag": 20, "name": "OT_Controllers", "zone": "ot" }
+  ],
+  "cells": [
+    { "src_sgt": 0, "dst_sgt": 0, "action": "deny", "mode": "enforce", "ace_count": 1, "monitor_verified": true },
+    { "src_sgt": 0, "dst_sgt": 4, "action": "deny", "mode": "enforce", "ace_count": 1, "monitor_verified": true },
+    { "src_sgt": 0, "dst_sgt": 20, "action": "permit", "mode": "enforce", "ace_count": 1, "monitor_verified": true },
+    { "src_sgt": 4, "dst_sgt": 0, "action": "deny", "mode": "enforce", "ace_count": 1, "monitor_verified": true },
+    { "src_sgt": 4, "dst_sgt": 4, "action": "permit", "mode": "enforce", "ace_count": 1, "monitor_verified": true },
+    { "src_sgt": 4, "dst_sgt": 20, "action": "permit", "mode": "monitor", "ace_count": 48, "monitor_verified": false },
+    { "src_sgt": 20, "dst_sgt": 0, "action": "deny", "mode": "enforce", "ace_count": 1, "monitor_verified": true },
+    { "src_sgt": 20, "dst_sgt": 4, "action": "deny", "mode": "enforce", "ace_count": 4, "monitor_verified": false }
+  ],
+  "tcam_budgets": [
+    { "device": "edge-c9300-01", "platform": "C9300-48P", "tcam_limit": 2000, "used_rules": 1650 },
+    { "device": "edge-c9200-02", "platform": "C9200L-48P", "tcam_limit": 50, "used_rules": 58 }
+  ]
+}

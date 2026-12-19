@@ -302,15 +302,16 @@ test('53. gradeJourneyChallenge grades single-cause accurately', () => {
   assert.equal(bad.correct, false);
   assert(bad.reasoningScore < 50);
 });
-test('54. gradeJourneyChallenge penalizes excessive probes (>4)', () => {
+test('54. gradeJourneyChallenge handles irrelevant probes without blindly penalizing count', () => {
   const p = wt.gradeJourneyChallenge('dhcp-exhausted', 'DHCP', { probesUsed: ['assoc', 'eap', 'switch', 'dhcp', 'dns', 'pcap'] });
-  assert.equal(p.reasoningScore, 90);
+  assert.equal(p.probesUsed, 6);
+  assert.equal(p.score, 100);
 });
-test('55. gradeJourneyChallenge grades multi-cause primary + secondary', () => {
-  const full = wt.gradeJourneyChallenge('multi-mtu-plus-no-11r', 'WAN_MTU', { secondaryLayer: 'ROAMING' });
+test('55. gradeJourneyChallenge grades multi-cause primary + secondary with evidence', () => {
+  const full = wt.gradeJourneyChallenge('multi-mtu-plus-no-11r', 'WAN_MTU', { secondaryLayer: 'ROAMING', probesUsed: ['pcap', 'roam'] });
   assert.equal(full.correct, true);
   assert.equal(full.reasoningScore, 100);
-  const half = wt.gradeJourneyChallenge('multi-mtu-plus-no-11r', 'WAN_MTU');
+  const half = wt.gradeJourneyChallenge('multi-mtu-plus-no-11r', 'WAN_MTU', { probesUsed: ['pcap', 'roam'] });
   assert.equal(half.correct, false);
   assert.equal(half.correctPrimary, true);
 });
@@ -429,9 +430,9 @@ test('76. Evidence triage PL explanation has zero Cyrillic', () => {
 // =========================================================================
 // GROUP 8: FAIL-SAFE 20-GATE MIGRATION PLANNER (77-92)
 // =========================================================================
-test('77. A1 REGRESSION: MIGRATION_GATES contains exactly 20 mandatory gates', () => {
+test('77. A1 REGRESSION: MIGRATION_GATES contains exactly 20 gates and 7 statuses', () => {
   assert.equal(wt.MIGRATION_GATES.length, 20);
-  assert.equal(wt.GATE_STATUSES.length, 6);
+  assert.equal(wt.GATE_STATUSES.length, 7);
 });
 test('78. A1 REGRESSION: Empty gates default ALL 20 to NOT_CHECKED -> HOLD_MISSING_EVIDENCE', () => {
   const r = wt.planWirelessMigration({ totalAps: 20, windowMinutes: 240, gates: {} });
@@ -480,17 +481,16 @@ test('85. All 20 PASS + oversized wave -> SPLIT_WAVE_WINDOW with maxApsPerWave &
   assert.equal(r.decision, 'SPLIT_WAVE_WINDOW');
   assert(r.maxApsPerWave > 0 && r.recommendedWaves > 1);
 });
-test('86. NOT_APPLICABLE without comment emits warning', () => {
+test('86. NOT_APPLICABLE on conditional gate without condition=false & comment returns HOLD_INVALID_EXEMPTION', () => {
   const gates = allPassGates();
   gates.voicePilot = { status: 'NOT_APPLICABLE', comment: '' };
   const r = wt.planWirelessMigration({ totalAps: 20, windowMinutes: 240, gates });
-  assert.equal(r.decision, 'GO_FOR_WAVE');
-  assert.equal(r.naCount, 1);
-  assert(r.warnings.some((w) => w.includes('voicePilot')));
+  assert.equal(r.decision, 'HOLD_INVALID_EXEMPTION');
+  assert(r.invalidExemptions.some((x) => x.includes('voicePilot')));
 });
-test('87. Multi-site wave planning computes independent per-site fit/split', () => {
+test('87. Multi-site wave planning blocks global GO when ANY site is infeasible', () => {
   const r = wt.planWirelessMigration({
-    gates: allPassGates(),
+    totalAps: 140, gates: allPassGates(),
     sites: [
       { name: 'Plant-PL', aps: 20, windowMinutes: 240, teamConcurrency: 4 },
       { name: 'WH-DE', aps: 120, windowMinutes: 180, teamConcurrency: 4 }
@@ -499,7 +499,9 @@ test('87. Multi-site wave planning computes independent per-site fit/split', () 
   assert.equal(r.sitePlans.length, 2);
   assert.equal(r.sitePlans[0].fits, true);
   assert.equal(r.sitePlans[1].fits, false);
-  assert(r.sitePlans[1].recommendedWaves >= 2);
+  assert.equal(r.ready, false);
+  assert.equal(r.decision, 'SPLIT_WAVE_WINDOW');
+  assert.deepEqual(r.blockingSites, ['WH-DE']);
 });
 test('88. A6 REGRESSION: Fractional totalAps, windowMinutes, teamConcurrency rejected', () => {
   assert.throws(() => wt.planWirelessMigration({ totalAps: 10.5 }));
@@ -532,12 +534,12 @@ test('92. All 20 gate labels localized in EN, UK, PL with zero Cyrillic in PL', 
 // =========================================================================
 // GROUP 9: DOM SMOKE RENDERING CHECKS (93-96)
 // =========================================================================
-test('93. All 6-char/status strings in UI_STRINGS have non-empty values', () => {
+test('93. All 7 statuses and 8 decisions in UI_STRINGS have non-empty values', () => {
   for (const lang of ['en', 'uk', 'pl']) {
     const s = wt.UI_STRINGS[lang];
     assert.equal(s.tabs.length, 7);
-    assert.equal(Object.keys(s.mig.statuses).length, 6);
-    assert.equal(Object.keys(s.mig.decisions).length, 7);
+    assert.equal(Object.keys(s.mig.statuses).length, 7);
+    assert.equal(Object.keys(s.mig.decisions).length, 8);
   }
 });
 test('94. TSHOOT_CASES all have EN/UK/PL title, symptom, options, explanation', () => {
@@ -571,6 +573,104 @@ test('96. Channel block constituent channels are unique & match width / 20', () 
       }
     }
   }
+});
+
+// =========================================================================
+// GROUP 10: BATCH 5C.4 QA REGRESSIONS (§2, §3, §6) (97-110)
+// =========================================================================
+test('97. SEC2 REGRESSION: All 20 gates NOT_APPLICABLE returns HOLD_INVALID_EXEMPTION (NOT GO)', () => {
+  const allNa = Object.fromEntries(wt.MIGRATION_GATES.map((g) => [g.id, { status: 'NOT_APPLICABLE', comment: 'skip all' }]));
+  const r = wt.planWirelessMigration({ totalAps: 20, windowMinutes: 240, gates: allNa });
+  assert.equal(r.ready, false);
+  assert.equal(r.decision, 'HOLD_INVALID_EXEMPTION');
+  assert.equal(r.mandatoryPassCount, 0);
+});
+test('98. SEC2: Mandatory gate NOT_APPLICABLE blocked even if other 19 PASS', () => {
+  const g = allPassGates();
+  g.rollbackPreparation = { status: 'NOT_APPLICABLE', comment: 'No rollback needed' };
+  assert.equal(wt.planWirelessMigration({ totalAps: 20, gates: g }).decision, 'HOLD_INVALID_EXEMPTION');
+});
+test('99. SEC2: Conditional gate NOT_APPLICABLE passes ONLY with flag=false & comment >=8 chars', () => {
+  const g = allPassGates();
+  g.scannerPilot = { status: 'NOT_APPLICABLE', comment: 'Office site has zero barcode scanners' };
+  assert.equal(wt.planWirelessMigration({ totalAps: 20, gates: g, conditions: { hasScanners: false } }).decision, 'GO_FOR_WAVE');
+  assert.equal(wt.planWirelessMigration({ totalAps: 20, gates: g, conditions: { hasScanners: true } }).decision, 'HOLD_INVALID_EXEMPTION');
+});
+test('100. SEC2: Expired evidence auto-marks STALE -> MANUAL_REVIEW_REQUIRED', () => {
+  const g = allPassGates();
+  g.physicalSurvey = { status: 'PASS', verifiedAt: '2025-01-01T00:00:00Z' };
+  const r = wt.planWirelessMigration({ totalAps: 20, gates: g, now: '2026-12-19T00:00:00Z' });
+  assert.equal(r.decision, 'MANUAL_REVIEW_REQUIRED');
+  assert.deepEqual(r.expiredGates, ['physicalSurvey']);
+});
+test('101. SEC2: Contradictory evidence triggers MANUAL_REVIEW_REQUIRED', () => {
+  const g = allPassGates();
+  g.poeBudget = { status: 'PASS', contradictory: true };
+  assert.equal(wt.planWirelessMigration({ totalAps: 20, gates: g }).decision, 'MANUAL_REVIEW_REQUIRED');
+});
+test('102. SEC3 REGRESSION: Infeasible site (40 APs, 1 tech, 60m) blocks global GO_FOR_WAVE', () => {
+  const r = wt.planWirelessMigration({
+    totalAps: 40, windowMinutes: 240, teamConcurrency: 4, minutesPerAp: 12, rollbackReserveMinutes: 45,
+    gates: allPassGates(),
+    sites: [{ name: 'Site-Broken', aps: 40, windowMinutes: 60, teamConcurrency: 1 }]
+  });
+  assert.equal(r.ready, false);
+  assert.equal(r.decision, 'SPLIT_WAVE_WINDOW');
+  assert.deepEqual(r.blockingSites, ['Site-Broken']);
+  assert.equal(r.sitePlans[0].totalRequiredMinutes, 525);
+});
+test('103. SEC3: Overlapping windows exceeding sharedTechnicians blocked', () => {
+  const r = wt.planWirelessMigration({
+    totalAps: 20, windowMinutes: 240, gates: allPassGates(), sharedTechnicians: 4,
+    sites: [
+      { name: 'Site-A', aps: 10, windowMinutes: 240, teamConcurrency: 3, windowStart: 0, windowEnd: 240 },
+      { name: 'Site-B', aps: 10, windowMinutes: 240, teamConcurrency: 3, windowStart: 60, windowEnd: 240 }
+    ]
+  });
+  assert.equal(r.ready, false);
+  assert(r.constraintFailures.some((x) => x.includes('SHARED_TECH_CONFLICT')));
+});
+test('104. SEC3: Overlapping windows exceeding maxSimultaneousSites blocked', () => {
+  const r = wt.planWirelessMigration({
+    totalAps: 20, windowMinutes: 240, gates: allPassGates(), maxSimultaneousSites: 1,
+    sites: [
+      { name: 'Site-A', aps: 10, windowMinutes: 240, teamConcurrency: 1, windowStart: 0, windowEnd: 120 },
+      { name: 'Site-B', aps: 10, windowMinutes: 240, teamConcurrency: 1, windowStart: 60, windowEnd: 180 }
+    ]
+  });
+  assert.equal(r.ready, false);
+  assert(r.constraintFailures.some((x) => x.includes('MAX_SIMULTANEOUS_SITES')));
+});
+test('105. SEC3: Aggregate AP total mismatch blocks GO', () => {
+  const r = wt.planWirelessMigration({
+    totalAps: 40, windowMinutes: 240, gates: allPassGates(),
+    sites: [{ name: 'Site-A', aps: 20, windowMinutes: 240, teamConcurrency: 4 }]
+  });
+  assert.equal(r.ready, false);
+  assert(r.constraintFailures.some((x) => x.includes('AP_TOTAL_MISMATCH')));
+});
+test('106. SEC3: Zero sharedTechnicians blocks wave cleanly', () => {
+  const r = wt.planWirelessMigration({ totalAps: 10, sharedTechnicians: 0, gates: allPassGates() });
+  assert.equal(r.ready, false);
+  assert(r.constraintFailures.some((x) => x.includes('ZERO_AVAILABLE_STAFF')));
+});
+test('107. SEC6 REGRESSION: Zero probes in senior_interview capped <=35', () => {
+  const r = wt.gradeJourneyChallenge('dhcp-exhausted', 'DHCP', { probesUsed: [] });
+  assert.equal(r.breakdown.evidence, 0);
+  assert(r.reasoningScore <= 35, `Got ${r.reasoningScore}`);
+});
+test('108. SEC6: knowledge_check allows direct correct answer for 100', () => {
+  assert.equal(wt.gradeJourneyChallenge('dhcp-exhausted', 'DHCP', { mode: 'knowledge_check' }).score, 100);
+});
+test('109. SEC6: Duplicate and invalid probes give zero bonus', () => {
+  const r = wt.gradeJourneyChallenge('dhcp-exhausted', 'DHCP', { probesUsed: ['assoc', 'assoc', 'bogus'] });
+  assert.equal(r.probesUsed, 1);
+  assert.deepEqual(r.duplicateProbes, ['assoc']);
+  assert.deepEqual(r.invalidProbes, ['bogus']);
+});
+test('110. SEC6: Disruptive action deducts 10 points', () => {
+  const r = wt.gradeJourneyChallenge('dhcp-exhausted', 'DHCP', { probesUsed: ['assoc', 'dhcp'], disruptiveActions: ['reboot-wlc'] });
+  assert.equal(r.score, 90);
 });
 
 const passed = results.filter((r) => r.status === 'PASS').length;

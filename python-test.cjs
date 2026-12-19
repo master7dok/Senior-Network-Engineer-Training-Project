@@ -119,7 +119,17 @@ for(const labTest of [
  'labs/wifi-site-migration-readiness/test_wifi_migration_readiness.py',
  'labs/wifi-client-health-dashboard/test_wifi_health_dashboard.py',
  'labs/wifi-ssid-policy-comparator/test_ssid_comparator.py',
- 'labs/wifi-cisco-aruba-normalizer/test_cisco_aruba_normalizer.py'
+ 'labs/wifi-cisco-aruba-normalizer/test_cisco_aruba_normalizer.py',
+ 'labs/sda-lisp-mapcache-analyzer/test_lisp_mapcache.py',
+ 'labs/sda-vxlan-mtu-auditor/test_vxlan_mtu.py',
+ 'labs/sda-underlay-isis-checker/test_isis_underlay.py',
+ 'labs/sda-sgt-matrix-auditor/test_sgt_matrix.py',
+ 'labs/sda-fabric-role-validator/test_fabric_roles.py',
+ 'labs/sda-border-fusion-route-checker/test_border_fusion.py',
+ 'labs/sda-anycast-gw-consistency/test_anycast_gw.py',
+ 'labs/sda-extended-node-auditor/test_extended_nodes.py',
+ 'labs/sda-host-mobility-tracker/test_host_mobility.py',
+ 'labs/sda-migration-readiness-engine/test_sda_migration.py'
 ]){
  execFileSync(process.env.PYTHON||'python3',['-B',require('node:path').join(__dirname,labTest)],{cwd:__dirname,encoding:'utf8',timeout:15000})
  console.log('PASS',labTest)

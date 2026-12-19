@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-19T09:48:56.386Z",
-  "topicsAudited": 1148,
+  "generatedAt": "2026-12-19T10:37:04.853Z",
+  "topicsAudited": 1228,
   "vendorsAudited": 12,
   "counts": {
     "confirmedErrors": 0,
     "potentialInconsistencies": 0,
     "manualReviewRequired": 0,
     "missingInformation": 555,
-    "informationalWarnings": 993
+    "informationalWarnings": 1030
   },
   "categoryBreakdown": {
     "confirmedErrors": {},
@@ -18,10 +18,10 @@
       "MISSING_EXPECTED_OUTPUT": 111
     },
     "informationalWarnings": {
-      "MISSING_PLATFORM_VERSION": 286,
-      "MISSING_RISK_OR_PREREQ": 470,
-      "MISSING_ROLLBACK_NOTE": 119,
-      "VAGUE_CLI_PLATFORM": 115,
+      "MISSING_PLATFORM_VERSION": 292,
+      "MISSING_RISK_OR_PREREQ": 479,
+      "MISSING_ROLLBACK_NOTE": 135,
+      "VAGUE_CLI_PLATFORM": 121,
       "MISSING_LAB_PREREQUISITES": 3
     }
   },
@@ -32,7 +32,13 @@
     "Interactive web-portal UI/JS-SPA documentation accuracy where automated HTTP checks only verify 200 shell or login redirects.",
     "Runtime Linux kernel namespace, Containerlab FRR/cEOS, eBPF dataplane, and physical transceiver/PoE behavior (requires Linux/hardware labs)."
   ],
-  "desktopExportCheck": null,
+  "desktopExportCheck": {
+    "exists": true,
+    "bytes": 13854497,
+    "missingTopicsCount": 0,
+    "missingSample": [],
+    "suspiciousUndefined": true
+  },
   "findings": {
     "confirmedErrors": [],
     "potentialInconsistencies": [],
@@ -3899,6 +3905,191 @@
         "code": "MISSING_PLATFORM_VERSION",
         "location": "cisco/enterprise-wireless-rf-masterclass/wifi-troubleshooting-masterclass/wifi-ts-not-wireless-root-cause#cli[1]",
         "detail": "Platform \"NOC Bridge Triage Summary (Simulated)\" omits explicit OS/software version."
+      },
+      {
+        "code": "MISSING_RISK_OR_PREREQ",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-architecture-roles/sda5c4-arch-campus-evolution",
+        "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_RISK_OR_PREREQ",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-architecture-roles/sda5c4-arch-node-roles",
+        "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-architecture-roles/sda5c4-arch-cp-scale-redundancy",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_RISK_OR_PREREQ",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-architecture-roles/sda5c4-arch-fiab-branch",
+        "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_RISK_OR_PREREQ",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-architecture-roles/sda5c4-arch-catalyst-hw-matrix",
+        "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-architecture-roles/sda5c4-arch-catalyst-hw-matrix",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-architecture-roles/sda5c4-arch-vn-anycast-gw",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-architecture-roles/sda5c4-arch-sites-domains-transit",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_RISK_OR_PREREQ",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-architecture-roles/sda5c4-arch-shared-services-vrf",
+        "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-architecture-roles/sda5c4-arch-shared-services-vrf",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-underlay-isis-lanauto/sda5c4-underlay-lan-automation",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_RISK_OR_PREREQ",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-underlay-isis-lanauto/sda5c4-underlay-loopback-rloc",
+        "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-policy-vn-sgt-ise/sda5c4-policy-vn-macro-sgt-micro",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-border-fusion-shared/sda5c4-border-internal-external-anywhere",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-border-fusion-shared/sda5c4-border-multisite-ip-vs-sda-transit",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_RISK_OR_PREREQ",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-wireless-industrial-ops/sda5c4-wlind-fabric-wireless-arch",
+        "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-wireless-industrial-ops/sda5c4-wlind-ewlc-vs-9800-ha",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_RISK_OR_PREREQ",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-wireless-industrial-ops/sda5c4-wlind-wireless-roaming",
+        "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-wireless-industrial-ops/sda5c4-wlind-wireless-roaming",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-wireless-industrial-ops/sda5c4-wlind-fabric-vs-flex-local",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-wireless-industrial-ops/sda5c4-wlind-industrial-extended-nodes",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_RISK_OR_PREREQ",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-wireless-industrial-ops/sda5c4-wlind-licensing-lifecycle-day2",
+        "detail": "No explicit preconditions or operational risk warning detected in architectureDetails."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-silent-host-asymmetric-lisp",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-intervn-border-fusion-triage",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "MISSING_ROLLBACK_NOTE",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-underlay-mtu-qos-drops",
+        "detail": "Configuration examples lack explicit rollback guidance."
+      },
+      {
+        "code": "VAGUE_CLI_PLATFORM",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-p1-outage-rollback-postmortem#cli[1]",
+        "detail": "Platform \"Incident Comms Template — Simulated evidence\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-p1-outage-rollback-postmortem#cli[1]",
+        "detail": "Platform \"Incident Comms Template — Simulated evidence\" omits explicit OS/software version."
+      },
+      {
+        "code": "VAGUE_CLI_PLATFORM",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-interview-when-not-sda#cli[0]",
+        "detail": "Platform \"Architecture Decision Record (ADR) — Simulated evidence\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-interview-when-not-sda#cli[0]",
+        "detail": "Platform \"Architecture Decision Record (ADR) — Simulated evidence\" omits explicit OS/software version."
+      },
+      {
+        "code": "VAGUE_CLI_PLATFORM",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-exec-storytelling-lisp-vxlan-sgt#cli[0]",
+        "detail": "Platform \"Executive Communication Deck — Simulated evidence\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-exec-storytelling-lisp-vxlan-sgt#cli[0]",
+        "detail": "Platform \"Executive Communication Deck — Simulated evidence\" omits explicit OS/software version."
+      },
+      {
+        "code": "VAGUE_CLI_PLATFORM",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-exec-storytelling-lisp-vxlan-sgt#cli[1]",
+        "detail": "Platform \"Technical Review Speaking Practice — Simulated evidence\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-exec-storytelling-lisp-vxlan-sgt#cli[1]",
+        "detail": "Platform \"Technical Review Speaking Practice — Simulated evidence\" omits explicit OS/software version."
+      },
+      {
+        "code": "VAGUE_CLI_PLATFORM",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-50site-portfolio-star#cli[0]",
+        "detail": "Platform \"Global Portfolio Design Standard — Simulated evidence\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-50site-portfolio-star#cli[0]",
+        "detail": "Platform \"Global Portfolio Design Standard — Simulated evidence\" omits explicit OS/software version."
+      },
+      {
+        "code": "VAGUE_CLI_PLATFORM",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-50site-portfolio-star#cli[1]",
+        "detail": "Platform \"Principal Career Worksheet — Simulated evidence\" lacks clear OS/tool identifier."
+      },
+      {
+        "code": "MISSING_PLATFORM_VERSION",
+        "location": "cisco/sda-enterprise-fabric-masterclass/sda-troubleshooting-career/sda5c4-ops-50site-portfolio-star#cli[1]",
+        "detail": "Platform \"Principal Career Worksheet — Simulated evidence\" omits explicit OS/software version."
       },
       {
         "code": "MISSING_RISK_OR_PREREQ",

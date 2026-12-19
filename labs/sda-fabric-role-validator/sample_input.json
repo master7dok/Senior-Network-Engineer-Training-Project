@@ -1,0 +1,16 @@
+{
+  "evidence_status": "Simulated evidence (Device tested: 0)",
+  "fabric_name": "enterprise-sda-rollout",
+  "sites": {
+    "hq-campus": { "endpoint_count": 4200, "ap_count": 260 },
+    "branch-small": { "allow_single_fiab": true, "endpoint_count": 1200, "ap_count": 30 }
+  },
+  "nodes": [
+    { "hostname": "hq-cp-border-01", "site": "hq-campus", "platform": "C9500-48Y4C", "roles": ["control_plane", "border"] },
+    { "hostname": "hq-edge-c9200-01", "site": "hq-campus", "platform": "C9200L-48P-4X", "roles": ["edge", "control_plane"] },
+    { "hostname": "hq-ext-ie3400-01", "site": "hq-campus", "platform": "IE-3400-8T2S", "roles": ["edge", "extended_node"] },
+    { "hostname": "hq-ewlc-01", "site": "hq-campus", "platform": "C9300-48P", "roles": ["edge", "ewlc"] },
+    { "hostname": "hq-legacy-sw-01", "site": "hq-campus", "platform": "C3850-48P", "roles": ["edge"] },
+    { "hostname": "br-fiab-01", "site": "branch-small", "platform": "C9300X-24Y", "roles": ["fiab", "ewlc"] }
+  ]
+}

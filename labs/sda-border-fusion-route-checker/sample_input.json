@@ -1,0 +1,193 @@
+{
+  "evidence_status": "Simulated evidence (Device tested: 0)",
+  "fabric_name": "CAMPUS-SDA-BORDER-01",
+  "border_nodes": ["BDR-01", "BDR-02"],
+  "vrf_policies": [
+    {
+      "vrf": "VN_CORP",
+      "require_default_export": true,
+      "summary_prefixes": ["10.10.0.0/16"],
+      "stateful_firewall": true,
+      "expected_primary_border": "BDR-01"
+    },
+    {
+      "vrf": "VN_GUEST",
+      "require_default_export": true,
+      "summary_prefixes": ["10.20.0.0/16"],
+      "stateful_firewall": true
+    },
+    {
+      "vrf": "VN_IOT",
+      "require_default_export": true,
+      "summary_prefixes": ["10.30.0.0/16"],
+      "stateful_firewall": true
+    }
+  ],
+  "bgp_peers": [
+    {
+      "node": "BDR-01",
+      "peer_ip": "198.51.100.1",
+      "vrf": "VN_CORP",
+      "remote_as": 65100,
+      "state": "Established"
+    },
+    {
+      "node": "BDR-02",
+      "peer_ip": "198.51.100.5",
+      "vrf": "VN_CORP",
+      "remote_as": 65100,
+      "state": "Established"
+    },
+    {
+      "node": "BDR-02",
+      "peer_ip": "198.51.100.9",
+      "vrf": "VN_GUEST",
+      "remote_as": 65100,
+      "state": "Idle"
+    }
+  ],
+  "routes": [
+    {
+      "node": "BDR-01",
+      "role": "border",
+      "vrf": "VN_CORP",
+      "prefix": "0.0.0.0/0",
+      "next_hop": "198.51.100.1",
+      "local_pref": 200,
+      "as_path_len": 1,
+      "med": 0
+    },
+    {
+      "node": "BDR-02",
+      "role": "border",
+      "vrf": "VN_CORP",
+      "prefix": "0.0.0.0/0",
+      "next_hop": "198.51.100.5",
+      "local_pref": 100,
+      "as_path_len": 1,
+      "med": 0
+    },
+    {
+      "node": "FUS-01",
+      "role": "fusion",
+      "vrf": "VN_CORP",
+      "prefix": "10.10.0.0/16",
+      "next_hop": "198.51.100.2",
+      "via_node": "BDR-01",
+      "local_pref": 200,
+      "as_path_len": 1,
+      "med": 0
+    },
+    {
+      "node": "FUS-01",
+      "role": "fusion",
+      "vrf": "VN_CORP",
+      "prefix": "10.10.0.0/16",
+      "next_hop": "198.51.100.6",
+      "via_node": "BDR-02",
+      "local_pref": 100,
+      "as_path_len": 1,
+      "med": 0
+    },
+    {
+      "node": "BDR-01",
+      "role": "border",
+      "vrf": "VN_GUEST",
+      "prefix": "0.0.0.0/0",
+      "next_hop": "198.51.100.13",
+      "local_pref": 200,
+      "as_path_len": 1,
+      "med": 0
+    },
+    {
+      "node": "BDR-02",
+      "role": "border",
+      "vrf": "VN_GUEST",
+      "prefix": "0.0.0.0/0",
+      "next_hop": "198.51.100.9",
+      "local_pref": 100,
+      "as_path_len": 1,
+      "med": 0
+    },
+    {
+      "node": "FUS-01",
+      "role": "fusion",
+      "vrf": "VN_GUEST",
+      "prefix": "10.20.0.0/16",
+      "next_hop": "198.51.100.10",
+      "via_node": "BDR-02",
+      "local_pref": 250,
+      "as_path_len": 1,
+      "med": 0
+    },
+    {
+      "node": "FUS-01",
+      "role": "fusion",
+      "vrf": "VN_GUEST",
+      "prefix": "10.20.0.0/16",
+      "next_hop": "198.51.100.14",
+      "via_node": "BDR-01",
+      "local_pref": 100,
+      "as_path_len": 1,
+      "med": 0
+    },
+    {
+      "node": "FUS-01",
+      "role": "fusion",
+      "vrf": "VN_IOT",
+      "prefix": "10.30.0.0/16",
+      "next_hop": "198.51.100.18",
+      "via_node": "BDR-01",
+      "local_pref": 150,
+      "as_path_len": 1,
+      "med": 0
+    },
+    {
+      "node": "FUS-01",
+      "role": "fusion",
+      "vrf": "VN_CORP",
+      "prefix": "10.250.0.0/24",
+      "next_hop": "203.0.113.1",
+      "via_node": "FUS-01",
+      "local_pref": 150,
+      "as_path_len": 1,
+      "med": 0
+    },
+    {
+      "node": "FUS-01",
+      "role": "fusion",
+      "vrf": "VN_SHARED_SVCS",
+      "prefix": "10.10.0.0/16",
+      "next_hop": "198.51.100.2",
+      "via_node": "BDR-01",
+      "local_pref": 150,
+      "as_path_len": 1,
+      "med": 0
+    },
+    {
+      "node": "FUS-01",
+      "role": "fusion",
+      "vrf": "VN_IOT",
+      "prefix": "10.250.0.0/24",
+      "next_hop": "203.0.113.1",
+      "via_node": "FUS-01",
+      "local_pref": 150,
+      "as_path_len": 1,
+      "med": 0
+    }
+  ],
+  "shared_services_leaks": [
+    {
+      "consumer_vrf": "VN_CORP",
+      "shared_vrf": "VN_SHARED_SVCS",
+      "consumer_prefix": "10.10.0.0/16",
+      "shared_prefix": "10.250.0.0/24"
+    },
+    {
+      "consumer_vrf": "VN_IOT",
+      "shared_vrf": "VN_SHARED_SVCS",
+      "consumer_prefix": "10.30.0.0/16",
+      "shared_prefix": "10.250.0.0/24"
+    }
+  ]
+}

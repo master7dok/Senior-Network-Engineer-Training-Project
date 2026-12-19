@@ -2193,6 +2193,8 @@ print("activation_complete=", task.get("id"))`;
     const gateResults = [];
     let failedGates = 0;
     let missingOrStaleGates = 0;
+    let invalidExemptionGates = 0;
+    let passedMandatoryGates = 0;
     const reasons = [];
 
     for (const gate of MANDATORY_CHANGE_GATES) {
@@ -2205,9 +2207,14 @@ print("activation_complete=", task.get("id"))`;
             : undefined);
       const norm = normalizeEvidenceItem(raw);
       gateResults.push({ key: gate.key, label: gate.label, status: norm.status, detail: norm.detail });
-      if (norm.status === 'FAIL') {
+      if (norm.status === 'PASS') {
+        passedMandatoryGates++;
+      } else if (norm.status === 'FAIL') {
         failedGates++;
         reasons.push(`MANDATORY GATE FAIL: ${gate.label}${norm.detail ? ' — ' + norm.detail : ''}`);
+      } else if (norm.status === 'NOT_APPLICABLE') {
+        invalidExemptionGates++;
+        reasons.push(`MANDATORY GATE INVALID EXEMPTION (NOT_APPLICABLE): ${gate.label}${norm.detail ? ' — ' + norm.detail : ''}`);
       } else if (norm.status === 'UNKNOWN' || norm.status === 'STALE' || norm.status === 'UNVERIFIED') {
         missingOrStaleGates++;
         reasons.push(`MANDATORY GATE ${norm.status}: ${gate.label}${norm.detail ? ' — ' + norm.detail : ''}`);
@@ -2231,11 +2238,13 @@ print("activation_complete=", task.get("id"))`;
     let decision;
     if (failedGates > 0) {
       decision = 'BLOCK_HIGH_RISK';
-    } else if (!hasAnyRuleFlag || missingOrStaleGates > 0) {
+    } else if (invalidExemptionGates > 0) {
+      decision = 'HOLD_INVALID_EXEMPTION';
+    } else if (!hasAnyRuleFlag || missingOrStaleGates > 0 || passedMandatoryGates === 0) {
       decision = 'HOLD_INSUFFICIENT_EVIDENCE';
     } else if (clamped >= 85) {
       decision = 'APPROVE_CHANGE';
-      reasons.push('All 13 mandatory safety gates passed/N/A and score >= 85.');
+      reasons.push(`All ${passedMandatoryGates} mandatory safety gates passed and score >= 85.`);
     } else if (clamped >= 65) {
       decision = 'HOLD_REMEDIATE_FIRST';
       reasons.push(`Numeric score ${clamped} < 85; remediate non-critical drift prior to approval.`);
@@ -2249,7 +2258,9 @@ print("activation_complete=", task.get("id"))`;
       maxScore: 100,
       deductions,
       gateResults,
+      passedMandatoryGates,
       failedGates,
+      invalidExemptionGates,
       missingOrStaleGates,
       decision,
       approved: decision === 'APPROVE_CHANGE',

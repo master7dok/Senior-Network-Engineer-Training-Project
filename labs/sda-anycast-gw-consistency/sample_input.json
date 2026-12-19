@@ -1,0 +1,83 @@
+{
+  "evidence_status": "Simulated evidence (Device tested: 0)",
+  "fabric_name": "CAMPUS-SDA-ANYCAST-01",
+  "edge_svis": [
+    {
+      "node": "EDGE-01",
+      "vlan_id": 1020,
+      "vn_name": "VN_CORP",
+      "vrf": "VN_CORP",
+      "gateway_ip_cidr": "10.10.20.1/24",
+      "virtual_mac": "0000.0c9f.f001",
+      "dhcp_relays": ["10.250.0.10", "10.250.0.11"],
+      "dhcp_required": true,
+      "mtu": 9100
+    },
+    {
+      "node": "EDGE-02",
+      "vlan_id": 1020,
+      "vn_name": "VN_CORP",
+      "vrf": "VN_CORP",
+      "gateway_ip_cidr": "10.10.20.1/24",
+      "virtual_mac": "00:00:0c:9f:f0:02",
+      "dhcp_relays": ["10.250.0.10", "10.250.0.11"],
+      "dhcp_required": true,
+      "mtu": 9100
+    },
+    {
+      "node": "EDGE-01",
+      "vlan_id": 1021,
+      "vn_name": "VN_VOICE",
+      "vrf": "VN_CORP",
+      "gateway_ip_cidr": "10.10.21.1/24",
+      "virtual_mac": "00:00:0c:9f:f0:01",
+      "dhcp_relays": ["10.250.0.10"],
+      "dhcp_required": true,
+      "mtu": 9100
+    },
+    {
+      "node": "EDGE-02",
+      "vlan_id": 1021,
+      "vn_name": "VN_VOICE",
+      "vrf": "VN_GUEST",
+      "gateway_ip_cidr": "10.10.21.254/24",
+      "virtual_mac": "00:00:0c:9f:f0:01",
+      "dhcp_relays": ["10.250.0.10", "10.250.0.12"],
+      "dhcp_required": true,
+      "mtu": 9100
+    },
+    {
+      "node": "EDGE-01",
+      "vlan_id": 1030,
+      "vn_name": "VN_IOT",
+      "vrf": "VN_IOT",
+      "gateway_ip_cidr": "10.30.0.1/24",
+      "virtual_mac": "00:00:0c:9f:f0:01",
+      "dhcp_relays": ["10.250.0.10"],
+      "dhcp_required": true,
+      "mtu": 9100
+    },
+    {
+      "node": "EDGE-03",
+      "vlan_id": 1031,
+      "vn_name": "VN_IOT",
+      "vrf": "VN_IOT",
+      "gateway_ip_cidr": "10.30.0.1/24",
+      "virtual_mac": "00:00:0c:9f:f0:01",
+      "dhcp_relays": ["10.250.0.10"],
+      "dhcp_required": true,
+      "mtu": 9100
+    },
+    {
+      "node": "EDGE-03",
+      "vlan_id": 1040,
+      "vn_name": "VN_IOT",
+      "vrf": "VN_IOT",
+      "gateway_ip_cidr": "10.30.0.129/25",
+      "virtual_mac": "00:00:0c:9f:f0:01",
+      "dhcp_relays": [],
+      "dhcp_required": true,
+      "mtu": 9100
+    }
+  ]
+}

@@ -16,6 +16,9 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     nac:['NAC Policy & 802.1X Simulators','Symulatory Polityk NAC i 802.1X','Симулятори політик NAC та 802.1X'],
     'catalyst-center':['Catalyst Center Workbench','Laboratorium Catalyst Center','Стенд Catalyst Center'],
     wireless:['Wireless & RF Workbench','Warsztat Wireless & RF','Стенд Wireless та RF'],
+    sda:['SD-Access Fabric Workbench','Warsztat SD-Access Fabric','Стенд SD-Access Fabric'],
+    'lab-center':['Lab Center 2.0 & Proxmox Readiness','Centrum Laboratoriów 2.0 i Proxmox','Центр лабораторій 2.0 і Proxmox'],
+    'practical-path':['Practical Learning Path (12 Weeks)','Ścieżka Praktyczna (12 tygodni)','Практичний маршрут (12 тижнів)'],
     cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],
     projects:['Architecture & Migrations','Architektura i migracje','Архітектура та міграції'],
     panels:['Mock interviews','Rozmowy próbne','Пробні співбесіди'],
@@ -82,6 +85,9 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   if(track==='nac'&&typeof window.renderNacTools==='function')return window.renderNacTools(work,state,esc,note)
   if(track==='catalyst-center'&&typeof window.renderCatcTools==='function')return window.renderCatcTools(work,state,esc,note)
   if(track==='wireless'&&typeof window.renderWirelessTools==='function')return window.renderWirelessTools(work,state,esc,note)
+  if(track==='sda'&&typeof window.renderSdaTools==='function')return window.renderSdaTools(work,state,esc,note)
+  if(track==='lab-center'&&typeof window.renderLabCenter==='function')return window.renderLabCenter(work,state,esc,note)
+  if(track==='practical-path'&&typeof window.renderPracticalPath==='function')return window.renderPracticalPath(work,state,esc,note)
   if(track==='projects'){
     const projI18n=(window.LEARNING_I18N&&window.LEARNING_I18N[state.lang]&&window.LEARNING_I18N[state.lang].academyProjects)||{}
     const sec=projI18n.sections||{}
@@ -238,7 +244,17 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
       ['labs/wifi-site-migration-readiness/','50-Site Cisco-to-Aruba Fail-Safe Readiness Gate','evaluate_wifi_migration.py','sample_input.json'],
       ['labs/wifi-client-health-dashboard/','Wireless Client Health & Degraded-Site KPI Builder','build_wifi_health_dashboard.py','sample_input.json'],
       ['labs/wifi-ssid-policy-comparator/','C9800 WLAN/Policy vs Aruba AOS 10 SSID/Role Diff','compare_ssid_policies.py','sample_input.json'],
-      ['labs/wifi-cisco-aruba-normalizer/','C9800 & Aruba Central Canonical Schema Normalizer','normalize_cisco_aruba_wifi.py','sample_input.json']
+      ['labs/wifi-cisco-aruba-normalizer/','C9800 & Aruba Central Canonical Schema Normalizer','normalize_cisco_aruba_wifi.py','sample_input.json'],
+      ['labs/sda-lisp-mapcache-analyzer/','SD-Access LISP Map-Cache & Silent-Host Analyzer','analyze_lisp_mapcache.py','sample_input.json'],
+      ['labs/sda-vxlan-mtu-auditor/','SD-Access VXLAN-GPO / CMD / MACsec MTU Auditor','audit_vxlan_mtu.py','sample_input.json'],
+      ['labs/sda-underlay-isis-checker/','SD-Access IS-IS Underlay NET / MTU / BFD Checker','check_isis_underlay.py','sample_input.json'],
+      ['labs/sda-sgt-matrix-auditor/','SD-Access TrustSec SGT Matrix & TCAM Auditor','audit_sgt_matrix.py','sample_input.json'],
+      ['labs/sda-fabric-role-validator/','SD-Access Catalyst Hardware Role & HA Validator','validate_fabric_roles.py','sample_input.json'],
+      ['labs/sda-border-fusion-route-checker/','SD-Access Border & Fusion VRF-Lite/BGP Checker','check_border_fusion.py','sample_input.json'],
+      ['labs/sda-anycast-gw-consistency/','SD-Access Anycast Gateway MAC/IP/VLAN Consistency','check_anycast_gw.py','sample_input.json'],
+      ['labs/sda-extended-node-auditor/','SD-Access IE-3400 Extended Node & REP Auditor','audit_extended_nodes.py','sample_input.json'],
+      ['labs/sda-host-mobility-tracker/','SD-Access Host Mobility & Flap Tracker','track_host_mobility.py','sample_input.json'],
+      ['labs/sda-migration-readiness-engine/','SD-Access 15-Gate Fail-Safe Migration Readiness','assess_sda_migration.py','sample_input.json']
     ]
     const archTitle=sec.architecture?`${sec.architecture} (${archList.length})`:`Enterprise Architecture Assignments (${archList.length})`
     const migTitle=sec.migrations?`${sec.migrations} (${migList.length})`:`Multi-Wave Migration Projects (${migList.length})`

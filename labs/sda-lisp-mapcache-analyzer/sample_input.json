@@ -1,0 +1,126 @@
+{
+  "evidence_status": "Simulated evidence (Device tested: 0)",
+  "fabric_name": "campus-hq-sda-lab",
+  "thresholds": {
+    "silent_host_age_sec": 300,
+    "stale_roam_grace_sec": 30
+  },
+  "control_plane_registrations": [
+    {
+      "instance_id": 4099,
+      "eid": "10.10.20.10/32",
+      "rloc": "10.255.0.11",
+      "last_update_epoch": 1734600100,
+      "last_traffic_age_sec": 12,
+      "packets_in": 4820,
+      "packets_out": 5103,
+      "state": "registered"
+    },
+    {
+      "instance_id": 4099,
+      "eid": "10.10.20.25/32",
+      "rloc": "10.255.0.12",
+      "last_update_epoch": 1734600000,
+      "last_traffic_age_sec": 940,
+      "packets_in": 0,
+      "packets_out": 15,
+      "state": "registered"
+    },
+    {
+      "instance_id": 4099,
+      "eid": "10.10.20.40/32",
+      "rloc": "10.255.0.11",
+      "last_update_epoch": 1734600010,
+      "last_traffic_age_sec": 5,
+      "packets_in": 120,
+      "packets_out": 118,
+      "state": "registered"
+    },
+    {
+      "instance_id": 4099,
+      "eid": "10.10.20.40/32",
+      "rloc": "10.255.0.13",
+      "last_update_epoch": 1734600120,
+      "last_traffic_age_sec": 2,
+      "packets_in": 310,
+      "packets_out": 295,
+      "state": "registered"
+    },
+    {
+      "instance_id": 4100,
+      "eid": "10.10.30.50/32",
+      "rloc": "10.255.0.14",
+      "last_update_epoch": 1734600200,
+      "last_traffic_age_sec": 4,
+      "packets_in": 900,
+      "packets_out": 870,
+      "state": "registered"
+    },
+    {
+      "instance_id": 4099,
+      "eid": "10.10.20.254/32",
+      "rloc": "10.255.0.11",
+      "anycast": true,
+      "last_update_epoch": 1734600000,
+      "last_traffic_age_sec": 1,
+      "packets_in": 50000,
+      "packets_out": 50000,
+      "state": "registered"
+    },
+    {
+      "instance_id": 4099,
+      "eid": "10.10.20.254/32",
+      "rloc": "10.255.0.12",
+      "anycast": true,
+      "last_update_epoch": 1734600000,
+      "last_traffic_age_sec": 1,
+      "packets_in": 50000,
+      "packets_out": 50000,
+      "state": "registered"
+    }
+  ],
+  "expected_endpoints": [
+    {
+      "instance_id": 4099,
+      "eid": "10.10.20.10/32",
+      "attached_rloc": "10.255.0.11"
+    },
+    {
+      "instance_id": 4099,
+      "eid": "10.10.20.99/32",
+      "attached_rloc": "10.255.0.12"
+    }
+  ],
+  "map_cache_entries": [
+    {
+      "node": "edge-bldg-a-01",
+      "instance_id": 4099,
+      "eid": "10.10.20.10/32",
+      "cached_rloc": "10.255.0.11",
+      "action": "encapsulate",
+      "cache_age_sec": 10,
+      "last_update_epoch": 1734600100,
+      "drop_hits": 0
+    },
+    {
+      "node": "edge-bldg-b-02",
+      "instance_id": 4100,
+      "eid": "10.10.30.50/32",
+      "cached_rloc": "10.255.0.11",
+      "action": "encapsulate",
+      "cache_age_sec": 180,
+      "last_update_epoch": 1734600020,
+      "drop_hits": 0
+    },
+    {
+      "node": "border-01",
+      "instance_id": 4099,
+      "eid": "198.51.100.77/32",
+      "cached_rloc": "",
+      "action": "drop",
+      "cache_age_sec": 55,
+      "last_update_epoch": 1734600150,
+      "drop_hits": 42
+    }
+  ]
+}

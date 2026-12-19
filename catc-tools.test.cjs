@@ -485,11 +485,19 @@ test('50. A5: UNVERIFIED and UNKNOWN gate statuses never approve change', () => 
 test('51. A5: clean all-PASS gates + minor desc missing (score 95) approves change', () => {
   const res = catc.scoreDeviceCompliance(
     { configDrift: false, missingIntfDesc: true },
-    catc.makeFullPassGates({ recoveryAccess: { status: 'NOT_APPLICABLE', detail: 'Lab isolated' } })
+    catc.makeFullPassGates()
   );
   assert.equal(res.score, 95);
   assert.equal(res.decision, 'APPROVE_CHANGE');
   assert.equal(res.approved, true);
+});
+test('51b. SEC2 REGRESSION: NOT_APPLICABLE on mandatory gate returns HOLD_INVALID_EXEMPTION', () => {
+  const res = catc.scoreDeviceCompliance(
+    { configDrift: false },
+    catc.makeFullPassGates({ recoveryAccess: { status: 'NOT_APPLICABLE', detail: 'Attempted skip' } })
+  );
+  assert.equal(res.decision, 'HOLD_INVALID_EXEMPTION');
+  assert.equal(res.approved, false);
 });
 
 test('52. A5: COMPLIANCE_CASES[0] and [1] block high risk properly', () => {
