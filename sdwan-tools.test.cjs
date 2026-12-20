@@ -809,6 +809,30 @@ test('10.9 zero-evidence guess capped <=35', () => {
 test('10.10 at least 3 built-in challenges defined', () => {
   assert.ok(sdwan.SDWAN_CHALLENGES.length >= 3);
 });
+test('10.11 QA1.1f: selectable time limits 3m/5m/10m/15m evaluate deterministically', () => {
+  for (const lim of [180, 300, 600, 900]) {
+    const ok = sdwan.scoreSdwanChallenge({ challengeId: 'ctrl-dtls-blocked', mode: 'TIMED_INTERVIEW', timeLimitSec: lim, elapsedSec: lim - 5 });
+    const expired = sdwan.scoreSdwanChallenge({ challengeId: 'ctrl-dtls-blocked', mode: 'TIMED_INTERVIEW', timeLimitSec: lim, elapsedSec: lim + 1 });
+    assert.equal(ok.timedOut, false);
+    assert.equal(expired.timedOut, true);
+    assert.equal(expired.timeLimitSec, lim);
+  }
+});
+test('10.12 QA1.1f: rendered UK and PL labels contain zero Cyrillic in PL', () => {
+  const defaults = { '#sdw-sites': '50', '#sdw-reg': '3', '#sdw-bw': '200' };
+  const mkWork = () => {
+    const els = {};
+    const makeEl = (sel) => ({ innerHTML: '', textContent: '', value: defaults[sel] || '', checked: false, classList: { toggle() {} }, querySelector: (s) => (els[s] ||= makeEl(s)), querySelectorAll: () => [] });
+    return makeEl('');
+  };
+  const work = mkWork();
+  sdwan.renderSdwanTools(work, { lang: 'pl' });
+  assert.ok(work.innerHTML.includes('Stanowisko inżynierskie'));
+  assert.ok(!/[\u0400-\u04FF]/.test(work.innerHTML));
+  const workUk = mkWork();
+  sdwan.renderSdwanTools(workUk, { lang: 'uk' });
+  assert.ok(workUk.innerHTML.includes('Інженерний стенд'));
+});
 
 if (process.exitCode) {
   console.error(`SD-WAN QA1.1 tests FAILED after ${passed} passed.`);

@@ -2,8 +2,8 @@
 
 Structured continuation ledger per **Master Development Directive**.
 
-- **Active Phase / Batch:** `Batch 5D.1-QA1.1` on branch **`feature/batch-5d1-qa`** (branched from `main` `7619b78`; `main` preserved unchanged).
-- **Queued Continuation Tasks:** Investigate `browser-test.cjs` shard-0 check near `core-ospfv3-ipv6-design`, complete UK/PL overlays for 125 `sdwan5d1-*` topics (`gaps: 250`), 40 SD-WAN `TSHOOT_SIM_SCENARIOS`, 8 capstones, 5 migration projects, and 10 interview panels.
+- **Active Phase / Batch:** `Batch 5D.1-QA1.1 Follow-Up` verified & pushed on branch **`feature/batch-5d1-qa`** (`main` preserved unchanged at `7619b78`).
+- **Queued Continuation Tasks (QA2):** Complete UK/PL overlays for 125 `sdwan5d1-*` topics (`gaps: 250`), 40 SD-WAN `TSHOOT_SIM_SCENARIOS`, 8 capstones, 5 migration projects, 10 interview panels, and line-by-line Cisco release claim audit in `SDWAN_SOURCE_MATRIX.md`.
 - **Published Git Base Checkpoints (`main`):** `0242f5a` (Batch 2), `bd17a9d` (Batch 3 + 3.5 + 4), `839043a` (Batch 4.5), `985d7e0` (Batch 5A), `9a7cbb4` (Batch 5B), `3f4f195` (Batch 5C.1 QA), `4c9cabd` (Batch 5C.2 QA), `d269ec2` (Batch 5C.3 QA), `72bf939` (Batch 5C.4 QA), **`7619b78` (Batch 5D.1 EN + 10-tool Workbench + 15 Python Labs + 8-week Track)**.
 - **Last Completed Tasks (`2026-12-20` — Batch 5D.1-QA1 on `feature/batch-5d1-qa`):**
   - Remediated all critical independent-review defects ([SDWAN_5D1_INDEPENDENT_QA.md](SDWAN_5D1_INDEPENDENT_QA.md)): context-aware OMP (`OMP_CONTROLLER` ignores local AD), strict IPv4 CIDR policy containment + shadowing, evidence-based 7-category Incident Challenge (no hardcoded booleans), fail-closed Migration Planner (conditional FAIL blocks + per-site windows + Python lab aligned), strict AAR telemetry validation, dynamic Packet Walk, and fixed `window.renderSdwanTools` / `academy.js` `tracks.sdwan`.

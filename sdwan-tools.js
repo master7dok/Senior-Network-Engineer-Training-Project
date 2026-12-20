@@ -1088,9 +1088,45 @@
     const note = EDUCATIONAL_NOTE[lang] || EDUCATIONAL_NOTE.en;
 
     const L = {
-      en: { h: 'Cisco Catalyst SD-WAN Engineering Workbench (10 Interactive Tools)', run: 'Evaluate', reset: 'Reset', raw: 'Advanced: Raw JSON Evidence', tab1: '1. WAN Designer', tab2: '2. Control Plane', tab3: '3. OMP Best-Path', tab4: '4. TLOC & BFD', tab5: '5. AAR Time-Series', tab6: '6. Policy Editor', tab7: '7. QoS & MTU', tab8: '8. Packet Walk', tab9: '9. Migration Planner', tab10: '10. Incident Challenge' },
-      uk: { h: 'Інженерний стенд Cisco Catalyst SD-WAN (10 інтерактивних інструментів)', run: 'Розрахувати', reset: 'Скинути', raw: 'Додатково: JSON-докази', tab1: '1. Дизайн WAN', tab2: '2. Control Plane', tab3: '3. OMP Best-Path', tab4: '4. TLOC та BFD', tab5: '5. AAR Time-Series', tab6: '6. Політики', tab7: '7. QoS і MTU', tab8: '8. Шлях пакета', tab9: '9. План міграції', tab10: '10. Інцидент-челендж' },
-      pl: { h: 'Stanowisko inżynierskie Cisco Catalyst SD-WAN (10 interaktywnych narzędzi)', run: 'Oblicz', reset: 'Resetuj', raw: 'Zaawansowane: dowody JSON', tab1: '1. Projekt WAN', tab2: '2. Control Plane', tab3: '3. OMP Best-Path', tab4: '4. TLOC i BFD', tab5: '5. AAR Time-Series', tab6: '6. Polityki', tab7: '7. QoS i MTU', tab8: '8. Ścieżka pakietu', tab9: '9. Plan migracji', tab10: '10. Incydent' }
+      en: {
+        h: 'Cisco Catalyst SD-WAN Engineering Workbench (10 Interactive Tools)', run: 'Evaluate', reset: 'Reset', raw: 'Advanced: Raw JSON Evidence',
+        tab1: '1. WAN Designer', tab2: '2. Control Plane', tab3: '3. OMP Best-Path', tab4: '4. TLOC & BFD', tab5: '5. AAR Time-Series', tab6: '6. Policy Editor', tab7: '7. QoS & MTU', tab8: '8. Packet Walk', tab9: '9. Migration Planner', tab10: '10. Incident Challenge',
+        modeChallenge: 'Challenge Mode', modeGuided: 'Guided Mode (Hints)', modeLearn: 'Learn Mode (Explained)', modeTimed: 'Timed Interview',
+        hintBtn: 'Show Hint (-5 pts)', hintText: 'Focus on transport/control evidence before changing configuration.',
+        submitBtn: 'Submit Engineering Assessment', remaining: 'Remaining', timedOut: 'TIMED OUT',
+        scoreLbl: 'Score', gradeLbl: 'Grade', modeLbl: 'Mode', cappedLbl: 'Capped: zero evidence collected',
+        decisionLbl: 'Decision', makespanLbl: 'Makespan', mandatoryLbl: 'Mandatory',
+        incidentLbl: 'Incident', scopeLbl: '1. Scope', hypLbl: '2. Hypothesis', probesLbl: '3. Diagnostic Probes',
+        rcLbl: '4. Root Cause', fixLbl: '5. Corrective Action', verLbl: '6. Verification & Rollback',
+        minLbl: 'min', siteCol: 'Site', techCol: 'Tech', windowCol: 'Start–End (m)', fitsCol: 'Fits?', yes: 'YES', no: 'NO',
+        retryBtn: 'Retry / New Attempt', lockedNote: 'Attempt locked after submission/expiration.'
+      },
+      uk: {
+        h: 'Інженерний стенд Cisco Catalyst SD-WAN (10 інтерактивних інструментів)', run: 'Розрахувати', reset: 'Скинути', raw: 'Додатково: JSON-докази',
+        tab1: '1. Дизайн WAN', tab2: '2. Control Plane', tab3: '3. OMP Best-Path', tab4: '4. TLOC та BFD', tab5: '5. AAR Time-Series', tab6: '6. Політики', tab7: '7. QoS і MTU', tab8: '8. Шлях пакета', tab9: '9. План міграції', tab10: '10. Інцидент-челендж',
+        modeChallenge: 'Режим Challenge', modeGuided: 'Режим Guided (підказки)', modeLearn: 'Режим Learn (пояснення)', modeTimed: 'Інтервʼю на час',
+        hintBtn: 'Показати підказку (-5 балів)', hintText: 'Спершу перевірте докази транспорту та control plane перед змінами конфігурації.',
+        submitBtn: 'Надіслати інженерне рішення', remaining: 'Залишилось', timedOut: 'ЧАС ВИЧЕРПАНО',
+        scoreLbl: 'Бал', gradeLbl: 'Оцінка', modeLbl: 'Режим', cappedLbl: 'Обмежено: нуль зібраних доказів',
+        decisionLbl: 'Рішення', makespanLbl: 'Тривалість', mandatoryLbl: 'Обовʼязкові',
+        incidentLbl: 'Інцидент', scopeLbl: '1. Межі (Scope)', hypLbl: '2. Гіпотеза', probesLbl: '3. Діагностичні проби',
+        rcLbl: '4. Першопричина', fixLbl: '5. Виправлення', verLbl: '6. Верифікація та відкат',
+        minLbl: 'хв', siteCol: 'Сайт', techCol: 'Інженер', windowCol: 'Початок–Кінець (хв)', fitsCol: 'Вміщується?', yes: 'ТАК', no: 'НІ',
+        retryBtn: 'Повторити / Нова спроба', lockedNote: 'Спробу заблоковано після надсилання або закінчення часу.'
+      },
+      pl: {
+        h: 'Stanowisko inżynierskie Cisco Catalyst SD-WAN (10 interaktywnych narzędzi)', run: 'Oblicz', reset: 'Resetuj', raw: 'Zaawansowane: dowody JSON',
+        tab1: '1. Projekt WAN', tab2: '2. Control Plane', tab3: '3. OMP Best-Path', tab4: '4. TLOC i BFD', tab5: '5. AAR Time-Series', tab6: '6. Polityki', tab7: '7. QoS i MTU', tab8: '8. Ścieżka pakietu', tab9: '9. Plan migracji', tab10: '10. Incydent',
+        modeChallenge: 'Tryb Challenge', modeGuided: 'Tryb Guided (podpowiedzi)', modeLearn: 'Tryb Learn (wyjaśnienia)', modeTimed: 'Rozmowa na czas',
+        hintBtn: 'Pokaż podpowiedź (-5 pkt)', hintText: 'Najpierw sprawdź dowody transportu i control plane przed zmianą konfiguracji.',
+        submitBtn: 'Zatwierdź ocenę inżynierską', remaining: 'Pozostało', timedOut: 'CZAS MINĄŁ',
+        scoreLbl: 'Wynik', gradeLbl: 'Ocena', modeLbl: 'Tryb', cappedLbl: 'Limit: brak zebranych dowodów',
+        decisionLbl: 'Decyzja', makespanLbl: 'Czas całkowity', mandatoryLbl: 'Obowiązkowe',
+        incidentLbl: 'Incydent', scopeLbl: '1. Zakres (Scope)', hypLbl: '2. Hipoteza', probesLbl: '3. Próby diagnostyczne',
+        rcLbl: '4. Przyczyna źródłowa', fixLbl: '5. Działanie naprawcze', verLbl: '6. Weryfikacja i rollback',
+        minLbl: 'min', siteCol: 'Lokalizacja', techCol: 'Inżynier', windowCol: 'Start–Koniec (m)', fitsCol: 'Mieści się?', yes: 'TAK', no: 'NIE',
+        retryBtn: 'Ponów / Nowa próba', lockedNote: 'Próba zablokowana po wysłaniu lub upływie czasu.'
+      }
     }[lang];
 
     work.innerHTML = `<div id="sdwan-tools-root" style="display:grid;gap:12px">
@@ -1108,7 +1144,9 @@
     const jsonDetails = (obj) => `<details style="margin-top:8px"><summary>${safeEsc(L.raw)}</summary><pre style="white-space:pre-wrap;overflow:auto;max-height:260px;padding:8px;border-radius:6px;background:rgba(0,0,0,.22)">${safeEsc(JSON.stringify(obj, null, 2))}</pre></details>`;
     let activeTimer = null;
     const stopTimer = () => { if (activeTimer) { clearInterval(activeTimer); activeTimer = null; } };
-    window.addEventListener('hashchange', stopTimer, { once: true });
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('hashchange', stopTimer, { once: true });
+    }
 
     const drawTab = (tab) => {
       stopTimer();
@@ -1362,8 +1400,8 @@
             windowMinutes: Number(panel.querySelector('#sdw-mw').value),
             gates
           });
-          const schedHtml = `<table style="width:100%;font-size:0.82em;border-collapse:collapse;margin-top:6px"><thead><tr><th>Site</th><th>Tech</th><th>Start–End (m)</th><th>Fits?</th></tr></thead><tbody>${r.assignments.slice(0, 12).map((a) => `<tr><td>${safeEsc(a.name)}</td><td>${safeEsc(a.technician)}</td><td>${a.startMin}–${a.endMin}</td><td>${a.fitsSiteWindow ? 'YES' : 'NO'}</td></tr>`).join('')}</tbody></table>`;
-          panel.querySelector('#sdw-out').innerHTML = `<p><strong>Decision:</strong> ${safeEsc(r.decision)} · <strong>Makespan:</strong> ${r.makespanMin}m (${safeEsc(r.scheduleOptimality)}) · <strong>Mandatory:</strong> ${r.mandatoryPassed}/${r.mandatoryTotal}</p><ul>${r.reasons.map((x) => `<li>${safeEsc(x)}</li>`).join('')}</ul>${schedHtml}${jsonDetails(r)}`;
+          const schedHtml = `<table style="width:100%;font-size:0.82em;border-collapse:collapse;margin-top:6px"><thead><tr><th>${safeEsc(L.siteCol)}</th><th>${safeEsc(L.techCol)}</th><th>${safeEsc(L.windowCol)}</th><th>${safeEsc(L.fitsCol)}</th></tr></thead><tbody>${r.assignments.slice(0, 12).map((a) => `<tr><td>${safeEsc(a.name)}</td><td>${safeEsc(a.technician)}</td><td>${a.startMin}–${a.endMin}</td><td>${a.fitsSiteWindow ? safeEsc(L.yes) : safeEsc(L.no)}</td></tr>`).join('')}</tbody></table>`;
+          panel.querySelector('#sdw-out').innerHTML = `<p><strong>${safeEsc(L.decisionLbl)}:</strong> ${safeEsc(r.decision)} · <strong>${safeEsc(L.makespanLbl)}:</strong> ${r.makespanMin}${safeEsc(L.minLbl)} (${safeEsc(r.scheduleOptimality)}) · <strong>${safeEsc(L.mandatoryLbl)}:</strong> ${r.mandatoryPassed}/${r.mandatoryTotal}</p><ul>${r.reasons.map((x) => `<li>${safeEsc(x)}</li>`).join('')}</ul>${schedHtml}${jsonDetails(r)}`;
         };
         panel.querySelector('#sdw-go').onclick = run;
         panel.querySelectorAll('.sdw-gate-sel').forEach((s) => { s.onchange = run; });
@@ -1372,46 +1410,57 @@
       } else {
         let activeCh = SDWAN_CHALLENGES[0];
         let activeMode = 'CHALLENGE';
+        let selectedLimitSec = 180;
         let hintsUsed = 0;
         let elapsedSec = 0;
-        const timeLimitSec = 180;
+        let submitted = false;
+        let attemptSeq = 0;
         const drawCh = () => {
           stopTimer();
-          hintsUsed = 0; elapsedSec = 0;
+          hintsUsed = 0; elapsedSec = 0; submitted = false;
+          const attemptId = `${activeCh.id}-${activeMode}-${++attemptSeq}-${Date.now()}`;
           panel.innerHTML = `<h3>${safeEsc(L.tab10)}</h3>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">
               <select id="sdw-ch-sel">${SDWAN_CHALLENGES.map((c) => `<option value="${c.id}" ${c.id === activeCh.id ? 'selected' : ''}>${safeEsc(c.title)}</option>`).join('')}</select>
               <select id="sdw-ch-mode">
-                <option value="CHALLENGE" ${activeMode === 'CHALLENGE' ? 'selected' : ''}>Challenge Mode</option>
-                <option value="GUIDED" ${activeMode === 'GUIDED' ? 'selected' : ''}>Guided Mode (Hints)</option>
-                <option value="LEARN" ${activeMode === 'LEARN' ? 'selected' : ''}>Learn Mode (Explained)</option>
-                <option value="TIMED_INTERVIEW" ${activeMode === 'TIMED_INTERVIEW' ? 'selected' : ''}>Timed Interview (180s)</option>
+                <option value="CHALLENGE" ${activeMode === 'CHALLENGE' ? 'selected' : ''}>${safeEsc(L.modeChallenge)}</option>
+                <option value="GUIDED" ${activeMode === 'GUIDED' ? 'selected' : ''}>${safeEsc(L.modeGuided)}</option>
+                <option value="LEARN" ${activeMode === 'LEARN' ? 'selected' : ''}>${safeEsc(L.modeLearn)}</option>
+                <option value="TIMED_INTERVIEW" ${activeMode === 'TIMED_INTERVIEW' ? 'selected' : ''}>${safeEsc(L.modeTimed)}</option>
               </select>
-              ${activeMode === 'GUIDED' ? '<button type="button" id="sdw-ch-hint">Show Hint (-5 pts)</button>' : ''}
-              <button type="button" id="sdw-ch-reset">${safeEsc(L.reset)}</button>
+              ${activeMode === 'TIMED_INTERVIEW' ? `<select id="sdw-ch-limit"><option value="180" ${selectedLimitSec === 180 ? 'selected' : ''}>3 ${safeEsc(L.minLbl)}</option><option value="300" ${selectedLimitSec === 300 ? 'selected' : ''}>5 ${safeEsc(L.minLbl)}</option><option value="600" ${selectedLimitSec === 600 ? 'selected' : ''}>10 ${safeEsc(L.minLbl)}</option><option value="900" ${selectedLimitSec === 900 ? 'selected' : ''}>15 ${safeEsc(L.minLbl)}</option></select>` : ''}
+              ${activeMode === 'GUIDED' ? `<button type="button" id="sdw-ch-hint">${safeEsc(L.hintBtn)}</button>` : ''}
+              <button type="button" id="sdw-ch-reset">${safeEsc(L.retryBtn)}</button>
               <span id="sdw-ch-timer" style="align-self:center;font-weight:700"></span>
             </div>
-            <p><strong>Incident:</strong> ${safeEsc(activeCh.businessImpact)} <em>${safeEsc(activeCh.symptom)}</em></p>
+            <p><strong>${safeEsc(L.incidentLbl)}:</strong> ${safeEsc(activeCh.businessImpact)} <em>${safeEsc(activeCh.symptom)}</em></p>
             <div id="sdw-ch-hint-box" style="margin-bottom:6px;font-size:0.88em"></div>
-            <div style="display:grid;gap:8px;font-size:0.9em">
-              <div><b>1. Scope:</b><br>${activeCh.scopes.map((s) => `<label><input type="radio" name="sdw-scope" value="${s.id}"> ${safeEsc(s.label)}</label><br>`).join('')}</div>
-              <div><b>2. Hypothesis:</b><br>${activeCh.hypotheses.map((h) => `<label><input type="radio" name="sdw-hyp" value="${h.id}"> ${safeEsc(h.label)}</label><br>`).join('')}</div>
-              <div><b>3. Diagnostic Probes:</b><br>${activeCh.probes.map((p) => `<label><input type="checkbox" class="sdw-ch-probe" value="${safeEsc(p.id)}"> ${safeEsc(p.label)}${activeMode === 'LEARN' ? ` <small>— ${safeEsc(p.evidence)}</small>` : ''}</label><br>`).join('')}</div>
-              <div><b>4. Root Cause:</b><br>${activeCh.rootCauses.map((r) => `<label><input type="radio" name="sdw-rc" value="${r.id}"> ${safeEsc(r.label)}</label><br>`).join('')}</div>
-              <div><b>5. Corrective Action:</b><br>${activeCh.fixes.map((f) => `<label><input type="radio" name="sdw-fix" value="${f.id}"> ${safeEsc(f.label)}</label><br>`).join('')}</div>
-              <div><b>6. Verification & Rollback:</b><br>${activeCh.verifications.map((v) => `<label><input type="radio" name="sdw-ver" value="${v.id}"> ${safeEsc(v.label)}</label><br>`).join('')}</div>
+            <div id="sdw-ch-form" style="display:grid;gap:8px;font-size:0.9em">
+              <div><b>${safeEsc(L.scopeLbl)}:</b><br>${activeCh.scopes.map((s) => `<label><input type="radio" name="sdw-scope" value="${s.id}"> ${safeEsc(s.label)}</label><br>`).join('')}</div>
+              <div><b>${safeEsc(L.hypLbl)}:</b><br>${activeCh.hypotheses.map((h) => `<label><input type="radio" name="sdw-hyp" value="${h.id}"> ${safeEsc(h.label)}</label><br>`).join('')}</div>
+              <div><b>${safeEsc(L.probesLbl)}:</b><br>${activeCh.probes.map((p) => `<label><input type="checkbox" class="sdw-ch-probe" value="${safeEsc(p.id)}"> ${safeEsc(p.label)}${activeMode === 'LEARN' ? ` <small>— ${safeEsc(p.evidence)}</small>` : ''}</label><br>`).join('')}</div>
+              <div><b>${safeEsc(L.rcLbl)}:</b><br>${activeCh.rootCauses.map((r) => `<label><input type="radio" name="sdw-rc" value="${r.id}"> ${safeEsc(r.label)}</label><br>`).join('')}</div>
+              <div><b>${safeEsc(L.fixLbl)}:</b><br>${activeCh.fixes.map((f) => `<label><input type="radio" name="sdw-fix" value="${f.id}"> ${safeEsc(f.label)}</label><br>`).join('')}</div>
+              <div><b>${safeEsc(L.verLbl)}:</b><br>${activeCh.verifications.map((v) => `<label><input type="radio" name="sdw-ver" value="${v.id}"> ${safeEsc(v.label)}</label><br>`).join('')}</div>
             </div>
-            <button type="button" id="sdw-ch-submit" style="margin-top:8px">Submit Engineering Assessment</button>
+            <button type="button" id="sdw-ch-submit" style="margin-top:8px">${safeEsc(L.submitBtn)}</button>
             <div id="sdw-out" style="margin-top:8px"></div>`;
+          const lockForm = () => {
+            panel.querySelectorAll('#sdw-ch-form input, #sdw-ch-submit, #sdw-ch-hint').forEach((el) => { el.disabled = true; });
+          };
           const submit = (autoTimeout = false) => {
+            if (submitted) return; // exactly one score per attempt
+            submitted = true;
             stopTimer();
+            lockForm();
             const selectedProbes = [...panel.querySelectorAll('.sdw-ch-probe:checked')].map((el) => el.value);
+            const finalElapsed = autoTimeout ? selectedLimitSec + 1 : elapsedSec;
             const r = scoreSdwanChallenge({
               challengeId: activeCh.id,
               mode: activeMode,
               hintsUsed,
-              elapsedSec: autoTimeout ? timeLimitSec + 1 : elapsedSec,
-              timeLimitSec,
+              elapsedSec: finalElapsed,
+              timeLimitSec: selectedLimitSec,
               selectedScope: panel.querySelector('input[name="sdw-scope"]:checked')?.value,
               selectedHypothesis: panel.querySelector('input[name="sdw-hyp"]:checked')?.value,
               selectedProbes,
@@ -1421,26 +1470,36 @@
             });
             try {
               const rec = JSON.parse(localStorage.getItem('sne_academy_v1') || '{}');
-              rec.sdwanHistory = [{ id: activeCh.id, mode: activeMode, score: r.totalScore, grade: r.grade, ts: new Date().toISOString() }, ...(rec.sdwanHistory || [])].slice(0, 20);
-              localStorage.setItem('sne_academy_v1', JSON.stringify(rec));
+              const hist = Array.isArray(rec.sdwanHistory) ? rec.sdwanHistory : [];
+              if (!hist.some((h) => h.attemptId === attemptId)) {
+                rec.sdwanHistory = [{ attemptId, id: activeCh.id, mode: activeMode, score: r.totalScore, grade: r.grade, elapsedSec: finalElapsed, timeLimitSec: activeMode === 'TIMED_INTERVIEW' ? selectedLimitSec : null, timedOut: r.timedOut, ts: new Date().toISOString() }, ...hist].slice(0, 20);
+                localStorage.setItem('sne_academy_v1', JSON.stringify(rec));
+              }
             } catch { /* ignore storage errors */ }
-            panel.querySelector('#sdw-out').innerHTML = `<p><strong>Mode:</strong> ${safeEsc(r.mode)} · <strong>Score:</strong> ${r.totalScore}/100 · <strong>Grade:</strong> ${safeEsc(r.grade)}${r.timedOut ? ' · <b>TIMED OUT</b>' : ''}${r.zeroEvidence ? ' (Capped: zero evidence collected)' : ''}</p>${jsonDetails(r)}`;
+            panel.querySelector('#sdw-out').innerHTML = `<p><strong>${safeEsc(L.modeLbl)}:</strong> ${safeEsc(r.mode)} · <strong>${safeEsc(L.scoreLbl)}:</strong> ${r.totalScore}/100 · <strong>${safeEsc(L.gradeLbl)}:</strong> ${safeEsc(r.grade)}${r.timedOut ? ` · <b>${safeEsc(L.timedOut)}</b>` : ''}${r.zeroEvidence ? ` (${safeEsc(L.cappedLbl)})` : ''}</p><p><small>${safeEsc(L.lockedNote)}</small></p>${jsonDetails(r)}`;
           };
           if (activeMode === 'TIMED_INTERVIEW') {
             const tEl = panel.querySelector('#sdw-ch-timer');
             const tick = () => {
-              const rem = Math.max(0, timeLimitSec - elapsedSec);
-              if (tEl) tEl.textContent = `Remaining: ${rem}s`;
-              if (elapsedSec > timeLimitSec) submit(true);
+              const rem = Math.max(0, selectedLimitSec - elapsedSec);
+              if (tEl) tEl.textContent = `${L.remaining}: ${rem}s`;
+              if (elapsedSec > selectedLimitSec) { submit(true); return; }
               elapsedSec++;
             };
             tick();
             activeTimer = setInterval(tick, 1000);
           }
+          if (panel.querySelector('#sdw-ch-limit')) {
+            panel.querySelector('#sdw-ch-limit').onchange = () => {
+              selectedLimitSec = Number(panel.querySelector('#sdw-ch-limit').value) || 180;
+              drawCh();
+            };
+          }
           if (panel.querySelector('#sdw-ch-hint')) {
             panel.querySelector('#sdw-ch-hint').onclick = () => {
+              if (submitted) return;
               hintsUsed++;
-              panel.querySelector('#sdw-ch-hint-box').innerHTML = `<em>Hint #${hintsUsed}: Focus on the transport/control evidence before changing configuration.</em>`;
+              panel.querySelector('#sdw-ch-hint-box').innerHTML = `<em>#${hintsUsed}: ${safeEsc(L.hintText)}</em>`;
             };
           }
           panel.querySelector('#sdw-ch-reset').onclick = drawCh;

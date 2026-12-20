@@ -110,6 +110,43 @@ class TestMigrationReadiness(unittest.TestCase):
         self.assertEqual(payload["decision"], "CONDITIONAL_GO")
         self.assertEqual(payload["device_tested"], 0)
 
+    def test_contradictory_applicable_not_applicable_returns_no_go(self) -> None:
+        data = {
+            "gates": [
+                {"id": "x", "status": "PASS"},
+                {"id": "y", "mandatory": False, "applicable": True, "status": "NOT_APPLICABLE"},
+            ]
+        }
+        report = check_readiness.evaluate_readiness(data)
+        self.assertEqual(report["decision"], "NO_GO")
+        self.assertEqual(report["reason"], "CONTRADICTORY_APPLICABILITY")
+
+    def test_conditional_not_checked_stale_requires_review_block_go(self) -> None:
+        for st in ("UNKNOWN", "NOT_CHECKED", "STALE", "REQUIRES_REVIEW", "FAIL"):
+            report = check_readiness.evaluate_readiness({
+                "gates": [
+                    {"id": "x", "status": "PASS"},
+                    {"id": "y", "mandatory": False, "applicable": True, "status": st},
+                ]
+            })
+            self.assertEqual(report["decision"], "NO_GO", f"Expected NO_GO for status {st}")
+
+    def test_unjustified_exemption_returns_no_go(self) -> None:
+        report = check_readiness.evaluate_readiness({
+            "gates": [
+                {"id": "x", "status": "PASS"},
+                {"id": "y", "mandatory": False, "applicable": False, "status": "NOT_APPLICABLE", "justification": "no"},
+            ]
+        })
+        self.assertEqual(report["decision"], "NO_GO")
+        self.assertEqual(report["reason"], "UNJUSTIFIED_EXEMPTION")
+
+    def test_invalid_boolean_values_raise(self) -> None:
+        with self.assertRaises(ValueError):
+            check_readiness.evaluate_readiness({"gates": [{"id": "x", "mandatory": "false", "status": "PASS"}]})
+        with self.assertRaises(ValueError):
+            check_readiness.evaluate_readiness({"gates": [{"id": "x", "applicable": 1, "status": "PASS"}]})
+
 
 if __name__ == "__main__":
     unittest.main()

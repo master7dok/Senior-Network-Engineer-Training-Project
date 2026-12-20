@@ -331,6 +331,8 @@ function test(){
  click('.sdwan-tab[data-tab="10"]')
  click('#sdw-ch-submit')
  check($('#sdwan-panel').textContent.includes('0/100'))
+ check(JSON.parse(localStorage.getItem('sne_academy_v1')||'{}').sdwanHistory?.length===1)
+ localStorage.removeItem('sne_academy_v1')
  click('.lang-btn[data-lang="uk"]')
  check($('#sdwan-tools-root h2').textContent.includes('Інженерний стенд'))
  click('.lang-btn[data-lang="pl"]')
@@ -475,7 +477,7 @@ function test(){
  click('.lang-btn[data-lang="en"]')
  let counter=0
  for(const v of LEARNING_HUB.vendors)for(const c of v.categories)for(const s of c.subcategories)for(const t of s.topics){
-   if(counter++%10!==Number(location.search.slice(1)))continue
+   if(counter++%20!==Number(location.search.slice(1)))continue
    route('/vendor/'+[v.id,c.id,s.id,t.id].join('/'))
    check($('#topic-notes')&&$('#topic-bookmark-btn').dataset.topicKey===v.id+'::'+t.id)
    const exercise=ENCOR_CHECKS.find(r=>r[0]===t.id)
@@ -597,7 +599,7 @@ server.listen(0,'127.0.0.1',async()=>{
   const icoRes=await fetch('http://127.0.0.1:'+port+'/favicon.ico')
   assert.equal(icoRes.status,200);assert(icoRes.headers.get('content-type').includes('image/x-icon'));assert((await icoRes.arrayBuffer()).byteLength>100)
   for(const [w,url] of [[390,pathToFileURL(index).href],[1440,'http://127.0.0.1:'+port+'/index.html']]){
- for(const batch of [0,1,2,3,4,5,6,7,8,9]){
+ for(const batch of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]){
  const {stdout}=await require('node:util').promisify(execFile)(chrome,['--headless','--disable-gpu','--no-first-run','--user-data-dir='+path.join(root,'profile'+w+'-'+batch),'--window-size='+w+',900','--dump-dom',url+'?'+batch],{windowsHide:true,timeout:20000,maxBuffer:5000000})
  const result=stdout.match(/<body[^>]*data-result="([^"]*)"/)?.[1]
  console.log(w,result||stdout.slice(-600))

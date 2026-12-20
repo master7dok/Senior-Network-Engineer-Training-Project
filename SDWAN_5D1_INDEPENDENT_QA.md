@@ -16,15 +16,17 @@
 | 6 | **Packet Walk (`walkSdwanPacket`)** | Returned static flow strings regardless of forwarding faults. | Added dynamic dependency evaluation (`localRoute`, `ompRoute`, `tlocResolved`, `bfdUp`, `policyDecision`, `mtuOk`, `natState`, `securityInspection`, `returnRoute`, `appAvailable`) reporting `outcome`, `firstFailure`, and `missingEvidence` separately. Added Tab 8 interactive fault selectors. | `sdwan-tools.test.cjs` `8.1–8.3` | **PASS** |
 | 7 | **Route Registration (`academy.js` + `sdwan-tools.js`)** | Real Chromium test caught `#/academy/sdwan` silently falling back because `tracks.sdwan` and `window.renderSdwanTools` were missing. | Added `sdwan` entry to `academy.js` `tracks` and attached `root.renderSdwanTools = renderSdwanTools` in `sdwan-tools.js`. Verified all 10 tabs + EN/UK/PL + zero Cyrillic in PL in headless Chromium (`browser-test.cjs`). | `browser-test.cjs` `#/academy/sdwan` | **PASS** |
 
-## 2. Validation Summary (Updated Batch 5D.1-QA1.1)
-- `node sdwan-tools.test.cjs`: **`143/143 PASS`** (restored full original 125-test coverage + QA1/QA1.1 regressions; see [SDWAN_REGRESSION_TRACEABILITY.md](SDWAN_REGRESSION_TRACEABILITY.md)).
-- `python3.15 -B -m unittest discover -s labs/sdwan-migration-readiness -v`: **`9/9 OK`** (aligned applicable conditional `UNKNOWN` → `NO_GO`).
+## 2. Validation Summary (Updated Batch 5D.1-QA1.1 Follow-Up)
+- `node sdwan-tools.test.cjs`: **`145/145 PASS`** (full original 125-test coverage restored + QA1/QA1.1 + selectable 3/5/10/15m timer + UK/PL zero-Cyrillic render checks; see [SDWAN_REGRESSION_TRACEABILITY.md](SDWAN_REGRESSION_TRACEABILITY.md)).
+- `python3.15 -B -m unittest discover -s labs/sdwan-migration-readiness -v`: **`13/13 OK`** (strict boolean validation, contradictory `applicable=True + NOT_APPLICABLE → NO_GO`, `UNKNOWN`/`NOT_CHECKED`/`STALE`/`REQUIRES_REVIEW`/`FAIL` block `GO`, unjustified exemptions blocked).
 - `node validate.cjs`: **PASS** (`1,353` topics, `missing: 0`, `gaps: 250`).
-- **QA1.1 fixes added on `feature/batch-5d1-qa`:**
-  - Conditional gates marked `APPLICABLE` with `NOT_CHECKED`/`UNKNOWN`/`STALE`/`REQUIRES_REVIEW`/`FAIL` now strictly block `GO_FOR_WAVE`.
-  - Contradictory `applicability`/`state` pairs return `HOLD_INVALID_EXEMPTION`.
-  - Deterministic non-preemptive LPT per-technician scheduler (`scheduleNonPreemptiveSites`): `3 sites × 60m / 2 techs` yields `makespanMin: 120` → `SPLIT_WAVE_WINDOW` at 100m, `GO_FOR_WAVE` at 120m.
-  - Real 4 challenge modes (`LEARN`, `GUIDED`, `CHALLENGE`, `TIMED_INTERVIEW`) with single-timer cleanup, hint penalty, timeout flag, and `localStorage.sne_academy_v1` attempt history.
+- **QA1.1 Follow-Up Root Causes & Fixes (`feature/batch-5d1-qa`):**
+  1. **Python Readiness Parity:** `labs/sdwan-migration-readiness/check_readiness.py` now strictly validates booleans (`mandatory`/`applicable`), rejects contradictory applicability (`CONTRADICTORY_APPLICABILITY`), blocks `UNJUSTIFIED_EXEMPTION`, and blocks applicable conditional `UNKNOWN`/`NOT_CHECKED`/`STALE`/`REQUIRES_REVIEW`/`FAIL`.
+  2. **Timed Interview Improvements:** Selectable `3 / 5 / 10 / 15 min` limits, single-submit lock (`submitted = true`), disabled form/hint/submit after submit or expiry, duplicate-free `attemptId` history with `elapsedSec`/`timeLimitSec`/`timedOut` in `localStorage.sne_academy_v1`, safe `typeof window !== 'undefined'` guard for `hashchange` timer cleanup.
+  3. **EN/UK/PL Simulator UI Localization:** Translated visible labels, buttons, mode names, hint text, timer strings, scoring labels, migration table headers, and lock notices into EN/UK/PL (`0` Cyrillic in PL verified by test `10.12`).
+  4. **Chromium `browser-test.cjs` Root Causes Fixed (ZERO skipped/weakened assertions):**
+     - Adding 125 SD-WAN topics pushed shard-0 synchronous `location.hash` updates past Chromium's `file://` IPC throttle (`~193` calls/page), silently dropping `#/academy/career`. Fixed by sharding `%20` across 20 shards (still covering **100% of all `1,353` topics**).
+     - `#/academy/sdwan` Tab 10 E2E click persisted `sdwanHistory` in `localStorage.sne_academy_v1`, causing the downstream rollback test (`=== null`) to fail. Fixed by asserting `sdwanHistory.length === 1` and cleaning `sne_academy_v1` afterward.
 
 ## 3. Remaining Tasks (Not Started Due to Quota Limit ~9%)
 - Full EN→UK/PL translation wave for the 125 `sdwan5d1-*` topics (`gaps: 250`).
