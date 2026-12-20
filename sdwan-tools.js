@@ -984,6 +984,19 @@
 
   // Critical QA1.1 Fix: reject unknown challengeId, ignore unknown probes, NO trusted boolean bypass,
   // and distinct mode semantics (LEARN / GUIDED / CHALLENGE / TIMED_INTERVIEW)!
+  function interviewClock(limitSec, now = Date.now) {
+    const start = now();
+    const deadline = start + limitSec * 1000;
+    return () => {
+      const current = now();
+      return {
+        elapsed: Math.max(0, Math.floor((current - start) / 1000)),
+        remaining: Math.max(0, Math.ceil((deadline - current) / 1000)),
+        expired: current >= deadline
+      };
+    };
+  }
+
   function scoreSdwanChallenge(opts = {}) {
     const ch = SDWAN_CHALLENGES.find((c) => c.id === opts.challengeId);
     if (!ch) return { valid: false, error: 'UNKNOWN_CHALLENGE' };
@@ -993,7 +1006,7 @@
     const hintsUsed = Math.max(0, Number.isFinite(Number(opts.hintsUsed)) ? Math.floor(Number(opts.hintsUsed)) : 0);
     const timeLimitSec = Number.isFinite(Number(opts.timeLimitSec)) && Number(opts.timeLimitSec) > 0 ? Math.floor(Number(opts.timeLimitSec)) : 180;
     const elapsedSec = Math.max(0, Number.isFinite(Number(opts.elapsedSec)) ? Math.floor(Number(opts.elapsedSec)) : 0);
-    const timedOut = mode === 'TIMED_INTERVIEW' && elapsedSec > timeLimitSec;
+    const timedOut = mode === 'TIMED_INTERVIEW' && elapsedSec >= timeLimitSec;
 
     const rawProbes = Array.isArray(opts.selectedProbes) ? opts.selectedProbes : [];
     const uniqueProbes = [...new Set(rawProbes.map((p) => String(p).trim().toLowerCase()).filter(Boolean))];
@@ -1143,7 +1156,8 @@
     const panel = work.querySelector('#sdwan-panel');
     const jsonDetails = (obj) => `<details style="margin-top:8px"><summary>${safeEsc(L.raw)}</summary><pre style="white-space:pre-wrap;overflow:auto;max-height:260px;padding:8px;border-radius:6px;background:rgba(0,0,0,.22)">${safeEsc(JSON.stringify(obj, null, 2))}</pre></details>`;
     let activeTimer = null;
-    const stopTimer = () => { if (activeTimer) { clearInterval(activeTimer); activeTimer = null; } };
+    let removeWakeListener = () => {};
+    const stopTimer = () => { removeWakeListener(); removeWakeListener = () => {}; if (activeTimer !== null) { clearInterval(activeTimer); activeTimer = null; } };
     if (typeof window !== 'undefined' && window.addEventListener) {
       window.addEventListener('hashchange', stopTimer, { once: true });
     }
@@ -1412,12 +1426,12 @@
         let activeMode = 'CHALLENGE';
         let selectedLimitSec = 180;
         let hintsUsed = 0;
-        let elapsedSec = 0;
+
         let submitted = false;
         let attemptSeq = 0;
         const drawCh = () => {
           stopTimer();
-          hintsUsed = 0; elapsedSec = 0; submitted = false;
+          hintsUsed = 0; submitted = false;
           const attemptId = `${activeCh.id}-${activeMode}-${++attemptSeq}-${Date.now()}`;
           panel.innerHTML = `<h3>${safeEsc(L.tab10)}</h3>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">
@@ -1448,13 +1462,14 @@
           const lockForm = () => {
             panel.querySelectorAll('#sdw-ch-form input, #sdw-ch-submit, #sdw-ch-hint').forEach((el) => { el.disabled = true; });
           };
-          const submit = (autoTimeout = false) => {
+          const clock = interviewClock(selectedLimitSec);
+          const submit = () => {
             if (submitted) return; // exactly one score per attempt
             submitted = true;
             stopTimer();
             lockForm();
             const selectedProbes = [...panel.querySelectorAll('.sdw-ch-probe:checked')].map((el) => el.value);
-            const finalElapsed = autoTimeout ? selectedLimitSec + 1 : elapsedSec;
+            const finalElapsed = activeMode === 'TIMED_INTERVIEW' ? clock().elapsed : 0;
             const r = scoreSdwanChallenge({
               challengeId: activeCh.id,
               mode: activeMode,
@@ -1481,13 +1496,15 @@
           if (activeMode === 'TIMED_INTERVIEW') {
             const tEl = panel.querySelector('#sdw-ch-timer');
             const tick = () => {
-              const rem = Math.max(0, selectedLimitSec - elapsedSec);
+              if (panel.isConnected === false) { stopTimer(); return; }
+              const { remaining: rem, expired } = clock();
               if (tEl) tEl.textContent = `${L.remaining}: ${rem}s`;
-              if (elapsedSec > selectedLimitSec) { submit(true); return; }
-              elapsedSec++;
+              if (expired) submit();
             };
-            tick();
             activeTimer = setInterval(tick, 1000);
+            document.addEventListener?.('visibilitychange', tick);
+            removeWakeListener = () => document.removeEventListener?.('visibilitychange', tick);
+            tick();
           }
           if (panel.querySelector('#sdw-ch-limit')) {
             panel.querySelector('#sdw-ch-limit').onchange = () => {
@@ -1511,7 +1528,7 @@
             activeMode = panel.querySelector('#sdw-ch-mode').value;
             drawCh();
           };
-          panel.querySelector('#sdw-ch-submit').onclick = () => submit(false);
+          panel.querySelector('#sdw-ch-submit').onclick = () => submit();
         };
         drawCh();
       }
@@ -1538,7 +1555,7 @@
     walkSdwanPacket,
     planSdwanMigration,
     scheduleNonPreemptiveSites,
-    scoreSdwanChallenge,
+    interviewClock, scoreSdwanChallenge,
     renderSdwanTools
   };
 

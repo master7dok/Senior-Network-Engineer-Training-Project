@@ -176,6 +176,24 @@ test('32. Practical Path covers Path A, Path B, and Path C weeks honestly', () =
   assert(pp.PRACTICAL_WEEKS.some((w) => w.track === 'path-c'));
 });
 
+test('SD-WAN topology guides are individually searchable, complete and non-executable', () => {
+  for (let n = 1; n <= 14; n++) {
+    const id = 'sdwan-topo-' + String(n).padStart(2, '0');
+    const matches = lc.filterLabs({ query: id });
+    assert.equal(matches.length, 1, id);
+    const [lab] = matches;
+    assert.equal(lab.labType, 'DOCUMENTATION_ONLY');
+    assert.equal(lab.verified, false);
+    assert.equal(lab.route, null);
+    const guide = fs.readFileSync(lab.artifacts[0], 'utf8');
+    const spec = JSON.parse(fs.readFileSync(lab.artifacts[1], 'utf8'));
+    assert.equal(spec.id, id);
+    assert(spec.edges.length >= 2 && spec.commands.length >= 2);
+    for (const field of [spec.objective, spec.workflow, spec.fault, spec.solution, spec.question, ...spec.commands]) {
+      assert(field && guide.includes(field), id);
+    }
+  }
+});
 const passed = results.filter((r) => r.status === 'PASS').length;
 console.log(JSON.stringify({ total: results.length, passed, failed: results.length - passed }, null, 2));
 if (passed !== results.length) process.exit(1);

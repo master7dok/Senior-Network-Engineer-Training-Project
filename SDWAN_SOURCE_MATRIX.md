@@ -17,3 +17,16 @@
 | Hardware compatibility & upgrade ordering | Cisco Catalyst SD-WAN Compatibility Matrix | 20.x / IOS-XE 17.x | `REQUIRES_RELEASE_CHECK` | Always verify live matrix before any production upgrade. |
 
 **Next Verification Action:** Complete line-by-line claim checks against the exact target Cisco Catalyst SD-WAN release train during the Batch 5D.1 QA pass alongside UK/PL translation creation.
+
+## QA2 claim checks · 2026-12-20
+
+Scope is limited to the following statements. The previous table is a queue of leads. No hardware evidence was collected.
+
+| Topic suffix | Source and section | Applicability and result |
+|---|---|---|
+| omp-bestpath-order-full, omp-origin-codes-protocol | [Cisco 222045](https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/222045-troubleshoot-performance-and-design-appl.html), OMP Best-Path Algorithm and Loop Avoidance, steps 3–10 | Generic IOS XE SD-WAN example. AD is local. Corrected origin order including EIGRP summary, IS-IS and external OSPF subtypes. Private IP tie example applies to vEdge. No exact build listed. Check 17.15 and MRF separately. |
+| aar-probe-math-timers | [Policies 17.x](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/application-aware-routing.html), Application-Aware Routing, BFD polling and SLA calculation | Conventional IOS XE 17.x AAR has a sliding history with reevaluation at poll boundaries. A 60-minute history does not predict switching time. Enhanced AAR and the minimum accepted timer values remain open. |
+| tloc-extension-l2-l3 | [Cisco CVD](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html), TLOC Extension Types, figure 58 and [Systems and Interfaces 17.x](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/tloc-extension.html), Layer 3 Connectivity and Control connection persistence | Shared subnet in the worksheet is L2 adjacency. Routed extension uses GRE on IOS XE. IPv6 support from 17.11.1a / Manager 20.11.1 excludes L3. CLI remains simulated. |
+| sec-pairwise-ipsec-keys | [Security 17.x](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/ipsec-pairways-keys.html), Secure Communication Using Pairwise IPsec Keys and [NIST SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final), GCM | Feature history lists IOS XE 16.12.1b. Directional keys per TLOC pair and public DH material via Controllers. GCM provides authenticated encryption. Cipher availability per platform requires verification. |
+
+Five lessons received targeted edits. No lesson has complete release-specific verification. Use the per-topic queue in [SDWAN_TECHNICAL_REFERENCE.md](SDWAN_TECHNICAL_REFERENCE.md).

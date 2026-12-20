@@ -1,0 +1,46 @@
+{
+  "id": "sdwan-topo-08",
+  "title": "Direct Internet Access",
+  "objective": "Trace local translation and prevent unintended breakout",
+  "edges": [
+    {
+      "name": "BR8",
+      "site": 801,
+      "systemIP": "10.10.8.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "Gi2 198.51.100.6/30 via 198.51.100.5"
+      ],
+      "lan": [
+        "Gi3.10 10.10.65.1/24",
+        "Gi3.99 10.99.65.1/24"
+      ]
+    },
+    {
+      "name": "HUB",
+      "site": 802,
+      "systemIP": "10.10.8.2",
+      "wan": [
+        "Gi1 192.0.2.10/30 via 192.0.2.9",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.66.1/24",
+        "Gi3.99 10.99.66.1/24"
+      ]
+    }
+  ],
+  "workflow": "Place a mock HTTPS server at 203.0.113.80/32 behind Internet. Authorize only guest traffic to that host for local breakout through VPN 0 with source overload and stateful inspection. Keep corporate destinations on overlay.",
+  "fault": "Remove guest NAT matching, then restore and deny HTTPS at the inspection boundary.",
+  "solution": "Correlate inside address, translated tuple and server reply. Missing translation and inspected denial require different repairs. Corporate LAN traffic must never appear at the mock server.",
+  "commands": [
+    "show ip nat translations",
+    "show zone-pair security"
+  ],
+  "question": "What evidence proves replies follow the same state table?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}

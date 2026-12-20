@@ -1,5 +1,8 @@
 # Cisco Catalyst SD-WAN Simulator QA Report (`SDWAN_SIMULATOR_QA_REPORT.md`)
 
+**QA2 · 2026-12-20.** The historical tables below predate QA2. Retained 145 tests and added one deterministic deadline regression (146 total). Browser coverage includes retry, submission exactly at expiry, repeated visibility notifications and delayed manual submission. A suspended page evaluates expiry on its next callback or user action.
+
+
 > **Date:** 2026-12-20
 > **Module Audited:** `sdwan-tools.js` (`#/academy/sdwan`, 10 interactive tools) + `sdwan-tools.test.cjs` (**`125/125 PASS`**)
 > **Browser E2E:** `#/academy/sdwan` automated click-through in `browser-test.cjs` is **PENDING** (tracked for next session).

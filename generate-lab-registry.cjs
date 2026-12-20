@@ -121,6 +121,29 @@ const labDirs = fs.readdirSync(labsRoot, { withFileTypes: true })
 
 for (const dir of labDirs) {
   const full = path.join(labsRoot, dir);
+  if (/^sdwan-topo-\d\d$/.test(dir)) {
+    const spec = JSON.parse(fs.readFileSync(path.join(full, 'topology.json'), 'utf8'));
+    if (spec.id !== dir) throw new Error('Invalid topology ID ' + dir);
+    const sourcePath = 'labs/' + dir;
+    entries.push({
+      id: dir, sourcePath, title: spec.title, vendor: 'Cisco', technology: 'SD-WAN',
+      difficulty: 'Senior', estimatedMinutes: 60, labType: 'DOCUMENTATION_ONLY',
+      status: 'VERIFICATION REQUIRED', runtime: 'Markdown Documentation', platform: 'Repository Docs',
+      executionTarget: 'Design review', requiredEnvironment: 'Isolated emulator for implementation',
+      requiredSoftware: ['Markdown reader'], requiredImage: 'C8000V and control components for implementation',
+      licenseRequirement: 'Cisco entitlement for implementation',
+      windowsCompatible: true, pythonRequired: false, linuxRequired: false, dockerRequired: false,
+      noAdditionalInstall: true, verified: false, deviceTested: false, simulatedEvidence: false,
+      objectives: [spec.objective], prerequisites: ['Review README prerequisites and safety precautions'],
+      setupInstructions: 'Documentation only. Implementation requires an isolated emulator, licensed vendor images and release verification.',
+      executionInstructions: spec.workflow + '\n' + spec.fault,
+      expectedEvidence: spec.solution, verificationMethod: spec.commands.join(' · '),
+      resetProcedure: 'Restore coordinated snapshots and original wiring following README.',
+      validationStatus: 'REQUIRES VERIFICATION', relatedTopics: [],
+      artifacts: [sourcePath + '/README.md', sourcePath + '/topology.json'], route: null, actionKind: 'READ LESSON'
+    });
+    continue;
+  }
   const files = fs.readdirSync(full).filter((f) => fs.statSync(path.join(full, f)).isFile()).sort();
   const pyFiles = files.filter((f) => f.endsWith('.py') && !f.startsWith('test_'));
   const testFiles = files.filter((f) => f.startsWith('test_') && f.endsWith('.py'));

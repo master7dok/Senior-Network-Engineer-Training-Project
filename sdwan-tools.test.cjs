@@ -809,6 +809,19 @@ test('10.9 zero-evidence guess capped <=35', () => {
 test('10.10 at least 3 built-in challenges defined', () => {
   assert.ok(sdwan.SDWAN_CHALLENGES.length >= 3);
 });
+test('QA2 deadline survives throttled callbacks and expires on equality', () => {
+  let ms = 123;
+  const read = sdwan.interviewClock(180, () => ms);
+  ms += 179999;
+  assert.equal(read().remaining, 1);
+  assert.equal(read().expired, false);
+  ms++;
+  assert.equal(read().expired, true);
+  assert.equal(sdwan.scoreSdwanChallenge({ challengeId: 'ctrl-dtls-blocked', mode: 'TIMED_INTERVIEW', timeLimitSec: 180, elapsedSec: read().elapsed }).timedOut, true);
+  ms += 42000;
+  assert.equal(read().elapsed, 222);
+  assert.equal(read().remaining, 0);
+});
 test('10.11 QA1.1f: selectable time limits 3m/5m/10m/15m evaluate deterministically', () => {
   for (const lim of [180, 300, 600, 900]) {
     const ok = sdwan.scoreSdwanChallenge({ challengeId: 'ctrl-dtls-blocked', mode: 'TIMED_INTERVIEW', timeLimitSec: lim, elapsedSec: lim - 5 });

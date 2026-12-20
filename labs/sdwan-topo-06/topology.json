@@ -1,0 +1,68 @@
+{
+  "id": "sdwan-topo-06",
+  "title": "Hub and spoke control policy",
+  "objective": "Prove symmetric service traversal",
+  "edges": [
+    {
+      "name": "BR6-A",
+      "site": 601,
+      "systemIP": "10.10.6.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "Gi2 198.51.100.6/30 via 198.51.100.5"
+      ],
+      "lan": [
+        "Gi3.10 10.10.49.1/24"
+      ]
+    },
+    {
+      "name": "BR6-B",
+      "site": 602,
+      "systemIP": "10.10.6.2",
+      "wan": [
+        "Gi1 192.0.2.10/30 via 192.0.2.9",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.50.1/24"
+      ]
+    },
+    {
+      "name": "HUB1",
+      "site": 603,
+      "systemIP": "10.10.6.3",
+      "wan": [
+        "Gi1 192.0.2.14/30 via 192.0.2.13",
+        "Gi2 198.51.100.14/30 via 198.51.100.13"
+      ],
+      "lan": [
+        "Gi3.10 10.10.51.1/24"
+      ]
+    },
+    {
+      "name": "HUB2",
+      "site": 604,
+      "systemIP": "10.10.6.4",
+      "wan": [
+        "Gi1 192.0.2.18/30 via 192.0.2.17",
+        "Gi2 198.51.100.18/30 via 198.51.100.17"
+      ],
+      "lan": [
+        "Gi3.10 10.10.52.1/24"
+      ]
+    }
+  ],
+  "workflow": "Advertise the 10.10.48.0/22 service aggregate from both hubs with discard protection. Use outbound Controller policy to withhold remote spoke specifics and spoke TLOCs from spokes. Preserve specifics at hubs and permit transit.",
+  "fault": "Remove one hub advertisement. Then withdraw both aggregates.",
+  "solution": "One hub must sustain both directions. With neither aggregate the remote LAN should be unreachable. Investigate direct specifics or unintended defaults if probes succeed.",
+  "commands": [
+    "show sdwan omp routes",
+    "show sdwan omp tlocs"
+  ],
+  "question": "Why does hiding a TLOC alone fail to create a transit route?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}

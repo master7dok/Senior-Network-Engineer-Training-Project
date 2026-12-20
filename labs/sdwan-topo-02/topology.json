@@ -1,0 +1,56 @@
+{
+  "id": "sdwan-topo-02",
+  "title": "Dual WAN Edge and TLOC extension",
+  "objective": "Separate gateway redundancy from transport extension",
+  "edges": [
+    {
+      "name": "BR2-A",
+      "site": 201,
+      "systemIP": "10.10.2.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "unused"
+      ],
+      "lan": [
+        "Gi3.10 10.10.17.1/24"
+      ]
+    },
+    {
+      "name": "BR2-B",
+      "site": 201,
+      "systemIP": "10.10.2.2",
+      "wan": [
+        "unused",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.17.3/24"
+      ]
+    },
+    {
+      "name": "HUB",
+      "site": 203,
+      "systemIP": "10.10.2.3",
+      "wan": [
+        "Gi1 192.0.2.14/30 via 192.0.2.13",
+        "Gi2 198.51.100.14/30 via 198.51.100.13"
+      ],
+      "lan": [
+        "Gi3.10 10.10.19.1/24"
+      ]
+    }
+  ],
+  "workflow": "Use only MPLS on A and Internet on B. Connect A Gi4 172.16.254.1/30 to B Gi4 .2 in VPN 0. Extend A MPLS to B over Gi4 and route the transit subnet back via A on the MPLS router. Share A LAN with B (.3), VRRP VIP .254, A priority 120 and B 100.",
+  "fault": "Break Gi4 on B. Restore it before powering down A.",
+  "solution": "First only the borrowed transport should disappear. Then B should own the VIP and reach HUB over native Internet. Correct ARP and gateway selection before tuning BFD.",
+  "commands": [
+    "show vrrp brief",
+    "show sdwan bfd sessions"
+  ],
+  "question": "What survives a chassis loss compared with a circuit loss?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}

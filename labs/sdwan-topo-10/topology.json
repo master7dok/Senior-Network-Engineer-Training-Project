@@ -1,0 +1,44 @@
+{
+  "id": "sdwan-topo-10",
+  "title": "WAN failover and transport degradation",
+  "objective": "Quantify brownout and blackout recovery",
+  "edges": [
+    {
+      "name": "BR10",
+      "site": 1001,
+      "systemIP": "10.10.10.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "Gi2 198.51.100.6/30 via 198.51.100.5"
+      ],
+      "lan": [
+        "Gi3.10 10.10.81.1/24"
+      ]
+    },
+    {
+      "name": "HUB",
+      "site": 1002,
+      "systemIP": "10.10.10.2",
+      "wan": [
+        "Gi1 192.0.2.10/30 via 192.0.2.9",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.82.1/24"
+      ]
+    }
+  ],
+  "workflow": "Add a third isolated LTE router with Gi4 on each edge in VPN 0, 172.23.1.0/30 and 172.23.2.0/30, gateway .1 and edge .2. Prefer MPLS then Internet with LTE last. Start timestamped probes.",
+  "fault": "Impair MPLS with 5 percent loss above a 1 percent budget. Then isolate both wired paths.",
+  "solution": "Measure SLA transition separately from BFD loss. Confirm payload reaches LTE and returns to wired service after recovery. Investigate policy exclusions if LTE BFD is healthy but unused.",
+  "commands": [
+    "show sdwan bfd sessions",
+    "show sdwan app-route stats"
+  ],
+  "question": "Which timestamps bound application interruption?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}

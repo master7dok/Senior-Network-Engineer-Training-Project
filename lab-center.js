@@ -1,8 +1,7 @@
 /**
  * Lab Center 2.0 & Future Proxmox Integration Registry (#/academy/lab-center).
  * 100% offline UMD module (zero fetch calls, zero backend, zero live Proxmox connection).
- * Loads auto-generated data/lab-registry.js (111 individual entries: 11 workbenches,
- * all 93 labs/ directories, 7 planned/emulator/licensed/hardware entries).
+ * Loads auto-generated data/lab-registry.js.
  *
  * Anti-Fake-UI Policy: ZERO fake "Launch Lab" buttons. No local script auto-execution.
  */
@@ -110,7 +109,7 @@
     en: {
       heading: 'Lab Center 2.0 & Future Proxmox Readiness',
       disclaimer: 'Architecture preparation ONLY. No live Proxmox VE server, emulator API, or network device is connected. Future VM/emulator entries are labeled honestly — ZERO fake execution buttons.',
-      searchPh: 'Search 111 labs, paths, types, artifacts...',
+      searchPh: 'Search labs, paths, types, artifacts...',
       all: 'All', vendor: 'Vendor', tech: 'Technology', type: 'Lab Type', status: 'Status', difficulty: 'Difficulty',
       completion: 'Progress', completedOnly: 'Completed only', openOnly: 'Not completed', favOnly: 'Favorites only',
       continueBtn: 'Continue Last Lab', recentLabel: 'Recently opened', countLabel: 'Matching labs',
@@ -122,7 +121,7 @@
     uk: {
       heading: 'Центр лабораторій 2.0 та готовність до Proxmox',
       disclaimer: 'Лише підготовка архітектури. Жодний живий сервер Proxmox VE, емулятор або мережевий пристрій не підключено. Майбутні VM/емулятори чесно позначено — фейкові кнопки запуску відсутні.',
-      searchPh: 'Пошук серед 111 лабораторій, шляхів, типів...',
+      searchPh: 'Пошук лабораторій, шляхів, типів...',
       all: 'Усі', vendor: 'Вендор', tech: 'Технологія', type: 'Тип лабораторії', status: 'Статус', difficulty: 'Складність',
       completion: 'Прогрес', completedOnly: 'Лише виконані', openOnly: 'Невиконані', favOnly: 'Лише обрані',
       continueBtn: 'Продовжити останню лабораторію', recentLabel: 'Нещодавно відкриті', countLabel: 'Знайдено лабораторій',
@@ -134,7 +133,7 @@
     pl: {
       heading: 'Centrum laboratoriów 2.0 i gotowość na Proxmox',
       disclaimer: 'Tylko przygotowanie architektury. Brak połączenia z serwerem Proxmox VE, API emulatora lub urządzeniami sieciowymi. Przyszłe VM/emulatory są oznaczone uczciwie — brak fałszywych przycisków uruchomienia.',
-      searchPh: 'Szukaj wśród 111 laboratoriów, ścieżek, typów...',
+      searchPh: 'Szukaj laboratoriów, ścieżek, typów...',
       all: 'Wszystkie', vendor: 'Vendor', tech: 'Technologia', type: 'Typ laboratorium', status: 'Status', difficulty: 'Poziom',
       completion: 'Postęp', completedOnly: 'Tylko ukończone', openOnly: 'Nieukończone', favOnly: 'Tylko ulubione',
       continueBtn: 'Kontynuuj ostatnie laboratorium', recentLabel: 'Ostatnio otwierane', countLabel: 'Pasujące laboratoria',
@@ -273,6 +272,9 @@
           <div class="lc-actions">
             ${actionHtml}
             ${dlHtml}
+            ${l.labType === 'DOCUMENTATION_ONLY' && l.id.startsWith('sdwan-topo-')
+              ? l.artifacts.map(a => `<a class="btn" href="${safeEsc(a)}" download>${safeEsc(a.split('/').pop())}</a>`).join(' ')
+              : ''}
             <label><input type="checkbox" class="lc-done-chk" data-id="${safeEsc(l.id)}" ${isDone ? 'checked' : ''} />${safeEsc(t.markDone)}</label>
             <label><input type="checkbox" class="lc-fav-chk" data-id="${safeEsc(l.id)}" ${isFav ? 'checked' : ''} />★ ${safeEsc(t.favLabel)}</label>
           </div>

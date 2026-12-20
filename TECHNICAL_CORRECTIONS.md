@@ -1,5 +1,10 @@
 # Technical Corrections Log (`TECHNICAL_CORRECTIONS.md`)
 
+## 5D.1 QA2 · 2026-12-20
+
+Corrected the scope of AD, origin ordering, L2 adjacency versus L3 GRE, AAR history versus convergence time and pairwise key scope. See the [claim matrix](SDWAN_SOURCE_MATRIX.md). Added reference labels to 25 topics. No simulated CLI block was changed.
+
+
 **Audit Scope:** Master Development Directive Batch 0 (2026-12-17) across all `535` baseline/Phase 3 topics, roadmap data, Markdown exporter, and `524` reference URLs.
 
 ---

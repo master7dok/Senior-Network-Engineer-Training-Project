@@ -1,5 +1,10 @@
 # 2026-12-15
 
+## 2026-12-20 · 5D.1 QA2 checkpoint
+
+Added trilingual SD-WAN exercises, localized lesson summaries, 14 documentation packages, deadline-based interview scoring, registry checks and browser interactions. Corrected selected OMP, TLOC, AAR and IPsec explanations. Full release review and lesson translations remain open.
+
+
 - Added Academy navigation and separate English practice tracks. Preserved original vendor, roadmap and drill URLs.
 - Added 100 role-specific predicted questions, timed rounds, self-assessment, review scheduling, readiness breakdown and English career rehearsal.
 - Added weekly practical assignments with two linked capstones and selectable time allocations.

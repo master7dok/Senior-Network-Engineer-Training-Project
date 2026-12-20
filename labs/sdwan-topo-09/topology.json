@@ -1,0 +1,50 @@
+{
+  "id": "sdwan-topo-09",
+  "title": "Service VPN segmentation",
+  "objective": "Verify isolation with positive and negative controls",
+  "edges": [
+    {
+      "name": "BR9",
+      "site": 901,
+      "systemIP": "10.10.9.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "Gi2 198.51.100.6/30 via 198.51.100.5"
+      ],
+      "lan": [
+        "Gi3.10 10.10.73.1/24",
+        "Gi3.20 10.20.73.1/24",
+        "Gi3.30 10.30.73.1/24",
+        "Gi3.99 10.99.73.1/24"
+      ]
+    },
+    {
+      "name": "HUB",
+      "site": 902,
+      "systemIP": "10.10.9.2",
+      "wan": [
+        "Gi1 192.0.2.10/30 via 192.0.2.9",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.74.1/24",
+        "Gi3.20 10.20.74.1/24",
+        "Gi3.30 10.30.74.1/24",
+        "Gi3.99 10.99.74.1/24"
+      ]
+    }
+  ],
+  "workflow": "Extend all four VPNs between sites independently. Attach a test firewall to HUB Gi4.10 and Gi4.30 with 172.22.10.0/30 and 172.22.30.0/30, firewall .1, HUB .2. Permit only OT to HUB corporate DNS via host routes through the firewall and symmetric return.",
+  "fault": "Deny DNS temporarily. Restore and test guest access to the same host.",
+  "solution": "OT DNS must recover while guest DNS and OT SSH fail. Remove any broad leaked aggregate and retain the firewall return path. Check same-VPN probes first.",
+  "commands": [
+    "show ip route vrf 30",
+    "show sdwan omp routes"
+  ],
+  "question": "How do you prove a denial is intentional rather than a dead destination?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}

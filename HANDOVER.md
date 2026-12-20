@@ -1,5 +1,11 @@
 # Development Handover Ledger (`HANDOVER.md`)
 
+## 2026-12-20 · Batch 5D.1 QA2 in progress
+
+Current development branch `feature/batch-5d1-qa` started this checkpoint at `2fb67a1`. Earlier notes below are historical. See [QA2 status and validation](SDWAN_FINAL_QA_REPORT.md).
+Resume with the source matrix and full lesson overlays. The 125 UK and 125 PL catalog summaries in `data/i18n/batch5d1-sdwan-summaries.js` contain titles and design briefs. Reuse these fields when completing each standard overlay. Keep CLI identical, use cliTitles, compare array lengths and verify every translated field. The 40 incidents, eight designs, five migrations, ten panels and fourteen topology packages already exist. Review them in place. Stay on 5D.1.
+
+
 Structured continuation ledger per **Master Development Directive**.
 
 - **Active Phase / Batch:** `Batch 5D.1-QA1.1 Follow-Up` verified & pushed on branch **`feature/batch-5d1-qa`** (`main` preserved unchanged at `7619b78`).

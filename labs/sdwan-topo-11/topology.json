@@ -1,0 +1,44 @@
+{
+  "id": "sdwan-topo-11",
+  "title": "MPLS to SD-WAN coexistence",
+  "objective": "Cut over one pilot without feeding routes back",
+  "edges": [
+    {
+      "name": "BR11",
+      "site": 1101,
+      "systemIP": "10.10.11.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "Gi2 198.51.100.6/30 via 198.51.100.5"
+      ],
+      "lan": [
+        "Gi3.10 10.10.89.1/24"
+      ]
+    },
+    {
+      "name": "DC",
+      "site": 1102,
+      "systemIP": "10.10.11.2",
+      "wan": [
+        "Gi1 192.0.2.10/30 via 192.0.2.9",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.90.1/24"
+      ]
+    }
+  ],
+  "workflow": "Attach legacy CE to BR11 Gi4 in VPN 10 over 10.254.0.0/30, CE .1 and BR11 .2. Mirror at DC with 10.254.0.4/30, CE .5 and DC .6. Route the LANs via legacy MPLS with floating backup routes less preferred than overlay for the pilot. Block redistribution of backup routes.",
+  "fault": "Withdraw pilot overlay advertisements in both directions. Reintroduce one direction first.",
+  "solution": "Confirm backup forwarding, then detect asymmetry by paired captures. Restore matching preferences at both ends before opening more prefixes.",
+  "commands": [
+    "show ip route vrf 10",
+    "show sdwan omp routes"
+  ],
+  "question": "What would force immediate rollback during parallel operation?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}

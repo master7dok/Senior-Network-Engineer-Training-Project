@@ -1,5 +1,13 @@
 # Implementation order (`DEVELOPMENT_PLAN.md`)
 
+## Current priority · 5D.1 QA2
+
+- [x] Register incidents 219–258, designs 37–44, five migrations, panels 79–88 and 14 topology specifications. Test the interview deadline.
+- [ ] Verify remaining claims per platform and release using SDWAN_TECHNICAL_REFERENCE.md and SDWAN_SOURCE_MATRIX.md.
+- [ ] Complete 250 lesson overlays beyond catalog summaries, validate educational field parity, localize remaining workbench text and review each project rubric and incident.
+- [ ] Rerun the quality audit and full release suite. Keep 5D.2 on hold.
+
+
 1. Preserve baseline routes, `localStorage` keys, `ROLE_DECK` (`100`) / `PAN_PATH` (`30`) / `WEEKS` (`12`) indices, offline `file://` compatibility, and canonical CLI blocks.
 2. Maintain parity across `12` engineering domains (`1,148` topics), `86` roadmap items, `48` `PHASE_CASES`, `9` `ENGINEERING_ROLES`, `190` EN/UK/PL `TSHOOT_SIM_SCENARIOS`, `71` `INTERVIEW_PANELS`, `15` `PAN_ADVANCED_EXERCISES`, `30` `ARCHITECTURE_ASSIGNMENTS`, `9` `MIGRATION_PROJECTS`, `6` `CONFIG_REVIEWS`, `cisco-tools.js` (`#/academy/cisco`), `routing-tools.js` (`#/academy/routing`), `nac-tools.js` (`#/academy/nac`), `catc-tools.js` (`#/academy/catalyst-center`), `wireless-tools.js` (`#/academy/wireless`), and `100%` EN/UK/PL localization (`gaps: 0`, `cyrillicPl: 0`).
 3. Verify every hardware/release-sensitive claim against official vendor documentation in `SOURCE_VERIFICATION.md`, `TECHNICAL_CORRECTIONS.md`, `CONTENT_QUALITY_REPORT.md`, `TECHNICAL_REVIEW.md`, and `technical-verification.json`.

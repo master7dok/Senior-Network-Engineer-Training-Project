@@ -1,0 +1,56 @@
+{
+  "id": "sdwan-topo-05",
+  "title": "BGP and OMP redistribution",
+  "objective": "Prove directional route ownership at two boundaries",
+  "edges": [
+    {
+      "name": "DC1",
+      "site": 501,
+      "systemIP": "10.10.5.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "Gi2 198.51.100.6/30 via 198.51.100.5"
+      ],
+      "lan": [
+        "Gi3.10 10.10.41.1/24"
+      ]
+    },
+    {
+      "name": "DC2",
+      "site": 502,
+      "systemIP": "10.10.5.2",
+      "wan": [
+        "Gi1 192.0.2.10/30 via 192.0.2.9",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.42.1/24"
+      ]
+    },
+    {
+      "name": "BR5",
+      "site": 503,
+      "systemIP": "10.10.5.3",
+      "wan": [
+        "Gi1 192.0.2.14/30 via 192.0.2.13",
+        "Gi2 198.51.100.14/30 via 198.51.100.13"
+      ],
+      "lan": [
+        "Gi3.10 10.10.43.1/24"
+      ]
+    }
+  ],
+  "workflow": "Attach CORE AS 65001 to each DC AS 65100 via Gi4 in VPN 10 using 172.20.1.0/30 and 172.20.2.0/30 respectively, CORE .1 and edge .2. Permit only CORE 10.50.0.0/16 into OMP and only BR5 LAN toward CORE. Deny re-entry of exported routes.",
+  "fault": "Withdraw the CORE prefix on both links. Then restore one neighbor only.",
+  "solution": "No stale copy may return through BR5. Restore both allowlists if an unexpected origin persists. Confirm CORE retains a valid BR5 return route through one DC.",
+  "commands": [
+    "show bgp vpnv4 unicast all",
+    "show sdwan omp routes"
+  ],
+  "question": "Where would AS path information cease to protect you?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}

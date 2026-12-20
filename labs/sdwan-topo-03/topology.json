@@ -1,0 +1,44 @@
+{
+  "id": "sdwan-topo-03",
+  "title": "Controller onboarding",
+  "objective": "Locate the last successful onboarding checkpoint",
+  "edges": [
+    {
+      "name": "BR3",
+      "site": 301,
+      "systemIP": "10.10.3.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "Gi2 198.51.100.6/30 via 198.51.100.5"
+      ],
+      "lan": [
+        "Gi3.10 10.10.25.1/24"
+      ]
+    },
+    {
+      "name": "HUB",
+      "site": 302,
+      "systemIP": "10.10.3.2",
+      "wan": [
+        "Gi1 192.0.2.10/30 via 192.0.2.9",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.26.1/24"
+      ]
+    }
+  ],
+  "workflow": "Start with an unenrolled branch. Prepare a lab CA and approved chassis list, synchronize clocks, install trust and match organization, then point BR3 to Validator. Record the order of peer discovery and certificate acceptance.",
+  "fault": "Withhold branch authorization on a fresh clone. Repeat with authorization but remove its routes to Validator on both providers.",
+  "solution": "Restore reachability first, then synchronize authorization with the control components. Expect persistent Manager and Controller connectivity plus OMP. A persistent Validator connection is unnecessary.",
+  "commands": [
+    "show sdwan control local-properties",
+    "show sdwan control connections-history"
+  ],
+  "question": "How would you distinguish trust rejection from an unreachable peer?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}

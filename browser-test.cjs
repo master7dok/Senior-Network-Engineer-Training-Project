@@ -56,7 +56,7 @@ function test(){
  check(JSON.parse(localStorage.sne_academy_v1).competency_matrix?.['Enterprise Networking']?.Theoretical===true)
  click('#competency-readiness-matrix input[type="checkbox"]')
  route('/academy/tshoot')
- check(document.querySelectorAll('#tshoot-scenario-select option').length===218)
+ check(document.querySelectorAll('#tshoot-scenario-select option').length===258)
  click('[data-action="start-stage2"]')
  click('[data-probe-id="pan-probe-policy-nat"]')
  click('[data-action="start-stage3"]')
@@ -68,11 +68,20 @@ function test(){
  click('.lang-btn[data-lang="pl"]')
  check($('#work h2').textContent.includes('Etap 1'))
  click('.lang-btn[data-lang="en"]')
+ $('#tshoot-scenario-select').value='sdwan-sim-258'
+ $('#tshoot-scenario-select').dispatchEvent(new Event('change'))
+ click('[data-action="start-stage2"]')
+ click('[data-probe-id="sdwan-sim-258-correlation"]')
+ check($('#work').textContent.includes('Simulated evidence'))
+ click('[data-action="start-stage3"]')
+ click('[data-hyp-id="sdwan-sim-258-h2"]')
+ click('[data-rem-id="sdwan-sim-258-a0"]')
+ check($('#work').textContent.includes('Scenario complete'))
  route('/academy/pan')
  check(document.querySelectorAll('#pan-advanced-missions details').length===15)
  route('/academy/projects')
- check(document.querySelectorAll('#academy-arch-assignments > article > details').length===36)
- check(document.querySelectorAll('#academy-migration-projects > article > details').length===9)
+ check(document.querySelectorAll('#academy-arch-assignments > article > details').length===44)
+ check(document.querySelectorAll('#academy-migration-projects > article > details').length===14)
  check(document.querySelectorAll('#academy-config-reviews > article > details').length===6)
  check($('#academy-python-projects a[href="labs/config-drift-gitops/drift_checker.py"][download]'))
  check($('#academy-python-projects a[href="labs/evpn-vxlan-consistency/check_evpn_vxlan.py"][download]'))
@@ -93,9 +102,9 @@ function test(){
  check($('#main-content').textContent.includes('Offline Root CA'))
  route('/academy/projects')
  click('.lang-btn[data-lang="pl"]')
- check($('#academy-arch-assignments h2').textContent.includes('(36)')&&!$('#academy-arch-assignments').textContent.includes('undefined'))
+ check($('#academy-arch-assignments h2').textContent.includes('(44)')&&!$('#academy-arch-assignments').textContent.includes('undefined'))
  click('.lang-btn[data-lang="uk"]')
- check($('#academy-migration-projects h2').textContent.includes('(9)')&&!$('#academy-migration-projects').textContent.includes('undefined'))
+ check($('#academy-migration-projects h2').textContent.includes('(14)')&&!$('#academy-migration-projects').textContent.includes('undefined'))
  click('.lang-btn[data-lang="en"]')
  route('/vendor/core-engineering/routing-ospf-bgp-evpn/bgp-deep-dive/bgp-communities-rpki-graceful-restart')
  check($('#sec-cli a[href="labs/bgp-leak/bgp-leak.clab.yml"][download]'))
@@ -309,6 +318,14 @@ function test(){
  click('.lang-btn[data-lang="pl"]')
  check($('#sda-workbench h2').textContent.includes('Warsztat inżynieryjny')&&!/[\u0400-\u04FF]/.test($('#work').textContent))
  click('.lang-btn[data-lang="en"]')
+ route('/vendor/cisco/sdwan-expert-masterclass/sdwan-arch-planes/sdwan5d1-arch-evolution-vs-mpls')
+ for(const language of ['uk','pl']){
+  click('.lang-btn[data-lang="'+language+'"]')
+  const summary=window.LEARNING_I18N[language].vendors.cisco.topicSummaries['sdwan5d1-arch-evolution-vs-mpls']
+  check($('#sec-overview strong').textContent===(language==='uk'?'Завдання':'Zadanie'))
+  check($('#main-content').textContent.includes(summary.title)&&$('#main-content').textContent.includes(summary.designBrief))
+ }
+ click('.lang-btn[data-lang="en"]')
  route('/academy/sdwan')
  check($('#sdwan-tools-root')&&$('#sdwan-panel').textContent.includes('MULTI_REGION_FABRIC'))
  click('.sdwan-tab[data-tab="2"]')
@@ -332,6 +349,26 @@ function test(){
  click('#sdw-ch-submit')
  check($('#sdwan-panel').textContent.includes('0/100'))
  check(JSON.parse(localStorage.getItem('sne_academy_v1')||'{}').sdwanHistory?.length===1)
+ const realNow=Date.now
+ let interviewTime=realNow()
+ try {
+  Date.now=()=>interviewTime
+  click('#sdw-ch-reset')
+  $('#sdw-ch-mode').value='TIMED_INTERVIEW'
+  $('#sdw-ch-mode').dispatchEvent(new Event('change'))
+  interviewTime+=179999
+  document.dispatchEvent(new Event('visibilitychange'))
+  check($('#sdw-ch-timer').textContent.endsWith('1s'))
+  interviewTime++
+  document.dispatchEvent(new Event('visibilitychange'))
+  document.dispatchEvent(new Event('visibilitychange'))
+  const history=JSON.parse(localStorage.getItem('sne_academy_v1')).sdwanHistory
+  check(history.length===2&&history[0].timedOut&&history[0].elapsedSec===180)
+  click('#sdw-ch-reset')
+  interviewTime+=201000
+  click('#sdw-ch-submit')
+  check(JSON.parse(localStorage.getItem('sne_academy_v1')).sdwanHistory[0].elapsedSec===201)
+ } finally { Date.now=realNow }
  localStorage.removeItem('sne_academy_v1')
  click('.lang-btn[data-lang="uk"]')
  check($('#sdwan-tools-root h2').textContent.includes('Інженерний стенд'))
@@ -343,7 +380,9 @@ function test(){
  click('#begin')
  check($('#round').textContent.trim().length>20)
  route('/academy/lab-center')
- check($('#lab-center-root')&&document.querySelectorAll('#lc-list .lc-card').length===127)
+ check($('#lab-center-root')&&document.querySelectorAll('#lc-list .lc-card').length===141)
+ check(document.querySelectorAll('[data-lab-id^="sdwan-topo-"]').length===14)
+ check(document.querySelectorAll('[data-lab-id^="sdwan-topo-"] a[download]').length===28)
  check(![...document.querySelectorAll('#lab-center-root button,#lab-center-root a')].some(el=>/Launch Lab/i.test(el.textContent)))
  $('#lc-status').value='PLANNED'
  $('#lc-status').dispatchEvent(new Event('change'))

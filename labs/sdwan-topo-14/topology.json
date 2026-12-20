@@ -1,0 +1,45 @@
+{
+  "id": "sdwan-topo-14",
+  "title": "Multi-fault incident troubleshooting",
+  "objective": "Separate onboarding, packet size and stateful return faults",
+  "edges": [
+    {
+      "name": "PLANT14",
+      "site": 1401,
+      "systemIP": "10.10.14.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "Gi2 198.51.100.6/30 via 198.51.100.5"
+      ],
+      "lan": [
+        "Gi3.10 10.10.113.1/24"
+      ]
+    },
+    {
+      "name": "DC",
+      "site": 1402,
+      "systemIP": "10.10.14.2",
+      "wan": [
+        "Gi1 192.0.2.10/30 via 192.0.2.9",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.114.1/24"
+      ]
+    }
+  ],
+  "workflow": "Place a stateful bridge inline before the DC host with a parallel bypass. Record signed identity, small probes and a DF size sweep. Prepare a separate branch clone with an expired lab identity.",
+  "fault": "Start only the expired clone. After identity recovery cap both WAN paths at MTU 1300 with ICMP too-big filtered and steer server replies around the bridge.",
+  "solution": "Return to the valid branch snapshot, restore symmetric inspection, then restore original MTU and ICMP handling. Require stable control, successful small and baseline DF probes and a full application transaction.",
+  "commands": [
+    "show sdwan control connections-history",
+    "show sdwan bfd sessions",
+    "show interfaces"
+  ],
+  "question": "Which symptom remains after each individual repair?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}

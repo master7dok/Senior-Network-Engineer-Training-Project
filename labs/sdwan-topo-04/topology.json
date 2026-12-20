@@ -1,0 +1,56 @@
+{
+  "id": "sdwan-topo-04",
+  "title": "OMP route selection",
+  "objective": "Compare Controller advertisement, received candidates and installed routes",
+  "edges": [
+    {
+      "name": "BR4",
+      "site": 401,
+      "systemIP": "10.10.4.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "Gi2 198.51.100.6/30 via 198.51.100.5"
+      ],
+      "lan": [
+        "Gi3.10 10.10.33.1/24"
+      ]
+    },
+    {
+      "name": "HUB1",
+      "site": 402,
+      "systemIP": "10.10.4.2",
+      "wan": [
+        "Gi1 192.0.2.10/30 via 192.0.2.9",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.34.1/24"
+      ]
+    },
+    {
+      "name": "HUB2",
+      "site": 403,
+      "systemIP": "10.10.4.3",
+      "wan": [
+        "Gi1 192.0.2.14/30 via 192.0.2.13",
+        "Gi2 198.51.100.14/30 via 198.51.100.13"
+      ],
+      "lan": [
+        "Gi3.10 10.10.35.1/24"
+      ]
+    }
+  ],
+  "workflow": "Originate 10.50.0.0/16 at both hubs from isolated test networks. Equalize origin and path attributes. Apply inbound Controller policy setting HUB1 route preference 200 and HUB2 100 for only this prefix. Record advertised candidates.",
+  "fault": "Withdraw HUB1 origination. Restore, then remove preference policy to examine equal paths.",
+  "solution": "HUB2 must carry traffic after withdrawal. Check path advertisement limits, resolved TLOCs and local ECMP settings before predicting installed counts.",
+  "commands": [
+    "show sdwan omp routes",
+    "show ip route vrf 10"
+  ],
+  "question": "How could a preferred overlay route lose installation to a local route?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}

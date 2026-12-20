@@ -646,7 +646,7 @@ show sdwan tunnel statistics`
   // 7. TLOC Extension (L2 vs L3)
   addTopic(cisco, CAT, SUB_TRANSPORT, {
     id: 'sdwan5d1-tloc-extension-l2-l3',
-    title: 'TLOC Extension (L2 vs L3 Loopback/Subinterface): Active/Active Branch Failover Without Dual Routers',
+    title: 'TLOC Extension (L2 vs L3 GRE): Active/Active Branch Failover with Two WAN Edges',
     level: 'Principal',
     studyTime: '2.5 hrs',
     reviewDate: '2026-12-19',
@@ -654,20 +654,20 @@ show sdwan tunnel statistics`
     tags: ['SD-WAN', 'TLOC Extension', 'L2', 'L3', 'Branch HA', 'Failover'],
     overview: 'In a classic dual-router HA branch, Router 1 terminates `ISP-1` (`biz-internet`) and Router 2 terminates `MPLS`. Without **TLOC Extension**, Router 1 has zero visibility into MPLS failures and loses all redundancy if ISP-1 drops while LAN traffic still targets Router 1 (forcing Service-side failover). **TLOC Extension** bridges or routes a WAN transport across an inter-router link so Router 1 can form its own native `mpls` tunnel via Router 2 and Router 2 can form its own native `biz-internet` tunnel via Router 1.',
     keyConcepts: [
-      { term: 'L2 TLOC Extension (Bridged / Classic)', detail: 'Router 2 extends a Layer 2 VLAN/subinterface from the MPLS handoff directly to Router 1. Both routers sit on the same ISP subnet (requires a `/29` or larger provider handoff) and run zero routing between them for the extended circuit.' },
-      { term: 'L3 TLOC Extension (NAT/Routed `/30`)', detail: 'Preferred when the ISP delivers only a `/30` or `/31` point-to-point IP. Router 1 and Router 2 share a private `/30` inter-router link inside VPN 0; the owning router **routes and/or NATs** the neighbor’s extended tunnel traffic out its local WAN interface.' },
+      { term: 'L2 TLOC Extension', detail: 'The two extension interfaces share a subnet, either directly or through a Layer 2 switch. A private inter-edge VLAN can carry the extension. Provider addressing and the need for source NAT are separate questions.' },
+      { term: 'L3 TLOC Extension', detail: 'A routed hop separates the extension endpoints on different subnets. The Cisco design uses GRE between IOS XE SD-WAN routers. Verify endpoint reachability and effective MTU. The IOS XE 17.x guide excludes IPv6 for this L3 case.' },
       { term: 'Zero Service-Side Hairpin Penalty for Overlay', detail: 'Because each router terminates both transports as its own local TLOCs, **AAR and per-tunnel failover** work locally on the active router before ever needing VRRP/OMP Service-side failover.' }
     ],
     architectureDetails: [
       { term: 'ISP Bandwidth & Oversubscription Risk', title: 'ISP Bandwidth & Oversubscription Risk', detail: 'During primary link failure, the inter-router link carries **double** the traffic (router A → router B → WAN). Provision the TLOC-extension link at least equal to the aggregate WAN throughput (typically 10G SFP+ between Catalyst 8300s) with proper MTU (+100 bytes headroom for IPsec + extension overhead).' },
-      { term: 'Loop Prevention & NAT/Static Route Design (L3)', title: 'Loop Prevention & NAT/Static Route Design (L3)', detail: 'In L3 TLOC Extension, the receiving router uses a dedicated `tloc-extension` source interface (`GigabitEthernet0/0/3.100`) and a **specific next-hop route** toward the neighbor’s `/30` IP. On public internet links with only 1 public IP, enable **NAT overload** on the owning router’s physical ISP interface so both routers share the single public IP safely.' },
+      { term: 'Return path', title: 'Return path', detail: 'Trace the source address seen upstream. In this L2-adjacent example, the ISP has no return route for the private extension subnet. Check source translation at R1 and the return mapping. A routed private transport instead needs bidirectional reachability. NAT does not identify the extension type.' },
       { term: 'Precondition & Risk Warning', title: 'Precondition & Risk Warning', detail: 'Never connect a TLOC-extension interface through a branch user switch without a dedicated isolated VLAN/trunk. Misplacing an extended VPN 0 link onto a Service VPN VLAN creates a catastrophic routing bypass between user LANs and the public ISP.' },
-      { term: 'Deterministic Rollback Strategy', title: 'Deterministic Rollback Strategy', detail: 'Remove the `tloc-extension` keyword and extended subinterface first on the **borrowing** router, confirming its primary direct circuit holds active DTLS/BFD sessions before cleaning up the owning router’s NAT/routing rules.' }
+      { term: 'Deterministic Rollback Strategy', title: 'Deterministic Rollback Strategy', detail: 'Before the pilot, save both device revisions and test OOB access. Stop if the native path is unhealthy. Drain the extended path, restore the borrowing edge revision, verify native BFD and service traffic, then restore the extending edge revision. Compare routes, translations and bidirectional transactions against the baseline. Verify session state explicitly because extended control connections may persist.' }
     ],
     cliConfigs: [
       {
-        title: 'L3 TLOC Extension on Owning Router (R1) (Simulated evidence)',
-        label: 'L3 TLOC Extension on Owning Router (R1) (Simulated evidence)',
+        title: 'L2 TLOC Extension on Owning Router (R1) (Simulated evidence)',
+        label: 'L2 TLOC Extension on Owning Router (R1) (Simulated evidence)',
         platform: 'Cisco IOS-XE SD-WAN 17.15 (Catalyst 8300) — Simulated evidence',
         code: `! # (Simulated evidence) Device tested: 0
 ! R1 owns ISP1 (198.51.100.2/30) and extends it to R2 via Gi0/0/3.100
@@ -687,8 +687,8 @@ ip access-list standard TLOC-EXT-NAT
  permit 172.16.100.0 0.0.0.3`
       },
       {
-        title: 'L3 TLOC Extension on Borrowing Router (R2) (Simulated evidence)',
-        label: 'L3 TLOC Extension on Borrowing Router (R2) (Simulated evidence)',
+        title: 'L2 TLOC Extension on Borrowing Router (R2) (Simulated evidence)',
+        label: 'L2 TLOC Extension on Borrowing Router (R2) (Simulated evidence)',
         platform: 'Cisco IOS-XE SD-WAN 17.15 (Catalyst 8300) — Simulated evidence',
         code: `! # (Simulated evidence) Device tested: 0
 interface GigabitEthernet0/0/3.100
@@ -725,8 +725,8 @@ ip route 0.0.0.0 0.0.0.0 172.16.100.1`
       }
     ],
     labExercise: {
-      title: 'Lab: Dual-Router L3 TLOC Extension Failover',
-      objectives: ['Build bidirectional L3 TLOC Extension between R1 (ISP1) and R2 (MPLS)', 'Validate active-router tunnel survivability when ISP1 fails'],
+      title: 'Lab: Dual-Router L2 TLOC Extension Failover',
+      objectives: ['Build bidirectional L2 TLOC Extension between R1 (ISP1) and R2 (MPLS)', 'Validate active-router tunnel survivability when ISP1 fails'],
       steps: [
         'Configure `/30` VLAN 100 (`172.16.100.0/30`) for R1→R2 ISP1 extension and `/30` VLAN 200 (`172.16.200.0/30`) for R2→R1 MPLS extension.',
         'Verify both routers show 2 active TLOCs in `show sdwan omp tlocs`.',
@@ -734,9 +734,9 @@ ip route 0.0.0.0 0.0.0.0 172.16.100.1`
       ]
     },
     interviewQA: [
-      { q: 'Why do architects prefer L3 TLOC Extension over L2 TLOC Extension on modern Catalyst 8000 branches?', a: 'B1-B2: L3 TLOC Extension works with a standard `/30` or single ISP IP instead of requiring a larger `/29` subnet. Senior Detail: L2 bridging requires the ISP to allocate extra public IPs for both routers and risks MAC/STP issues if mispatched. L3 TLOC Extension isolates each router behind a private `/30` inter-router link inside VPN 0 and uses NAT/routing on the owning router, working cleanly with single-IP DHCP or PPPoE circuits.', difficulty: 'Principal' },
+      { q: 'Does a private /30 between extension interfaces establish that this is L3 TLOC Extension?', a: 'B1-B2: No. Here the interfaces share one subnet. Senior Detail: Check the adjacency and trace the path. A switch carrying the same VLAN preserves L2 adjacency. Separate subnets across a routed hop require the L3 design with GRE. Check GRE reachability and MTU separately from ISP NAT.', difficulty: 'Principal' },
       { q: 'What problem happens on a dual-router HA branch without TLOC Extension when ISP1 drops?', a: 'B1-B2: The active router (R1) loses its WAN link completely, forcing a slower Service-side failover to R2. Senior Detail: Without TLOC Extension, R1 has zero MPLS visibility. It must rely on VRRP/OMP tracking to shift LAN traffic over to R2—adding convergence delay and preventing local AAR from steering voice cleanly across both transports on a single router.', difficulty: 'Senior' },
-      { q: 'Why must the owning router’s physical ISP link handle NAT for the borrowing router’s public L3 TLOC Extension?', a: 'B1-B2: Because the ISP will drop private RFC 1918 packets sourced from the inter-router `/30`. Senior Detail: The borrowing router sources DTLS/IPsec packets from e.g. `172.16.100.2`. The owning router translates that source IP to its own public WAN IP (`198.51.100.2`) with unique source ports, allowing vBond STUN to learn distinct NAT bindings for both routers.', difficulty: 'Senior' },
+      { q: 'Why must the owning router’s physical ISP link handle NAT for the borrowing router’s public L2 TLOC Extension?', a: 'B1-B2: Because the ISP will drop private RFC 1918 packets sourced from the inter-router `/30`. Senior Detail: The borrowing router sources DTLS/IPsec packets from e.g. `172.16.100.2`. The owning router translates that source IP to its own public WAN IP (`198.51.100.2`) with unique source ports, allowing vBond STUN to learn distinct NAT bindings for both routers.', difficulty: 'Senior' },
       { q: 'What happens if the inter-router physical link used for TLOC Extension fails?', a: 'B1-B2: Both routers lose the *extended* TLOC, but keep their own direct native WAN circuit working. Senior Detail: Native `biz-internet` stays up on R1 and native `mpls` stays up on R2, gracefully degrading the branch from 4 logical TLOC paths to 2 while maintaining connectivity—provided the inter-router link isn’t also carrying the sole Service-side LAN path.', difficulty: 'Senior' }
     ],
     references: [
@@ -1325,19 +1325,19 @@ show sdwan omp services | include FW|IDS|netservice|C,I,R`
     level: 'Principal',
     studyTime: '2.5 hrs',
     reviewDate: '2026-12-19',
-    designBrief: 'Memorize and apply the exact Cisco Catalyst SD-WAN OMP best-path decision algorithm—from Active/Stale validation through Origin Code, Preference, TLOC Preference, and System IP—to predict forwarding outcomes deterministically.',
+    designBrief: 'Apply the Cisco 222045 OMP baseline (check the target release and topology)—from Active/Stale validation through Origin Code, Preference, TLOC Preference, and System IP—to predict forwarding outcomes deterministically.',
     tags: ['SD-WAN', 'OMP', 'Best-Path', 'Tie-Breaker', 'Algorithm', 'ECMP'],
     overview: 'Whenever an edge router or vSmart learns **multiple OMP paths** to the exact same Service VPN prefix, it runs a **strict, deterministic top-down tie-breaker algorithm** to pick the best path (or up to `ecmp-limit` equal-cost paths). Misunderstanding just **one step** (for example, assuming `tloc-preference` beats `preference`, or forgetting that `Origin Code` sits *below* `OMP Preference`) is the #1 cause of unexpected asymmetric routing in multi-DC SD-WAN designs.',
     keyConcepts: [
-      { term: 'Step 1–3: Validity, AD & Local Preference', detail: '1. **Active (non-stale) over Stale** route. 2. **Valid & Resolved TLOC** (TLOC reachable + BFD up). 3. **Lowest Administrative Distance (AD)** (e.g., local connected AD 0 or local BGP eBGP AD 20 beats OMP AD 250/251!).' },
-      { term: 'Step 4–6: OMP Attributes (Higher Wins!)', detail: '4. **Highest OMP `preference`** (default `0`). 5. **Highest `tloc-preference`** (default `0`, copied from TLOC route). 6. **Best Origin Code** (`connected` > `static` > `eBGP` > `OSPF intra` > `OSPF inter` > `OSPF ext` > `EIGRP int` > `EIGRP ext` > `iBGP` > `unknown`).' },
+      { term: 'Step 1–3: Validity, AD & Local Preference', detail: '1. **Active (non-stale) over Stale** route. 2. **Valid & Resolved TLOC** (TLOC reachable + BFD up). 3. **Lowest Administrative Distance (AD) on the same WAN Edge for the identical prefix in one VRF**. AD is local and is never passed to the Controller (e.g., local connected AD 0 or local BGP eBGP AD 20 beats OMP AD 250/251!).' },
+      { term: 'Step 4–6: OMP Attributes (Higher Wins!)', detail: '4. **Highest OMP `preference`** (default `0`). 5. **Highest `tloc-preference`** (default `0`, copied from TLOC route). 6. **Best Origin Code** (`connected > static > EIGRP summary > eBGP > EIGRP internal > OSPF intra-area > OSPF inter-area > IS-IS L1 > EIGRP external > OSPF E1 > OSPF E2 > IS-IS L2 > iBGP > unknown`).' },
       { term: 'Step 7–9: Metric, Source & Final Tie-Breakers', detail: '7. **Lowest Origin Metric** (when same origin type). 8. **OMP Originator Type** (edge-originated beats vSmart-aggregated in specific ties). 9. **Lowest Originator System IP**, then **Private/Public IP & Color** if not ECMP-tied—with **ECMP** allowed when steps 1–8 tie across up to `ecmp-limit` (default 4).' }
     ],
     architectureDetails: [
       { term: 'Critical Trap: `OMP preference` vs `TLOC preference`', title: 'Critical Trap: `OMP preference` vs `TLOC preference`', detail: '**Higher wins** for *both* `preference` and `tloc-preference` (unlike BGP AD where lower wins!). And **`preference` (vRoute level) ALWAYS beats `tloc-preference` (TLOC level)**. If DC1 advertises a vRoute with `preference 100` over a TLOC with `tloc-preference 0`, it beats DC2 advertising `preference 0` over a TLOC with `tloc-preference 500`!' },
       { term: 'vSmart Calculation vs Edge Calculation', title: 'vSmart Calculation vs Edge Calculation', detail: 'vSmart runs best-path to select up to **`send-path-limit`** (default 4) paths to send down to each edge—meaning if DC1+DC2 have 8 total paths, an edge only sees the top 4 unless `send-path-limit` or `send-backup-paths` is raised. The edge then runs best-path locally against **its own live BFD state** and local RIB AD.' },
       { term: 'Precondition & Risk Warning', title: 'Precondition & Risk Warning', detail: 'Never rely on System IP tie-breaking (step 9) to steer production DC failover! Assign explicit `preference` (for primary/secondary DC sites) and `tloc-preference` (for primary/secondary WAN circuits) via centralized control policy.' },
-      { term: 'Deterministic Rollback Strategy', title: 'Deterministic Rollback Strategy', detail: 'Test best-path policy changes with `show sdwan omp routes vpn <id> <prefix> detail` on both vSmart and a pilot branch before applying globally.' }
+      { term: 'Deterministic Rollback Strategy', title: 'Deterministic Rollback Strategy', detail: 'Save the active policy revision and pilot RIB before the change. If reachability or path selection deviates, reactivate that revision in Manager, confirm deployment, then compare the Controller advertisement, pilot OMP table, VRF route and bidirectional application probes with the baseline.' }
     ],
     cliConfigs: [
       {
@@ -1387,7 +1387,7 @@ show omp route-entries | include 10.10.100.0`
     },
     interviewQA: [
       { q: 'In OMP best-path selection, does a **higher** or **lower** value win for `preference` and `tloc-preference`?', a: 'B1-B2: **Higher** wins for both! Senior Detail: This mirrors BGP `LOCAL_PREF` (higher = better) and differs from Administrative Distance or Origin Metric (lower = better). Always remember that `OMP preference` is evaluated strictly **before** `tloc-preference`.', difficulty: 'Senior' },
-      { q: 'What happens if Path A has `origin: connected` with `preference 0`, and Path B has `origin: bgp` with `preference 100`?', a: 'B1-B2: Path B (`bgp`, `preference 100`) wins. Senior Detail: `OMP preference` sits above `Origin Code` in the tie-breaker hierarchy. Origin Code (`connected > static > eBGP > OSPF > EIGRP > iBGP`) only decides when both AD, `preference`, and `tloc-preference` are tied.', difficulty: 'Principal' },
+      { q: 'What happens if Path A has `origin: connected` with `preference 0`, and Path B has `origin: bgp` with `preference 100`?', a: 'B1-B2: Path B (`bgp`, `preference 100`) wins. Senior Detail: `OMP preference` sits above `Origin Code` in the tie-breaker hierarchy. Origin Code (`connected > static > EIGRP summary > eBGP > EIGRP internal > OSPF intra-area > OSPF inter-area > IS-IS L1 > EIGRP external > OSPF E1 > OSPF E2 > IS-IS L2 > iBGP > unknown`) only decides when both AD, `preference`, and `tloc-preference` are tied.', difficulty: 'Principal' },
       { q: 'Why does a branch router sometimes refuse to use an OMP route learned from vSmart even when it has `preference 500`?', a: 'B1-B2: Because the branch already knows that same subnet locally via a routing protocol with lower Administrative Distance. Senior Detail: OMP’s default AD is `250` (`251` on vEdge/cEdge variants), which loses to local `connected` (0), `static` (1), `eBGP` (20), `EIGRP` (90), `OSPF` (110), and `iBGP` (200) before OMP tie-breakers even run.', difficulty: 'Senior' },
       { q: 'Why do both vSmart and the WAN Edge run best-path calculations separately?', a: 'B1-B2: vSmart trims routes down to the top few (`send-path-limit`), and the edge checks which of those have live tunnels right now. Senior Detail: vSmart lacks real-time peer-to-peer BFD state across branches; running final best-path locally lets each edge immediately exclude dead TLOCs and compare against its own local Service VPN RIB.', difficulty: 'Principal' }
     ],
@@ -1496,7 +1496,7 @@ policy
     overview: 'When an edge router redistributes Service VPN routes into OMP, OMP tags each vRoute with its **Origin Code** (`connected`, `static`, `eBGP`, `OSPF intra/inter/ext`, `EIGRP int/ext`, `iBGP`, `aggregate`) and **Origin Metric** (e.g., OSPF cost or EIGRP composite metric). Understanding exact origin hierarchy prevents accidental asymmetric routing when DC1 redistributes a subnet via **OSPF** while DC2 redistributes the exact same subnet via **eBGP** or **static**.',
     keyConcepts: [
       { term: 'Default Redistribution Into OMP', detail: 'By default on cEdge, OMP automatically advertises **`connected`**, **`static`**, and **`ospf` intra/inter-area** routes from Service VPNs. **`bgp`**, **`eigrp`**, and **`ospf external`** must be **explicitly** enabled under `sdwan omp advertise`.' },
-      { term: 'OMP Origin Code Preference Order (Best → Worst)', detail: '`connected` > `static` > `eBGP` > `OSPF intra-area` > `OSPF inter-area` > `OSPF external` > `EIGRP internal` > `EIGRP external` > `iBGP` > `unknown`. Lower-ranked origins lose silently whenever `preference` and `tloc-preference` tie!' },
+      { term: 'OMP Origin Code Preference Order (Best → Worst)', detail: '`connected > static > EIGRP summary > eBGP > EIGRP internal > OSPF intra-area > OSPF inter-area > IS-IS L1 > EIGRP external > OSPF E1 > OSPF E2 > IS-IS L2 > iBGP > unknown`. Lower-ranked origins lose silently whenever `preference` and `tloc-preference` tie!' },
       { term: 'Origin Metric Carryover & Comparison', detail: 'OMP carries the **original metric** (e.g., OSPF cost `20` vs `110`) purely as a tie-breaker when **both** paths share the **exact same Origin Code** (e.g., comparing two `OSPF intra-area` routes). It never compares an OSPF cost directly against an EIGRP metric.' }
     ],
     architectureDetails: [
@@ -1552,7 +1552,7 @@ show sdwan omp routes advertised vpn 10 | count`
     },
     interviewQA: [
       { q: 'Which routing protocols are redistributed into OMP by default on Cisco Catalyst SD-WAN?', a: 'B1-B2: `connected`, `static`, and `OSPF intra/inter-area`. Senior Detail: `BGP`, `EIGRP`, and `OSPF external` (`E1/E2`) must be explicitly enabled under `sdwan omp advertise` to protect edge/vSmart memory from accidental large-table leaks.', difficulty: 'Senior' },
-      { q: 'Between `static`, `eBGP`, `OSPF intra-area`, and `iBGP`, what is the exact OMP Origin Code order?', a: 'B1-B2: `static` > `eBGP` > `OSPF intra-area` > `iBGP`. Senior Detail: The full top-down order is `connected > static > eBGP > OSPF intra > OSPF inter > OSPF ext > EIGRP int > EIGRP ext > iBGP > unknown`. This tie-breaker executes only after AD, `OMP preference`, and `tloc-preference`.', difficulty: 'Principal' },
+      { q: 'Between `static`, `eBGP`, `OSPF intra-area`, and `iBGP`, what is the exact OMP Origin Code order?', a: 'B1-B2: `static` > `eBGP` > `OSPF intra-area` > `iBGP`. Senior Detail: The full top-down order is `connected > static > EIGRP summary > eBGP > EIGRP internal > OSPF intra-area > OSPF inter-area > IS-IS L1 > EIGRP external > OSPF E1 > OSPF E2 > IS-IS L2 > iBGP > unknown`. This tie-breaker executes only after AD, `OMP preference`, and `tloc-preference`.', difficulty: 'Principal' },
       { q: 'When does OMP use `origin-metric` (like OSPF cost `20` vs `110`) to choose a best path?', a: 'B1-B2: Only when both routes have the exact same Origin Code. Senior Detail: Comparing raw metrics across different protocols (e.g., EIGRP 28160 vs OSPF 20) would be meaningless, so OMP restricts metric comparison to tied origin types.', difficulty: 'Senior' },
       { q: 'Why does a `static` route on a secondary DC silently hijack traffic from an `eBGP`-learned route on the primary DC if no policy is set?', a: 'B1-B2: Because OMP ranks `static` higher than `eBGP` in origin preference. Senior Detail: When both DCs leave `OMP preference` at default `0`, `static` always beats `eBGP`. Always set explicit `OMP preference` via vSmart policy on dual-DC architectures instead of relying on origin codes.', difficulty: 'Senior' }
     ],

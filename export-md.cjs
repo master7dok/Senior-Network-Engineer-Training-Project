@@ -177,7 +177,7 @@ const delCount = gitStatusLines.filter(l => /^ ?D/.test(l)).length;
 w('# Senior Network Engineer Hub — Complete English Knowledge Base, Project State & Labs Reference');
 w('');
 w(`- **Export Date:** ${new Date().toISOString().slice(0, 10)}`);
-w(`- **Language:** English (Canonical Source; full UI + content overlays also exist in Ukrainian \`uk\` and Polish \`pl\`)`);
+w(`- **Language** English. Registered topic overlays cover ${totalUkMatched}/${totalTopics} in Ukrainian and ${totalPlMatched}/${totalTopics} in Polish. Catalog summaries are counted separately.`);
 w(`- **Git Branch / Last Commit / Local Status:** \`${gitBranch}\` @ \`${gitHead}\` (Working tree: \`${modCount}\` modified, \`${untrackCount}\` untracked, \`${delCount}\` deleted — Batch 5C.2 Cisco Catalyst Center Enterprise Engineering built atop Batch 5C.1 checkpoint)`);
 w(`- **Vendors / Domains:** ${hub.vendors.length}`);
 w(`- **Total Deep-Dive Topics:** ${totalTopics} (${totalCategories} categories, ${totalSubcategories} subcategories, ${totalQA} topic Q&As / ${uniquePrompts.size} unique normalized prompts across all banks, ${totalBlocks} CLI/config blocks, ${totalTroubleshooting} troubleshooting scenarios, ${totalDesigns} design briefs)`);
@@ -312,12 +312,12 @@ w('node export-md.cjs --desktop');
 w('```');
 w('');
 w('**Latest Verified Execution & Documentation Audit Summary (from `LAB_VALIDATION.md`, `SOURCE_VERIFICATION.md`, `TECHNICAL_CORRECTIONS.md`, `TECHNICAL_SAMPLE_REVIEW.md`):**');
-w(`- \`validate.cjs\`: verifies all \`${totalTopics}\` topics, \`0\` duplicate IDs, \`0\` duplicate Q&A prompts, \`0\` EN/UK/PL gaps across all \`${hub.vendors.length}\` domains, \`86\` roadmap links, \`${(ctx.PAN_ADVANCED_EXERCISES || []).length}\` \`PAN_ADVANCED_EXERCISES\`, \`${(ctx.TSHOOT_SIM_SCENARIOS || []).length}\` EN/UK/PL \`TSHOOT_SIM_SCENARIOS\`, \`${(ctx.ARCHITECTURE_ASSIGNMENTS || []).length}\` Arch / \`${(ctx.MIGRATION_PROJECTS || []).length}\` Mig / \`${(ctx.CONFIG_REVIEWS || []).length}\` Config Reviews in UK/PL, \`40\` \`PHASE_CASES.slice(8)\` UK/PL, \`${(ctx.ENGINEERING_ROLES || []).length}\` \`ENGINEERING_ROLES\` UK/PL, and \`0\` Cyrillic characters in \`LEARNING_I18N.pl\`.`);
+w(`- **validate.cjs** checks ${totalTopics} topics, roadmap references and academy registries. Missing topic overlays across both languages: ${2*totalTopics-totalUkMatched-totalPlMatched}.`);
 w(`- \`content-quality-audit.cjs\` + \`content-quality-audit.test.cjs\`: audits all \`${totalTopics}\` topics + Desktop KB parity (\`confirmedErrors: 0\`, \`potentialInconsistencies: 0\`, \`manualReviewRequired: 0\`, \`583\` categorized baseline missing-field notes, \`994\` categorized warnings), backed by \`20/20\` synthetic regression checks covering all 19 defect classes.`);
 w(`- \`python-test.cjs\`: runs **37** inline Python/Node verification fixtures + **${pyUnittestFiles.size}** standalone Python \`unittest\` suites across \`labs/\` (plus standalone \`labs/ospf-mtu/test_lab.py\` 6/6 and \`labs/phase3/test_packet_lab.py\` 5/5). Zero third-party Python pip dependencies required.`);
 w('- `fortinet-test.cjs --report`: confirms `Fortinet` domain expansion from baseline `22 → 113` topics, `351` Q&As, `146` troubleshooting incidents, `338` blocks, `52` appliance extensions, `120 / 120` HTTP `200` docs links (`fortinet-links.txt`), `113/113` UK & PL overlays, and preserved legacy baseline prompts/routes.');
 w('- `cisco-tools.test.cjs`: validates `10/10` unit tests covering Optical dB/dBm budgets & RX overload, C9300/9300X 115V/230V PoE & StackPower N+1 planning, EtherChannel MEC & hash risks, Oversubscription, IPv4/`/31` P2P subnetting, 2,000-switch wave planning, and interactive STP grading.');
-w(`- \`browser-test.cjs\`: runs **20 isolated Headless Chromium sessions** (\`10\` hash batches × \`390px file://\` + \`10\` × \`1440px http://127.0.0.1\`) validating search, bookmarks/completion persistence, import quota rollback, EN/UK/PL toggle preserving English CLI, \`#/academy/tshoot\` (${(ctx.TSHOOT_SIM_SCENARIOS || []).length} sims), \`#/academy/cisco\` calculators & STP drill, \`#/academy/projects\` (9/9/6 + 78 Python file downloads), \`#/academy/career\` (${(ctx.ENGINEERING_ROLES || []).length} roles, matrix, phrasebook), \`#sec-phase-incidents\`, and \`0\` console errors.`);
+w(`- **browser-test.cjs** runs 20 shards at 390px over file:// and 20 at 1440px over HTTP. Coverage includes persistence, import rollback, language switching, simulated incidents, timed challenge history and Lab Center links.`);
 w('- **Source Verification & 60-Topic Sample Review Caveats (`SOURCE_VERIFICATION.md`, `TECHNICAL_SAMPLE_REVIEW.md`):** All Batch 4 (`109` URLs) and sample-reviewed links have `0` `404`s; interactive/WAF/login portals (`15+` `arista.com` HTTP `406`, `2` `documentation.extremenetworks.com/FabricEngine/SW/940/` HTTP `403`, Akamai Auth login `302`, `my.f5.com` Aura SPA shells) and physical hardware CLI runs (`Device tested: 0`) remain explicitly marked **`Requires verification`** / **`Simulated`**.');
 w('- **Device Execution Honesty (`0` Physical Appliance Claims):** Live Cisco/PAN-OS/FortiOS/Junos/Arista/Extreme/Aruba/F5/Check Point/DDI hardware and Linux kernel namespaces / Containerlab topologies were NOT executed on the Windows workstation.');
 w('');
@@ -677,6 +677,7 @@ for (const sc of ctx.TSHOOT_SIM_SCENARIOS || []) {
   w('- **Stage 2 — Diagnostic Probes (Simulated Evidence):**');
   for (const p of sc.stage2Probes || []) {
     w(`  - **${p.label}** (Signal: \`${p.signal}\`, +${p.mttrDeltaMin} min MTTR): \`${p.command.replace(/\n/g, '; ')}\``);
+    if (p.simulatedEvidence && sc.id.startsWith('sdwan-sim-')) w('\`\`\`text\n'+p.simulatedEvidence+'\n\`\`\`');
     w(`    - *Analysis:* ${p.analysis}`);
   }
   w('- **Stage 3 — Hypotheses:**');
@@ -1096,6 +1097,14 @@ w('**14 Domains x 5 Competence Dimensions** (marking a topic complete never auto
 w('- **Domains:** Enterprise Networking, Routing & Switching, Firewall Engineering, Palo Alto, Fortinet, Aruba, Network Security, Cloud Networking, Data Center Networking, Automation, Industrial Networking, Technical Leadership, Architecture Design, English Technical Communication.');
 w('- **Dimensions:** Theoretical | Configuration | Troubleshooting | Architecture | Production Proof.');
 w('');
+
+w('## SD-WAN topology packages');
+w('Documentation only. The following simulated exercises require independent verification.');
+for (const lab of ctx.LAB_REGISTRY_DATA.filter(item => item.id.startsWith('sdwan-topo-'))) {
+  const readme = lab.artifacts.find(file => file.endsWith('/README.md'));
+  w('');
+  w(fs.readFileSync(path.join(repoRoot, readme), 'utf8').replace(/^(#+) /gm, '##$1 '));
+}
 
 const rendered = out.join('\n');
 fs.writeFileSync(outFile, rendered, 'utf8');

@@ -1,8 +1,8 @@
 # Lab Center 2.0 Architecture (`LAB_CENTER.md`)
 
 - **Route:** `#/academy/lab-center`
-- **Generator:** [generate-lab-registry.cjs](generate-lab-registry.cjs) → [data/lab-registry.js](data/lab-registry.js) (**`111` individual entries**: `11` browser workbenches/exercises + ALL **`93`** real `labs/` directories + `7` planned/emulator/licensed/hardware/doc entries)
-- **Module:** [lab-center.js](lab-center.js) + [lab-center.test.cjs](lab-center.test.cjs) (**`32/32` unit tests PASS**, incl. `practical-path.js`)
+- **Generator:** [generate-lab-registry.cjs](generate-lab-registry.cjs) → [data/lab-registry.js](data/lab-registry.js) (**`141` individual entries**: `12` browser workbenches/exercises + ALL **`122`** real `labs/` directories + `7` planned/emulator/licensed/hardware/doc entries)
+- **Module:** [lab-center.js](lab-center.js) + [lab-center.test.cjs](lab-center.test.cjs) (**`33/33` unit tests PASS**, incl. `practical-path.js`)
 - **Personalized Learning Path:** `#/academy/practical-path` ([practical-path.js](practical-path.js), `12` weeks, Path A/B/C, `30/60/90/Weekend` sessions)
 - **Offline Compatibility:** 100% static client-side (`file://` and `http://`, zero `fetch()`, zero backend dependency).
 - **Live Infrastructure State:** **NOT CONNECTED** (`deviceTested: false`). Architecture preparation only — zero Proxmox VE, emulator API, or live network device connections exist.
@@ -49,3 +49,7 @@ Each registry record provides:
 - `runtime`, `platform`, `executionTarget`, `licenseNote`
 - `estimatedMinutes`, `prerequisites[]`, `artifacts[]`, `route` (`string | null`)
 - `deviceTested` (`false`), `simulatedEvidence` (`boolean`), `verificationNote`
+
+## QA2 SD-WAN topology guides
+
+[Fourteen topology guides](SDWAN_LAB_MATRIX.md) are searchable individually by sdwan-topo-01 through sdwan-topo-14. Download README.md and topology.json from each card. All are documentation only. Implementation requires a licensed emulator environment and compatible vendor images. Device behavior, resource requirements and cloud integration remain unverified. The Lab Center test suite passed 33/33 checks including guide discovery, metadata consistency and non-executable status.

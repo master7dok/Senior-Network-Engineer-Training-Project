@@ -256,7 +256,9 @@
   }
 
   function getLocalizedTopic(vendorId, topic, langCode = state.lang) {
-    const ov = getOverlayForLang(langCode)?.vendors?.[vendorId]?.topics?.[topic.id];
+    const vendor = getOverlayForLang(langCode)?.vendors?.[vendorId];
+    // Catalog summaries can ship independently of complete lesson overlays.
+    const ov = vendor?.topics?.[topic.id] || vendor?.topicSummaries?.[topic.id];
     if (!ov) return topic;
 
     const localizedConcepts = topic.keyConcepts.map((kc, idx) => {
@@ -330,6 +332,8 @@
     return {
       ...topic,
       title: ov.title || topic.title,
+      designBrief: ov.designBrief || topic.designBrief,
+      expected: ov.expected || topic.expected,
       overview: ov.overview || topic.overview,
       keyConcepts: localizedConcepts,
       architectureDetails: localizedArch,
@@ -631,7 +635,8 @@
 
       fields.push({ fieldKey: 'title', lang: langCode, text: lt.title });
       fields.push({ fieldKey: 'vendor', lang: langCode, text: `${lv.name} ${lv.shortCode} ${lc.name} ${ls.name}` });
-      if (langCode !== 'en' && !getOverlayForLang(langCode)?.vendors?.[vendor.id]?.topics?.[topic.id]) continue;
+      const catalog = getOverlayForLang(langCode)?.vendors?.[vendor.id];
+      if (langCode !== 'en' && !catalog?.topics?.[topic.id] && !catalog?.topicSummaries?.[topic.id]) continue;
       if (langCode === 'en') {
         fields.push({ fieldKey: 'tags', lang: langCode, text: lt.tags.join(', ') });
       }
@@ -1571,6 +1576,7 @@
       sectionsHtml.push(`
         <section id="sec-overview">
           <h2 class="topic-section-title"><span>${escapeHtml(t('secOverview'))}</span></h2>
+          ${topic.id.startsWith('sdwan5d1-') && topic.designBrief ? `<p><strong>${{uk:'Завдання',pl:'Zadanie',en:'Design brief'}[state.lang]}</strong> · ${escapeHtml(topic.designBrief)}</p>` : ''}
           <p class="overview-text">${escapeHtml(topic.overview)}</p>
           ${topic.reviewDate?`<small>${escapeHtml(({en:'Content review',pl:'Przegląd materiału',uk:'Перегляд матеріалу'})[state.lang])} · ${escapeHtml(topic.reviewDate)}</small>`:''}
         </section>

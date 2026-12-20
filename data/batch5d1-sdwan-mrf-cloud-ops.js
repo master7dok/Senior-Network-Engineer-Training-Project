@@ -43,7 +43,8 @@
       topic.references = topic.references.map((r) => {
         if (typeof r === 'string') {
           const label = r.split('/').filter(Boolean).pop() || r;
-          return { title: label.replace(/\.html$/i, '').replace(/[-_]/g, ' '), url: r, status: 'Pending review' };
+          const title = label.replace(/\.html$/i, '').replace(/[-_]/g, ' ');
+          return { title, label: title, url: r, status: 'Pending review' };
         }
         return r;
       });

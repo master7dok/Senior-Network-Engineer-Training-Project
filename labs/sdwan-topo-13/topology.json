@@ -1,0 +1,56 @@
+{
+  "id": "sdwan-topo-13",
+  "title": "Cloud connectivity",
+  "objective": "Trace propagation to a private workload and back",
+  "edges": [
+    {
+      "name": "BR13",
+      "site": 1301,
+      "systemIP": "10.10.13.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "Gi2 198.51.100.6/30 via 198.51.100.5"
+      ],
+      "lan": [
+        "Gi3.10 10.10.105.1/24"
+      ]
+    },
+    {
+      "name": "CLOUD1",
+      "site": 1302,
+      "systemIP": "10.10.13.2",
+      "wan": [
+        "Gi1 192.0.2.10/30 via 192.0.2.9",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.106.1/24"
+      ]
+    },
+    {
+      "name": "CLOUD2",
+      "site": 1303,
+      "systemIP": "10.10.13.3",
+      "wan": [
+        "Gi1 192.0.2.14/30 via 192.0.2.13",
+        "Gi2 198.51.100.14/30 via 198.51.100.13"
+      ],
+      "lan": [
+        "Gi3.10 10.10.107.1/24"
+      ]
+    }
+  ],
+  "workflow": "Model a cloud transit router AS 64520 peering with both cloud edges AS 64521 via VPN 10 Gi4 on 172.25.1.0/30 and 172.25.2.0/30, router .1 and edge .2. Export only workload 10.80.0.0/16 toward BR13 and BR13 LAN toward transit. Compare with AWS and Azure route table designs on paper.",
+  "fault": "Disable one peer. Then suppress the branch return prefix on both peers.",
+  "solution": "One peer must suffice. Restore return exports if workload captures receive requests without replies. Verify effective subnet routes separately from BGP learning.",
+  "commands": [
+    "show bgp vpnv4 unicast all",
+    "show sdwan omp routes"
+  ],
+  "question": "Which cloud propagation and firewall checks remain outside this model?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}

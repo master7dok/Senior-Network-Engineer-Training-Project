@@ -1,5 +1,8 @@
 # Curriculum Gap Analysis & Long-Term Roadmap (`CONTENT_GAPS.md`)
 
+**QA2 · 2026-12-20.** The 125 SD-WAN lessons still need 250 full translations. Searchable titles and design briefs are available. See [QA2 status and validation](SDWAN_FINAL_QA_REPORT.md).
+
+
 **Baseline Before Directive (`a13b8cd`):** `535` Topics across `11` Domains  
 **Post-Batch 1 / Batch 2 / Batch 3 Checkpoints:** `553` -> `627` -> `747` Topics across `12` Domains  
 **Current Checkpoint (`2026-12-19`, Batch 5C.4 Cisco SD-Access + Phase C Lab Center — Local Uncommitted atop published `d269ec2`):** **`1,228` Topics** across **`12` Domains** (`154` categories, `293` subcategories, `100%` genuine EN/UK/PL parity / `gaps: 0` / `0` Cyrillic in `pl`, `3,609` topic Q&As, `2,512` CLI blocks, `1,981` troubleshooting playbooks, `784` design briefs, `48` `PHASE_CASES`, `9` `ENGINEERING_ROLES`, `218` EN/UK/PL 4-Stage `TSHOOT_SIM_SCENARIOS`, `78` `INTERVIEW_PANELS`, `15` `PAN_ADVANCED_EXERCISES`, `36` `ARCHITECTURE_ASSIGNMENTS`, `9` `MIGRATION_PROJECTS`, `6` `CONFIG_REVIEWS`, `93` `labs/` directories with `88` `unittest` suites in `python-test.cjs`, `#/academy/cisco`, `#/academy/routing`, `#/academy/nac`, `#/academy/catalyst-center`, `#/academy/wireless`, `#/academy/sda`, `#/academy/lab-center`, `0` `confirmedErrors`, `0` `potentialInconsistencies`, `0` `manualReviewRequired`, `25/25` auditor regression tests)

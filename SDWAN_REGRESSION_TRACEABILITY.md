@@ -1,5 +1,8 @@
 # SD-WAN Regression Test Traceability (`SDWAN_REGRESSION_TRACEABILITY.md`)
 
+**QA2 · 2026-12-20.** The historical tables below predate QA2. Retained 145 tests and added one deterministic deadline regression (146 total). Browser coverage includes retry, submission exactly at expiry, repeated visibility notifications and delayed manual submission. A suspended page evaluates expiry on its next callback or user action.
+
+
 > **Date:** 2026-12-20
 > **Branch:** `feature/batch-5d1-qa`
 > **Original Suite (`7619b78`):** `125` tests (`sdwan-tools.test.cjs`).

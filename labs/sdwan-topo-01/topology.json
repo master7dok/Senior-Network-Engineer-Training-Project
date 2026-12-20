@@ -1,0 +1,44 @@
+{
+  "id": "sdwan-topo-01",
+  "title": "Single branch with two transports",
+  "objective": "Distinguish control reachability from payload continuity",
+  "edges": [
+    {
+      "name": "BR1",
+      "site": 101,
+      "systemIP": "10.10.1.1",
+      "wan": [
+        "Gi1 192.0.2.6/30 via 192.0.2.5",
+        "Gi2 198.51.100.6/30 via 198.51.100.5"
+      ],
+      "lan": [
+        "Gi3.10 10.10.9.1/24"
+      ]
+    },
+    {
+      "name": "HUB",
+      "site": 102,
+      "systemIP": "10.10.1.2",
+      "wan": [
+        "Gi1 192.0.2.10/30 via 192.0.2.9",
+        "Gi2 198.51.100.10/30 via 198.51.100.9"
+      ],
+      "lan": [
+        "Gi3.10 10.10.10.1/24"
+      ]
+    }
+  ],
+  "workflow": "Advertise each LAN into OMP. Allow matching colors only and establish two paths to HUB.",
+  "fault": "Disconnect BR1 MPLS, then restore and isolate Internet separately.",
+  "solution": "Retain one matching BFD session and confirm bidirectional LAN traffic through the surviving color. If both fail inspect shared upstream routes and color restrictions.",
+  "commands": [
+    "show sdwan bfd sessions",
+    "show sdwan control connections"
+  ],
+  "question": "Why can one Controller session coexist with two forwarding paths?",
+  "control": {
+    "Manager": "192.0.2.210",
+    "Validator": "192.0.2.211",
+    "Controller": "192.0.2.212"
+  }
+}
