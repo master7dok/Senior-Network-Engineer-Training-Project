@@ -16,10 +16,15 @@
 | 6 | **Packet Walk (`walkSdwanPacket`)** | Returned static flow strings regardless of forwarding faults. | Added dynamic dependency evaluation (`localRoute`, `ompRoute`, `tlocResolved`, `bfdUp`, `policyDecision`, `mtuOk`, `natState`, `securityInspection`, `returnRoute`, `appAvailable`) reporting `outcome`, `firstFailure`, and `missingEvidence` separately. Added Tab 8 interactive fault selectors. | `sdwan-tools.test.cjs` `8.1–8.3` | **PASS** |
 | 7 | **Route Registration (`academy.js` + `sdwan-tools.js`)** | Real Chromium test caught `#/academy/sdwan` silently falling back because `tracks.sdwan` and `window.renderSdwanTools` were missing. | Added `sdwan` entry to `academy.js` `tracks` and attached `root.renderSdwanTools = renderSdwanTools` in `sdwan-tools.js`. Verified all 10 tabs + EN/UK/PL + zero Cyrillic in PL in headless Chromium (`browser-test.cjs`). | `browser-test.cjs` `#/academy/sdwan` | **PASS** |
 
-## 2. Validation Summary
-- `node sdwan-tools.test.cjs`: **`41/41 PASS`** (focused QA1 regression suite, zero weakened assertions).
-- `python3.15 -B -m unittest discover -s labs/sdwan-migration-readiness -v`: **`9/9 OK`**.
-- `browser-test.cjs`: **All 10 `#/academy/sdwan` tabs + EN/UK/PL + `#/academy/projects` (`294` downloads) + `#/academy/lab-center` (`127` cards) PASSED** on Chromium 390px. Pre-existing shard-0 check near `core-ospfv3-ipv6-design` / `localStorage` remains to be investigated separately.
+## 2. Validation Summary (Updated Batch 5D.1-QA1.1)
+- `node sdwan-tools.test.cjs`: **`143/143 PASS`** (restored full original 125-test coverage + QA1/QA1.1 regressions; see [SDWAN_REGRESSION_TRACEABILITY.md](SDWAN_REGRESSION_TRACEABILITY.md)).
+- `python3.15 -B -m unittest discover -s labs/sdwan-migration-readiness -v`: **`9/9 OK`** (aligned applicable conditional `UNKNOWN` → `NO_GO`).
+- `node validate.cjs`: **PASS** (`1,353` topics, `missing: 0`, `gaps: 250`).
+- **QA1.1 fixes added on `feature/batch-5d1-qa`:**
+  - Conditional gates marked `APPLICABLE` with `NOT_CHECKED`/`UNKNOWN`/`STALE`/`REQUIRES_REVIEW`/`FAIL` now strictly block `GO_FOR_WAVE`.
+  - Contradictory `applicability`/`state` pairs return `HOLD_INVALID_EXEMPTION`.
+  - Deterministic non-preemptive LPT per-technician scheduler (`scheduleNonPreemptiveSites`): `3 sites × 60m / 2 techs` yields `makespanMin: 120` → `SPLIT_WAVE_WINDOW` at 100m, `GO_FOR_WAVE` at 120m.
+  - Real 4 challenge modes (`LEARN`, `GUIDED`, `CHALLENGE`, `TIMED_INTERVIEW`) with single-timer cleanup, hint penalty, timeout flag, and `localStorage.sne_academy_v1` attempt history.
 
 ## 3. Remaining Tasks (Not Started Due to Quota Limit ~9%)
 - Full EN→UK/PL translation wave for the 125 `sdwan5d1-*` topics (`gaps: 250`).

@@ -731,6 +731,37 @@
 
   const VALID_GATE_STATES = new Set(['PASS', 'FAIL', 'NOT_CHECKED', 'NOT_APPLICABLE', 'STALE', 'UNKNOWN', 'REQUIRES_REVIEW']);
 
+  function scheduleNonPreemptiveSites(tasks, technicians) {
+    const techEnd = Array.from({ length: technicians }, () => 0);
+    const ordered = [...tasks].sort((a, b) => (b.totalMin - a.totalMin) || a.name.localeCompare(b.name));
+    const assignments = [];
+    for (const task of ordered) {
+      let bestTech = 0;
+      for (let t = 1; t < technicians; t++) {
+        if (techEnd[t] < techEnd[bestTech]) bestTech = t;
+      }
+      const startMin = techEnd[bestTech];
+      const endMin = startMin + task.totalMin;
+      techEnd[bestTech] = endMin;
+      assignments.push({
+        name: task.name,
+        technician: `TECH-${bestTech + 1}`,
+        startMin,
+        endMin,
+        totalMin: task.totalMin,
+        windowMin: task.windowMin,
+        mandatory: task.mandatory,
+        fitsSiteWindow: endMin <= task.windowMin && task.totalMin <= task.windowMin
+      });
+    }
+    const makespanMin = techEnd.reduce((m, v) => Math.max(m, v), 0);
+    const uniqueDurs = new Set(tasks.map((t) => t.totalMin)).size;
+    const optimalityNote = uniqueDurs <= 1
+      ? 'EXACT_OPTIMAL_IDENTICAL_TASKS'
+      : 'HEURISTIC_LPT_FEASIBLE_CHECK';
+    return { assignments, makespanMin, optimalityNote, techUtilizationMin: techEnd };
+  }
+
   function planSdwanMigration(opts = {}) {
     const windowMinutes = parseStrictInt(opts.windowMinutes, 'windowMinutes', { min: 30, max: 1440, defaultVal: 240 });
     const technicians = parseStrictInt(opts.technicians, 'technicians', { min: 1, max: 50, defaultVal: 2 });
@@ -743,13 +774,19 @@
     const pilotStatus = String(opts.pilotStatus ?? (opts.pilotPassed === true ? 'PASS' : 'NOT_RUN')).toUpperCase();
     const inputGates = opts.gates && typeof opts.gates === 'object' ? opts.gates : {};
 
+    const siteList = Array.isArray(opts.sites) && opts.sites.length ? opts.sites : null;
+    if (siteList && opts.sitesCount !== undefined && Number(opts.sitesCount) !== siteList.length) {
+      return { valid: false, error: `INCONSISTENT_SITE_COUNT: sitesCount=${opts.sitesCount} does not match sites.length=${siteList.length}` };
+    }
+
     const evaluated = SDWAN_GATES.map((g) => {
       const raw = inputGates[g.id];
-      const state = typeof raw === 'string' ? raw.toUpperCase() : String(raw?.state || 'NOT_CHECKED').toUpperCase();
+      const stateRaw = typeof raw === 'string' ? raw.toUpperCase() : String(raw?.state || 'NOT_CHECKED').toUpperCase();
       const applicability = typeof raw === 'object' && raw?.applicability ? String(raw.applicability).toUpperCase() : 'APPLICABLE';
       const justification = typeof raw === 'object' ? String(raw?.justification || '').trim() : '';
-      const normalized = VALID_GATE_STATES.has(state) ? state : 'UNKNOWN';
-      return { ...g, state: normalized, applicability, justification };
+      const normalized = VALID_GATE_STATES.has(stateRaw) ? stateRaw : 'UNKNOWN';
+      const validApplicability = ['APPLICABLE', 'NOT_APPLICABLE'].includes(applicability) ? applicability : 'UNKNOWN';
+      return { ...g, state: normalized, applicability: validApplicability, justification };
     });
 
     const mandatory = evaluated.filter((g) => g.kind === 'MANDATORY');
@@ -759,30 +796,42 @@
     const mandatoryMissing = mandatory.filter((g) => ['NOT_CHECKED', 'UNKNOWN'].includes(g.state));
     const mandatoryReview = mandatory.filter((g) => ['STALE', 'REQUIRES_REVIEW'].includes(g.state));
 
-    // Critical QA1 Fix: applicable CONDITIONAL gates marked FAIL MUST block approval!
-    const conditionalFailed = evaluated.filter((g) => g.kind === 'CONDITIONAL' && g.applicability !== 'NOT_APPLICABLE' && g.state === 'FAIL');
+    // Critical QA1.1 Fix: applicable CONDITIONAL gates require valid PASS evidence (never silently skip NOT_CHECKED/UNKNOWN/STALE/REQUIRES_REVIEW!)
+    const conditionalApplicable = evaluated.filter((g) => g.kind === 'CONDITIONAL' && g.applicability === 'APPLICABLE');
+    const conditionalUnknownApp = evaluated.filter((g) => g.kind === 'CONDITIONAL' && g.applicability === 'UNKNOWN');
+    const conditionalContradictory = evaluated.filter((g) => g.kind === 'CONDITIONAL' && (
+      (g.applicability === 'APPLICABLE' && g.state === 'NOT_APPLICABLE') ||
+      (g.applicability === 'NOT_APPLICABLE' && g.state === 'FAIL')
+    ));
+    const conditionalFailed = conditionalApplicable.filter((g) => g.state === 'FAIL');
+    const conditionalMissing = conditionalApplicable.filter((g) => ['NOT_CHECKED', 'UNKNOWN'].includes(g.state));
+    const conditionalReview = conditionalApplicable.filter((g) => ['STALE', 'REQUIRES_REVIEW'].includes(g.state));
     const conditionalInvalidExempt = evaluated.filter((g) => g.kind === 'CONDITIONAL' && (g.state === 'NOT_APPLICABLE' || g.applicability === 'NOT_APPLICABLE') && g.justification.length < 10);
 
-    // Per-site schedule feasibility
-    const siteList = Array.isArray(opts.sites) && opts.sites.length ? opts.sites : null;
-    const blockingSites = [];
-    let requiredWorkMin = sitesCount * (prepMinutes + minutesPerSite + validationMinutes + rollbackReserveMinutes);
-    if (siteList) {
-      requiredWorkMin = 0;
-      for (const s of siteList) {
-        const sWin = parseStrictInt(s.windowMinutes ?? windowMinutes, 'site.windowMinutes', { min: 30, max: 1440 });
-        const sTotal = parseStrictInt(s.prepMinutes ?? prepMinutes, 'site.prepMinutes', { min: 0, max: 240 }) +
-          parseStrictInt(s.workMinutes ?? minutesPerSite, 'site.workMinutes', { min: 15, max: 480 }) +
-          parseStrictInt(s.validationMinutes ?? validationMinutes, 'site.validationMinutes', { min: 0, max: 240 }) +
-          parseStrictInt(s.rollbackReserveMinutes ?? rollbackReserveMinutes, 'site.rollbackReserveMinutes', { min: 0, max: 240 });
-        requiredWorkMin += sTotal;
-        if (s.mandatory !== false && sTotal > sWin) {
-          blockingSites.push({ name: s.name || 'unnamed-site', requiredMin: sTotal, windowMin: sWin });
-        }
-      }
-    }
+    // Deterministic non-preemptive per-technician scheduling
+    const tasks = siteList
+      ? siteList.map((s, idx) => {
+          const p = parseStrictInt(s.prepMinutes ?? prepMinutes, 'site.prepMinutes', { min: 0, max: 240 });
+          const w = parseStrictInt(s.workMinutes ?? minutesPerSite, 'site.workMinutes', { min: 15, max: 480 });
+          const v = parseStrictInt(s.validationMinutes ?? validationMinutes, 'site.validationMinutes', { min: 0, max: 240 });
+          const rb = parseStrictInt(s.rollbackReserveMinutes ?? rollbackReserveMinutes, 'site.rollbackReserveMinutes', { min: 0, max: 240 });
+          const sw = parseStrictInt(s.windowMinutes ?? windowMinutes, 'site.windowMinutes', { min: 30, max: 1440 });
+          return { name: s.name || `SITE-${idx + 1}`, totalMin: p + w + v + rb, windowMin: sw, mandatory: s.mandatory !== false };
+        })
+      : Array.from({ length: sitesCount }, (_, idx) => ({
+          name: `SITE-${idx + 1}`,
+          totalMin: prepMinutes + minutesPerSite + validationMinutes + rollbackReserveMinutes,
+          windowMin: windowMinutes,
+          mandatory: true
+        }));
+
+    const schedule = scheduleNonPreemptiveSites(tasks, technicians);
+    const blockingSites = schedule.assignments.filter((a) => a.mandatory && !a.fitsSiteWindow).map((a) => ({
+      name: a.name, requiredMin: a.endMin, taskMin: a.totalMin, windowMin: a.windowMin, technician: a.technician
+    }));
+    const requiredWorkMin = tasks.reduce((sum, t) => sum + t.totalMin, 0);
     const parallelCapacityMin = windowMinutes * technicians;
-    const windowExceeded = blockingSites.length > 0 || requiredWorkMin > parallelCapacityMin;
+    const windowExceeded = blockingSites.length > 0 || schedule.makespanMin > windowMinutes;
 
     let decision = 'GO_FOR_WAVE';
     const reasons = [];
@@ -797,30 +846,36 @@
       decision = 'HOLD_FAILED_GATE';
       if (mandatoryFailed.length) reasons.push(`Failed mandatory gate(s): ${mandatoryFailed.map((g) => g.id).join(', ')}.`);
       if (conditionalFailed.length) reasons.push(`Failed applicable conditional gate(s): ${conditionalFailed.map((g) => g.id).join(', ')}.`);
-    } else if (mandatoryInvalidExempt.length || conditionalInvalidExempt.length) {
+    } else if (mandatoryInvalidExempt.length || conditionalInvalidExempt.length || conditionalContradictory.length) {
       decision = 'HOLD_INVALID_EXEMPTION';
       if (mandatoryInvalidExempt.length) reasons.push(`Mandatory gate(s) cannot be NOT_APPLICABLE: ${mandatoryInvalidExempt.map((g) => g.id).join(', ')}.`);
+      if (conditionalContradictory.length) reasons.push(`Contradictory state/applicability: ${conditionalContradictory.map((g) => g.id).join(', ')}.`);
       if (conditionalInvalidExempt.length) reasons.push(`Conditional exemption requires >=10-char justification: ${conditionalInvalidExempt.map((g) => g.id).join(', ')}.`);
-    } else if (mandatoryPassed === 0 || mandatoryMissing.length) {
+    } else if (mandatoryPassed === 0 || mandatoryMissing.length || conditionalMissing.length || conditionalUnknownApp.length) {
       decision = 'HOLD_MISSING_EVIDENCE';
-      reasons.push(`Missing mandatory evidence (${mandatoryPassed}/${mandatory.length} passed): ${mandatoryMissing.map((g) => g.id).join(', ')}.`);
-    } else if (mandatoryReview.length) {
+      if (mandatoryMissing.length || mandatoryPassed === 0) reasons.push(`Missing mandatory evidence (${mandatoryPassed}/${mandatory.length} passed): ${mandatoryMissing.map((g) => g.id).join(', ')}.`);
+      if (conditionalMissing.length) reasons.push(`Missing applicable conditional evidence: ${conditionalMissing.map((g) => g.id).join(', ')}.`);
+      if (conditionalUnknownApp.length) reasons.push(`Unknown conditional applicability: ${conditionalUnknownApp.map((g) => g.id).join(', ')}.`);
+    } else if (mandatoryReview.length || conditionalReview.length) {
       decision = 'MANUAL_REVIEW_REQUIRED';
-      reasons.push(`Stale or review-pending mandatory gate(s): ${mandatoryReview.map((g) => g.id).join(', ')}.`);
+      if (mandatoryReview.length) reasons.push(`Stale or review-pending mandatory gate(s): ${mandatoryReview.map((g) => g.id).join(', ')}.`);
+      if (conditionalReview.length) reasons.push(`Stale or review-pending conditional gate(s): ${conditionalReview.map((g) => g.id).join(', ')}.`);
     } else if (windowExceeded) {
       decision = 'SPLIT_WAVE_WINDOW';
-      if (blockingSites.length) reasons.push(`Site(s) exceed individual maintenance window: ${blockingSites.map((b) => `${b.name} (${b.requiredMin}m>${b.windowMin}m)`).join(', ')}.`);
-      else reasons.push(`Required effort ${requiredWorkMin} min exceeds capacity ${parallelCapacityMin} min (${technicians} tech × ${windowMinutes} min).`);
+      if (blockingSites.length) reasons.push(`Non-preemptive schedule exceeds site window: ${blockingSites.map((b) => `${b.name} (ends ${b.requiredMin}m > ${b.windowMin}m)`).join(', ')}.`);
+      else reasons.push(`Non-preemptive makespan ${schedule.makespanMin}m exceeds window ${windowMinutes}m (${technicians} tech(s), ${tasks.length} site(s)).`);
     } else if (pilotStatus !== 'PASS') {
       decision = 'GO_FOR_PILOT';
       reasons.push('All applicable gates passed; run single-site pilot wave before broad rollout.');
     } else {
-      reasons.push('All mandatory & applicable conditional gates passed, pilot succeeded, and maintenance windows fit.');
+      reasons.push(`All mandatory & applicable conditional gates passed, pilot succeeded, and non-preemptive schedule (${schedule.makespanMin}m <= ${windowMinutes}m) fits.`);
     }
 
     return {
       valid: true, decision, pilotStatus, mandatoryPassed, mandatoryTotal: mandatory.length,
-      requiredWorkMin, parallelCapacityMin, windowExceeded, blockingSites, reasons, gates: evaluated
+      requiredWorkMin, parallelCapacityMin, makespanMin: schedule.makespanMin,
+      scheduleOptimality: schedule.optimalityNote, assignments: schedule.assignments,
+      windowExceeded, blockingSites, reasons, gates: evaluated
     };
   }
 
@@ -927,10 +982,18 @@
     }
   ];
 
-  // Critical QA1 Fix: reject unknown challengeId, ignore unknown probes, NO trusted boolean bypass!
+  // Critical QA1.1 Fix: reject unknown challengeId, ignore unknown probes, NO trusted boolean bypass,
+  // and distinct mode semantics (LEARN / GUIDED / CHALLENGE / TIMED_INTERVIEW)!
   function scoreSdwanChallenge(opts = {}) {
     const ch = SDWAN_CHALLENGES.find((c) => c.id === opts.challengeId);
     if (!ch) return { valid: false, error: 'UNKNOWN_CHALLENGE' };
+    const mode = ['LEARN', 'GUIDED', 'CHALLENGE', 'TIMED_INTERVIEW'].includes(String(opts.mode || '').toUpperCase())
+      ? String(opts.mode).toUpperCase()
+      : 'CHALLENGE';
+    const hintsUsed = Math.max(0, Number.isFinite(Number(opts.hintsUsed)) ? Math.floor(Number(opts.hintsUsed)) : 0);
+    const timeLimitSec = Number.isFinite(Number(opts.timeLimitSec)) && Number(opts.timeLimitSec) > 0 ? Math.floor(Number(opts.timeLimitSec)) : 180;
+    const elapsedSec = Math.max(0, Number.isFinite(Number(opts.elapsedSec)) ? Math.floor(Number(opts.elapsedSec)) : 0);
+    const timedOut = mode === 'TIMED_INTERVIEW' && elapsedSec > timeLimitSec;
 
     const rawProbes = Array.isArray(opts.selectedProbes) ? opts.selectedProbes : [];
     const uniqueProbes = [...new Set(rawProbes.map((p) => String(p).trim().toLowerCase()).filter(Boolean))];
@@ -967,19 +1030,39 @@
     const fixScore = fixOk ? 10 : 0;
     const verifyRollbackScore = verifyOk ? 10 : 0;
 
+    const hintPenalty = mode === 'GUIDED' ? Math.min(15, hintsUsed * 5) : 0;
+    const timeoutPenalty = timedOut ? 15 : 0;
     let total = scopeScore + hypScore + evidenceScore + reasoningScore + rootScore + fixScore + verifyRollbackScore;
     if (disruptiveSelected) total = Math.max(0, total - 30);
+    total = Math.max(0, total - hintPenalty - timeoutPenalty);
     if (zeroEvidence) total = Math.min(total, 35);
     total = Math.max(0, Math.min(100, total));
+
+    const grade = mode === 'LEARN'
+      ? 'PRACTICE_ONLY'
+      : (total >= 85 ? 'PRINCIPAL_READY' : total >= 65 ? 'SENIOR_SOLID' : 'NEEDS_EVIDENCE');
 
     return {
       valid: true,
       challengeId: ch.id,
+      mode,
+      competitiveGrade: mode !== 'LEARN',
+      hintsUsed,
+      elapsedSec,
+      timeLimitSec: mode === 'TIMED_INTERVIEW' ? timeLimitSec : null,
+      timedOut,
       totalScore: total,
-      grade: total >= 85 ? 'PRINCIPAL_READY' : total >= 65 ? 'SENIOR_SOLID' : 'NEEDS_EVIDENCE',
+      grade,
       zeroEvidence,
       deduplicatedProbeCount: uniqueProbes.length,
       ignoredUnknownProbes,
+      answerKey: mode === 'LEARN' ? {
+        scope: ch.scopes.find((s) => s.correct)?.id,
+        hypothesis: ch.hypotheses.find((h) => h.correct)?.id,
+        rootCause: ch.rootCauses.find((r) => r.correct)?.id,
+        fix: ch.fixes.find((f) => f.correct)?.id,
+        verification: ch.verifications.find((v) => v.correct)?.id
+      } : null,
       breakdown: {
         scope: scopeScore,
         hypothesis: hypScore,
@@ -988,6 +1071,8 @@
         rootCause: rootScore,
         remediation: fixScore,
         verifyAndRollback: verifyRollbackScore,
+        hintPenalty: -hintPenalty,
+        timeoutPenalty: -timeoutPenalty,
         disruptivePenalty: disruptiveSelected ? -30 : 0,
         invalidProbePenalty: hitInvalid * -8
       }
@@ -1021,8 +1106,12 @@
 
     const panel = work.querySelector('#sdwan-panel');
     const jsonDetails = (obj) => `<details style="margin-top:8px"><summary>${safeEsc(L.raw)}</summary><pre style="white-space:pre-wrap;overflow:auto;max-height:260px;padding:8px;border-radius:6px;background:rgba(0,0,0,.22)">${safeEsc(JSON.stringify(obj, null, 2))}</pre></details>`;
+    let activeTimer = null;
+    const stopTimer = () => { if (activeTimer) { clearInterval(activeTimer); activeTimer = null; } };
+    window.addEventListener('hashchange', stopTimer, { once: true });
 
     const drawTab = (tab) => {
+      stopTimer();
       work.querySelectorAll('.sdwan-tab').forEach((b) => b.classList.toggle('active', Number(b.dataset.tab) === tab));
       if (tab === 1) {
         panel.innerHTML = `<h3>${safeEsc(L.tab1)}</h3>
@@ -1253,11 +1342,13 @@
         panel.innerHTML = `<h3>${safeEsc(L.tab9)}</h3>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">
             <label>Pilot <select id="sdw-mig-pilot"><option value="NOT_RUN">NOT_RUN</option><option value="PASS">PASS</option><option value="FAIL">FAIL</option></select></label>
-            <label>Sites <input id="sdw-ms" type="number" value="2" min="1" max="500" style="width:65px"></label>
-            <label>Window (m) <input id="sdw-mw" type="number" value="240" min="30" max="1440" style="width:75px"></label>
+            <label>Sites <input id="sdw-ms" type="number" value="3" min="1" max="500" style="width:65px"></label>
+            <label>Techs <input id="sdw-mt" type="number" value="2" min="1" max="50" style="width:60px"></label>
+            <label>Work (m) <input id="sdw-mwork" type="number" value="60" min="15" max="480" style="width:65px"></label>
+            <label>Window (m) <input id="sdw-mw" type="number" value="120" min="30" max="1440" style="width:75px"></label>
             <button type="button" id="sdw-go">${safeEsc(L.run)}</button>
           </div>
-          <div style="display:grid;gap:4px;margin-bottom:8px">${SDWAN_GATES.map((g) => `<label style="display:flex;justify-content:space-between;gap:8px;font-size:0.85em"><span>[${g.kind}] ${safeEsc(g.label)}</span><select class="sdw-gate-sel" data-gid="${g.id}"><option value="NOT_CHECKED">NOT_CHECKED</option><option value="PASS">PASS</option><option value="FAIL">FAIL</option><option value="STALE">STALE</option><option value="NOT_APPLICABLE">NOT_APPLICABLE</option></select></label>`).join('')}</div>
+          <div style="display:grid;gap:4px;margin-bottom:8px">${SDWAN_GATES.map((g) => `<label style="display:flex;justify-content:space-between;gap:8px;font-size:0.85em"><span>[${g.kind}] ${safeEsc(g.label)}</span><select class="sdw-gate-sel" data-gid="${g.id}"><option value="NOT_CHECKED">NOT_CHECKED</option><option value="PASS">PASS</option><option value="FAIL">FAIL</option><option value="UNKNOWN">UNKNOWN</option><option value="STALE">STALE</option><option value="NOT_APPLICABLE">NOT_APPLICABLE</option></select></label>`).join('')}</div>
           <div id="sdw-out"></div>`;
         const run = () => {
           const gates = {};
@@ -1265,10 +1356,14 @@
           const r = planSdwanMigration({
             pilotStatus: panel.querySelector('#sdw-mig-pilot').value,
             sitesCount: Number(panel.querySelector('#sdw-ms').value),
+            technicians: Number(panel.querySelector('#sdw-mt').value),
+            minutesPerSite: Number(panel.querySelector('#sdw-mwork').value),
+            prepMinutes: 0, validationMinutes: 0, rollbackReserveMinutes: 0,
             windowMinutes: Number(panel.querySelector('#sdw-mw').value),
             gates
           });
-          panel.querySelector('#sdw-out').innerHTML = `<p><strong>Decision:</strong> ${safeEsc(r.decision)} (${r.mandatoryPassed}/${r.mandatoryTotal} mandatory passed)</p><ul>${r.reasons.map((x) => `<li>${safeEsc(x)}</li>`).join('')}</ul>${jsonDetails(r)}`;
+          const schedHtml = `<table style="width:100%;font-size:0.82em;border-collapse:collapse;margin-top:6px"><thead><tr><th>Site</th><th>Tech</th><th>Start–End (m)</th><th>Fits?</th></tr></thead><tbody>${r.assignments.slice(0, 12).map((a) => `<tr><td>${safeEsc(a.name)}</td><td>${safeEsc(a.technician)}</td><td>${a.startMin}–${a.endMin}</td><td>${a.fitsSiteWindow ? 'YES' : 'NO'}</td></tr>`).join('')}</tbody></table>`;
+          panel.querySelector('#sdw-out').innerHTML = `<p><strong>Decision:</strong> ${safeEsc(r.decision)} · <strong>Makespan:</strong> ${r.makespanMin}m (${safeEsc(r.scheduleOptimality)}) · <strong>Mandatory:</strong> ${r.mandatoryPassed}/${r.mandatoryTotal}</p><ul>${r.reasons.map((x) => `<li>${safeEsc(x)}</li>`).join('')}</ul>${schedHtml}${jsonDetails(r)}`;
         };
         panel.querySelector('#sdw-go').onclick = run;
         panel.querySelectorAll('.sdw-gate-sel').forEach((s) => { s.onchange = run; });
@@ -1276,31 +1371,47 @@
         run();
       } else {
         let activeCh = SDWAN_CHALLENGES[0];
+        let activeMode = 'CHALLENGE';
+        let hintsUsed = 0;
+        let elapsedSec = 0;
+        const timeLimitSec = 180;
         const drawCh = () => {
+          stopTimer();
+          hintsUsed = 0; elapsedSec = 0;
           panel.innerHTML = `<h3>${safeEsc(L.tab10)}</h3>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">
               <select id="sdw-ch-sel">${SDWAN_CHALLENGES.map((c) => `<option value="${c.id}" ${c.id === activeCh.id ? 'selected' : ''}>${safeEsc(c.title)}</option>`).join('')}</select>
-              <select id="sdw-ch-mode"><option value="CHALLENGE">Challenge Mode</option><option value="GUIDED">Guided Mode</option><option value="LEARN">Learn Mode</option><option value="TIMED_INTERVIEW">Timed Interview</option></select>
+              <select id="sdw-ch-mode">
+                <option value="CHALLENGE" ${activeMode === 'CHALLENGE' ? 'selected' : ''}>Challenge Mode</option>
+                <option value="GUIDED" ${activeMode === 'GUIDED' ? 'selected' : ''}>Guided Mode (Hints)</option>
+                <option value="LEARN" ${activeMode === 'LEARN' ? 'selected' : ''}>Learn Mode (Explained)</option>
+                <option value="TIMED_INTERVIEW" ${activeMode === 'TIMED_INTERVIEW' ? 'selected' : ''}>Timed Interview (180s)</option>
+              </select>
+              ${activeMode === 'GUIDED' ? '<button type="button" id="sdw-ch-hint">Show Hint (-5 pts)</button>' : ''}
+              <button type="button" id="sdw-ch-reset">${safeEsc(L.reset)}</button>
+              <span id="sdw-ch-timer" style="align-self:center;font-weight:700"></span>
             </div>
             <p><strong>Incident:</strong> ${safeEsc(activeCh.businessImpact)} <em>${safeEsc(activeCh.symptom)}</em></p>
+            <div id="sdw-ch-hint-box" style="margin-bottom:6px;font-size:0.88em"></div>
             <div style="display:grid;gap:8px;font-size:0.9em">
               <div><b>1. Scope:</b><br>${activeCh.scopes.map((s) => `<label><input type="radio" name="sdw-scope" value="${s.id}"> ${safeEsc(s.label)}</label><br>`).join('')}</div>
               <div><b>2. Hypothesis:</b><br>${activeCh.hypotheses.map((h) => `<label><input type="radio" name="sdw-hyp" value="${h.id}"> ${safeEsc(h.label)}</label><br>`).join('')}</div>
-              <div><b>3. Diagnostic Probes:</b><br>${activeCh.probes.map((p) => `<label><input type="checkbox" class="sdw-ch-probe" value="${safeEsc(p.id)}"> ${safeEsc(p.label)}</label><br>`).join('')}</div>
+              <div><b>3. Diagnostic Probes:</b><br>${activeCh.probes.map((p) => `<label><input type="checkbox" class="sdw-ch-probe" value="${safeEsc(p.id)}"> ${safeEsc(p.label)}${activeMode === 'LEARN' ? ` <small>— ${safeEsc(p.evidence)}</small>` : ''}</label><br>`).join('')}</div>
               <div><b>4. Root Cause:</b><br>${activeCh.rootCauses.map((r) => `<label><input type="radio" name="sdw-rc" value="${r.id}"> ${safeEsc(r.label)}</label><br>`).join('')}</div>
               <div><b>5. Corrective Action:</b><br>${activeCh.fixes.map((f) => `<label><input type="radio" name="sdw-fix" value="${f.id}"> ${safeEsc(f.label)}</label><br>`).join('')}</div>
               <div><b>6. Verification & Rollback:</b><br>${activeCh.verifications.map((v) => `<label><input type="radio" name="sdw-ver" value="${v.id}"> ${safeEsc(v.label)}</label><br>`).join('')}</div>
             </div>
             <button type="button" id="sdw-ch-submit" style="margin-top:8px">Submit Engineering Assessment</button>
             <div id="sdw-out" style="margin-top:8px"></div>`;
-          panel.querySelector('#sdw-ch-sel').onchange = () => {
-            activeCh = SDWAN_CHALLENGES.find((c) => c.id === panel.querySelector('#sdw-ch-sel').value) || SDWAN_CHALLENGES[0];
-            drawCh();
-          };
-          panel.querySelector('#sdw-ch-submit').onclick = () => {
+          const submit = (autoTimeout = false) => {
+            stopTimer();
             const selectedProbes = [...panel.querySelectorAll('.sdw-ch-probe:checked')].map((el) => el.value);
             const r = scoreSdwanChallenge({
               challengeId: activeCh.id,
+              mode: activeMode,
+              hintsUsed,
+              elapsedSec: autoTimeout ? timeLimitSec + 1 : elapsedSec,
+              timeLimitSec,
               selectedScope: panel.querySelector('input[name="sdw-scope"]:checked')?.value,
               selectedHypothesis: panel.querySelector('input[name="sdw-hyp"]:checked')?.value,
               selectedProbes,
@@ -1308,8 +1419,40 @@
               selectedFix: panel.querySelector('input[name="sdw-fix"]:checked')?.value,
               selectedVerification: panel.querySelector('input[name="sdw-ver"]:checked')?.value
             });
-            panel.querySelector('#sdw-out').innerHTML = `<p><strong>Score:</strong> ${r.totalScore}/100 · <strong>Grade:</strong> ${safeEsc(r.grade)}${r.zeroEvidence ? ' (Capped: zero evidence collected)' : ''}</p>${jsonDetails(r)}`;
+            try {
+              const rec = JSON.parse(localStorage.getItem('sne_academy_v1') || '{}');
+              rec.sdwanHistory = [{ id: activeCh.id, mode: activeMode, score: r.totalScore, grade: r.grade, ts: new Date().toISOString() }, ...(rec.sdwanHistory || [])].slice(0, 20);
+              localStorage.setItem('sne_academy_v1', JSON.stringify(rec));
+            } catch { /* ignore storage errors */ }
+            panel.querySelector('#sdw-out').innerHTML = `<p><strong>Mode:</strong> ${safeEsc(r.mode)} · <strong>Score:</strong> ${r.totalScore}/100 · <strong>Grade:</strong> ${safeEsc(r.grade)}${r.timedOut ? ' · <b>TIMED OUT</b>' : ''}${r.zeroEvidence ? ' (Capped: zero evidence collected)' : ''}</p>${jsonDetails(r)}`;
           };
+          if (activeMode === 'TIMED_INTERVIEW') {
+            const tEl = panel.querySelector('#sdw-ch-timer');
+            const tick = () => {
+              const rem = Math.max(0, timeLimitSec - elapsedSec);
+              if (tEl) tEl.textContent = `Remaining: ${rem}s`;
+              if (elapsedSec > timeLimitSec) submit(true);
+              elapsedSec++;
+            };
+            tick();
+            activeTimer = setInterval(tick, 1000);
+          }
+          if (panel.querySelector('#sdw-ch-hint')) {
+            panel.querySelector('#sdw-ch-hint').onclick = () => {
+              hintsUsed++;
+              panel.querySelector('#sdw-ch-hint-box').innerHTML = `<em>Hint #${hintsUsed}: Focus on the transport/control evidence before changing configuration.</em>`;
+            };
+          }
+          panel.querySelector('#sdw-ch-reset').onclick = drawCh;
+          panel.querySelector('#sdw-ch-sel').onchange = () => {
+            activeCh = SDWAN_CHALLENGES.find((c) => c.id === panel.querySelector('#sdw-ch-sel').value) || SDWAN_CHALLENGES[0];
+            drawCh();
+          };
+          panel.querySelector('#sdw-ch-mode').onchange = () => {
+            activeMode = panel.querySelector('#sdw-ch-mode').value;
+            drawCh();
+          };
+          panel.querySelector('#sdw-ch-submit').onclick = () => submit(false);
         };
         drawCh();
       }
@@ -1335,6 +1478,7 @@
     calculateWanQos,
     walkSdwanPacket,
     planSdwanMigration,
+    scheduleNonPreemptiveSites,
     scoreSdwanChallenge,
     renderSdwanTools
   };

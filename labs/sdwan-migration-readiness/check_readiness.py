@@ -46,8 +46,8 @@ def evaluate_readiness(data: dict[str, Any]) -> dict[str, Any]:
             mandatory_pass += 1
         elif mandatory and status in ("FAIL", "UNKNOWN", "NOT_APPLICABLE"):
             blocking_gates.append({"id": gid, "status": status, "reason": g.get("note", "Mandatory gate cannot be skipped or failed.")})
-        elif (not mandatory) and applicable and status == "FAIL":
-            blocking_gates.append({"id": gid, "status": status, "reason": g.get("note", "Applicable conditional gate failed.")})
+        elif (not mandatory) and applicable and status in ("FAIL", "UNKNOWN"):
+            blocking_gates.append({"id": gid, "status": status, "reason": g.get("note", "Applicable conditional gate failed or missing evidence.")})
         elif status in ("WARN", "FAIL", "UNKNOWN"):
             warning_gates.append({"id": gid, "status": status, "mandatory": mandatory, "reason": g.get("note", "")})
 
