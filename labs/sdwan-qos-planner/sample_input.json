@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "description": "Simulated evidence (Device tested: 0). Synthetic SD-WAN QoS plan."
+  },
+  "voice_calls_concurrent": 20,
+  "voice_codec_kbps": 87.2,
+  "constraints": {
+    "max_pq_pct": 30.0,
+    "max_total_pct": 100.0,
+    "min_control_pct": 5.0
+  },
+  "circuits": [
+    { "name": "MPLS_PRIMARY_20M", "bandwidth_mbps": 20, "shaper_pct": 95, "encaps": "ipsec" },
+    { "name": "INET_DIA_100M", "bandwidth_mbps": 100, "shaper_pct": 90, "encaps": "ipsec" }
+  ],
+  "queues": [
+    { "name": "Q0_CONTROL", "class": "control", "priority": false, "bandwidth_pct": 5, "drop_policy": "tail-drop", "dscp_values": ["CS6", "CS7"] },
+    { "name": "Q1_VOICE_LLQ", "class": "voice", "priority": true, "bandwidth_pct": 15, "drop_policy": "police", "dscp_values": ["EF"] },
+    { "name": "Q2_VIDEO", "class": "video", "priority": false, "bandwidth_pct": 25, "drop_policy": "red-drop", "dscp_values": ["AF41", "AF42"] },
+    { "name": "Q3_CRITICAL_DATA", "class": "data", "priority": false, "bandwidth_pct": 30, "drop_policy": "red-drop", "dscp_values": ["AF21", "AF31"] },
+    { "name": "Q4_DEFAULT", "class": "default", "priority": false, "bandwidth_pct": 25, "drop_policy": "red-drop", "dscp_values": ["BE"] }
+  ]
+}

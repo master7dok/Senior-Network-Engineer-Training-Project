@@ -86,6 +86,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   if(track==='catalyst-center'&&typeof window.renderCatcTools==='function')return window.renderCatcTools(work,state,esc,note)
   if(track==='wireless'&&typeof window.renderWirelessTools==='function')return window.renderWirelessTools(work,state,esc,note)
   if(track==='sda'&&typeof window.renderSdaTools==='function')return window.renderSdaTools(work,state,esc,note)
+  if(track==='sdwan'&&typeof window.renderSdwanTools==='function')return window.renderSdwanTools(work,state,esc,note)
   if(track==='lab-center'&&typeof window.renderLabCenter==='function')return window.renderLabCenter(work,state,esc,note)
   if(track==='practical-path'&&typeof window.renderPracticalPath==='function')return window.renderPracticalPath(work,state,esc,note)
   if(track==='projects'){
@@ -254,7 +255,22 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
       ['labs/sda-anycast-gw-consistency/','SD-Access Anycast Gateway MAC/IP/VLAN Consistency','check_anycast_gw.py','sample_input.json'],
       ['labs/sda-extended-node-auditor/','SD-Access IE-3400 Extended Node & REP Auditor','audit_extended_nodes.py','sample_input.json'],
       ['labs/sda-host-mobility-tracker/','SD-Access Host Mobility & Flap Tracker','track_host_mobility.py','sample_input.json'],
-      ['labs/sda-migration-readiness-engine/','SD-Access 15-Gate Fail-Safe Migration Readiness','assess_sda_migration.py','sample_input.json']
+      ['labs/sda-migration-readiness-engine/','SD-Access 15-Gate Fail-Safe Migration Readiness','assess_sda_migration.py','sample_input.json'],
+      ['labs/sdwan-device-inventory/','SD-WAN Device Inventory & Version Compliance Auditor','audit_inventory.py','sample_input.json'],
+      ['labs/sdwan-control-connections/','SD-WAN Control Connection State & DTLS/TLS Checker','check_control.py','sample_input.json'],
+      ['labs/sdwan-cert-expiry/','SD-WAN Certificate Expiry & Renewal Window Auditor','audit_certs.py','sample_input.json'],
+      ['labs/sdwan-omp-reconciler/','SD-WAN OMP Best-Path & Preference Reconciler','reconcile_omp.py','sample_input.json'],
+      ['labs/sdwan-tloc-consistency/','SD-WAN TLOC Color & Restrict Consistency Checker','check_tloc.py','sample_input.json'],
+      ['labs/sdwan-bfd-analyzer/','SD-WAN BFD Session Liveness & Flap Analyzer','analyze_bfd.py','sample_input.json'],
+      ['labs/sdwan-sla-monitor/','SD-WAN SLA Class Loss/Latency/Jitter Evaluator','evaluate_sla.py','sample_input.json'],
+      ['labs/sdwan-aar-selector/','SD-WAN AAR Path Selection & Oscillation Detector','select_aar_path.py','sample_input.json'],
+      ['labs/sdwan-loop-prevention/','SD-WAN OMP/BGP/OSPF Redistribution Loop Detector','detect_loops.py','sample_input.json'],
+      ['labs/sdwan-policy-consistency/','SD-WAN Centralized Policy & Shadowing Auditor','audit_policy.py','sample_input.json'],
+      ['labs/sdwan-vpn-segmentation/','SD-WAN Service VPN Segmentation & Leak Auditor','audit_vpn_seg.py','sample_input.json'],
+      ['labs/sdwan-qos-planner/','SD-WAN QoS, IPsec Overhead & MSS Capacity Planner','plan_qos.py','sample_input.json'],
+      ['labs/sdwan-wan-cost-optimizer/','SD-WAN WAN Circuit TCO & ROI Optimizer','optimize_wan_cost.py','sample_input.json'],
+      ['labs/sdwan-migration-readiness/','SD-WAN Fail-Safe Migration Readiness Gate Engine','check_readiness.py','sample_input.json'],
+      ['labs/sdwan-config-drift/','SD-WAN Configuration Group Drift Detector','detect_drift.py','sample_input.json']
     ]
     const archTitle=sec.architecture?`${sec.architecture} (${archList.length})`:`Enterprise Architecture Assignments (${archList.length})`
     const migTitle=sec.migrations?`${sec.migrations} (${migList.length})`:`Multi-Wave Migration Projects (${migList.length})`

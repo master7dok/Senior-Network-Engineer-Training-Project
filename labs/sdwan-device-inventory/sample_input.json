@@ -1,0 +1,69 @@
+{
+  "evidence": "Simulated evidence (Device tested: 0)",
+  "baseline": {
+    "min_controller_version": "20.12.4",
+    "min_edge_version": "17.12.3"
+  },
+  "devices": [
+    {
+      "hostname": "sdwan-mgr-01",
+      "personality": "vmanage",
+      "system_ip": "10.255.0.1",
+      "site_id": 100,
+      "reachability": "reachable",
+      "config_status": "In Sync",
+      "version": "20.12.4",
+      "uuid": "SIM-VMGR-0001"
+    },
+    {
+      "hostname": "sdwan-val-01",
+      "personality": "vbond",
+      "system_ip": "10.255.0.2",
+      "site_id": 100,
+      "reachability": "reachable",
+      "config_status": "In Sync",
+      "version": "20.12.4",
+      "uuid": "SIM-VBND-0001"
+    },
+    {
+      "hostname": "sdwan-ctrl-01",
+      "personality": "vsmart",
+      "system_ip": "10.255.0.3",
+      "site_id": 100,
+      "reachability": "reachable",
+      "config_status": "In Sync",
+      "version": "20.12.4",
+      "uuid": "SIM-VSMT-0001"
+    },
+    {
+      "hostname": "br-lon-edge-01",
+      "personality": "vedge",
+      "system_ip": "10.255.10.1",
+      "site_id": 1010,
+      "reachability": "reachable",
+      "config_status": "In Sync",
+      "version": "17.12.3",
+      "uuid": "C8000V-SIM-1010"
+    },
+    {
+      "hostname": "br-fra-edge-01",
+      "personality": "vedge",
+      "system_ip": "10.255.20.1",
+      "site_id": 1020,
+      "reachability": "unreachable",
+      "config_status": "Out of Sync",
+      "version": "17.9.4",
+      "uuid": "C8000V-SIM-1020"
+    },
+    {
+      "hostname": "br-mad-edge-01",
+      "personality": "vedge",
+      "system_ip": "10.255.10.1",
+      "site_id": 1030,
+      "reachability": "reachable",
+      "config_status": "In Sync",
+      "version": "17.12.3",
+      "uuid": "C8000V-SIM-1030"
+    }
+  ]
+}

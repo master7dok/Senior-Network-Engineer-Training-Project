@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "description": "Simulated evidence (Device tested: 0). Synthetic RFC 1918 / RFC 5737 SD-WAN drift fixture."
+  },
+  "golden_baseline": {
+    "template_version": "v2.4.0",
+    "global_settings": {
+      "omp_graceful_restart": true,
+      "bfd_multiplier": 3,
+      "ntp_servers": ["192.0.2.100", "198.51.100.100"],
+      "syslog_servers": ["203.0.113.50"]
+    },
+    "device_templates": {
+      "CEDGE-BR-101": {
+        "variables": {
+          "system_ip": "192.0.2.11",
+          "site_id": 101,
+          "vpn10_prefix": "10.101.0.0/24"
+        }
+      },
+      "CEDGE-BR-102": {
+        "variables": {
+          "system_ip": "192.0.2.12",
+          "site_id": 102,
+          "vpn10_prefix": "10.102.0.0/24"
+        }
+      },
+      "CEDGE-BR-103": {
+        "variables": {
+          "system_ip": "192.0.2.13",
+          "site_id": 103,
+          "vpn10_prefix": "10.103.0.0/24"
+        }
+      }
+    }
+  },
+  "live_snapshots": {
+    "timestamp": "2026-12-19T12:00:00Z",
+    "devices": {
+      "CEDGE-BR-101": {
+        "template_version": "v2.4.0",
+        "attached_mode": "vmanage",
+        "variables": {
+          "system_ip": "192.0.2.11",
+          "site_id": 101,
+          "vpn10_prefix": "10.101.0.0/24"
+        },
+        "settings": {
+          "omp_graceful_restart": true,
+          "bfd_multiplier": 3,
+          "ntp_servers": ["192.0.2.100", "198.51.100.100"],
+          "syslog_servers": ["203.0.113.50"]
+        }
+      },
+      "CEDGE-BR-102": {
+        "template_version": "v2.3.1",
+        "attached_mode": "cli",
+        "variables": {
+          "system_ip": "192.0.2.12",
+          "site_id": 102,
+          "vpn10_prefix": "10.102.1.0/24"
+        },
+        "settings": {
+          "omp_graceful_restart": false,
+          "bfd_multiplier": 5,
+          "ntp_servers": ["192.0.2.100"],
+          "syslog_servers": ["203.0.113.50"]
+        }
+      },
+      "CEDGE-ROGUE-999": {
+        "template_version": "v1.0.0",
+        "attached_mode": "cli",
+        "variables": {},
+        "settings": {}
+      }
+    }
+  }
+}

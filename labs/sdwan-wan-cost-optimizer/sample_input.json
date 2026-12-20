@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "description": "Simulated evidence (Device tested: 0). Synthetic WAN circuit pricing and SLA data."
+  },
+  "baseline_monthly_cost_usd": 4200.0,
+  "sites": [
+    {
+      "site_id": "SITE-101",
+      "apps": [
+        { "name": "VOICE_UC", "bandwidth_mbps": 5, "max_latency_ms": 40, "max_jitter_ms": 10, "max_loss_pct": 0.2, "criticality": "critical" },
+        { "name": "ERP_CORE", "bandwidth_mbps": 15, "max_latency_ms": 60, "max_jitter_ms": 20, "max_loss_pct": 0.5, "criticality": "critical" },
+        { "name": "SAAS_BULK", "bandwidth_mbps": 40, "max_latency_ms": 120, "max_jitter_ms": 40, "max_loss_pct": 2.0, "criticality": "normal" }
+      ]
+    },
+    {
+      "site_id": "SITE-202",
+      "apps": [
+        { "name": "POS_TX", "bandwidth_mbps": 4, "max_latency_ms": 50, "max_jitter_ms": 15, "max_loss_pct": 0.5, "criticality": "critical" },
+        { "name": "GUEST_WEB", "bandwidth_mbps": 20, "max_latency_ms": 150, "max_jitter_ms": 50, "max_loss_pct": 3.0, "criticality": "normal" }
+      ]
+    }
+  ],
+  "circuits": [
+    { "site_id": "SITE-101", "circuit_id": "C101-MPLS-20M", "color": "mpls", "bandwidth_mbps": 20, "monthly_cost_usd": 1800, "latency_ms": 25, "jitter_ms": 4, "loss_pct": 0.05 },
+    { "site_id": "SITE-101", "circuit_id": "C101-DIA-100M", "color": "biz-internet", "bandwidth_mbps": 100, "monthly_cost_usd": 450, "latency_ms": 35, "jitter_ms": 8, "loss_pct": 0.15 },
+    { "site_id": "SITE-101", "circuit_id": "C101-LTE-25M", "color": "lte", "bandwidth_mbps": 25, "monthly_cost_usd": 200, "latency_ms": 85, "jitter_ms": 25, "loss_pct": 1.2 },
+    { "site_id": "SITE-202", "circuit_id": "C202-MPLS-10M", "color": "mpls", "bandwidth_mbps": 10, "monthly_cost_usd": 1200, "latency_ms": 28, "jitter_ms": 5, "loss_pct": 0.1 },
+    { "site_id": "SITE-202", "circuit_id": "C202-DIA-50M", "color": "biz-internet", "bandwidth_mbps": 50, "monthly_cost_usd": 300, "latency_ms": 40, "jitter_ms": 10, "loss_pct": 0.25 }
+  ]
+}

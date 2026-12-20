@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "description": "Simulated evidence (Device tested: 0). Synthetic RFC 1918 / RFC 5737 VPN segmentation fixture."
+  },
+  "vpns": [
+    { "id": 0, "name": "TRANSPORT", "role": "transport", "prefixes": ["192.0.2.0/24"] },
+    { "id": 512, "name": "MGMT", "role": "mgmt", "prefixes": ["198.51.100.0/24"] },
+    { "id": 10, "name": "CORP", "role": "service", "prefixes": ["10.10.0.0/16"] },
+    { "id": 20, "name": "GUEST", "role": "service", "prefixes": ["10.20.0.0/16"] },
+    { "id": 30, "name": "OT_IOT", "role": "service", "prefixes": ["10.10.50.0/24"] },
+    { "id": 100, "name": "SHARED_SERVICES", "role": "service", "prefixes": ["10.100.0.0/16"] }
+  ],
+  "leak_matrix": {
+    "allowed_pairs": [
+      [10, 100],
+      [100, 10]
+    ],
+    "shared_service_vpns": [100]
+  },
+  "route_leaks": [
+    { "src_vpn": 10, "dst_vpn": 100, "prefix": "10.10.1.0/24", "via_policy": "CTRL_SHARED_SVC", "firewall_inspected": true },
+    { "src_vpn": 100, "dst_vpn": 10, "prefix": "10.100.10.0/24", "via_policy": "CTRL_SHARED_SVC", "firewall_inspected": false },
+    { "src_vpn": 20, "dst_vpn": 10, "prefix": "10.20.1.0/24", "via_policy": "ROGUE_LEAK", "firewall_inspected": false },
+    { "src_vpn": 512, "dst_vpn": 10, "prefix": "198.51.100.0/24", "via_policy": "BAD_MGMT_LEAK", "firewall_inspected": false },
+    { "src_vpn": 10, "dst_vpn": 100, "prefix": "0.0.0.0/0", "via_policy": "BAD_DEFAULT", "firewall_inspected": true }
+  ]
+}

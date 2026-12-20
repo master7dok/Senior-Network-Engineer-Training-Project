@@ -13,6 +13,7 @@ const outFile = path.join(repoRoot, 'data', 'lab-registry.js');
 
 function inferVendorAndTech(dirName) {
   if (dirName.startsWith('wifi-')) return { vendor: 'cisco', tech: 'Wireless & RF' };
+  if (dirName.startsWith('sdwan-')) return { vendor: 'cisco', tech: 'Catalyst SD-WAN' };
   if (dirName.startsWith('sda-')) return { vendor: 'cisco', tech: 'SD-Access Fabric' };
   if (dirName.startsWith('catc-')) return { vendor: 'cisco', tech: 'Catalyst Center' };
   if (dirName.startsWith('nac-')) return { vendor: 'cisco', tech: 'ISE / NAC / 802.1X' };
@@ -62,6 +63,7 @@ const workbenches = [
   ['sim-catc-tools', 'catc-tools.js', 'Catalyst Center API Pagination, Inventory Reconciler, SWIM & Sizing', 'cisco', 'Catalyst Center', 'Senior', 50, '#/academy/catalyst-center', '65 unit tests PASS'],
   ['sim-wireless-tools', 'wireless-tools.js', 'Enterprise Wireless, RF Link Budget, ETSI/FCC Channels, C9800 & Migration', 'cisco', 'Wireless & RF', 'Senior', 60, '#/academy/wireless', '96+ unit tests PASS'],
   ['sim-sda-tools', 'sda-tools.js', 'Cisco SD-Access LISP, VXLAN-GPO MTU, Roles, SGT, Border/Fusion & Migration', 'cisco', 'SD-Access Fabric', 'Senior', 70, '#/academy/sda', '60+ unit tests PASS'],
+  ['sim-sdwan-tools', 'sdwan-tools.js', 'Cisco Catalyst SD-WAN Workbench (10 Tools: OMP, TLOC/BFD, AAR, Policy, QoS, Migration & Challenge)', 'cisco', 'Catalyst SD-WAN', 'Senior', 80, '#/academy/sdwan', '125 unit tests PASS'],
   ['sim-tshoot-218', 'tshoot-sim.js', '4-Stage Branching Incident Troubleshooting Simulator (218 Scenarios)', 'cross-vendor', 'Troubleshooting', 'Senior', 120, '#/academy/tshoot', 'Browser-tested EN/UK/PL'],
   ['sim-fortinet-study', 'academy.js', 'Fortinet FortiOS 7.6 Interactive Study & Change-Plan Workbench', 'fortinet', 'Firewall & Security', 'Senior', 60, '#/academy/fortinet', 'fortinet-test.cjs PASS'],
   ['sim-evidence-reviews', 'academy.js', 'Cross-Vendor Scored Evidence Challenges', 'cross-vendor', 'Troubleshooting', 'Senior', 45, '#/academy/evidence', 'Browser-tested'],

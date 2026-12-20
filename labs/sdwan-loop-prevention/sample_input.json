@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "description": "Simulated evidence (Device tested: 0). Synthetic RFC 1918 / RFC 5737 SD-WAN multi-site topology."
+  },
+  "sites": [
+    { "site_id": 100, "name": "HUB-EAST-1" },
+    { "site_id": 200, "name": "BRANCH-WEST-1" },
+    { "site_id": 200, "name": "BRANCH-WEST-LEGACY" },
+    { "site_id": 300, "name": "BRANCH-SOUTH-1" }
+  ],
+  "edges": [
+    {
+      "site_id": 100,
+      "system_ip": "192.0.2.1",
+      "bgp_as_override": false,
+      "bgp_soo_enabled": true,
+      "ospf_redistributed": false,
+      "ospf_tag_filter": true
+    },
+    {
+      "site_id": 200,
+      "system_ip": "192.0.2.11",
+      "bgp_as_override": true,
+      "bgp_soo_enabled": false,
+      "ospf_redistributed": true,
+      "ospf_tag_filter": false
+    },
+    {
+      "site_id": 300,
+      "system_ip": "192.0.2.21",
+      "bgp_as_override": false,
+      "bgp_soo_enabled": true,
+      "ospf_redistributed": true,
+      "ospf_tag_filter": true
+    }
+  ],
+  "redistribution_rules": [
+    { "site_id": 100, "from_protocol": "omp", "to_protocol": "bgp", "tag_filter_enabled": true, "omp_tag": 65001 },
+    { "site_id": 100, "from_protocol": "bgp", "to_protocol": "omp", "tag_filter_enabled": true, "omp_tag": 65001 },
+    { "site_id": 200, "from_protocol": "omp", "to_protocol": "ospf", "tag_filter_enabled": false, "omp_tag": null },
+    { "site_id": 200, "from_protocol": "ospf", "to_protocol": "omp", "tag_filter_enabled": false, "omp_tag": null },
+    { "site_id": 300, "from_protocol": "omp", "to_protocol": "ospf", "tag_filter_enabled": true, "omp_tag": 300 },
+    { "site_id": 300, "from_protocol": "ospf", "to_protocol": "omp", "tag_filter_enabled": true, "omp_tag": 300 }
+  ],
+  "prefixes": [
+    {
+      "prefix": "10.200.10.0/24",
+      "origin_site": 200,
+      "origin_system_ip": "192.0.2.11",
+      "seen_on": [
+        { "site_id": 200, "system_ip": "192.0.2.12", "learned_from": "ospf", "via_site_id": 100 }
+      ]
+    },
+    {
+      "prefix": "10.300.10.0/24",
+      "origin_site": 300,
+      "origin_system_ip": "192.0.2.21",
+      "seen_on": [
+        { "site_id": 100, "system_ip": "192.0.2.1", "learned_from": "omp", "via_site_id": 300 }
+      ]
+    }
+  ],
+  "advertisement_graph": [
+    { "from": "site200-edge1:ospf", "to": "site200-edge1:omp" },
+    { "from": "site200-edge1:omp", "to": "site100-hub:omp" },
+    { "from": "site100-hub:omp", "to": "site200-edge2:omp" },
+    { "from": "site200-edge2:omp", "to": "site200-edge2:ospf" },
+    { "from": "site200-edge2:ospf", "to": "site200-edge1:ospf" }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "evidence": "Simulated evidence (Device tested: 0)",
+  "vsmart_routes": [
+    {
+      "vpn": 10,
+      "prefix": "10.10.0.0/16",
+      "tloc_ip": "10.255.10.1",
+      "color": "mpls",
+      "encap": "ipsec",
+      "status": "chosen",
+      "origin": "connected"
+    },
+    {
+      "vpn": 10,
+      "prefix": "10.20.0.0/16",
+      "tloc_ip": "10.255.20.1",
+      "color": "biz-internet",
+      "encap": "ipsec",
+      "status": "chosen",
+      "origin": "ospf"
+    },
+    {
+      "vpn": 20,
+      "prefix": "192.0.2.0/24",
+      "tloc_ip": "10.255.30.1",
+      "color": "biz-internet",
+      "encap": "ipsec",
+      "status": "chosen",
+      "origin": "bgp"
+    }
+  ],
+  "edge_routes": [
+    {
+      "vpn": 10,
+      "prefix": "10.10.0.0/16",
+      "tloc_ip": "10.255.10.1",
+      "color": "mpls",
+      "encap": "ipsec",
+      "status": "installed",
+      "origin": "connected"
+    },
+    {
+      "vpn": 10,
+      "prefix": "10.20.0.0/16",
+      "tloc_ip": "10.255.20.1",
+      "color": "biz-internet",
+      "encap": "ipsec",
+      "status": "invalid",
+      "origin": "ospf"
+    },
+    {
+      "vpn": 10,
+      "prefix": "10.99.0.0/16",
+      "tloc_ip": "10.255.99.1",
+      "color": "mpls",
+      "encap": "ipsec",
+      "status": "installed",
+      "origin": "static"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "description": "Simulated evidence (Device tested: 0). Synthetic branch SD-WAN migration readiness gates."
+  },
+  "site_id": "BRANCH-305",
+  "change_ticket": "CHG-0001042",
+  "gates": [
+    { "id": "CONTROL_PLANE_REACHABILITY", "mandatory": true, "status": "PASS", "note": "vBond/vSmart/Manager reachable on TLOCs" },
+    { "id": "CERTIFICATE_VALIDITY", "mandatory": true, "status": "PASS", "note": "cEdge chassis cert valid > 180 days" },
+    { "id": "UNDERLAY_MTU_PMTUD", "mandatory": true, "status": "PASS", "note": "1500B underlay verified, IPsec MSS clamped" },
+    { "id": "LOOP_PREVENTION_TAGS", "mandatory": true, "status": "PASS", "note": "OMP tags configured on dual-homed site" },
+    { "id": "ROLLBACK_CONFIG_VERIFIED", "mandatory": true, "status": "PASS", "note": "Legacy config snapshot archived offline" },
+    { "id": "DUAL_CIRCUIT_FAILOVER", "mandatory": false, "status": "WARN", "note": "LTE backup pending antenna repositioning" },
+    { "id": "LEGACY_ISDN_BACKUP", "mandatory": false, "status": "NOT_APPLICABLE", "note": "No ISDN present at site" }
+  ]
+}

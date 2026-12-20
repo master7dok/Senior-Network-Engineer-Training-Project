@@ -1,0 +1,76 @@
+{
+  "evidence": "Simulated evidence (Device tested: 0)",
+  "policy": {
+    "min_vsmart_up": 2,
+    "min_vmanage_up": 1,
+    "allowed_protocols": ["dtls", "tls"]
+  },
+  "devices": [
+    {
+      "hostname": "br-lon-edge-01",
+      "system_ip": "10.255.10.1",
+      "connections": [
+        {
+          "peer_type": "vsmart",
+          "peer_system_ip": "10.255.0.3",
+          "protocol": "dtls",
+          "local_color": "biz-internet",
+          "state": "up",
+          "uptime_sec": 86400,
+          "last_error": ""
+        },
+        {
+          "peer_type": "vsmart",
+          "peer_system_ip": "10.255.0.4",
+          "protocol": "dtls",
+          "local_color": "mpls",
+          "state": "up",
+          "uptime_sec": 84200,
+          "last_error": ""
+        },
+        {
+          "peer_type": "vmanage",
+          "peer_system_ip": "10.255.0.1",
+          "protocol": "dtls",
+          "local_color": "biz-internet",
+          "state": "up",
+          "uptime_sec": 91200,
+          "last_error": ""
+        }
+      ]
+    },
+    {
+      "hostname": "br-fra-edge-01",
+      "system_ip": "10.255.20.1",
+      "connections": [
+        {
+          "peer_type": "vsmart",
+          "peer_system_ip": "10.255.0.3",
+          "protocol": "dtls",
+          "local_color": "biz-internet",
+          "state": "up",
+          "uptime_sec": 4200,
+          "last_error": ""
+        },
+        {
+          "peer_type": "vsmart",
+          "peer_system_ip": "10.255.0.4",
+          "protocol": "dtls",
+          "local_color": "mpls",
+          "state": "challenge",
+          "uptime_sec": 0,
+          "last_error": "CRTVERFL"
+        },
+        {
+          "peer_type": "vmanage",
+          "peer_system_ip": "10.255.0.1",
+          "protocol": "tls",
+          "local_color": "biz-internet",
+          "state": "down",
+          "uptime_sec": 0,
+          "last_error": "TMO-EXP"
+        }
+      ]
+    }
+  ]
+}

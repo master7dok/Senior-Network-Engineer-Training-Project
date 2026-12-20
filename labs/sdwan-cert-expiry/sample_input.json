@@ -1,0 +1,50 @@
+{
+  "evidence": "Simulated evidence (Device tested: 0)",
+  "reference_date": "2026-12-19T00:00:00Z",
+  "thresholds": {
+    "warning_days": 45,
+    "critical_days": 15
+  },
+  "certificates": [
+    {
+      "hostname": "sdwan-mgr-01",
+      "personality": "vmanage",
+      "system_ip": "10.255.0.1",
+      "serial": "0A1B2C3D01",
+      "issuer": "Enterprise-Root-CA-SIM",
+      "not_before": "2025-01-01T00:00:00Z",
+      "not_after": "2027-06-30T23:59:59Z",
+      "status": "installed"
+    },
+    {
+      "hostname": "sdwan-ctrl-01",
+      "personality": "vsmart",
+      "system_ip": "10.255.0.3",
+      "serial": "0A1B2C3D02",
+      "issuer": "Enterprise-Root-CA-SIM",
+      "not_before": "2025-01-01T00:00:00Z",
+      "not_after": "2027-01-20T23:59:59Z",
+      "status": "installed"
+    },
+    {
+      "hostname": "br-lon-edge-01",
+      "personality": "vedge",
+      "system_ip": "10.255.10.1",
+      "serial": "0A1B2C3D03",
+      "issuer": "Enterprise-Root-CA-SIM",
+      "not_before": "2025-01-01T00:00:00Z",
+      "not_after": "2026-12-28T23:59:59Z",
+      "status": "installed"
+    },
+    {
+      "hostname": "br-fra-edge-01",
+      "personality": "vedge",
+      "system_ip": "10.255.20.1",
+      "serial": "0A1B2C3D04",
+      "issuer": "Enterprise-Root-CA-SIM",
+      "not_before": "2024-01-01T00:00:00Z",
+      "not_after": "2026-12-01T23:59:59Z",
+      "status": "installed"
+    }
+  ]
+}

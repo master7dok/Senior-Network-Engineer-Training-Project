@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "description": "Simulated evidence (Device tested: 0). Synthetic Catalyst SD-WAN policy bundle."
+  },
+  "sla_classes": ["SLA_VOICE", "SLA_BUSINESS"],
+  "prefix_lists": ["PFX_CORP_10", "PFX_VOICE_10"],
+  "app_lists": ["APP_UC_VOICE", "APP_SAAS_O365"],
+  "site_lists": ["SITES_BRANCH_ALL", "SITES_HUB"],
+  "vpn_lists": ["VPN_10_CORP", "VPN_20_GUEST"],
+  "policies": [
+    {
+      "name": "AAR_BRANCH_PRIMARY",
+      "type": "app-route",
+      "applied_site_lists": ["SITES_BRANCH_ALL"],
+      "applied_vpn_lists": ["VPN_10_CORP"],
+      "default_action": "backup-sla",
+      "sequences": [
+        { "seq": 10, "match": { "app_list": "any" }, "action": "sla-class", "sla_class": "SLA_BUSINESS" },
+        { "seq": 20, "match": { "app_list": "APP_UC_VOICE" }, "action": "sla-class", "sla_class": "SLA_VOICE" },
+        { "seq": 30, "match": { "app_list": "APP_SAAS_O365" }, "action": "sla-class", "sla_class": "SLA_MISSING" }
+      ]
+    },
+    {
+      "name": "AAR_BRANCH_CONFLICT",
+      "type": "app-route",
+      "applied_site_lists": ["SITES_BRANCH_ALL"],
+      "applied_vpn_lists": ["VPN_10_CORP"],
+      "default_action": "backup-sla",
+      "sequences": [
+        { "seq": 10, "match": { "prefix_list": "PFX_CORP_10" }, "action": "sla-class", "sla_class": "SLA_BUSINESS" }
+      ]
+    },
+    {
+      "name": "CTRL_BRANCH_OUT",
+      "type": "control",
+      "applied_site_lists": ["SITES_UNKNOWN"],
+      "applied_vpn_lists": ["VPN_10_CORP"],
+      "default_action": "drop",
+      "sequences": [
+        { "seq": 10, "match": { "prefix_list": "PFX_CORP_10" }, "action": "accept" },
+        { "seq": 10, "match": { "prefix_list": "PFX_VOICE_10" }, "action": "accept" }
+      ]
+    }
+  ]
+}

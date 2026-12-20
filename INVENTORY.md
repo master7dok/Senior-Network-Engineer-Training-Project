@@ -5,7 +5,7 @@ Before and after counts use the 17469d4 checkout and the additive curriculum mod
 |Domain|Topics|Interview Q&A|Blocks|Troubleshooting|Labs|Design|PL / UK topic overlays|Remaining topics|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 |Core & Cross-Vendor Engineering|27 → 70|36 → 138|43 → 129|28 → 81|27 → 70|0 → 11|70 / 70|0|
-|Cisco Systems|17 → 508|30 → 1873|23 → 1008|29 → 954|17 → 508|8 → 461|508 / 508|0|
+|Cisco Systems|17 → 633|30 → 2373|23 → 1258|29 → 1204|17 → 633|8 → 586|508 / 508|0|
 |HPE Aruba Networking|14 → 54|28 → 117|21 → 101|23 → 77|14 → 54|0 → 13|54 / 54|0|
 |Palo Alto Networks|15 → 83|27 → 186|16 → 152|16 → 107|15 → 83|0 → 24|83 / 83|0|
 |Fortinet|7 → 113|9 → 351|7 → 338|7 → 146|7 → 113|0 → 40|113 / 113|0|
@@ -16,32 +16,32 @@ Before and after counts use the 17469d4 checkout and the additive curriculum mod
 |Application and Security Services|0 → 108|0 → 278|0 → 218|0 → 176|0 → 108|0 → 75|108 / 108|0|
 |Network Automation|0 → 42|0 → 110|0 → 84|0 → 54|0 → 42|0 → 14|42 / 42|0|
 |Kubernetes, Cilium & Network SRE|0 → 35|0 → 111|0 → 70|0 → 70|0 → 35|0 → 35|35 / 35|0|
-|Total|106 → 1228|172 → 3609|140 → 2512|135 → 1981|106 → 1228|8 → 784|1228 / 1228|0|
+|Total|106 → 1353|172 → 4109|140 → 2762|135 → 2231|106 → 1353|8 → 909|1228 / 1228|0|
 
 ## Procedure labels
 
 Display hints from command-context.js are pattern matches across all blocks. Each block has one primary hint. Mixed procedures can contain additional commands. These counts do not measure verified command syntax or production safety.
 
-- config · 511
-- capture · 38
-- inspect · 570
-- mixed · 1317
+- config · 547
+- capture · 42
+- inspect · 707
+- mixed · 1390
 - disruptive · 30
 - file · 46
 
 The diagnostic quiz contributes 40 additional multiple-choice questions with explanations.
 
-The Academy role deck adds 100 predicted prompts and the timed interviews add 78 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 3827 of 3827 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
+The Academy role deck adds 100 predicted prompts and the timed interviews add 78 opening briefs. Their four incident rounds reuse case material and are excluded from question totals. Across all banks 4327 of 4327 prompts have distinct normalized text. Semantic overlap is possible. The 30 PAN assignments and 12 weekly exercises are tracked separately.
 
-A conservative command-pattern check finds 283 new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. The incident modules pair exercises with verification. The 5 ENCOR trace exercises and 6 scored evidence reviews are counted separately from embedded interview questions. A like-for-like executable CLI count is unavailable for legacy mixed blocks.
+A conservative command-pattern check finds 304 new first blocks with identifiable CLI configuration lines. This is a lower bound, not a syntax or execution test. Remaining first blocks include GUI procedures, worksheets and scripts. The incident modules pair exercises with verification. The 5 ENCOR trace exercises and 6 scored evidence reviews are counted separately from embedded interview questions. A like-for-like executable CLI count is unavailable for legacy mixed blocks.
 
-Matched topic IDs: core-ospfv3-ipv6-design, ipv6-ptb, ra-forwarding, ecmp-hash-skew, frr-ebgp-policy, frr-aggregate, frr-next-hop, frr-community, frr-ospf-stub, frr-ospf-drain, linux-source-policy, linux-vrf-isolation, linux-vlan-parent, linux-bridge-vlan, linux-vxlan, linux-bond, linux-blackhole, linux-rpf, linux-mtu-route, core-ipv6-nat64-464xlat, core-arch-campus-campus2dc, core-arch-enterprise-wan-hybrid, core-arch-dns-dhcp-ipam-ddi, cisco-c9500-c9600-svl-dad, c9k-ha-campus-decision-matrix, cisco-ipv6-fhs, cisco-enterprise-arch-intervlan, cisco-iosxe-qos-mqc, cisco-c9800-ha-rrm, cisco-iosxe-evpn-campus-bgp, c9k-l2-stp-pvst-rstp-timers, c9k-l2-mstp-regions-boundaries, c9k-l2-lacp-state-machine, c9k-l2-etherchannel-load-balance, c9k-l2-unidirectional-udld-loops, c9k-l2-stp-lacp-calc-workbook, cisco-aci-multipod-l3out, cisco-bgp-rpki-addpath-graceful, cisco-ospf-lsa-throttling-lfa, cisco-pbr-fhrp-nsf-sso, rt-rib-fib-cef-hardware-walk, rt-lpm-ad-recursive-ecmp, rt-urpff-asymmetric-ecmp, rt-mtu-mss-pmtud-tunnels, rt-static-sla-eem-track, rt-campus-l2-to-l3-migration, rt-blackhole-asymmetry-triage, rt-ospf-adjacency-fsm-mtu, rt-ospf-lsa-1-to-7-lsdb, rt-ospf-area-design-stub-nssa, rt-ospf-path-selection-e1-e2, rt-ospf-abr-summarization-fa, rt-ospf-sham-virtual-link-transit, rt-ospf-timers-spf-ti-lfa, rt-ospfv3-address-families-sec, rt-ospf-scale-vrf-troubleshooting, rt-bgp-fsm-ibgp-ebgp-nexthop, rt-bgp-13-step-bestpath, rt-bgp-med-aigp-deterministic, rt-bgp-aspath-prepend-loop-sec, rt-bgp-communities-std-ext-large, rt-bgp-route-reflectors-clusters, rt-bgp-multipath-addpath-pic, rt-bgp-policy-orf-soft-reconfig, rt-bgp-security-gtsm-ao-rpki, rt-bgp-dampening-slow-peer, rt-bgp-gr-vs-nsr-gshut, rt-bgp-dual-isp-multihoming, rt-bgp-cloud-aws-azure-hybrid, rt-bgp-peer-templates-dynamic, rt-bgp-vrf-leaking-conditional, rt-eigrp-stub-summary-leak, rt-eigrp-otp-dmvpn-scale, rt-isis-nsap-levels-dis, rt-isis-tlv-lsp-csnp-psnp, rt-isis-leaking-mt-fast-conv, rt-isis-vs-ospf-sp-core, rt-redist-seeds-ad-metrics, rt-redist-two-way-tag-loop, rt-redist-pbr-cat9k-tcam, rt-vrf-lite-isolation-leaking, rt-mpls-ldp-label-forwarding, rt-mpls-l3vpn-mpbgp-rd-rt, rt-sdwan-wan-handover-bgp-omp, rt-mcast-igmp-snooping-querier, rt-mcast-pim-sm-rp-rpf, rt-mcast-anycast-rp-msdp, rt-mcast-ssm-bidir-pim, rt-mcast-ot-scada-video-tshoot, rt-qos-trust-dscp-cos-boundary, rt-qos-mqc-llq-cbwfq-wred, rt-qos-cat9k-uadp-vs-cat8k-hqos, rt-ipv6-addressing-ndp-dad-slaac, rt-ipv6-bgp-ospfv3-eigrpv6, rt-ipv6-nat64-6pe-6vpe, rt-ipv6-pmtud-ra-guard-tshoot, rt-fhrp-hsrp-vrrp-glbp, rt-bfd-async-echo-multihop, rt-ha-nsf-sso-vs-nsr-gr, rt-routing-subsecond-convergence, cisco-ise-coa-mab-iot-profiling, cisco-trustsec-sxp-sgacl, nac-eap-over-lan-8021x-state-machine, nac-eap-fast-peap-tls-legacy-iot, nac-access-switch-radius-scale-tuning, ise-profiling-probes-dhcp-http-snmp, ise-mab-hardening-anti-spoofing-limits, ibns2-c3pl-architecture-vs-legacy, ibns2-voice-vlan-cdp-lldp-med-phones, ibns2-voip-printers-cameras-silent-hosts, ibns2-vrf-mgmt-source-interface-radius, trustsec-sgt-lifecycle-authz-allocation, trustsec-inline-cmd-hardware-mtu, trustsec-sxp-v4-v5-speaker-listener, trustsec-ngfw-sda-interoperability, macsec-8021ae-mka-switch-to-switch, macsec-host-facing-eap-mka-ise, macsec-hardware-capability-wan-circuits, ise-guest-cwa-hotspot-sponsored-flow, ise-posture-anyconnect-agent-vs-agentless, ise-ot-manufacturing-ics-nac-safety, ise-ot-non8021x-scada-plc-hardening, ise-port-security-vs-8021x-mab, ise-nac-cutover-zero-surprise-playbook, c9300-lacp-rehearsal, c9300-edge-boundary, c9300-dhcp-boundary, c9300-dai-static-cell, c9300-mst-boundary, c9300-root-contract, c9300-loopguard-evidence, ios-hsrp-tracking, c9300-ospf-passive, c9300-ospf-maintenance, cat-udld, cat-ipsg, cat-poe, xe-isis-level, nxos-msite, cat-ra-trust, cat-ssm-source, cat-vrf-handoff, cat-bgp-export, c9k-hw-c9200-architecture, c9k-hw-c9300-family, c9k-hw-c9400-chassis, c9k-hw-c9500-vs-9500x, c9k-hw-c9600-chassis-core, c9k-fwd-cam-tcam-sdm, c9k-fwd-buffers-microbursts, c9k-sec-vlan-pvlan-qinq, c9k-sec-fhs-dai-ipsg-ot, c9k-sec-portsec-storm-macflap, c9k-sec-ot-industrial-switching, c9k-phy-copper-mgig-tdr, c9k-phy-transceivers-fec-dac, c9k-poe-standards-lldp-ap, c9k-poe-psu-derating-stackpower, c9k-cap-c9500-modernization-hld, c9k-cap-c9500-lld-cutover-runbook, catc-pnp-claiming-rma-greenfield-brownfield, catc-templates-velocity-vs-jinja2-syntax-variables, catc-templates-standardization-vlan-ntp-syslog-radius, wifi-mig-rf-ap-placement-poe-switch, sda5c4-underlay-isis-fundamentals, sda5c4-underlay-mtu-9100, sda5c4-underlay-bfd-tuning, sda5c4-underlay-security-copp, sda5c4-lisp-anycast-gateway, sda5c4-vxlan-macsec-8021ae-combined, sda5c4-policy-vxlan-gpo-vs-sxp, sda5c4-border-handoff-auto-vs-manual, sda5c4-border-fusion-router-vs-firewall, sda5c4-border-shared-services-vrf-leaking, sda5c4-border-dual-ecmp-asymmetry-drops, sda5c4-border-routing-policy-summarization, sda5c4-border-dc-integration-aci-evpn, sda5c4-border-wan-sdwan-segmentation, sda5c4-wlind-ot-it-manufacturing, aruba-cx-vsx-upgrade-splitbrain, aruba-cx-evpn-vxlan-campus, aruba-clearpass-ubt-dynamic-seg, aruba-cisco-migration-playbook, aruba-central-groups-templates, aruba-central-hierarchy-multi-edit, cx6200-ap-trunk, cx6200-lldp-audit, cx-vsx-downlink, cx-vsx-peer-health, cx-checkpoint, cx-relay-scope, cx-lacp-partner, forti-ot-iec62443-nis2, forti-b3-sslvpn-ikev2-tcp443-migration, forti-b3-sdwan-active-passive-sla, forti-b3-sdwan-app-steering-dns-isdb, forti-b3-advpn2-brownout-asymmetry, forti-b3-fgcp-upgrade-maintenance-deep, forti-b3-fgcp-splitbrain-debug, forti-b3-fgsp-vs-virtual-clustering, fg-fgcp-udp, ft-trial, ft-admin, ft-relay, ft-clock, ftw-zones, forti-b3-fmg-workspace-locking-install, forti-b3-faz-ingestion-retention-sizing, forti-b3-faz-event-handlers-siem-soc, junos-apply-groups-upgrades-lifecycle, junos-cisco-iosxe-transition, junos-ex-architecture-els, junos-vlan-irb-native-ae-lacp, junos-rstp-mstp-vstp-bpdu-loop, junos-catalyst-vs-ex-nac-comparison, junos-qfx-evpn-anycast-dist-routing, junos-qfx-spine-leaf-dci-type5, junos-nexus-vs-qfx-apstra, junos-ospf-ospfv3-deep-dive, junos-isis-enterprise-engineering, junos-bgp-policies-rr-tshoot, junos-redistribution-nsr-gres, junos-srx-mnha-vs-chassis-cluster, jn-isis-net, jn-ldp-path, jn-filter-range, jn-passive-edge, jn-rpm-source, jn-count-terms, jn-31-underlay, jn-re-sync, arista-mlag-peerlink-reload-orphan, arista-ospf-vs-ebgp-underlay, arista-bgp-policies-peergroups, arista-bfd-ecmp-resilient-scale, arista-vtep-l2vni-l3vni-rdrt, arista-evpn-types-arp-suppression, arista-anycast-mlag-vs-evpn-mh, arista-border-leaf-vrf-leaking, arista-multisite-dci-mtu-planning, eos-minlinks, eos-mirror-direction, eos-sflow-bias, eos-root-boundary, eos-bgp-route-budget, eos-preboot, eos-default-contract, arista-rocev2-rdma-pfc-ecn-dcqcn, arista-100g-400g-800g-optics-fec, extreme-voss-spbm-isis-arch, extreme-voss-l3vsn-ipshortcuts-rsmlt, extreme-voss-smlt-vist-redundancy, extreme-voss-spbm-multicast, extreme-voss-fabric-attach-extend, extreme-campus-to-fabric-migration, exos-jumbo-path, extreme-vlan-vs-evpn-vs-spbm, aws-nat-return, aws-tgw-separation, azure-nva-asymmetry, gcp-tagged-route, gcp-dns-shadow, cloud-aws-tgw-gwlb-inspection, cloud-multicloud-hybrid-dns, cloud-aws-vpc-cidr-ipam, cloud-aws-igw-natgw-privatelink, cloud-aws-tgw-rt-propagation, cloud-azure-vnet-udr-effective, cloud-finops-flowlogs-observability, svc-zscaler-zia-gre-ipsec, svc-zscaler-branch-connector-nat-mtu, svc-infoblox-dns-anycast-bgp-views, svc-infoblox-dhcp-failover-option82-ipam, svc-cf-magic-wan-gre-ipsec-mss, svc-bluecat-dhcp-failover-dns-deployment, cn-linux-netns-veth-bridge, cn-linux-pbr-iprule-ecmp, cn-linux-arp-ndp-gc-arpflux, cn-linux-bonding-lacp-vlan-vrf, cn-linux-conntrack-nftables, cn-linux-nat-rpfilter-modes, cn-linux-mtu-pmtud-mss, cn-container-overlay-ns-ew-flows.
+Matched topic IDs: core-ospfv3-ipv6-design, ipv6-ptb, ra-forwarding, ecmp-hash-skew, frr-ebgp-policy, frr-aggregate, frr-next-hop, frr-community, frr-ospf-stub, frr-ospf-drain, linux-source-policy, linux-vrf-isolation, linux-vlan-parent, linux-bridge-vlan, linux-vxlan, linux-bond, linux-blackhole, linux-rpf, linux-mtu-route, core-ipv6-nat64-464xlat, core-arch-campus-campus2dc, core-arch-enterprise-wan-hybrid, core-arch-dns-dhcp-ipam-ddi, cisco-c9500-c9600-svl-dad, c9k-ha-campus-decision-matrix, cisco-ipv6-fhs, cisco-enterprise-arch-intervlan, cisco-iosxe-qos-mqc, cisco-c9800-ha-rrm, cisco-iosxe-evpn-campus-bgp, c9k-l2-stp-pvst-rstp-timers, c9k-l2-mstp-regions-boundaries, c9k-l2-lacp-state-machine, c9k-l2-etherchannel-load-balance, c9k-l2-unidirectional-udld-loops, c9k-l2-stp-lacp-calc-workbook, cisco-aci-multipod-l3out, cisco-bgp-rpki-addpath-graceful, cisco-ospf-lsa-throttling-lfa, cisco-pbr-fhrp-nsf-sso, rt-rib-fib-cef-hardware-walk, rt-lpm-ad-recursive-ecmp, rt-urpff-asymmetric-ecmp, rt-mtu-mss-pmtud-tunnels, rt-static-sla-eem-track, rt-campus-l2-to-l3-migration, rt-blackhole-asymmetry-triage, rt-ospf-adjacency-fsm-mtu, rt-ospf-lsa-1-to-7-lsdb, rt-ospf-area-design-stub-nssa, rt-ospf-path-selection-e1-e2, rt-ospf-abr-summarization-fa, rt-ospf-sham-virtual-link-transit, rt-ospf-timers-spf-ti-lfa, rt-ospfv3-address-families-sec, rt-ospf-scale-vrf-troubleshooting, rt-bgp-fsm-ibgp-ebgp-nexthop, rt-bgp-13-step-bestpath, rt-bgp-med-aigp-deterministic, rt-bgp-aspath-prepend-loop-sec, rt-bgp-communities-std-ext-large, rt-bgp-route-reflectors-clusters, rt-bgp-multipath-addpath-pic, rt-bgp-policy-orf-soft-reconfig, rt-bgp-security-gtsm-ao-rpki, rt-bgp-dampening-slow-peer, rt-bgp-gr-vs-nsr-gshut, rt-bgp-dual-isp-multihoming, rt-bgp-cloud-aws-azure-hybrid, rt-bgp-peer-templates-dynamic, rt-bgp-vrf-leaking-conditional, rt-eigrp-stub-summary-leak, rt-eigrp-otp-dmvpn-scale, rt-isis-nsap-levels-dis, rt-isis-tlv-lsp-csnp-psnp, rt-isis-leaking-mt-fast-conv, rt-isis-vs-ospf-sp-core, rt-redist-seeds-ad-metrics, rt-redist-two-way-tag-loop, rt-redist-pbr-cat9k-tcam, rt-vrf-lite-isolation-leaking, rt-mpls-ldp-label-forwarding, rt-mpls-l3vpn-mpbgp-rd-rt, rt-sdwan-wan-handover-bgp-omp, rt-mcast-igmp-snooping-querier, rt-mcast-pim-sm-rp-rpf, rt-mcast-anycast-rp-msdp, rt-mcast-ssm-bidir-pim, rt-mcast-ot-scada-video-tshoot, rt-qos-trust-dscp-cos-boundary, rt-qos-mqc-llq-cbwfq-wred, rt-qos-cat9k-uadp-vs-cat8k-hqos, rt-ipv6-addressing-ndp-dad-slaac, rt-ipv6-bgp-ospfv3-eigrpv6, rt-ipv6-nat64-6pe-6vpe, rt-ipv6-pmtud-ra-guard-tshoot, rt-fhrp-hsrp-vrrp-glbp, rt-bfd-async-echo-multihop, rt-ha-nsf-sso-vs-nsr-gr, rt-routing-subsecond-convergence, cisco-ise-coa-mab-iot-profiling, cisco-trustsec-sxp-sgacl, nac-eap-over-lan-8021x-state-machine, nac-eap-fast-peap-tls-legacy-iot, nac-access-switch-radius-scale-tuning, ise-profiling-probes-dhcp-http-snmp, ise-mab-hardening-anti-spoofing-limits, ibns2-c3pl-architecture-vs-legacy, ibns2-voice-vlan-cdp-lldp-med-phones, ibns2-voip-printers-cameras-silent-hosts, ibns2-vrf-mgmt-source-interface-radius, trustsec-sgt-lifecycle-authz-allocation, trustsec-inline-cmd-hardware-mtu, trustsec-sxp-v4-v5-speaker-listener, trustsec-ngfw-sda-interoperability, macsec-8021ae-mka-switch-to-switch, macsec-host-facing-eap-mka-ise, macsec-hardware-capability-wan-circuits, ise-guest-cwa-hotspot-sponsored-flow, ise-posture-anyconnect-agent-vs-agentless, ise-ot-manufacturing-ics-nac-safety, ise-ot-non8021x-scada-plc-hardening, ise-port-security-vs-8021x-mab, ise-nac-cutover-zero-surprise-playbook, c9300-lacp-rehearsal, c9300-edge-boundary, c9300-dhcp-boundary, c9300-dai-static-cell, c9300-mst-boundary, c9300-root-contract, c9300-loopguard-evidence, ios-hsrp-tracking, c9300-ospf-passive, c9300-ospf-maintenance, cat-udld, cat-ipsg, cat-poe, xe-isis-level, nxos-msite, cat-ra-trust, cat-ssm-source, cat-vrf-handoff, cat-bgp-export, c9k-hw-c9200-architecture, c9k-hw-c9300-family, c9k-hw-c9400-chassis, c9k-hw-c9500-vs-9500x, c9k-hw-c9600-chassis-core, c9k-fwd-cam-tcam-sdm, c9k-fwd-buffers-microbursts, c9k-sec-vlan-pvlan-qinq, c9k-sec-fhs-dai-ipsg-ot, c9k-sec-portsec-storm-macflap, c9k-sec-ot-industrial-switching, c9k-phy-copper-mgig-tdr, c9k-phy-transceivers-fec-dac, c9k-poe-standards-lldp-ap, c9k-poe-psu-derating-stackpower, c9k-cap-c9500-modernization-hld, c9k-cap-c9500-lld-cutover-runbook, catc-pnp-claiming-rma-greenfield-brownfield, catc-templates-velocity-vs-jinja2-syntax-variables, catc-templates-standardization-vlan-ntp-syslog-radius, wifi-mig-rf-ap-placement-poe-switch, sda5c4-underlay-isis-fundamentals, sda5c4-underlay-mtu-9100, sda5c4-underlay-bfd-tuning, sda5c4-underlay-security-copp, sda5c4-lisp-anycast-gateway, sda5c4-vxlan-macsec-8021ae-combined, sda5c4-policy-vxlan-gpo-vs-sxp, sda5c4-border-handoff-auto-vs-manual, sda5c4-border-fusion-router-vs-firewall, sda5c4-border-shared-services-vrf-leaking, sda5c4-border-dual-ecmp-asymmetry-drops, sda5c4-border-routing-policy-summarization, sda5c4-border-dc-integration-aci-evpn, sda5c4-border-wan-sdwan-segmentation, sda5c4-wlind-ot-it-manufacturing, sdwan5d1-onb-manual-bootstrap, sdwan5d1-vpn-0-transport-design, sdwan5d1-vpn-512-mgmt-oob, sdwan5d1-vpn-service-segmentation, sdwan5d1-tloc-extension-l2-l3, sdwan5d1-mtu-pmtud-mss-clamping, sdwan5d1-rt-service-bgp-design, sdwan5d1-rt-service-ospf-design, sdwan5d1-rt-omp-bgp-loop-prev, sdwan5d1-rt-omp-ospf-loop-prev, sdwan5d1-rt-dual-edge-dc-ha, sdwan5d1-rt-static-tracking-sla, sdwan5d1-pol-local-ctrl-bgp-ospf, sdwan5d1-qos-adaptive-tunnel-qos, sdwan5d1-appqoe-lossy-satellite-lte, sdwan5d1-sec-dia-architecture, sdwan5d1-sec-ddos-copp-wan, sdwan5d1-cloud-onramp-aws, sdwan5d1-cloud-onramp-azure, sdwan5d1-cloud-onramp-gcp, sdwan5d1-mig-mpls-to-sdwan-phases, aruba-cx-vsx-upgrade-splitbrain, aruba-cx-evpn-vxlan-campus, aruba-clearpass-ubt-dynamic-seg, aruba-cisco-migration-playbook, aruba-central-groups-templates, aruba-central-hierarchy-multi-edit, cx6200-ap-trunk, cx6200-lldp-audit, cx-vsx-downlink, cx-vsx-peer-health, cx-checkpoint, cx-relay-scope, cx-lacp-partner, forti-ot-iec62443-nis2, forti-b3-sslvpn-ikev2-tcp443-migration, forti-b3-sdwan-active-passive-sla, forti-b3-sdwan-app-steering-dns-isdb, forti-b3-advpn2-brownout-asymmetry, forti-b3-fgcp-upgrade-maintenance-deep, forti-b3-fgcp-splitbrain-debug, forti-b3-fgsp-vs-virtual-clustering, fg-fgcp-udp, ft-trial, ft-admin, ft-relay, ft-clock, ftw-zones, forti-b3-fmg-workspace-locking-install, forti-b3-faz-ingestion-retention-sizing, forti-b3-faz-event-handlers-siem-soc, junos-apply-groups-upgrades-lifecycle, junos-cisco-iosxe-transition, junos-ex-architecture-els, junos-vlan-irb-native-ae-lacp, junos-rstp-mstp-vstp-bpdu-loop, junos-catalyst-vs-ex-nac-comparison, junos-qfx-evpn-anycast-dist-routing, junos-qfx-spine-leaf-dci-type5, junos-nexus-vs-qfx-apstra, junos-ospf-ospfv3-deep-dive, junos-isis-enterprise-engineering, junos-bgp-policies-rr-tshoot, junos-redistribution-nsr-gres, junos-srx-mnha-vs-chassis-cluster, jn-isis-net, jn-ldp-path, jn-filter-range, jn-passive-edge, jn-rpm-source, jn-count-terms, jn-31-underlay, jn-re-sync, arista-mlag-peerlink-reload-orphan, arista-ospf-vs-ebgp-underlay, arista-bgp-policies-peergroups, arista-bfd-ecmp-resilient-scale, arista-vtep-l2vni-l3vni-rdrt, arista-evpn-types-arp-suppression, arista-anycast-mlag-vs-evpn-mh, arista-border-leaf-vrf-leaking, arista-multisite-dci-mtu-planning, eos-minlinks, eos-mirror-direction, eos-sflow-bias, eos-root-boundary, eos-bgp-route-budget, eos-preboot, eos-default-contract, arista-rocev2-rdma-pfc-ecn-dcqcn, arista-100g-400g-800g-optics-fec, extreme-voss-spbm-isis-arch, extreme-voss-l3vsn-ipshortcuts-rsmlt, extreme-voss-smlt-vist-redundancy, extreme-voss-spbm-multicast, extreme-voss-fabric-attach-extend, extreme-campus-to-fabric-migration, exos-jumbo-path, extreme-vlan-vs-evpn-vs-spbm, aws-nat-return, aws-tgw-separation, azure-nva-asymmetry, gcp-tagged-route, gcp-dns-shadow, cloud-aws-tgw-gwlb-inspection, cloud-multicloud-hybrid-dns, cloud-aws-vpc-cidr-ipam, cloud-aws-igw-natgw-privatelink, cloud-aws-tgw-rt-propagation, cloud-azure-vnet-udr-effective, cloud-finops-flowlogs-observability, svc-zscaler-zia-gre-ipsec, svc-zscaler-branch-connector-nat-mtu, svc-infoblox-dns-anycast-bgp-views, svc-infoblox-dhcp-failover-option82-ipam, svc-cf-magic-wan-gre-ipsec-mss, svc-bluecat-dhcp-failover-dns-deployment, cn-linux-netns-veth-bridge, cn-linux-pbr-iprule-ecmp, cn-linux-arp-ndp-gc-arpflux, cn-linux-bonding-lacp-vlan-vrf, cn-linux-conntrack-nftables, cn-linux-nat-rpfilter-modes, cn-linux-mtu-pmtud-mss, cn-container-overlay-ns-ew-flows.
 
 ## Reference coverage
 
-Distinct new topic reference URLs after removing section anchors: 1256. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
+Distinct new topic reference URLs after removing section anchors: 1311. Review status refers to document access during authoring. It does not certify every command, software version or linked page. Baseline sources were not reverified.
 
-### Pending review (852)
+### Pending review (907)
 
 - <https://anta.arista.com/stable>
 - <https://aristanetworks.github.io/cloudvision-apis/>
@@ -76,6 +76,7 @@ Distinct new topic reference URLs after removing section anchors: 1256. Review s
 - <https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/>
 - <https://cabforum.org/working-groups/server/baseline-requirements/requirements/>
 - <https://carlmontanari.github.io/scrapli/>
+- <https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview>
 - <https://clouddocs.f5.com/products/extensions/f5-appsvcs-extension/latest/>
 - <https://clouddocs.f5.com/products/extensions/f5-declarative-onboarding/latest/>
 - <https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final>
@@ -109,6 +110,7 @@ Distinct new topic reference URLs after removing section anchors: 1256. Review s
 - <https://developer.cisco.com/docs/dna-center/>
 - <https://developer.cisco.com/docs/ios-xe/>
 - <https://developer.cisco.com/docs/modeling-labs/>
+- <https://developer.cisco.com/docs/sdwan/>
 - <https://developer.hashicorp.com/terraform/language/modules/develop/refactoring>
 - <https://developer.hashicorp.com/terraform/language/state>
 - <https://developer.hashicorp.com/vault/docs/auth/jwt>
@@ -126,6 +128,7 @@ Distinct new topic reference URLs after removing section anchors: 1256. Review s
 - <https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/>
 - <https://docdb.cept.org/>
 - <https://docs.ansible.com/ansible/latest/collections/arista/eos/index.html>
+- <https://docs.ansible.com/ansible/latest/collections/cisco/catalystwan/index.html>
 - <https://docs.ansible.com/ansible/latest/collections/cisco/ios/index.html>
 - <https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html>
 - <https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html>
@@ -141,6 +144,7 @@ Distinct new topic reference URLs after removing section anchors: 1256. Review s
 - <https://docs.aws.amazon.com/vpc/latest/ipam/what-is-ipam.html>
 - <https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html>
 - <https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html>
+- <https://docs.aws.amazon.com/vpc/latest/tgw/tgw-connect.html>
 - <https://docs.aws.amazon.com/vpc/latest/tgw/tgw-sharing.html>
 - <https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html>
 - <https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html>
@@ -359,6 +363,7 @@ Distinct new topic reference URLs after removing section anchors: 1256. Review s
 - <https://pubhub.devnetcloud.com/media/genie-docs/docs/userguide/index.html>
 - <https://pubhub.devnetcloud.com/media/pyats/docs/overview/index.html>
 - <https://pybatfish.readthedocs.io/en/latest/>
+- <https://registry.terraform.io/providers/CiscoDevNet/sdwan/latest/docs>
 - <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fw-monitor.htm>
 - <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/mgmt_cli.htm>
 - <https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_AdminGuide/Content/Topics-GAG/Snapshot-Management.htm>
@@ -443,6 +448,10 @@ Distinct new topic reference URLs after removing section anchors: 1256. Review s
 - <https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html>
 - <https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-736282.html>
 - <https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-736950.html>
+- <https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8000v-edge-software/datasheet-c78-744100.html>
+- <https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8200-series-edge-platforms/nb-06-cat8200-series-edge-plat-ds-cte-en.html>
+- <https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/datasheet-c78-744088.html>
+- <https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8500-series-edge-platforms/datasheet-c78-744089.html>
 - <https://www.cisco.com/c/en/us/products/collateral/security/identity-services-engine/ise-licensing-guide-og.html>
 - <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html>
 - <https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html>
@@ -465,6 +474,8 @@ Distinct new topic reference URLs after removing section anchors: 1256. Review s
 - <https://www.cisco.com/c/en/us/solutions/enterprise-networks/802-11be-wifi-7/index.html>
 - <https://www.cisco.com/c/en/us/solutions/enterprise-networks/software-defined-access/compatibility-matrix.html>
 - <https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html>
+- <https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/214509-troubleshoot-control-connections.html>
+- <https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/215602-troubleshoot-application-aware-routing.html>
 - <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/216231-upgrade-guide-for-cisco-catalyst-9000-sw.html>
 - <https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9120axe-access-point/221056-understand-the-ap-join-process-with-the-03.html>
 - <https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/213937-understand-catalyst-9800-wireless-control.html>
@@ -581,8 +592,33 @@ Distinct new topic reference URLs after removing section anchors: 1256. Review s
 - <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irs-ovrvw-cf.html>
 - <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irs-scty-0.html>
 - <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irs-uloop-local-avoid.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/sdwan-cr-book.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/appqoe/ios-xe-17/appqoe-book-xe.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/cloudonramp/ios-xe-17/cloud-onramp-book-xe.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/cloudonramp/ios-xe-17/cloud-onramp-book-xe/m-cloud-onramp-for-iaas.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/multi-region-fabric/multi-region-fabric-book-xe.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe.html>
 - <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/application-aware-routing.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/qos/ios-xe-17/qos-book-xe.html>
 - <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-book-xe.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/cisco-sdwan-rebranding.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/config-backup-restore.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/firewall-ports-for-sdwan-deployments.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-overview.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/manage-cluster.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/manage-config-groups.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/manage-vmanage-cluster.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/sdwan-xe-gs-book_chapter_0100.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/troubleshoot-sdwan.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/upgrade-routers.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/ios-xe-17/systems-interfaces-book-xe.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/vedge-20-x/systems-interfaces-book-xe-sdwan.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/vedge-20-x/systems-interfaces-book.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/vedge-20-x/systems-interfaces-book/system-ip.html>
+- <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release/compat-matrix/compatibility-and-server-recommendations.html>
 - <https://www.cisco.com/c/en/us/td/docs/security/firepower/740/configuration/guide/fpmc-config-guide-v74/cisco_trustsec_integration.html>
 - <https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3.html>
 - <https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_pxgrid.html>
@@ -601,6 +637,8 @@ Distinct new topic reference URLs after removing section anchors: 1256. Review s
 - <https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-deployment-guide.html>
 - <https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html>
 - <https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-segmentation-design-guide.html>
+- <https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html>
+- <https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-sase-design-guide.html>
 - <https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/HA_campus_DG/hacampusdg.html>
 - <https://www.cisco.com/c/en/us/td/docs/solutions/Verticals/Manufacturing/manufacturing-cvd.html>
 - <https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/cts/cisco-trustsec-configuration-guide/security-group-acls.html>
@@ -852,35 +890,52 @@ Distinct new topic reference URLs after removing section anchors: 1256. Review s
 - <https://www.rfc-editor.org/info/rfc9438/>
 - <https://www.rfc-editor.org/info/rfc9887/>
 - <https://www.rfc-editor.org/rfc/rfc1918>
+- <https://www.rfc-editor.org/rfc/rfc2328>
 - <https://www.rfc-editor.org/rfc/rfc2474>
 - <https://www.rfc-editor.org/rfc/rfc2865>
 - <https://www.rfc-editor.org/rfc/rfc2983>
 - <https://www.rfc-editor.org/rfc/rfc3021>
+- <https://www.rfc-editor.org/rfc/rfc3704>
 - <https://www.rfc-editor.org/rfc/rfc4271>
+- <https://www.rfc-editor.org/rfc/rfc4301>
+- <https://www.rfc-editor.org/rfc/rfc4303>
+- <https://www.rfc-editor.org/rfc/rfc4577>
+- <https://www.rfc-editor.org/rfc/rfc4594>
 - <https://www.rfc-editor.org/rfc/rfc4607>
 - <https://www.rfc-editor.org/rfc/rfc4607.html>
 - <https://www.rfc-editor.org/rfc/rfc4821>
 - <https://www.rfc-editor.org/rfc/rfc5176>
 - <https://www.rfc-editor.org/rfc/rfc5216>
+- <https://www.rfc-editor.org/rfc/rfc5280>
 - <https://www.rfc-editor.org/rfc/rfc5304>
 - <https://www.rfc-editor.org/rfc/rfc5305>
 - <https://www.rfc-editor.org/rfc/rfc5310>
+- <https://www.rfc-editor.org/rfc/rfc5389>
 - <https://www.rfc-editor.org/rfc/rfc5415>
 - <https://www.rfc-editor.org/rfc/rfc5737>
+- <https://www.rfc-editor.org/rfc/rfc5798>
 - <https://www.rfc-editor.org/rfc/rfc5880>
+- <https://www.rfc-editor.org/rfc/rfc5881>
+- <https://www.rfc-editor.org/rfc/rfc6040>
+- <https://www.rfc-editor.org/rfc/rfc6347>
+- <https://www.rfc-editor.org/rfc/rfc6479>
 - <https://www.rfc-editor.org/rfc/rfc6830>
 - <https://www.rfc-editor.org/rfc/rfc6833>
 - <https://www.rfc-editor.org/rfc/rfc6960>
+- <https://www.rfc-editor.org/rfc/rfc6996>
+- <https://www.rfc-editor.org/rfc/rfc7011>
 - <https://www.rfc-editor.org/rfc/rfc7170>
 - <https://www.rfc-editor.org/rfc/rfc7348>
 - <https://www.rfc-editor.org/rfc/rfc7432>
 - <https://www.rfc-editor.org/rfc/rfc7761>
+- <https://www.rfc-editor.org/rfc/rfc7868>
 - <https://www.rfc-editor.org/rfc/rfc791>
 - <https://www.rfc-editor.org/rfc/rfc8200>
 - <https://www.rfc-editor.org/rfc/rfc8365>
 - <https://www.rfc-editor.org/rfc/rfc8446>
 - <https://www.rfc-editor.org/rfc/rfc8899>
 - <https://www.rfc-editor.org/rfc/rfc8907.html>
+- <https://www.rfc-editor.org/rfc/rfc9147>
 - <https://www.rfc-editor.org/rfc/rfc9190>
 - <https://www.rfc-editor.org/rfc/rfc9300>
 - <https://www.rfc-editor.org/rfc/rfc9301>

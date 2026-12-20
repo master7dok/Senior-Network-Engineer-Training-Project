@@ -1,0 +1,57 @@
+{
+  "evidence": "Simulated evidence (Device tested: 0)",
+  "tlocs": [
+    {
+      "hostname": "br-lon-edge-01",
+      "site_id": 1010,
+      "system_ip": "10.255.10.1",
+      "color": "mpls",
+      "encap": "ipsec",
+      "private_ip": "10.100.10.2",
+      "private_port": 12346,
+      "public_ip": "10.100.10.2",
+      "public_port": 12346,
+      "status": "installed",
+      "restrict": true
+    },
+    {
+      "hostname": "br-lon-edge-01",
+      "site_id": 1010,
+      "system_ip": "10.255.10.1",
+      "color": "biz-internet",
+      "encap": "ipsec",
+      "private_ip": "192.168.10.2",
+      "private_port": 12346,
+      "public_ip": "198.51.100.10",
+      "public_port": 12346,
+      "status": "installed",
+      "restrict": false
+    },
+    {
+      "hostname": "br-fra-edge-01",
+      "site_id": 1020,
+      "system_ip": "10.255.10.1",
+      "color": "mpls",
+      "encap": "ipsec",
+      "private_ip": "10.100.20.2",
+      "private_port": 12366,
+      "public_ip": "10.100.20.2",
+      "public_port": 12366,
+      "status": "installed",
+      "restrict": false
+    },
+    {
+      "hostname": "br-mad-edge-01",
+      "site_id": 1030,
+      "system_ip": "10.255.30.1",
+      "color": "gold-custom",
+      "encap": "vxlan",
+      "private_ip": "10.100.30.2",
+      "private_port": 0,
+      "public_ip": "203.0.113.30",
+      "public_port": 12346,
+      "status": "invalid",
+      "restrict": false
+    }
+  ]
+}

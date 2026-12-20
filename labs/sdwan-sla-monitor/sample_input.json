@@ -1,0 +1,47 @@
+{
+  "evidence": "Simulated evidence (Device tested: 0)",
+  "sla_classes": {
+    "voice": {
+      "max_latency_ms": 150.0,
+      "max_jitter_ms": 30.0,
+      "max_loss_pct": 1.0
+    },
+    "critical-data": {
+      "max_latency_ms": 200.0,
+      "max_jitter_ms": 50.0,
+      "max_loss_pct": 2.0
+    }
+  },
+  "tunnels": [
+    {
+      "tunnel_id": "br-lon->hub:mpls",
+      "src_system_ip": "10.255.10.1",
+      "dst_system_ip": "10.255.100.1",
+      "color": "mpls",
+      "latency_ms": 24.5,
+      "jitter_ms": 3.2,
+      "loss_pct": 0.1,
+      "sla_class": "voice"
+    },
+    {
+      "tunnel_id": "br-lon->hub:biz-internet",
+      "src_system_ip": "10.255.10.1",
+      "dst_system_ip": "10.255.100.1",
+      "color": "biz-internet",
+      "latency_ms": 168.0,
+      "jitter_ms": 35.4,
+      "loss_pct": 1.8,
+      "sla_class": "voice"
+    },
+    {
+      "tunnel_id": "br-fra->hub:biz-internet",
+      "src_system_ip": "10.255.20.1",
+      "dst_system_ip": "10.255.100.1",
+      "color": "biz-internet",
+      "latency_ms": 85.0,
+      "jitter_ms": 12.0,
+      "loss_pct": 0.5,
+      "sla_class": "critical-data"
+    }
+  ]
+}

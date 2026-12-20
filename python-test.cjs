@@ -129,7 +129,22 @@ for(const labTest of [
  'labs/sda-anycast-gw-consistency/test_anycast_gw.py',
  'labs/sda-extended-node-auditor/test_extended_nodes.py',
  'labs/sda-host-mobility-tracker/test_host_mobility.py',
- 'labs/sda-migration-readiness-engine/test_sda_migration.py'
+ 'labs/sda-migration-readiness-engine/test_sda_migration.py',
+ 'labs/sdwan-device-inventory/test_inventory.py',
+ 'labs/sdwan-control-connections/test_control.py',
+ 'labs/sdwan-cert-expiry/test_certs.py',
+ 'labs/sdwan-omp-reconciler/test_omp.py',
+ 'labs/sdwan-tloc-consistency/test_tloc.py',
+ 'labs/sdwan-bfd-analyzer/test_bfd.py',
+ 'labs/sdwan-sla-monitor/test_sla.py',
+ 'labs/sdwan-aar-selector/test_aar.py',
+ 'labs/sdwan-loop-prevention/test_loops.py',
+ 'labs/sdwan-policy-consistency/test_policy.py',
+ 'labs/sdwan-vpn-segmentation/test_vpn_seg.py',
+ 'labs/sdwan-qos-planner/test_qos.py',
+ 'labs/sdwan-wan-cost-optimizer/test_cost.py',
+ 'labs/sdwan-migration-readiness/test_readiness.py',
+ 'labs/sdwan-config-drift/test_drift.py'
 ]){
  execFileSync(process.env.PYTHON||'python3',['-B',require('node:path').join(__dirname,labTest)],{cwd:__dirname,encoding:'utf8',timeout:15000})
  console.log('PASS',labTest)

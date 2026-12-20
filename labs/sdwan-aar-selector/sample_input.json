@@ -1,0 +1,65 @@
+{
+  "evidence": "Simulated evidence (Device tested: 0)",
+  "sla_classes": {
+    "voice": {
+      "max_latency_ms": 150.0,
+      "max_jitter_ms": 30.0,
+      "max_loss_pct": 1.0
+    },
+    "erp": {
+      "max_latency_ms": 200.0,
+      "max_jitter_ms": 40.0,
+      "max_loss_pct": 2.0
+    }
+  },
+  "tunnels": [
+    {
+      "tunnel_id": "t-mpls",
+      "color": "mpls",
+      "state": "up",
+      "latency_ms": 185.0,
+      "jitter_ms": 35.0,
+      "loss_pct": 1.8
+    },
+    {
+      "tunnel_id": "t-biz-inet",
+      "color": "biz-internet",
+      "state": "up",
+      "latency_ms": 48.0,
+      "jitter_ms": 6.5,
+      "loss_pct": 0.2
+    },
+    {
+      "tunnel_id": "t-lte",
+      "color": "lte",
+      "state": "up",
+      "latency_ms": 110.0,
+      "jitter_ms": 18.0,
+      "loss_pct": 0.6
+    },
+    {
+      "tunnel_id": "t-pub-down",
+      "color": "public-internet",
+      "state": "down",
+      "latency_ms": 20.0,
+      "jitter_ms": 2.0,
+      "loss_pct": 0.0
+    }
+  ],
+  "flows": [
+    {
+      "name": "voip-rtp",
+      "sla_class": "voice",
+      "preferred_colors": ["mpls"],
+      "backup_colors": ["biz-internet", "lte"],
+      "fallback_action": "strict-drop"
+    },
+    {
+      "name": "sap-erp",
+      "sla_class": "erp",
+      "preferred_colors": ["mpls"],
+      "backup_colors": ["biz-internet"],
+      "fallback_action": "best-of-worst"
+    }
+  ]
+}

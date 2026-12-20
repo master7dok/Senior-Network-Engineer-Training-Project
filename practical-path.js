@@ -43,6 +43,17 @@
     { week: 12, track: 'path-a', session: 'weekend', title: 'Principal Architecture Defense & Portfolio Pack', objective: 'Deliver a 50-site migration HLD/LLD + timed mock panel interview.', lesson: '#/academy/projects', task: 'Complete 1 SD-Access or Wireless capstone + 2 timed panels in English.', env: 'Browser + Notes', evidence: 'Completed rubric + sanitized STAR stories + rollback plan', followUp: 'When should an enterprise NOT deploy SD-Access across 50 sites?' }
   ];
 
+  const SDWAN_8WEEK_TRACK = [
+    { week: 101, track: 'path-a', session: '60m', title: 'SD-WAN Week 1: Control Plane, Manager/Controller/Validator & PKI', objective: 'Master 4-plane separation, modern vs Viptela terminology, and DTLS/TLS onboarding.', lesson: '#/academy/sdwan', task: 'Run Control Connection Simulator (Tab 2) + labs/sdwan-control-connections & labs/sdwan-cert-expiry.', env: 'Browser + Python stdlib', evidence: 'Control state matrix + cert expiry report', followUp: 'Why does Organization Name mismatch stop control connections before OMP?' },
+    { week: 102, track: 'path-a', session: '60m', title: 'SD-WAN Week 2: VPN 0/512/Service, TLOC & BFD', objective: 'Design VPN isolation, public/private colors, restrict flags, and TLOC Extension.', lesson: '#/academy/sdwan', task: 'Run TLOC & BFD Simulator (Tab 4) + labs/sdwan-tloc-consistency & labs/sdwan-bfd-analyzer.', env: 'Browser + Python stdlib', evidence: 'Color pairing matrix + BFD timer calculation', followUp: 'When does carrier NAT break a private TLOC color?' },
+    { week: 103, track: 'path-a', session: '90m', title: 'SD-WAN Week 3: Deep OMP Best-Path & Scaling', objective: 'Predict active/backup/ECMP OMP selection across all tie-breakers and route limits.', lesson: '#/academy/sdwan', task: 'Test OMP Best-Path Engine (Tab 3) + labs/sdwan-omp-reconciler.', env: 'Browser + Python stdlib', evidence: 'Tie-breaker proof for 5 multi-path prefixes', followUp: 'How do OMP preference and TLOC preference interact with AD 250/251?' },
+    { week: 104, track: 'path-a', session: '60m', title: 'SD-WAN Week 4: Service-Side BGP/OSPF & Loop Prevention', objective: 'Prevent dual-edge DC redistribution loops with SOO, domain-id, and omp-tag.', lesson: '#/academy/sdwan', task: 'Execute labs/sdwan-loop-prevention + labs/sdwan-vpn-segmentation.', env: 'Browser + Python stdlib', evidence: 'Loop detection JSON report + VRF leak rules', followUp: 'Why can mutual OMP↔BGP redistribution on dual DC edges form a silent loop?' },
+    { week: 105, track: 'path-a', session: '90m', title: 'SD-WAN Week 5: Configuration Groups & Centralized Policies', objective: 'Design UX 2.0 feature profiles, control/data policies, and detect rule shadowing.', lesson: '#/academy/sdwan', task: 'Run Centralized Policy Simulator (Tab 6) + labs/sdwan-policy-consistency & labs/sdwan-config-drift.', env: 'Browser + Python stdlib', evidence: 'Zero-shadowing policy table + drift diff', followUp: 'Where do Centralized Control vs Localized Data policies execute?' },
+    { week: 106, track: 'path-a', session: '90m', title: 'SD-WAN Week 6: AAR Time-Series, QoS, IPsec MTU & AppQoE', objective: 'Tune brownout failover without oscillation and budget IPsec/NAT-T overhead.', lesson: '#/academy/sdwan', task: 'Run AAR (Tab 5) & QoS/MTU (Tab 7) + labs/sdwan-aar-selector, labs/sdwan-sla-monitor & labs/sdwan-qos-planner.', env: 'Browser + Python stdlib', evidence: 'Anti-oscillation multiplier calc + TCP MSS table', followUp: 'Why does BFD stay UP while Voice suffers brownout drops?' },
+    { week: 107, track: 'path-a', session: 'weekend', title: 'SD-WAN Week 7: DIA, ZBFW, SIG/SSE, MRF & Cloud OnRamp', objective: 'Trace Branch→DIA/SIG/Cloud packet walks and evaluate Multi-Region Fabric.', lesson: '#/academy/sdwan', task: 'Walk all 5 Packet Flows (Tab 8) + complete 5 SD-WAN incidents in #/academy/tshoot.', env: 'Browser only', evidence: 'Annotated packet walk + simulator MTTR log', followUp: 'When should a 50-site enterprise choose MRF over flat full-mesh?' },
+    { week: 108, track: 'path-a', session: 'weekend', title: 'SD-WAN Week 8: Fail-Safe 50-Site Migration & Interview Defense', objective: 'Execute evidence-gated wave planning, TCO math, and Senior Incident Challenge.', lesson: '#/academy/sdwan', task: 'Run Migration Planner (Tab 9) & Incident Challenge (Tab 10) + labs/sdwan-migration-readiness & labs/sdwan-wan-cost-optimizer.', env: 'Browser + Python stdlib', evidence: 'HOLD/GO gate proof + >=85 challenge score + TCO sheet', followUp: 'Defend your MPLS-to-SD-WAN rollback plan for a 24x7 manufacturing plant.' }
+  ];
+
   const UI_STRINGS = {
     en: {
       heading: 'Personalized 12-Week Practical Learning Path (50-Site Senior Track)',
@@ -86,6 +97,7 @@
         <h2>${safeEsc(t.heading)}</h2>
         <p><small>${safeEsc(t.disclaimer)}</small></p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+          <select id="pp-program"><option value="core12">12-Week Senior Track</option><option value="sdwan8">8-Week Catalyst SD-WAN Track</option></select>
           <select id="pp-track"><option value="ALL">${safeEsc(t.allPaths)}</option>${PATH_TRACKS.map((p) => `<option value="${p.id}">${p.code}: ${safeEsc(pick(p.label, lang))}</option>`).join('')}</select>
           <select id="pp-session"><option value="ALL">${safeEsc(t.allSessions)}</option>${SESSION_LENGTHS.map((s) => `<option value="${s.id}">${safeEsc(pick(s.label, lang))}</option>`).join('')}</select>
           <span id="pp-progress" role="status" style="align-self:center;font-weight:700"></span>
@@ -95,17 +107,21 @@
     </div>`;
 
     const draw = () => {
+      const prog = work.querySelector('#pp-program')?.value || 'core12';
+      const activeList = prog === 'sdwan8' ? SDWAN_8WEEK_TRACK : PRACTICAL_WEEKS;
       const tr = work.querySelector('#pp-track').value;
       const se = work.querySelector('#pp-session').value;
       const doneSet = new Set(ppState.done || []);
-      const rows = PRACTICAL_WEEKS.filter((w) => (tr === 'ALL' || w.track === tr) && (se === 'ALL' || w.session === se));
-      work.querySelector('#pp-progress').textContent = `${doneSet.size} / ${PRACTICAL_WEEKS.length} ${t.done}`;
+      const rows = activeList.filter((w) => (tr === 'ALL' || w.track === tr) && (se === 'ALL' || w.session === se));
+      const doneInActive = activeList.filter((w) => doneSet.has(w.week)).length;
+      work.querySelector('#pp-progress').textContent = `${doneInActive} / ${activeList.length} ${t.done}`;
       work.querySelector('#pp-list').innerHTML = rows.map((w) => {
         const pt = PATH_TRACKS.find((x) => x.id === w.track);
         const sLbl = pick(SESSION_LENGTHS.find((x) => x.id === w.session)?.label, lang);
+        const wLabel = w.week > 100 ? `Week ${w.week - 100}` : `Week ${w.week}`;
         return `<article style="border:1px solid #334155;border-radius:8px;padding:12px;display:grid;gap:6px">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
-            <strong>Week ${w.week}: ${safeEsc(w.title)}</strong>
+            <strong>${wLabel}: ${safeEsc(w.title)}</strong>
             <small><b>${safeEsc(pt.code)}</b> · ${safeEsc(sLbl)}</small>
           </div>
           <small><b>${safeEsc(t.objective)}:</b> ${safeEsc(w.objective)}</small>
@@ -127,7 +143,7 @@
           if (chk.checked) s.add(num); else s.delete(num);
           ppState.done = [...s];
           savePp();
-          work.querySelector('#pp-progress').textContent = `${s.size} / ${PRACTICAL_WEEKS.length} ${t.done}`;
+          work.querySelector('#pp-progress').textContent = `${activeList.filter((w) => s.has(w.week)).length} / ${activeList.length} ${t.done}`;
         };
       });
       work.querySelectorAll('.pp-note').forEach((ta) => {
@@ -139,12 +155,13 @@
       });
     };
 
+    if (work.querySelector('#pp-program')) work.querySelector('#pp-program').onchange = draw;
     work.querySelector('#pp-track').onchange = draw;
     work.querySelector('#pp-session').onchange = draw;
     draw();
   }
 
-  const exported = { PATH_TRACKS, SESSION_LENGTHS, PRACTICAL_WEEKS, UI_STRINGS, renderPracticalPath };
+  const exported = { PATH_TRACKS, SESSION_LENGTHS, PRACTICAL_WEEKS, SDWAN_8WEEK_TRACK, UI_STRINGS, renderPracticalPath };
   if (typeof module === 'object' && module.exports) module.exports = exported;
   if (root && typeof root === 'object') {
     root.PRACTICAL_PATH = exported;
