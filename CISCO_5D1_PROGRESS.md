@@ -3,7 +3,7 @@
 > **Checkpoint Date:** 2026-12-20
 > **Base Published Commit (`origin/main`):** `72bf939` (`72bf93992b6b0e15286075c72d01059de126b32e` — Batch 5C.4 QA + Lab Center 2.0 + 12-Week Practical Path).
 > **External Backup Created:** `C:\Users\maste\Learning_Network_Engineer_backups\pre-batch5d1-1228.tar` (`773,620,736` bytes).
-> **Git State:** User explicitly instructed (Ukrainian override, 2026-12-20) to **commit and push** the completed verified checkpoint of Batch 5D.1 before quota exhaustion (`~9%` remaining on `gemini-helium-medium`).
+> **Git State:** `main` is at `7619b78` (initial Batch 5D.1 EN + 15 Python labs). **Batch 5D.1-QA1 critical fixes** are committed and pushed ONLY on branch **`feature/batch-5d1-qa`** (see [SDWAN_5D1_INDEPENDENT_QA.md](SDWAN_5D1_INDEPENDENT_QA.md)). Do NOT merge into `main` until remaining UK/PL & simulator QA tasks finish.
 
 ## Completed & Verified Components
 

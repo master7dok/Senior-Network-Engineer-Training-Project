@@ -17,6 +17,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     'catalyst-center':['Catalyst Center Workbench','Laboratorium Catalyst Center','Стенд Catalyst Center'],
     wireless:['Wireless & RF Workbench','Warsztat Wireless & RF','Стенд Wireless та RF'],
     sda:['SD-Access Fabric Workbench','Warsztat SD-Access Fabric','Стенд SD-Access Fabric'],
+    sdwan:['Catalyst SD-WAN Workbench (10 Tools)','Warsztat Catalyst SD-WAN (10 narzędzi)','Стенд Catalyst SD-WAN (10 інструментів)'],
     'lab-center':['Lab Center 2.0 & Proxmox Readiness','Centrum Laboratoriów 2.0 i Proxmox','Центр лабораторій 2.0 і Proxmox'],
     'practical-path':['Practical Learning Path (12 Weeks)','Ścieżka Praktyczna (12 tygodni)','Практичний маршрут (12 тижнів)'],
     cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],

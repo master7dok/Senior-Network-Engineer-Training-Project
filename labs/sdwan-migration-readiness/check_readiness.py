@@ -37,14 +37,17 @@ def evaluate_readiness(data: dict[str, Any]) -> dict[str, Any]:
         gid = str(g.get("id", "<unknown>"))
         status = str(g.get("status", "UNKNOWN")).upper()
         mandatory = bool(g.get("mandatory", True))
+        applicable = bool(g.get("applicable", True))
         if status not in VALID_STATUSES:
             raise ValueError(f"Invalid status '{status}' on gate '{gid}'.")
         counts[status] += 1
 
         if status == "PASS" and mandatory:
             mandatory_pass += 1
-        elif status in ("FAIL", "UNKNOWN") and mandatory:
-            blocking_gates.append({"id": gid, "status": status, "reason": g.get("note", "")})
+        elif mandatory and status in ("FAIL", "UNKNOWN", "NOT_APPLICABLE"):
+            blocking_gates.append({"id": gid, "status": status, "reason": g.get("note", "Mandatory gate cannot be skipped or failed.")})
+        elif (not mandatory) and applicable and status == "FAIL":
+            blocking_gates.append({"id": gid, "status": status, "reason": g.get("note", "Applicable conditional gate failed.")})
         elif status in ("WARN", "FAIL", "UNKNOWN"):
             warning_gates.append({"id": gid, "status": status, "mandatory": mandatory, "reason": g.get("note", "")})
 
@@ -52,15 +55,15 @@ def evaluate_readiness(data: dict[str, Any]) -> dict[str, Any]:
     if not gates:
         decision = "NO_GO"
         reason = "NO_GATES_PROVIDED"
-    elif blocking_gates:
-        decision = "NO_GO"
-        reason = "MANDATORY_GATE_BLOCKED"
     elif counts["NOT_APPLICABLE"] == len(gates):
         decision = "NO_GO"
         reason = "INSUFFICIENT_EVIDENCE_ALL_NOT_APPLICABLE"
     elif mandatory_pass == 0:
         decision = "NO_GO"
         reason = "NO_MANDATORY_PASSING_GATES"
+    elif blocking_gates:
+        decision = "NO_GO"
+        reason = "MANDATORY_GATE_BLOCKED"
     elif warning_gates:
         decision = "CONDITIONAL_GO"
         reason = "WARNINGS_REQUIRE_RISK_ACCEPTANCE"
