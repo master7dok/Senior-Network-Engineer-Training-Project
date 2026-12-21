@@ -1,5 +1,21 @@
 # Academy checkpoint • 2026-12-15
 
+## 2026-12-21 · Batch 5D.3 — Cisco ACI Expert Masterclass completed
+
+Completed Wave 0 Multi-Site QA review (`multisite-tools.test.cjs`: **`204/204 PASS`**) and enriched 4 legacy ACI lessons (`cisco-aci-multipod-l3out`, `aci-arp`, `aci-contract`, `aci-l3out`) plus portable Batch 5D.3 (`130` EN/UK/PL topics across `10` subcategories, `15` Connection Workflows, `25` Contract Exercises, `30` Packet Walks, `10` L3Out Blueprints, `#/academy/aci` 12-tool workbench with `253/253` Node/DOM/cross-check tests, `50` sims `374..423`, `12` architecture designs, `8` migrations, `15` interview panels `123..137`, `18` stdlib Python labs under `labs/aci-*`, `aci10` 10-week track, `205` Lab Center entries, `534` download links, `browser-test.cjs`: **`42/42 PASS`** in `6m14s`) while preserving all Batch 5D.1/5D.2A/5D.2B/5D.2C work + unresolved source/hardware queues (`Device tested: 0`, `Emulator tested: 0`, `56` release-dependent ACI rows). See [CISCO_5D3_PROGRESS.md](CISCO_5D3_PROGRESS.md) and `_transfer/SESSION_PROGRESS.md`.
+
+## 2026-12-21 · Batch 5D.2C — Cisco EVPN Multi-Site, DCI, NDFC & Advanced Operations Masterclass completed
+
+Completed Wave 0 EVPN QA review (`evpn-tools.test.cjs` `188/188`, audit warnings `1,183` -> `1,157`) plus portable Batch 5D.2C (`86` EN/UK/PL topics across `8` subcategories, enriched `nxos-msite`, `#/academy/multisite` 10-tool workbench with `196/196` Node/DOM/cross-check tests, `40` sims `334..373`, `10` architecture designs, `8` migrations, `12` interview panels `111..122`, `15` stdlib Python labs under `labs/multisite-*` with `121` tests, `multisite8` 8-week track, and `186` Lab Center entries) while preserving all Batch 5D.1/5D.2A/5D.2B work + unresolved source/hardware queues (`Device tested: 0`, `Emulator tested: 0`). See [CISCO_5D2C_PROGRESS.md](CISCO_5D2C_PROGRESS.md) and `_transfer/SESSION_PROGRESS.md`.
+
+## 2026-12-21 · Batch 5D.2B — Cisco Nexus VXLAN & BGP EVPN Masterclass completed
+
+Implemented portable Batch 5D.2B (`120` EN/UK/PL topics across `10` subcategories, `3` enriched legacy EVPN/SD-Access lessons, `#/academy/evpn` 10-tool workbench with `180/180` Node/DOM/cross-check tests, `40` sims `294..333`, `10` architecture designs, `5` migrations, `12` interview panels `99..110`, `15` stdlib Python labs under `labs/evpn-*` with `122` tests, `evpn10` 10-week path, and `170` Lab Center entries) while preserving all Batch 5D.1 SD-WAN and Batch 5D.2A Nexus work + unresolved source/hardware queues. See [CISCO_5D2B_PROGRESS.md](CISCO_5D2B_PROGRESS.md) and `_transfer/SESSION_PROGRESS.md`.
+
+## 2026-12-21 · Batch 5D.2A — Cisco Nexus, NX-OS & Data Center Masterclass completed
+
+Implemented portable Batch 5D.2A (`100` EN/UK/PL topics, `2` enriched legacy vPC lessons, `#/academy/nexus` 8-tool workbench + 26-scenario stateful vPC failure simulator, `35` sims `259..293`, `8` architecture designs, `5` migrations, `10` interview panels `89..98`, `12` stdlib Python labs under `labs/nexus-*`, optional `nexus8` 8-week path, `wireless-tools.test.cjs` CRLF portability fix) while preserving Batch 5D.1 SD-WAN deliverables (`125/125` UK/PL overlays) and the `120` open SD-WAN verification rows in `SDWAN_TECHNICAL_REFERENCE.md`. See [CISCO_5D2A_PROGRESS.md](CISCO_5D2A_PROGRESS.md) and `_transfer/SESSION_PROGRESS.md`.
+
 ## 2026-12-20 · Batch 5D.1 QA2 in progress
 
 Current development branch `feature/batch-5d1-qa` started this checkpoint at `2fb67a1`. Earlier notes below are historical. See [QA2 status and validation](SDWAN_FINAL_QA_REPORT.md).

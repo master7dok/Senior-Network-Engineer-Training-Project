@@ -1,0 +1,172 @@
+{
+  "fabric_name": "DC-ALPHA-ACI",
+  "intended_mit": [
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-WEB",
+      "mo_class": "fvAEPg",
+      "attributes": {
+        "pcEnfPref": "unenforced",
+        "floodOnEncap": "disabled",
+        "encap": "vlan-101"
+      },
+      "expected_nodes": [111, 112]
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/BD-BD-WEB-101",
+      "mo_class": "fvBD",
+      "attributes": {
+        "unicastRoute": "yes",
+        "unkMacUcastAct": "proxy",
+        "arpFlood": "no"
+      },
+      "expected_nodes": [111, 112]
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-DB",
+      "mo_class": "fvAEPg",
+      "attributes": {
+        "pcEnfPref": "unenforced",
+        "encap": "vlan-103"
+      },
+      "expected_nodes": [111, 112]
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-ERP-MFG",
+      "mo_class": "fvAEPg",
+      "attributes": {
+        "pcEnfPref": "unenforced",
+        "encap": "vlan-104"
+      },
+      "expected_nodes": [111, 112]
+    }
+  ],
+  "apic_snapshot": [
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-WEB",
+      "mo_class": "fvAEPg",
+      "attributes": {
+        "pcEnfPref": "unenforced",
+        "floodOnEncap": "disabled",
+        "encap": "vlan-101"
+      },
+      "mod_ts": "2026-06-01T08:00:00Z",
+      "uid": "15374"
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/BD-BD-WEB-101",
+      "mo_class": "fvBD",
+      "attributes": {
+        "unicastRoute": "yes",
+        "unkMacUcastAct": "flood",
+        "arpFlood": "yes"
+      },
+      "mod_ts": "2026-06-01T09:15:00Z",
+      "uid": "15388"
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-DB",
+      "mo_class": "fvAEPg",
+      "attributes": {
+        "pcEnfPref": "unenforced",
+        "encap": "vlan-103"
+      },
+      "mod_ts": "2026-06-01T08:00:00Z",
+      "uid": "15374"
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-ERP-MFG",
+      "mo_class": "fvAEPg",
+      "attributes": {
+        "pcEnfPref": "unenforced",
+        "encap": "vlan-104"
+      },
+      "mod_ts": "2026-06-01T08:00:00Z",
+      "uid": "15374"
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/brc-CON-TEMP-BYPASS",
+      "mo_class": "vzBrCP",
+      "attributes": {
+        "scope": "context"
+      },
+      "mod_ts": "2026-06-01T09:20:00Z",
+      "uid": "15388"
+    }
+  ],
+  "leaf_concrete_state": [
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-WEB",
+      "node_id": 111,
+      "deployed": true,
+      "oper_state": "up",
+      "encap": "vlan-101",
+      "attributes": { "pcEnfPref": "unenforced", "floodOnEncap": "disabled" }
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-WEB",
+      "node_id": 112,
+      "deployed": true,
+      "oper_state": "up",
+      "encap": "vlan-101",
+      "attributes": { "pcEnfPref": "unenforced", "floodOnEncap": "disabled" }
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/BD-BD-WEB-101",
+      "node_id": 111,
+      "deployed": true,
+      "oper_state": "up",
+      "encap": null,
+      "attributes": { "unicastRoute": "yes", "unkMacUcastAct": "flood", "arpFlood": "yes" }
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/BD-BD-WEB-101",
+      "node_id": 112,
+      "deployed": true,
+      "oper_state": "up",
+      "encap": null,
+      "attributes": { "unicastRoute": "yes", "unkMacUcastAct": "flood", "arpFlood": "yes" }
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-DB",
+      "node_id": 111,
+      "deployed": true,
+      "oper_state": "up",
+      "encap": "vlan-103",
+      "attributes": { "pcEnfPref": "unenforced" }
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-DB",
+      "node_id": 112,
+      "deployed": false,
+      "oper_state": "down",
+      "encap": "vlan-103",
+      "attributes": { "pcEnfPref": "unenforced" }
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-ERP-MFG",
+      "node_id": 111,
+      "deployed": true,
+      "oper_state": "up",
+      "encap": "vlan-104",
+      "attributes": { "pcEnfPref": "unenforced" }
+    },
+    {
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-ERP-MFG",
+      "node_id": 112,
+      "deployed": true,
+      "oper_state": "up",
+      "encap": "vlan-104",
+      "attributes": { "pcEnfPref": "unenforced" }
+    }
+  ],
+  "faults": [
+    {
+      "code": "F0467",
+      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-ERP-MFG/rspathAtt-[topology/pod-1/protpaths-111-112/pathep-[IFS-SRV-VPC-10]]",
+      "severity": "critical",
+      "cause": "port-config-failure",
+      "descr": "Configuration failed for vlan-104 due to missing VLAN pool on domain PHYS-DOM-PROD.",
+      "ack": false
+    }
+  ]
+}

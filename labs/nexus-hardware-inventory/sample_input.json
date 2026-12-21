@@ -1,0 +1,90 @@
+{
+  "audit_id": "dc1-nexus-hw-audit-001",
+  "audit_date": "2026-06-01",
+  "simulated_evidence": true,
+  "policy": {
+    "tcam_warn_pct": 75.0,
+    "tcam_critical_pct": 90.0
+  },
+  "devices": [
+    {
+      "hostname": "dc1-leaf-01",
+      "model": "N9K-C93180YC-FX3",
+      "peer_group": "vpc-rack-01",
+      "expected_airflow": "PSI",
+      "eos_date": "2028-12-31",
+      "ldos_date": "2033-12-31",
+      "min_psus_for_power": 1,
+      "min_fans_required": 3,
+      "power_draw_watts": 310,
+      "psus": [
+        {"slot": "PS1", "model": "NXA-PAC-650W-PI", "status": "ok", "airflow": "PSI", "wattage": 650},
+        {"slot": "PS2", "model": "NXA-PAC-650W-PI", "status": "ok", "airflow": "PSI", "wattage": 650}
+      ],
+      "fans": [
+        {"slot": "Fan1", "model": "NXA-FAN-35CFM-PI", "status": "ok", "airflow": "PSI"},
+        {"slot": "Fan2", "model": "NXA-FAN-35CFM-PI", "status": "ok", "airflow": "PSI"},
+        {"slot": "Fan3", "model": "NXA-FAN-35CFM-PI", "status": "ok", "airflow": "PSI"},
+        {"slot": "Fan4", "model": "NXA-FAN-35CFM-PI", "status": "ok", "airflow": "PSI"}
+      ],
+      "tcam_regions": [
+        {"region": "ing-racl", "used": 620, "total": 1536},
+        {"region": "ing-ifacl", "used": 280, "total": 1024}
+      ]
+    },
+    {
+      "hostname": "dc1-leaf-02",
+      "model": "N9K-C93180YC-EX",
+      "peer_group": "vpc-rack-01",
+      "expected_airflow": "PSI",
+      "eos_date": "2022-07-31",
+      "ldos_date": "2027-07-31",
+      "min_psus_for_power": 1,
+      "min_fans_required": 3,
+      "power_draw_watts": 340,
+      "psus": [
+        {"slot": "PS1", "model": "NXA-PAC-650W-PI", "status": "ok", "airflow": "PSI", "wattage": 650},
+        {"slot": "PS2", "model": "NXA-PAC-650W-PE", "status": "ok", "airflow": "PSE", "wattage": 650}
+      ],
+      "fans": [
+        {"slot": "Fan1", "model": "NXA-FAN-30CFM-B", "status": "ok", "airflow": "PSI"},
+        {"slot": "Fan2", "model": "NXA-FAN-30CFM-B", "status": "ok", "airflow": "PSI"},
+        {"slot": "Fan3", "model": "NXA-FAN-30CFM-B", "status": "ok", "airflow": "PSI"},
+        {"slot": "Fan4", "model": "NXA-FAN-30CFM-B", "status": "failed", "airflow": "PSI"}
+      ],
+      "tcam_regions": [
+        {"region": "ing-racl", "used": 1410, "total": 1536}
+      ]
+    },
+    {
+      "hostname": "dc1-core-9508",
+      "model": "N9K-C9508",
+      "peer_group": "core-tier",
+      "expected_airflow": "PSE",
+      "eos_date": "2021-10-31",
+      "ldos_date": "2026-04-30",
+      "min_psus_for_power": 2,
+      "min_fans_required": 2,
+      "power_draw_watts": 2600,
+      "modules": [
+        {"slot": "LC1", "model": "N9K-X9736C-FX", "type": "LC", "status": "ok"},
+        {"slot": "LC2", "model": "N9K-X97160YC-EX", "type": "LC", "status": "ok"},
+        {"slot": "SUP1", "model": "N9K-SUP-A+", "type": "SUP", "status": "active"},
+        {"slot": "SUP2", "model": "N9K-SUP-A+", "type": "SUP", "status": "ha-standby"}
+      ],
+      "psus": [
+        {"slot": "PS1", "model": "N9K-PAC-3000W-B", "status": "ok", "airflow": "PSE", "wattage": 3000},
+        {"slot": "PS2", "model": "N9K-PAC-3000W-B", "status": "ok", "airflow": "PSE", "wattage": 3000},
+        {"slot": "PS3", "model": "N9K-PAC-3000W-B", "status": "absent", "airflow": "PSE", "wattage": 3000}
+      ],
+      "fans": [
+        {"slot": "Fan1", "model": "N9K-C9508-FAN", "status": "ok", "airflow": "PSE"},
+        {"slot": "Fan2", "model": "N9K-C9508-FAN", "status": "ok", "airflow": "PSE"},
+        {"slot": "Fan3", "model": "N9K-C9508-FAN", "status": "ok", "airflow": "PSE"}
+      ],
+      "tcam_regions": [
+        {"region": "ing-ifacl", "used": 800, "total": 1024}
+      ]
+    }
+  ]
+}

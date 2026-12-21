@@ -1,0 +1,189 @@
+{
+  "audit_id": "dc1-nxos-golden-drift-001",
+  "simulated_evidence": true,
+  "golden_baseline": {
+    "features": {
+      "required": ["vpc", "lacp", "interface-vlan", "hsrp", "bgp", "bfd"],
+      "forbidden": ["telnetServer", "http-server"]
+    },
+    "vpc_domain": {
+      "enabled": true,
+      "domain_id": 100,
+      "peer_gateway": true,
+      "peer_keepalive_vrf": "management",
+      "auto_recovery": true,
+      "delay_restore": 120
+    },
+    "ntp_servers": [
+      {"ip": "192.0.2.10", "use_vrf": "management", "prefer": true},
+      {"ip": "192.0.2.11", "use_vrf": "management", "prefer": false}
+    ],
+    "syslog_servers": {
+      "source_interface": "mgmt0",
+      "servers": [
+        {"ip": "198.51.100.10", "level": 5, "use_vrf": "management"},
+        {"ip": "198.51.100.11", "level": 5, "use_vrf": "management"}
+      ]
+    },
+    "snmp_rbac": {
+      "allow_v1_v2c_communities": false,
+      "snmpv3_users": [
+        {"username": "netops-mon", "role": "network-operator", "auth": "sha", "priv": "aes-128"}
+      ],
+      "allowed_network_admins": ["admin", "sec-breakglass"]
+    },
+    "interfaces": [
+      {
+        "name": "port-channel10",
+        "admin_state": "up",
+        "mtu": 9216,
+        "mode": "trunk",
+        "native_vlan": 999,
+        "allowed_vlans": "100,200",
+        "vpc_id": 10,
+        "description": "SERVER-TRUNK-VPC10"
+      }
+    ],
+    "vlans": [
+      {"id": 100, "name": "PROD-APP", "state": "active", "vn_segment": 10100},
+      {"id": 200, "name": "PROD-DB", "state": "active", "vn_segment": 10200}
+    ]
+  },
+  "switches": [
+    {
+      "hostname": "dc1-leaf-01",
+      "platform": "N9K-C93180YC-FX3",
+      "features": ["vpc", "lacp", "interface-vlan", "hsrp", "bgp", "bfd"],
+      "vpc_domain": {
+        "domain_id": 100,
+        "peer_gateway": true,
+        "peer_keepalive_vrf": "management",
+        "auto_recovery": true,
+        "delay_restore": 120
+      },
+      "ntp_servers": [
+        {"ip": "192.0.2.10", "use_vrf": "management", "prefer": true},
+        {"ip": "192.0.2.11", "use_vrf": "management", "prefer": false}
+      ],
+      "syslog_servers": {
+        "source_interface": "mgmt0",
+        "servers": [
+          {"ip": "198.51.100.10", "level": 5, "use_vrf": "management"},
+          {"ip": "198.51.100.11", "level": 5, "use_vrf": "management"}
+        ]
+      },
+      "snmp_rbac": {
+        "snmp_communities": [],
+        "snmpv3_users": [
+          {"username": "netops-mon", "role": "network-operator", "auth": "sha", "priv": "aes-128"}
+        ],
+        "network_admins": ["admin", "sec-breakglass"]
+      },
+      "interfaces": [
+        {
+          "name": "port-channel10",
+          "admin_state": "up",
+          "mtu": 9216,
+          "mode": "trunk",
+          "native_vlan": 999,
+          "allowed_vlans": "100,200",
+          "vpc_id": 10,
+          "description": "SERVER-TRUNK-VPC10"
+        }
+      ],
+      "vlans": [
+        {"id": 100, "name": "PROD-APP", "state": "active", "vn_segment": 10100},
+        {"id": 200, "name": "PROD-DB", "state": "active", "vn_segment": 10200}
+      ]
+    },
+    {
+      "hostname": "dc1-leaf-02-warn",
+      "platform": "N9K-C93180YC-FX3",
+      "features": ["vpc", "lacp", "interface-vlan", "hsrp", "bgp", "bfd", "bash-shell"],
+      "vpc_domain": {
+        "domain_id": 100,
+        "peer_gateway": true,
+        "peer_keepalive_vrf": "management",
+        "auto_recovery": true,
+        "delay_restore": 180
+      },
+      "ntp_servers": [
+        {"ip": "192.0.2.10", "use_vrf": "management", "prefer": true}
+      ],
+      "syslog_servers": {
+        "source_interface": "mgmt0",
+        "servers": [
+          {"ip": "198.51.100.10", "level": 5, "use_vrf": "management"},
+          {"ip": "198.51.100.11", "level": 5, "use_vrf": "management"}
+        ]
+      },
+      "snmp_rbac": {
+        "snmp_communities": [],
+        "snmpv3_users": [
+          {"username": "netops-mon", "role": "network-operator", "auth": "sha", "priv": "aes-128"}
+        ],
+        "network_admins": ["admin", "sec-breakglass"]
+      },
+      "interfaces": [
+        {
+          "name": "port-channel10",
+          "admin_state": "up",
+          "mtu": 9216,
+          "mode": "trunk",
+          "native_vlan": 999,
+          "allowed_vlans": "100,200",
+          "vpc_id": 10,
+          "description": "TEMP-MAINT-DESC"
+        }
+      ],
+      "vlans": [
+        {"id": 100, "name": "PROD-APP-OLD", "state": "active", "vn_segment": 10100},
+        {"id": 200, "name": "PROD-DB", "state": "active", "vn_segment": 10200}
+      ]
+    },
+    {
+      "hostname": "dc1-leaf-03-crit",
+      "platform": "N9K-C93180YC-FX3",
+      "features": ["vpc", "lacp", "interface-vlan", "hsrp", "bgp", "telnetServer"],
+      "vpc_domain": {
+        "domain_id": 100,
+        "peer_gateway": false,
+        "peer_keepalive_vrf": "default",
+        "auto_recovery": true,
+        "delay_restore": 120
+      },
+      "ntp_servers": [
+        {"ip": "192.0.2.10", "use_vrf": "management", "prefer": true},
+        {"ip": "203.0.113.99", "use_vrf": "default", "prefer": false}
+      ],
+      "syslog_servers": {
+        "source_interface": "mgmt0",
+        "servers": [
+          {"ip": "198.51.100.10", "level": 2, "use_vrf": "management"}
+        ]
+      },
+      "snmp_rbac": {
+        "snmp_communities": ["public"],
+        "snmpv3_users": [
+          {"username": "netops-mon", "role": "network-operator", "auth": "md5", "priv": "none"}
+        ],
+        "network_admins": ["admin", "sec-breakglass", "rogue-ops"]
+      },
+      "interfaces": [
+        {
+          "name": "port-channel10",
+          "admin_state": "up",
+          "mtu": 1500,
+          "mode": "trunk",
+          "native_vlan": 1,
+          "allowed_vlans": "100",
+          "vpc_id": 10,
+          "description": "SERVER-TRUNK-VPC10"
+        }
+      ],
+      "vlans": [
+        {"id": 100, "name": "PROD-APP", "state": "suspend", "vn_segment": 10100}
+      ]
+    }
+  ]
+}

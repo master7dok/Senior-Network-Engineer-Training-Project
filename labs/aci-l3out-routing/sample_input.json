@@ -1,0 +1,170 @@
+{
+  "tenant": "TEN-PRODUCTION",
+  "vrf": "VRF-PROD",
+  "l3outs": [
+    {
+      "name": "L3OUT-WAN-BGP",
+      "vrf": "VRF-PROD",
+      "protocol": "bgp",
+      "l3_domain": "L3DOM-WAN-BGP",
+      "logical_node_profiles": [
+        {
+          "name": "LNP-BL-115-116",
+          "nodes": [
+            { "node_id": 115, "router_id": "10.0.255.115", "loopback_ip": "10.0.255.115" },
+            { "node_id": 116, "router_id": "10.0.255.116", "loopback_ip": "10.0.255.116" }
+          ]
+        }
+      ],
+      "logical_interface_profiles": [
+        {
+          "name": "LIFP-BL115-WAN01",
+          "node_id": 115,
+          "interface": "Eth1/47",
+          "type": "sub-if",
+          "encap": "vlan-3901",
+          "ip": "10.254.1.1/30",
+          "mtu": 9000,
+          "peer_mtu": 9000
+        },
+        {
+          "name": "LIFP-BL116-WAN02",
+          "node_id": 116,
+          "interface": "Eth1/48",
+          "type": "sub-if",
+          "encap": "vlan-3902",
+          "ip": "10.254.1.5/30",
+          "mtu": 9000,
+          "peer_mtu": 9000
+        }
+      ],
+      "peers": [
+        {
+          "peer_id": "WAN-RTR-01",
+          "node_id": 115,
+          "protocol": "bgp",
+          "peer_ip": "10.254.1.2",
+          "local_asn": 65100,
+          "peer_asn": 65500,
+          "state": "Established",
+          "bfd_enabled": true,
+          "prefixes_received": 420,
+          "prefixes_advertised": 2
+        },
+        {
+          "peer_id": "WAN-RTR-02",
+          "node_id": 116,
+          "protocol": "bgp",
+          "peer_ip": "10.254.1.6",
+          "local_asn": 65100,
+          "peer_asn": 65500,
+          "state": "Established",
+          "bfd_enabled": true,
+          "prefixes_received": 420,
+          "prefixes_advertised": 0
+        }
+      ],
+      "export_route_control": {
+        "enabled": true,
+        "exported_prefixes": ["10.101.1.0/24", "10.104.1.0/24"],
+        "default_route_originate": false
+      },
+      "import_route_control": {
+        "enabled": true,
+        "imported_prefixes": ["172.16.0.0/12", "0.0.0.0/0"]
+      },
+      "external_epgs": [
+        {
+          "name": "EXTEPG-CORP-WAN",
+          "subnets": [
+            { "cidr": "172.16.0.0/12", "scopes": ["import-security", "import-rtctrl"] },
+            { "cidr": "0.0.0.0/0", "scopes": ["import-security", "export-rtctrl"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L3OUT-FW-OSPF",
+      "vrf": "VRF-PROD",
+      "protocol": "ospf",
+      "l3_domain": "L3DOM-FW-OSPF",
+      "logical_node_profiles": [
+        {
+          "name": "LNP-FW-115-116",
+          "nodes": [
+            { "node_id": 115, "router_id": "10.0.255.115", "loopback_ip": "10.0.255.115" },
+            { "node_id": 116, "router_id": "10.0.255.116", "loopback_ip": "10.0.255.116" }
+          ]
+        }
+      ],
+      "logical_interface_profiles": [
+        {
+          "name": "LIFP-BL115-FW",
+          "node_id": 115,
+          "interface": "Eth1/45",
+          "type": "svi",
+          "encap": "vlan-3905",
+          "ip": "10.254.10.1/29",
+          "mtu": 9000,
+          "peer_mtu": 1500
+        }
+      ],
+      "peers": [
+        {
+          "peer_id": "FW-ALPHA-HA",
+          "node_id": 115,
+          "protocol": "ospf",
+          "peer_ip": "10.254.10.2",
+          "area_id": "0.0.0.10",
+          "area_type": "nssa",
+          "state": "Init",
+          "bfd_enabled": true,
+          "prefixes_received": 12,
+          "prefixes_advertised": 4
+        }
+      ],
+      "export_route_control": {
+        "enabled": true,
+        "exported_prefixes": ["10.101.1.0/24"],
+        "default_route_originate": false
+      },
+      "import_route_control": {
+        "enabled": false,
+        "imported_prefixes": []
+      },
+      "external_epgs": [
+        {
+          "name": "EXTEPG-FW-OUTSIDE",
+          "subnets": [
+            { "cidr": "198.51.100.0/24", "scopes": ["import-security"] }
+          ]
+        }
+      ]
+    }
+  ],
+  "bridge_domains": [
+    {
+      "name": "BD-WEB-101",
+      "vrf": "VRF-PROD",
+      "subnets": [{ "cidr": "10.101.1.1/24", "scope": ["public"] }],
+      "associated_l3outs": ["L3OUT-WAN-BGP"]
+    },
+    {
+      "name": "BD-ERP-104",
+      "vrf": "VRF-PROD",
+      "subnets": [{ "cidr": "10.104.1.1/24", "scope": ["private"] }],
+      "associated_l3outs": ["L3OUT-WAN-BGP"]
+    }
+  ],
+  "return_path_probes": [
+    {
+      "source_bd": "BD-WEB-101",
+      "destination_prefix": "172.16.20.0/24",
+      "egress_l3out": "L3OUT-WAN-BGP",
+      "ingress_l3out": "L3OUT-FW-OSPF",
+      "egress_node_id": 115,
+      "ingress_node_id": 115,
+      "asymmetric": true
+    }
+  ]
+}

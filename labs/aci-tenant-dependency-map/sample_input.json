@@ -1,0 +1,117 @@
+{
+  "fabric": "DC-ALPHA-EUROFORGE",
+  "tenants": [
+    {
+      "name": "common",
+      "vrfs": [
+        {
+          "name": "default",
+          "pcEnfPref": "enforced"
+        }
+      ],
+      "bridge_domains": [],
+      "app_profiles": []
+    },
+    {
+      "name": "TEN-PRODUCTION",
+      "vrfs": [
+        {
+          "name": "VRF-PROD",
+          "pcEnfPref": "enforced"
+        }
+      ],
+      "bridge_domains": [
+        {
+          "name": "BD-WEB-101",
+          "vrf": "VRF-PROD",
+          "unicast_routing": true,
+          "subnets": [
+            {
+              "ip": "10.101.1.1/24",
+              "scope": ["public"]
+            }
+          ]
+        },
+        {
+          "name": "BD-APP-102",
+          "vrf": "VRF-PROD",
+          "unicast_routing": true,
+          "subnets": []
+        },
+        {
+          "name": "BD-LEGACY-ORPHAN",
+          "vrf": "VRF-PROD",
+          "unicast_routing": true,
+          "subnets": [
+            {
+              "ip": "10.109.1.1/24",
+              "scope": ["private"]
+            }
+          ]
+        },
+        {
+          "name": "BD-BROKEN-VRF",
+          "vrf": "VRF-MISSING-99",
+          "unicast_routing": true,
+          "subnets": [
+            {
+              "ip": "10.108.1.1/24",
+              "scope": ["private"]
+            }
+          ]
+        }
+      ],
+      "app_profiles": [
+        {
+          "name": "AP-ERP-3TIER",
+          "epgs": [
+            {
+              "name": "EPG-WEB",
+              "bd": "BD-WEB-101",
+              "domains": ["PHYS-DOM-PROD"]
+            },
+            {
+              "name": "EPG-APP",
+              "bd": "BD-APP-102",
+              "domains": ["VMM-DOM-VMWARE"]
+            },
+            {
+              "name": "EPG-DB-ORPHAN",
+              "bd": "BD-NONEXISTENT",
+              "domains": ["PHYS-DOM-PROD"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TEN-SHARED",
+      "vrfs": [
+        {
+          "name": "VRF-SHARED",
+          "pcEnfPref": "enforced"
+        }
+      ],
+      "bridge_domains": [
+        {
+          "name": "BD-SHARED-DNS-AD",
+          "vrf": "VRF-SHARED",
+          "unicast_routing": true,
+          "subnets": null
+        }
+      ],
+      "app_profiles": [
+        {
+          "name": "AP-CORE-SERVICES",
+          "epgs": [
+            {
+              "name": "EPG-SHARED-DNS-AD",
+              "bd": "BD-SHARED-DNS-AD",
+              "domains": ["PHYS-DOM-PROD"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

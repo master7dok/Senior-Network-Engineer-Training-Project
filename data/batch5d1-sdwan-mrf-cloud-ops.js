@@ -1915,7 +1915,7 @@ site_id,region,carrier,mpls_mrc_usd,contract_end,etf_usd,target_wave
     architectureDetails: [
       { term: 'Classic ARB Objection Categories', title: 'Classic ARB Objection Categories', detail: 'Expect pushback across five axes: **Scale** (what breaks at 3x sites?), **Security** (what happens on DIA bypass?), **DR** (what if primary cloud region dies?), **Ops** (who fixes this at 3 AM?), and **Cost** (why not cheaper broadband-only?).' },
       { term: 'Altitude Switching', title: 'Altitude Switching', detail: 'Watch the room: give a VP/CFO SLA risk, cost payback, and timeline impact in 30 seconds; reserve OMP timers, FIA drop reasons, and BGP MED values for Principal peers who ask to zoom in.' },
-      { term: 'Precondition & Risk Warning', title: 'Precondition & Risk Warning', detail: 'Never defend an untested claim as fact ("zero downtime guaranteed"). **Risk:** Hiding known limitations or labeling opinions as absolutes destroys credibility instantly during ARB/interview probing.' },
+      { term: 'Precondition & Risk Warning', title: 'Precondition & Risk Warning', detail: 'Do not defend an untested claim as fact ("zero downtime guaranteed"). **Risk:** Hiding known limitations or labeling opinions as absolutes destroys credibility instantly during ARB/interview probing.' },
       { term: 'Deterministic Rollback Strategy', title: 'Deterministic Rollback Strategy', detail: 'If a reviewer uncovers a valid flaw during your defense, pivot cleanly: acknowledge the gap, record it as an open Architecture Decision Record (ADR) action item with owner and mitigation test, rather than getting defensive.' }
     ],
     cliConfigs: [

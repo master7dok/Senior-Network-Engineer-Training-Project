@@ -1,0 +1,89 @@
+{
+  "node_name": "n9k-leaf-01",
+  "local_import_rts": ["65001:10010", "65001:50001", "65001:1"],
+  "reachable_vtep_nexthops": ["10.255.0.2", "10.255.0.3"],
+  "configured_l2vnis": [10010],
+  "configured_l3vnis": [50001],
+  "routes": [
+    {
+      "route_id": "R1-TYPE1-EAD",
+      "route_type": 1,
+      "rd": "10.255.0.2:10010",
+      "esi": "00:11:22:33:44:55:66:77:88:99",
+      "eth_tag": 0,
+      "rt": ["65001:10010"],
+      "encap": 8,
+      "next_hop": "10.255.0.2"
+    },
+    {
+      "route_id": "R2-TYPE2-MAC-OLDER",
+      "route_type": 2,
+      "rd": "10.255.0.2:10010",
+      "esi": "00:00:00:00:00:00:00:00:00:00",
+      "eth_tag": 0,
+      "mac": "02:aa:bb:cc:00:10",
+      "ip": "192.168.10.50",
+      "l2vni": 10010,
+      "rt": ["65001:10010"],
+      "encap": 8,
+      "next_hop": "10.255.0.2",
+      "seq": 1
+    },
+    {
+      "route_id": "R3-TYPE2-MAC-CURRENT",
+      "route_type": 2,
+      "rd": "10.255.0.3:10010",
+      "esi": "00:00:00:00:00:00:00:00:00:00",
+      "eth_tag": 0,
+      "mac": "02:aa:bb:cc:00:10",
+      "ip": "192.168.10.50",
+      "l2vni": 10010,
+      "rt": ["65001:10010"],
+      "encap": 8,
+      "next_hop": "10.255.0.3",
+      "seq": 2
+    },
+    {
+      "route_id": "R4-TYPE3-IMET-UNREACHABLE-NH",
+      "route_type": 3,
+      "rd": "10.255.0.99:10010",
+      "eth_tag": 0,
+      "originating_ip": "10.255.0.99",
+      "l2vni": 10010,
+      "rt": ["65001:10010"],
+      "encap": 8,
+      "next_hop": "10.255.0.99"
+    },
+    {
+      "route_id": "R5-TYPE4-ES",
+      "route_type": 4,
+      "rd": "10.255.0.2:1",
+      "esi": "00:11:22:33:44:55:66:77:88:99",
+      "originating_ip": "10.255.0.2",
+      "rt": ["65001:1"],
+      "encap": 8,
+      "next_hop": "10.255.0.2"
+    },
+    {
+      "route_id": "R6-TYPE5-MISSING-L3VNI",
+      "route_type": 5,
+      "rd": "10.255.0.2:50001",
+      "eth_tag": 0,
+      "ip_prefix": "198.51.100.0/24",
+      "rmac": "02:00:00:00:02:02",
+      "rt": ["65001:50001"],
+      "encap": 8,
+      "next_hop": "10.255.0.2"
+    },
+    {
+      "route_id": "R7-TYPE2-INCOMPLETE",
+      "route_type": 2,
+      "rd": "10.255.0.2:10010",
+      "eth_tag": 0,
+      "l2vni": 10010,
+      "rt": ["65001:10010"],
+      "encap": 8,
+      "next_hop": "10.255.0.2"
+    }
+  ]
+}

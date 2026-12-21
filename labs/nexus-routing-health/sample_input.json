@@ -1,0 +1,236 @@
+{
+  "audit_id": "dc1-nxos-underlay-health-001",
+  "simulated_evidence": true,
+  "devices": [
+    {
+      "hostname": "dc1-leaf-01",
+      "platform": "N9K-C93180YC-FX3",
+      "role": "vpc-leaf",
+      "vpc_enabled": true,
+      "vpc_peer_gateway": true,
+      "vpc_peer_link_up": true,
+      "vrfs": [
+        {
+          "name": "default",
+          "rib_prefixes": 640,
+          "fib_prefixes": 640,
+          "hw_programming_errors": 0
+        },
+        {
+          "name": "TENANT-PROD",
+          "rib_prefixes": 128,
+          "fib_prefixes": 128,
+          "hw_programming_errors": 0
+        }
+      ],
+      "svis": [
+        {
+          "interface": "Vlan100",
+          "vrf": "TENANT-PROD",
+          "admin_up": true,
+          "oper_up": true
+        }
+      ],
+      "ospf_neighbors": [
+        {
+          "vrf": "default",
+          "neighbor_id": "10.255.0.1",
+          "interface": "Ethernet1/49",
+          "state": "FULL",
+          "local_role": "P2P",
+          "peer_role": "P2P"
+        },
+        {
+          "vrf": "default",
+          "neighbor_id": "10.255.0.2",
+          "interface": "Ethernet1/50",
+          "state": "FULL",
+          "local_role": "P2P",
+          "peer_role": "P2P"
+        }
+      ],
+      "bgp_neighbors": [
+        {
+          "vrf": "default",
+          "neighbor_ip": "10.255.0.1",
+          "state": "Established",
+          "prefixes_received": 320,
+          "expect_prefixes": true
+        }
+      ],
+      "hsrp_groups": [
+        {
+          "interface": "Vlan100",
+          "vrf": "TENANT-PROD",
+          "group": 100,
+          "local_state": "ACTIVE",
+          "peer_state": "STANDBY",
+          "preempt": true,
+          "virtual_ip": "192.0.2.1",
+          "peer_virtual_ip": "192.0.2.1"
+        }
+      ],
+      "ecmp_groups": [
+        {
+          "vrf": "default",
+          "prefix": "10.255.10.0/24",
+          "expected_paths": 2,
+          "installed_rib_paths": 2,
+          "installed_fib_paths": 2,
+          "link_speeds_gbps": [100, 100]
+        }
+      ],
+      "bfd_sessions": [
+        {
+          "vrf": "default",
+          "neighbor_ip": "10.255.0.1",
+          "interface": "Ethernet1/49",
+          "client": "bgp",
+          "state": "Up",
+          "tx_interval_ms": 50,
+          "rx_interval_ms": 50,
+          "multiplier": 3
+        }
+      ]
+    },
+    {
+      "hostname": "dc1-leaf-02",
+      "platform": "N9K-C93180YC-FX3",
+      "role": "vpc-leaf",
+      "vpc_enabled": true,
+      "vpc_peer_gateway": false,
+      "vpc_peer_link_up": true,
+      "vrfs": [
+        {
+          "name": "default",
+          "rib_prefixes": 640,
+          "fib_prefixes": 640,
+          "hw_programming_errors": 0
+        },
+        {
+          "name": "TENANT-PROD",
+          "rib_prefixes": 128,
+          "fib_prefixes": 128,
+          "hw_programming_errors": 0
+        }
+      ],
+      "svis": [
+        {
+          "interface": "Vlan100",
+          "vrf": "TENANT-PROD",
+          "admin_up": true,
+          "oper_up": true
+        }
+      ],
+      "ospf_neighbors": [
+        {
+          "vrf": "default",
+          "neighbor_id": "10.255.0.1",
+          "interface": "Ethernet1/49",
+          "state": "FULL",
+          "local_role": "P2P",
+          "peer_role": "P2P"
+        }
+      ],
+      "bgp_neighbors": [
+        {
+          "vrf": "default",
+          "neighbor_ip": "10.255.0.1",
+          "state": "Established",
+          "prefixes_received": 320,
+          "expect_prefixes": true
+        }
+      ],
+      "hsrp_groups": [
+        {
+          "interface": "Vlan100",
+          "vrf": "TENANT-PROD",
+          "group": 100,
+          "local_state": "ACTIVE",
+          "peer_state": "ACTIVE",
+          "preempt": true,
+          "virtual_ip": "192.0.2.1",
+          "peer_virtual_ip": "192.0.2.1"
+        }
+      ],
+      "ecmp_groups": [
+        {
+          "vrf": "default",
+          "prefix": "10.255.10.0/24",
+          "expected_paths": 2,
+          "installed_rib_paths": 2,
+          "installed_fib_paths": 2,
+          "link_speeds_gbps": [100, 100]
+        }
+      ],
+      "bfd_sessions": [
+        {
+          "vrf": "default",
+          "neighbor_ip": "10.255.0.1",
+          "interface": "Ethernet1/49",
+          "client": "bgp",
+          "state": "Down",
+          "tx_interval_ms": 50,
+          "rx_interval_ms": 50,
+          "multiplier": 3
+        }
+      ]
+    },
+    {
+      "hostname": "dc1-spine-01",
+      "platform": "N9K-C9364C-GX",
+      "role": "spine",
+      "vpc_enabled": false,
+      "vrfs": [
+        {
+          "name": "default",
+          "rib_prefixes": 1280,
+          "fib_prefixes": 1240,
+          "hw_programming_errors": 2
+        }
+      ],
+      "ospf_neighbors": [
+        {
+          "vrf": "default",
+          "neighbor_id": "10.255.1.12",
+          "interface": "Ethernet1/12",
+          "state": "EXSTART",
+          "local_role": "P2P",
+          "peer_role": "P2P"
+        }
+      ],
+      "bgp_neighbors": [
+        {
+          "vrf": "default",
+          "neighbor_ip": "10.255.1.12",
+          "state": "Established",
+          "prefixes_received": 0,
+          "expect_prefixes": true
+        }
+      ],
+      "hsrp_groups": [],
+      "ecmp_groups": [
+        {
+          "vrf": "default",
+          "prefix": "198.51.100.0/24",
+          "expected_paths": 4,
+          "installed_rib_paths": 4,
+          "installed_fib_paths": 3,
+          "link_speeds_gbps": [100, 100, 25]
+        }
+      ],
+      "bfd_sessions": [
+        {
+          "vrf": "default",
+          "neighbor_ip": "10.255.1.11",
+          "interface": "Ethernet1/11",
+          "client": "ospf",
+          "state": "Up",
+          "tx_interval_ms": 50,
+          "rx_interval_ms": 50,
+          "multiplier": 3
+        }
+      ]
+    }
+  ]
+}

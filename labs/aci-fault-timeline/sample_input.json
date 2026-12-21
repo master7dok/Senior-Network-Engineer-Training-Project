@@ -1,0 +1,71 @@
+{
+  "incident_id": "INC-ACI-2026-401",
+  "fabric_name": "DC-ALPHA-ACI",
+  "policy": {
+    "max_ntp_skew_warning_ms": 500,
+    "correlation_window_seconds": 90,
+    "require_complete_clock_offsets": true,
+    "epm_move_spike_threshold": 50
+  },
+  "clock_offsets": {
+    "APIC-ALPHA-01": { "offset_ms": 0, "ntp_synced": true },
+    "ALPHA-LEAF-101": { "offset_ms": -22000, "ntp_synced": false },
+    "ALPHA-LEAF-102": { "offset_ms": 14500, "ntp_synced": false },
+    "ALPHA-BL-105": { "offset_ms": 30, "ntp_synced": true }
+  },
+  "records": [
+    {
+      "record_id": "ACI-REC-01",
+      "source_type": "faultInst",
+      "node": "ALPHA-BL-105",
+      "timestamp": "2026-06-01T14:00:25.000Z",
+      "fault_code": "F1543",
+      "dn": "uni/tn-TEN-PRODUCTION/out-L3OUT-WAN-BGP",
+      "severity": "critical",
+      "lifecycle": "raised",
+      "descr": "BGP prefix limit / route-control instability triggered following BD policy update."
+    },
+    {
+      "record_id": "ACI-REC-02",
+      "source_type": "aaaModLR",
+      "node": "APIC-ALPHA-01",
+      "timestamp": "2026-06-01T14:00:10.000Z",
+      "user": "netops-automation",
+      "action": "modification",
+      "dn": "uni/tn-TEN-PRODUCTION/BD-BD-ERP-104",
+      "changeset": "unkMacUcastAct: proxy -> flood, arpFlood: no -> yes"
+    },
+    {
+      "record_id": "ACI-REC-03",
+      "source_type": "epmCounter",
+      "node": "ALPHA-LEAF-101",
+      "timestamp": "2026-06-01T13:59:55.000Z",
+      "ep_moves_per_sec": 340,
+      "mac_drops": 128,
+      "interface": "Eth1/10",
+      "bd": "BD-ERP-104",
+      "descr": "Leaf 111 EPM MAC move storm and hardware drop counter spike on BD-ERP-104."
+    },
+    {
+      "record_id": "ACI-REC-04",
+      "source_type": "eventRecord",
+      "node": "ALPHA-LEAF-102",
+      "timestamp": "2026-06-01T14:00:34.000Z",
+      "cause": "ep-loop-detected",
+      "dn": "topology/pod-1/node-112/sys/epm/db",
+      "severity": "major",
+      "descr": "Leaf 112 detected L2 loop on vlan-104 after flood mode enabled."
+    },
+    {
+      "record_id": "ACI-REC-05",
+      "source_type": "eventRecord",
+      "node": "APIC-ALPHA-01",
+      "timestamp": "2026-06-01T14:00:30.000Z",
+      "cause": "apic-cluster-health-ok",
+      "dn": "topology/pod-1/node-1/av",
+      "severity": "info",
+      "claims_healthy": true,
+      "descr": "APIC cluster quorum and OOB management plane report healthy."
+    }
+  ]
+}

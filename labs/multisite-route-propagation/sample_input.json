@@ -1,0 +1,299 @@
+{
+  "msd_fabric": "MSD-EUROFORGE",
+  "ndfc_cluster": "ND-CLUSTER-01",
+  "sites": [
+    {
+      "site_id": "FAB-ALPHA",
+      "bgw_vip": "10.255.1.100",
+      "reachable_next_hops": [
+        "10.255.2.100",
+        "10.255.3.100",
+        "10.255.1.11",
+        "10.255.1.12"
+      ]
+    },
+    {
+      "site_id": "FAB-BETA",
+      "bgw_vip": "10.255.2.100",
+      "reachable_next_hops": [
+        "10.255.1.100",
+        "10.255.3.100",
+        "10.255.2.11"
+      ]
+    },
+    {
+      "site_id": "FAB-GAMMA",
+      "bgw_vip": "10.255.3.100",
+      "reachable_next_hops": [
+        "10.255.1.100",
+        "10.255.2.100"
+      ]
+    }
+  ],
+  "route_traces": [
+    {
+      "trace_id": "TRACE-ERP-ALPHA-TO-BETA-T5",
+      "tenant": "TENANT-ERP",
+      "vrf": "TENANT-ERP",
+      "route_type": "type-5",
+      "prefix": "10.10.10.0/24",
+      "l3vni": 50100,
+      "source_site": "FAB-ALPHA",
+      "target_site": "FAB-BETA",
+      "stages": {
+        "local": {
+          "present": true,
+          "source_vtep": "10.255.1.11",
+          "rd": "10.255.1.11:50100",
+          "export_rts": ["65100:50100"]
+        },
+        "bgw_reorigination": {
+          "reoriginated": true,
+          "bgw_node": "ALPHA-BGW-01",
+          "bgw_vip": "10.255.1.100",
+          "advertised_rts": ["65100:50100"],
+          "dci_peer_up": true
+        },
+        "remote_bgp": {
+          "received": true,
+          "rx_node": "BETA-BGW-01",
+          "received_next_hop": "10.255.1.100",
+          "received_rts": ["target:65100:50100"],
+          "as_path_loop_blocked": false
+        },
+        "vrf_import": {
+          "imported": true,
+          "target_vrf_import_rts": ["65100:50100"],
+          "target_l3vni": 50100
+        },
+        "fib": {
+          "installed": true,
+          "resolved_next_hop": "10.255.1.100",
+          "next_hop_reachable": true,
+          "encap_vni": 50100
+        }
+      }
+    },
+    {
+      "trace_id": "TRACE-ERP-STRETCH-L2-T2",
+      "tenant": "TENANT-ERP",
+      "vrf": "TENANT-ERP",
+      "route_type": "type-2",
+      "prefix": "10.10.11.25",
+      "l3vni": 50100,
+      "l2vni": 10110,
+      "source_site": "FAB-ALPHA",
+      "target_site": "FAB-BETA",
+      "stages": {
+        "local": {
+          "present": true,
+          "source_vtep": "10.255.1.12",
+          "rd": "10.255.1.12:10110",
+          "export_rts": ["65100:10110", "65100:50100"]
+        },
+        "bgw_reorigination": {
+          "reoriginated": true,
+          "bgw_node": "ALPHA-BGW-01",
+          "bgw_vip": "10.255.1.100",
+          "advertised_rts": ["65100:10110", "65100:50100"],
+          "dci_peer_up": true
+        },
+        "remote_bgp": {
+          "received": true,
+          "rx_node": "BETA-BGW-01",
+          "received_next_hop": "10.255.1.100",
+          "received_rts": ["65100:10110", "65100:50100"],
+          "as_path_loop_blocked": false
+        },
+        "vrf_import": {
+          "imported": true,
+          "target_vrf_import_rts": ["65100:10110", "65100:50100"],
+          "target_l3vni": 50100,
+          "target_l2vni": 10110
+        },
+        "fib": {
+          "installed": true,
+          "resolved_next_hop": "10.255.1.100",
+          "next_hop_reachable": true,
+          "encap_vni": 10110
+        }
+      }
+    },
+    {
+      "trace_id": "TRACE-OTWMS-RECEIVED-NO-IMPORT",
+      "tenant": "TENANT-OT-WMS",
+      "vrf": "TENANT-OT-WMS",
+      "route_type": "type-5",
+      "prefix": "10.20.30.0/24",
+      "l3vni": 50200,
+      "source_site": "FAB-ALPHA",
+      "target_site": "FAB-GAMMA",
+      "stages": {
+        "local": {
+          "present": true,
+          "source_vtep": "10.255.1.11"
+        },
+        "bgw_reorigination": {
+          "reoriginated": true,
+          "bgw_node": "ALPHA-BGW-01",
+          "bgw_vip": "10.255.1.100",
+          "dci_peer_up": true
+        },
+        "remote_bgp": {
+          "received": true,
+          "rx_node": "GAMMA-BGW-01",
+          "received_next_hop": "10.255.1.100",
+          "received_rts": ["65100:50200"],
+          "as_path_loop_blocked": false
+        },
+        "vrf_import": {
+          "imported": false,
+          "target_vrf_import_rts": ["65100:50999"],
+          "target_l3vni": 50200
+        },
+        "fib": {
+          "installed": false,
+          "resolved_next_hop": "10.255.1.100",
+          "next_hop_reachable": true
+        }
+      }
+    },
+    {
+      "trace_id": "TRACE-SHARED-IMPORTED-NH-UNREACH",
+      "tenant": "TENANT-SHARED",
+      "vrf": "TENANT-SHARED",
+      "route_type": "type-5",
+      "prefix": "10.90.10.0/24",
+      "l3vni": 50900,
+      "source_site": "FAB-BETA",
+      "target_site": "FAB-ALPHA",
+      "stages": {
+        "local": {
+          "present": true,
+          "source_vtep": "10.255.2.11"
+        },
+        "bgw_reorigination": {
+          "reoriginated": true,
+          "bgw_node": "BETA-BGW-01",
+          "bgw_vip": "10.255.2.100",
+          "dci_peer_up": true
+        },
+        "remote_bgp": {
+          "received": true,
+          "rx_node": "ALPHA-BGW-01",
+          "received_next_hop": "10.255.2.250",
+          "received_rts": ["65100:50900"],
+          "as_path_loop_blocked": false
+        },
+        "vrf_import": {
+          "imported": true,
+          "target_vrf_import_rts": ["65100:50900"],
+          "target_l3vni": 50900
+        },
+        "fib": {
+          "installed": false,
+          "resolved_next_hop": "10.255.2.250",
+          "next_hop_reachable": false,
+          "encap_vni": 50900
+        }
+      }
+    },
+    {
+      "trace_id": "TRACE-ERP-BGW-DCI-DOWN",
+      "tenant": "TENANT-ERP",
+      "vrf": "TENANT-ERP",
+      "route_type": "type-5",
+      "prefix": "10.10.40.0/24",
+      "l3vni": 50100,
+      "source_site": "FAB-ALPHA",
+      "target_site": "FAB-GAMMA",
+      "stages": {
+        "local": {
+          "present": true
+        },
+        "bgw_reorigination": {
+          "reoriginated": false,
+          "bgw_node": "ALPHA-BGW-01",
+          "bgw_vip": "10.255.1.100",
+          "dci_peer_up": false
+        },
+        "remote_bgp": {
+          "received": false
+        },
+        "vrf_import": {
+          "imported": false
+        },
+        "fib": {
+          "installed": false
+        }
+      }
+    },
+    {
+      "trace_id": "TRACE-OTWMS-MISSING-FIB-EVIDENCE",
+      "tenant": "TENANT-OT-WMS",
+      "vrf": "TENANT-OT-WMS",
+      "route_type": "type-5",
+      "prefix": "10.20.50.0/24",
+      "l3vni": 50200,
+      "source_site": "FAB-BETA",
+      "target_site": "FAB-ALPHA",
+      "stages": {
+        "local": {
+          "present": true
+        },
+        "bgw_reorigination": {
+          "reoriginated": true,
+          "bgw_vip": "10.255.2.100",
+          "dci_peer_up": true
+        },
+        "remote_bgp": {
+          "received": true,
+          "received_next_hop": "10.255.2.100",
+          "received_rts": ["65100:50200"],
+          "as_path_loop_blocked": false
+        },
+        "vrf_import": {
+          "imported": true,
+          "target_vrf_import_rts": ["65100:50200"],
+          "target_l3vni": 50200
+        },
+        "fib": {
+          "installed": null,
+          "resolved_next_hop": "10.255.2.100",
+          "next_hop_reachable": null
+        }
+      }
+    },
+    {
+      "trace_id": "TRACE-ERP-CONTRADICTORY-FIB",
+      "tenant": "TENANT-ERP",
+      "vrf": "TENANT-ERP",
+      "route_type": "type-5",
+      "prefix": "10.10.99.0/24",
+      "l3vni": 50100,
+      "source_site": "FAB-GAMMA",
+      "target_site": "FAB-ALPHA",
+      "stages": {
+        "local": {
+          "present": true
+        },
+        "bgw_reorigination": {
+          "reoriginated": true,
+          "bgw_vip": "10.255.3.100",
+          "dci_peer_up": true
+        },
+        "remote_bgp": {
+          "received": false
+        },
+        "vrf_import": {
+          "imported": false
+        },
+        "fib": {
+          "installed": true,
+          "resolved_next_hop": "10.255.3.100",
+          "next_hop_reachable": true
+        }
+      }
+    }
+  ]
+}

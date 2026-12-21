@@ -1,0 +1,47 @@
+{
+  "snapshot_id": "dc-nexus-mac-move-2026-12",
+  "switch": "n9k-leaf-01",
+  "port_metadata": {
+    "Ethernet1/1": {"role": "host", "lacp_enabled": false, "port_channel": null},
+    "Ethernet1/2": {"role": "host", "lacp_enabled": false, "port_channel": null},
+    "Ethernet1/10": {"role": "hypervisor", "lacp_enabled": false, "port_channel": null},
+    "Ethernet1/11": {"role": "hypervisor", "lacp_enabled": false, "port_channel": null},
+    "Ethernet1/21": {"role": "access", "lacp_enabled": false, "port_channel": null},
+    "Ethernet1/22": {"role": "access", "lacp_enabled": false, "port_channel": null},
+    "port-channel10": {"role": "uplink", "lacp_enabled": true, "port_channel": "port-channel10"}
+  },
+  "mac_table": [
+    {"vlan": 10, "mac": "0050.5681.0001", "port": "Ethernet1/11", "type": "dynamic"},
+    {"vlan": 20, "mac": "3c:fd:fe:9e:10:02", "port": "Ethernet1/2", "type": "dynamic"},
+    {"vlan": 30, "mac": "aa:bb:cc:00:30:01", "port": "Ethernet1/22", "type": "dynamic"},
+    {"vlan": 30, "mac": "aa:bb:cc:00:30:02", "port": "Ethernet1/21", "type": "dynamic"},
+    {"vlan": 30, "mac": "aa:bb:cc:00:30:03", "port": "Ethernet1/22", "type": "dynamic"},
+    {"vlan": 40, "mac": "00:1b:21:44:55:66", "port": "port-channel10", "type": "dynamic"},
+    {"vlan": 10, "mac": "0050.5681.9999", "port": "Ethernet1/10", "type": "dynamic"}
+  ],
+  "mac_move_events": [
+    {"timestamp_sec": 10.0, "vlan": 10, "mac": "0050.5681.0001", "from_port": "Ethernet1/10", "to_port": "Ethernet1/11", "move_count": 1},
+
+    {"timestamp_sec": 20.0, "vlan": 20, "mac": "3c:fd:fe:9e:10:02", "from_port": "Ethernet1/1", "to_port": "Ethernet1/2", "move_count": 1},
+    {"timestamp_sec": 20.5, "vlan": 20, "mac": "3c:fd:fe:9e:10:02", "from_port": "Ethernet1/2", "to_port": "Ethernet1/1", "move_count": 1},
+    {"timestamp_sec": 21.0, "vlan": 20, "mac": "3c:fd:fe:9e:10:02", "from_port": "Ethernet1/1", "to_port": "Ethernet1/2", "move_count": 1},
+    {"timestamp_sec": 21.5, "vlan": 20, "mac": "3c:fd:fe:9e:10:02", "from_port": "Ethernet1/2", "to_port": "Ethernet1/1", "move_count": 1},
+    {"timestamp_sec": 22.0, "vlan": 20, "mac": "3c:fd:fe:9e:10:02", "from_port": "Ethernet1/1", "to_port": "Ethernet1/2", "move_count": 1},
+
+    {"timestamp_sec": 30.0, "vlan": 30, "mac": "aa:bb:cc:00:30:01", "from_port": "Ethernet1/21", "to_port": "Ethernet1/22", "move_count": 1},
+    {"timestamp_sec": 30.1, "vlan": 30, "mac": "aa:bb:cc:00:30:01", "from_port": "Ethernet1/22", "to_port": "Ethernet1/21", "move_count": 1},
+    {"timestamp_sec": 30.2, "vlan": 30, "mac": "aa:bb:cc:00:30:01", "from_port": "Ethernet1/21", "to_port": "Ethernet1/22", "move_count": 1},
+
+    {"timestamp_sec": 30.0, "vlan": 30, "mac": "aa:bb:cc:00:30:02", "from_port": "Ethernet1/21", "to_port": "Ethernet1/22", "move_count": 1},
+    {"timestamp_sec": 30.1, "vlan": 30, "mac": "aa:bb:cc:00:30:02", "from_port": "Ethernet1/22", "to_port": "Ethernet1/21", "move_count": 1},
+
+    {"timestamp_sec": 30.0, "vlan": 30, "mac": "aa:bb:cc:00:30:03", "from_port": "Ethernet1/21", "to_port": "Ethernet1/22", "move_count": 1},
+    {"timestamp_sec": 30.2, "vlan": 30, "mac": "aa:bb:cc:00:30:03", "from_port": "Ethernet1/22", "to_port": "Ethernet1/21", "move_count": 1},
+    {"timestamp_sec": 30.3, "vlan": 30, "mac": "aa:bb:cc:00:30:03", "from_port": "Ethernet1/21", "to_port": "Ethernet1/22", "move_count": 1},
+
+    {"timestamp_sec": 40.0, "vlan": 40, "mac": "00:1b:21:44:55:66", "from_port": "port-channel10", "to_port": "Ethernet1/10", "move_count": 1},
+    {"timestamp_sec": 41.0, "vlan": 40, "mac": "00:1b:21:44:55:66", "from_port": "Ethernet1/10", "to_port": "port-channel10", "move_count": 1},
+    {"timestamp_sec": 42.0, "vlan": 40, "mac": "00:1b:21:44:55:66", "from_port": "port-channel10", "to_port": "Ethernet1/10", "move_count": 1},
+    {"timestamp_sec": 43.0, "vlan": 40, "mac": "00:1b:21:44:55:66", "from_port": "Ethernet1/10", "to_port": "port-channel10", "move_count": 1}
+  ]
+}

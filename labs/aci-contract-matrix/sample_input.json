@@ -1,0 +1,245 @@
+{
+  "fabric": "DC-ALPHA-EUROFORGE",
+  "vrfs": {
+    "VRF-PROD": {
+      "tenant": "TEN-PRODUCTION",
+      "enforcement": "enforced",
+      "pref_grp_enabled": true
+    },
+    "VRF-DEV": {
+      "tenant": "TEN-DEVELOPMENT",
+      "enforcement": "enforced",
+      "pref_grp_enabled": false
+    },
+    "VRF-SHARED": {
+      "tenant": "TEN-SHARED",
+      "enforcement": "enforced",
+      "pref_grp_enabled": false
+    }
+  },
+  "epgs": {
+    "EPG-WEB": {
+      "tenant": "TEN-PRODUCTION",
+      "app_profile": "AP-ERP-3TIER",
+      "vrf": "VRF-PROD",
+      "pref_grp_member": "exclude",
+      "is_l3out_extepg": false,
+      "consumes": ["CON-WEB-TO-APP", "CON-SHARED-DNS-AD"],
+      "provides": ["CON-WAN-TO-WEB"]
+    },
+    "EPG-APP": {
+      "tenant": "TEN-PRODUCTION",
+      "app_profile": "AP-ERP-3TIER",
+      "vrf": "VRF-PROD",
+      "pref_grp_member": "exclude",
+      "is_l3out_extepg": false,
+      "consumes": ["CON-APP-TO-DB"],
+      "provides": ["CON-WEB-TO-APP"]
+    },
+    "EPG-DB": {
+      "tenant": "TEN-PRODUCTION",
+      "app_profile": "AP-ERP-3TIER",
+      "vrf": "VRF-PROD",
+      "pref_grp_member": "exclude",
+      "is_l3out_extepg": false,
+      "consumes": [],
+      "provides": ["CON-APP-TO-DB"]
+    },
+    "EPG-DEV-APP": {
+      "tenant": "TEN-DEVELOPMENT",
+      "app_profile": "AP-DEV-SANDBOX",
+      "vrf": "VRF-DEV",
+      "pref_grp_member": "exclude",
+      "is_l3out_extepg": false,
+      "consumes": ["CON-WEB-TO-APP", "CON-SHARED-DNS-AD"],
+      "provides": []
+    },
+    "EPG-SHARED-DNS-AD": {
+      "tenant": "TEN-SHARED",
+      "app_profile": "AP-CORE-SERVICES",
+      "vrf": "VRF-SHARED",
+      "pref_grp_member": "exclude",
+      "is_l3out_extepg": false,
+      "consumes": [],
+      "provides": ["CON-SHARED-DNS-AD"]
+    },
+    "EXTEPG-CORP-WAN": {
+      "tenant": "TEN-PRODUCTION",
+      "app_profile": null,
+      "vrf": "VRF-PROD",
+      "pref_grp_member": "exclude",
+      "is_l3out_extepg": true,
+      "consumes": ["CON-WAN-TO-WEB"],
+      "provides": []
+    },
+    "EXTEPG-PARTNER-WAN": {
+      "tenant": "TEN-PRODUCTION",
+      "app_profile": null,
+      "vrf": "VRF-PROD",
+      "pref_grp_member": "exclude",
+      "is_l3out_extepg": true,
+      "consumes": [],
+      "provides": []
+    }
+  },
+  "filters": {
+    "FLT-HTTPS-8443": {
+      "entries": [
+        {
+          "name": "tcp-8443",
+          "proto": "tcp",
+          "s_from_port": "unspecified",
+          "s_to_port": "unspecified",
+          "d_from_port": 8443,
+          "d_to_port": 8443,
+          "tcp_rules": []
+        }
+      ]
+    },
+    "FLT-POSTGRES-5432": {
+      "entries": [
+        {
+          "name": "tcp-5432",
+          "proto": "tcp",
+          "s_from_port": "unspecified",
+          "s_to_port": "unspecified",
+          "d_from_port": 5432,
+          "d_to_port": 5432,
+          "tcp_rules": []
+        }
+      ]
+    },
+    "FLT-DNS-UDP53": {
+      "entries": [
+        {
+          "name": "udp-53",
+          "proto": "udp",
+          "s_from_port": "unspecified",
+          "s_to_port": "unspecified",
+          "d_from_port": 53,
+          "d_to_port": 53,
+          "tcp_rules": []
+        }
+      ]
+    },
+    "FLT-WAN-HTTPS": {
+      "entries": [
+        {
+          "name": "tcp-443",
+          "proto": "tcp",
+          "s_from_port": "unspecified",
+          "s_to_port": "unspecified",
+          "d_from_port": 443,
+          "d_to_port": 443,
+          "tcp_rules": []
+        }
+      ]
+    }
+  },
+  "contracts": {
+    "CON-WEB-TO-APP": {
+      "tenant": "TEN-PRODUCTION",
+      "scope": "context",
+      "subjects": [
+        {
+          "name": "SUBJ-HTTPS-8443",
+          "apply_both_directions": true,
+          "reverse_filter_ports": true,
+          "filters": ["FLT-HTTPS-8443"]
+        }
+      ]
+    },
+    "CON-APP-TO-DB": {
+      "tenant": "TEN-PRODUCTION",
+      "scope": "context",
+      "subjects": [
+        {
+          "name": "SUBJ-PG-NO-REV-PORTS",
+          "apply_both_directions": true,
+          "reverse_filter_ports": false,
+          "filters": ["FLT-POSTGRES-5432"]
+        }
+      ]
+    },
+    "CON-SHARED-DNS-AD": {
+      "tenant": "TEN-SHARED",
+      "scope": "global",
+      "subjects": [
+        {
+          "name": "SUBJ-DNS",
+          "apply_both_directions": null,
+          "reverse_filter_ports": true,
+          "filters": ["FLT-DNS-UDP53"]
+        }
+      ]
+    },
+    "CON-WAN-TO-WEB": {
+      "tenant": "TEN-PRODUCTION",
+      "scope": "context",
+      "subjects": [
+        {
+          "name": "SUBJ-WAN-443",
+          "apply_both_directions": true,
+          "reverse_filter_ports": true,
+          "filters": ["FLT-WAN-HTTPS"]
+        }
+      ]
+    }
+  },
+  "queries": [
+    {
+      "query_id": "Q-WEB-TO-APP-FWD",
+      "consumer_epg": "EPG-WEB",
+      "provider_epg": "EPG-APP",
+      "proto": "tcp",
+      "src_port": 51000,
+      "dst_port": 8443,
+      "direction": "forward"
+    },
+    {
+      "query_id": "Q-WEB-TO-APP-REV",
+      "consumer_epg": "EPG-WEB",
+      "provider_epg": "EPG-APP",
+      "proto": "tcp",
+      "src_port": 8443,
+      "dst_port": 51000,
+      "direction": "reverse"
+    },
+    {
+      "query_id": "Q-APP-TO-DB-REV-TRAP",
+      "consumer_epg": "EPG-APP",
+      "provider_epg": "EPG-DB",
+      "proto": "tcp",
+      "src_port": 5432,
+      "dst_port": 49152,
+      "direction": "reverse"
+    },
+    {
+      "query_id": "Q-DEV-TO-APP-CONTEXT-SCOPE-DENIED",
+      "consumer_epg": "EPG-DEV-APP",
+      "provider_epg": "EPG-APP",
+      "proto": "tcp",
+      "src_port": 52000,
+      "dst_port": 8443,
+      "direction": "forward"
+    },
+    {
+      "query_id": "Q-WEB-TO-DNS-MISSING-SUBJ-DIR",
+      "consumer_epg": "EPG-WEB",
+      "provider_epg": "EPG-SHARED-DNS-AD",
+      "proto": "udp",
+      "src_port": 53000,
+      "dst_port": 53,
+      "direction": "forward"
+    },
+    {
+      "query_id": "Q-EXTEPG-TO-EXTEPG-UNSUPPORTED",
+      "consumer_epg": "EXTEPG-CORP-WAN",
+      "provider_epg": "EXTEPG-PARTNER-WAN",
+      "proto": "tcp",
+      "src_port": 443,
+      "dst_port": 443,
+      "direction": "forward"
+    }
+  ]
+}

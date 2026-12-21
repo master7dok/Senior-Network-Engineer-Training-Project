@@ -1,0 +1,111 @@
+{
+  "fabric_name": "DC1-EVPN-UNDERLAY",
+  "required_mtu": 9216,
+  "bfd_required": true,
+  "nodes": [
+    {
+      "hostname": "spine-01",
+      "role": "spine",
+      "routing_protocol": "ospf",
+      "advertised_loopbacks": ["10.255.1.1/32"]
+    },
+    {
+      "hostname": "spine-02",
+      "role": "spine",
+      "routing_protocol": "ospf",
+      "advertised_loopbacks": ["10.255.1.2/32"]
+    },
+    {
+      "hostname": "leaf-01",
+      "role": "leaf",
+      "routing_protocol": "ospf",
+      "vtep_loopback": "10.255.0.1/32",
+      "advertised_loopbacks": ["10.255.0.1/32"],
+      "expected_ecmp_paths": 2,
+      "rib_vtep_routes": [
+        {"prefix": "10.255.0.2/32", "next_hops": ["10.254.0.0"], "reachable": true},
+        {"prefix": "10.255.0.3/32", "next_hops": ["10.254.0.0", "10.254.0.2"], "reachable": true}
+      ],
+      "ping_probes": [
+        {"target_vtep": "10.255.0.2", "icmp_standard_ok": true, "df_jumbo_ok": false, "payload_bytes": 8972},
+        {"target_vtep": "10.255.0.3", "icmp_standard_ok": true, "df_jumbo_ok": true, "payload_bytes": 8972}
+      ]
+    },
+    {
+      "hostname": "leaf-02",
+      "role": "leaf",
+      "routing_protocol": "ospf",
+      "vtep_loopback": "10.255.0.2/32",
+      "advertised_loopbacks": ["10.255.0.2/32"],
+      "expected_ecmp_paths": 2,
+      "rib_vtep_routes": [
+        {"prefix": "10.255.0.1/32", "next_hops": ["10.254.0.4", "10.254.0.6"], "reachable": true},
+        {"prefix": "10.255.0.3/32", "next_hops": ["10.254.0.4", "10.254.0.6"], "reachable": true}
+      ],
+      "ping_probes": [
+        {"target_vtep": "10.255.0.1", "icmp_standard_ok": true, "df_jumbo_ok": false, "payload_bytes": 8972},
+        {"target_vtep": "10.255.0.3", "icmp_standard_ok": true, "df_jumbo_ok": true, "payload_bytes": 8972}
+      ]
+    },
+    {
+      "hostname": "leaf-03",
+      "role": "leaf",
+      "routing_protocol": "ospf",
+      "vtep_loopback": "10.255.0.3/32",
+      "advertised_loopbacks": [],
+      "expected_ecmp_paths": 2,
+      "rib_vtep_routes": [
+        {"prefix": "10.255.0.1/32", "next_hops": ["10.254.0.8", "10.254.0.10"], "reachable": true},
+        {"prefix": "10.255.0.2/32", "next_hops": [], "reachable": false}
+      ],
+      "ping_probes": [
+        {"target_vtep": "10.255.0.1", "icmp_standard_ok": true, "df_jumbo_ok": true, "payload_bytes": 8972},
+        {"target_vtep": "10.255.0.2", "icmp_standard_ok": false, "df_jumbo_ok": false, "payload_bytes": 8972}
+      ]
+    }
+  ],
+  "p2p_links": [
+    {
+      "link_id": "leaf-01--spine-01",
+      "a_node": "leaf-01", "a_intf": "Eth1/49", "a_ip": "10.254.0.1/31", "a_mtu": 9216,
+      "b_node": "spine-01", "b_intf": "Eth1/1",  "b_ip": "10.254.0.0/31", "b_mtu": 9216,
+      "underlay_adj_state": "FULL",
+      "bfd_state": "UP"
+    },
+    {
+      "link_id": "leaf-01--spine-02",
+      "a_node": "leaf-01", "a_intf": "Eth1/50", "a_ip": "10.254.0.3/31", "a_mtu": 9216,
+      "b_node": "spine-02", "b_intf": "Eth1/1",  "b_ip": "10.254.0.2/31", "b_mtu": 9216,
+      "underlay_adj_state": "FULL",
+      "bfd_state": "UP"
+    },
+    {
+      "link_id": "leaf-02--spine-01",
+      "a_node": "leaf-02", "a_intf": "Eth1/49", "a_ip": "10.254.0.5/31", "a_mtu": 9216,
+      "b_node": "spine-01", "b_intf": "Eth1/2",  "b_ip": "10.254.0.4/31", "b_mtu": 1500,
+      "underlay_adj_state": "FULL",
+      "bfd_state": "UP"
+    },
+    {
+      "link_id": "leaf-02--spine-02",
+      "a_node": "leaf-02", "a_intf": "Eth1/50", "a_ip": "10.254.0.7/31", "a_mtu": 9216,
+      "b_node": "spine-02", "b_intf": "Eth1/2",  "b_ip": "10.254.0.6/31", "b_mtu": 9216,
+      "underlay_adj_state": "INIT",
+      "bfd_state": "DOWN"
+    },
+    {
+      "link_id": "leaf-03--spine-01",
+      "a_node": "leaf-03", "a_intf": "Eth1/49", "a_ip": "10.254.0.9/31", "a_mtu": 9216,
+      "b_node": "spine-01", "b_intf": "Eth1/3",  "b_ip": "10.254.0.8/31", "b_mtu": 9216,
+      "underlay_adj_state": "FULL",
+      "bfd_state": "UP"
+    },
+    {
+      "link_id": "leaf-03--spine-02",
+      "a_node": "leaf-03", "a_intf": "Eth1/50", "a_ip": "10.254.0.11/31", "a_mtu": 9216,
+      "b_node": "spine-02", "b_intf": "Eth1/3",  "b_ip": "10.254.0.10/31", "b_mtu": 9216,
+      "underlay_adj_state": "FULL",
+      "bfd_state": "UP"
+    }
+  ]
+}

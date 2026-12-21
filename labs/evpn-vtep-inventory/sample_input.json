@@ -1,0 +1,68 @@
+{
+  "fabric_name": "DC1-VTEP-INVENTORY",
+  "expected_vnis": [10010, 10020, 50001],
+  "vteps": [
+    {
+      "hostname": "n9k-leaf-01a",
+      "role": "vpc-peer",
+      "vpc_pair_id": "VPC-PAIR-01",
+      "nve_interface": "nve1",
+      "nve_admin_state": "up",
+      "source_interface": "loopback0",
+      "pip_ip": "10.255.0.1",
+      "anycast_vip": "10.255.255.1",
+      "host_reachability_protocol": "bgp",
+      "configured_vnis": [10010, 10020, 50001],
+      "nve_peers": [
+        {"peer_ip": "10.255.0.3", "state": "UP", "uptime": "4d11h"},
+        {"peer_ip": "10.255.0.4", "state": "UP", "uptime": "4d11h"}
+      ]
+    },
+    {
+      "hostname": "n9k-leaf-01b",
+      "role": "vpc-peer",
+      "vpc_pair_id": "VPC-PAIR-01",
+      "nve_interface": "nve1",
+      "nve_admin_state": "up",
+      "source_interface": "loopback1",
+      "pip_ip": "10.255.0.2",
+      "anycast_vip": "10.255.255.2",
+      "host_reachability_protocol": "bgp",
+      "configured_vnis": [10010, 50001],
+      "nve_peers": [
+        {"peer_ip": "10.255.0.3", "state": "UP", "uptime": "4d11h"},
+        {"peer_ip": "10.255.0.4", "state": "DOWN", "uptime": "0s"}
+      ]
+    },
+    {
+      "hostname": "n9k-leaf-03",
+      "role": "esi-leaf",
+      "vpc_pair_id": null,
+      "nve_interface": "nve1",
+      "nve_admin_state": "up",
+      "source_interface": "loopback0",
+      "pip_ip": "10.255.0.3",
+      "anycast_vip": null,
+      "host_reachability_protocol": "flood-and-learn",
+      "configured_vnis": [10010, 10020, 50001],
+      "nve_peers": [
+        {"peer_ip": "10.255.255.1", "state": "UP", "uptime": "4d11h"}
+      ]
+    },
+    {
+      "hostname": "n9k-leaf-04",
+      "role": "esi-leaf",
+      "vpc_pair_id": null,
+      "nve_interface": "nve1",
+      "nve_admin_state": "up",
+      "source_interface": "loopback0",
+      "pip_ip": "10.255.0.3",
+      "anycast_vip": null,
+      "host_reachability_protocol": "bgp",
+      "configured_vnis": [10010, 10020, 50001],
+      "nve_peers": [
+        {"peer_ip": "10.255.255.1", "state": "UP", "uptime": "4d11h"}
+      ]
+    }
+  ]
+}

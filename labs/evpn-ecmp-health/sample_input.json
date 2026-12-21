@@ -1,0 +1,103 @@
+{
+  "fabric_name": "DC1-CLOS-FABRIC",
+  "vtep_routes": [
+    {
+      "source_leaf": "leaf-01",
+      "target_vtep_prefix": "192.0.2.12/32",
+      "expected_spines": ["spine-01", "spine-02", "spine-03", "spine-04"],
+      "current_per_spine_utilization_pct": 45.0,
+      "thresholds": {
+        "max_skew_pct": 15.0,
+        "max_packet_loss_pct": 0.1,
+        "max_crc_errors": 0,
+        "max_n_minus_1_utilization_pct": 80.0
+      },
+      "paths": [
+        {
+          "spine": "spine-01",
+          "rib_present": true,
+          "fib_installed": true,
+          "bfd_state": "up",
+          "link_up": true,
+          "packet_loss_pct": 0.0,
+          "crc_errors": 0,
+          "observed_flow_pct": 25.0
+        },
+        {
+          "spine": "spine-02",
+          "rib_present": true,
+          "fib_installed": true,
+          "bfd_state": "up",
+          "link_up": true,
+          "packet_loss_pct": 0.0,
+          "crc_errors": 0,
+          "observed_flow_pct": 24.5
+        },
+        {
+          "spine": "spine-03",
+          "rib_present": true,
+          "fib_installed": true,
+          "bfd_state": "up",
+          "link_up": true,
+          "packet_loss_pct": 0.0,
+          "crc_errors": 0,
+          "observed_flow_pct": 25.5
+        },
+        {
+          "spine": "spine-04",
+          "rib_present": true,
+          "fib_installed": true,
+          "bfd_state": "up",
+          "link_up": true,
+          "packet_loss_pct": 0.0,
+          "crc_errors": 0,
+          "observed_flow_pct": 25.0
+        }
+      ]
+    },
+    {
+      "source_leaf": "leaf-01",
+      "target_vtep_prefix": "192.0.2.15/32",
+      "expected_spines": ["spine-01", "spine-02", "spine-03", "spine-04"],
+      "current_per_spine_utilization_pct": 62.0,
+      "thresholds": {
+        "max_skew_pct": 15.0,
+        "max_packet_loss_pct": 0.1,
+        "max_crc_errors": 0,
+        "max_n_minus_1_utilization_pct": 80.0
+      },
+      "paths": [
+        {
+          "spine": "spine-01",
+          "rib_present": true,
+          "fib_installed": true,
+          "bfd_state": "up",
+          "link_up": true,
+          "packet_loss_pct": 0.0,
+          "crc_errors": 0,
+          "observed_flow_pct": 52.0
+        },
+        {
+          "spine": "spine-02",
+          "rib_present": true,
+          "fib_installed": true,
+          "bfd_state": "down",
+          "link_up": true,
+          "packet_loss_pct": 12.5,
+          "crc_errors": 48,
+          "observed_flow_pct": 33.0
+        },
+        {
+          "spine": "spine-03",
+          "rib_present": true,
+          "fib_installed": false,
+          "bfd_state": "up",
+          "link_up": true,
+          "packet_loss_pct": 0.0,
+          "crc_errors": 0,
+          "observed_flow_pct": 15.0
+        }
+      ]
+    }
+  ]
+}

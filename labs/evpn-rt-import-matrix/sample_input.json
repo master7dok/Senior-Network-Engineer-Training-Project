@@ -1,0 +1,85 @@
+{
+  "fabric_name": "DC1-EVPN-VXLAN",
+  "reachable_vteps": [
+    "192.0.2.11",
+    "192.0.2.12"
+  ],
+  "vrfs": [
+    {
+      "vrf_name": "VRF-ALPHA",
+      "tenant": "ALPHA",
+      "rd": "192.0.2.11:100",
+      "l3vni": 50100,
+      "export_rts": ["65000:100"],
+      "import_rts": ["65000:100", "65000:900"],
+      "allowed_source_tenants": ["ALPHA"]
+    },
+    {
+      "vrf_name": "VRF-BETA",
+      "tenant": "BETA",
+      "rd": "192.0.2.12:200",
+      "l3vni": 50200,
+      "export_rts": ["65000:200"],
+      "import_rts": ["65000:200"]
+    },
+    {
+      "vrf_name": "VRF-GAMMA-NO-L3VNI",
+      "tenant": "GAMMA",
+      "rd": "192.0.2.12:200",
+      "l3vni": null,
+      "export_rts": ["65000:300"],
+      "import_rts": ["65000:300"]
+    }
+  ],
+  "routes": [
+    {
+      "route_id": "R1-ALPHA-VALID",
+      "prefix": "10.10.10.0/24",
+      "rd": "192.0.2.11:100",
+      "route_targets": ["target:65000:100"],
+      "next_hop": "192.0.2.11",
+      "l3vni": 50100,
+      "source_tenant": "ALPHA",
+      "source_vrf": "VRF-ALPHA"
+    },
+    {
+      "route_id": "R2-SAME-RD-NO-RT-MATCH",
+      "prefix": "10.99.99.0/24",
+      "rd": "192.0.2.11:100",
+      "route_targets": ["65000:999"],
+      "next_hop": "192.0.2.11",
+      "l3vni": 50100,
+      "source_tenant": "OTHER",
+      "source_vrf": "VRF-OTHER"
+    },
+    {
+      "route_id": "R3-LEAK-VIA-RT-900",
+      "prefix": "172.16.90.0/24",
+      "rd": "192.0.2.12:900",
+      "route_targets": ["65000:900"],
+      "next_hop": "192.0.2.12",
+      "l3vni": 50100,
+      "source_tenant": "BETA",
+      "source_vrf": "VRF-BETA"
+    },
+    {
+      "route_id": "R4-BETA-NH-UNREACHABLE",
+      "prefix": "10.20.20.0/24",
+      "rd": "192.0.2.99:200",
+      "route_targets": ["65000:200"],
+      "next_hop": "192.0.2.99",
+      "l3vni": 50200,
+      "source_tenant": "BETA",
+      "source_vrf": "VRF-BETA"
+    },
+    {
+      "route_id": "R5-GAMMA-MISSING-L3VNI",
+      "prefix": "10.30.30.0/24",
+      "rd": "192.0.2.12:300",
+      "route_targets": ["65000:300"],
+      "next_hop": "192.0.2.12",
+      "source_tenant": "GAMMA",
+      "source_vrf": "VRF-GAMMA-NO-L3VNI"
+    }
+  ]
+}

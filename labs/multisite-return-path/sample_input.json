@@ -1,0 +1,166 @@
+{
+  "msd_fabric": "MSD-EUROFORGE",
+  "ndfc_cluster": "ND-CLUSTER-01",
+  "firewalls": [
+    {
+      "fw_id": "FW-ALPHA-HA",
+      "site": "FAB-ALPHA",
+      "stateful": true,
+      "state_sync_peers": []
+    },
+    {
+      "fw_id": "FW-BETA-HA",
+      "site": "FAB-BETA",
+      "stateful": true,
+      "state_sync_peers": []
+    }
+  ],
+  "sites": [
+    {
+      "site_id": "FAB-ALPHA",
+      "bgw_node": "ALPHA-BGW",
+      "bgw_vip": "10.255.1.100",
+      "vrf_type5_routes": {
+        "TENANT-ERP": [
+          {
+            "prefix": "10.10.20.0/24",
+            "next_hop": "10.255.2.100",
+            "egress_bgw": "ALPHA-BGW",
+            "via_firewall": null,
+            "fib_installed": true,
+            "next_hop_reachable": true,
+            "local_pref": 100
+          },
+          {
+            "prefix": "10.90.0.0/16",
+            "next_hop": "10.100.1.10",
+            "egress_bgw": "ALPHA-BGW",
+            "via_firewall": "FW-ALPHA-HA",
+            "fib_installed": true,
+            "next_hop_reachable": true,
+            "local_pref": 200
+          }
+        ],
+        "TENANT-OT-WMS": [
+          {
+            "prefix": "10.20.30.0/24",
+            "next_hop": "10.255.3.100",
+            "egress_bgw": "ALPHA-BGW",
+            "via_firewall": null,
+            "fib_installed": true,
+            "next_hop_reachable": true
+          }
+        ],
+        "TENANT-SHARED": [
+          {
+            "prefix": "10.90.20.0/24",
+            "next_hop": "10.255.2.100",
+            "egress_bgw": "ALPHA-BGW",
+            "via_firewall": "FW-ALPHA-HA",
+            "fib_installed": true,
+            "next_hop_reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "site_id": "FAB-BETA",
+      "bgw_node": "BETA-BGW",
+      "bgw_vip": "10.255.2.100",
+      "vrf_type5_routes": {
+        "TENANT-ERP": [
+          {
+            "prefix": "10.10.10.0/24",
+            "next_hop": "10.255.1.100",
+            "egress_bgw": "BETA-BGW",
+            "via_firewall": null,
+            "fib_installed": true,
+            "next_hop_reachable": true
+          }
+        ],
+        "TENANT-SHARED": [
+          {
+            "prefix": "10.10.0.0/16",
+            "next_hop": "10.255.1.100",
+            "egress_bgw": "BETA-BGW",
+            "via_firewall": "FW-ALPHA-HA",
+            "fib_installed": true,
+            "next_hop_reachable": true,
+            "local_pref": 100
+          },
+          {
+            "prefix": "10.10.10.0/24",
+            "next_hop": "10.100.2.10",
+            "egress_bgw": "BETA-BGW",
+            "via_firewall": "FW-BETA-HA",
+            "fib_installed": true,
+            "next_hop_reachable": true,
+            "local_pref": 200
+          },
+          {
+            "prefix": "10.10.50.0/24",
+            "next_hop": "10.255.1.100",
+            "egress_bgw": "BETA-BGW",
+            "via_firewall": "FW-ALPHA-HA",
+            "fib_installed": true,
+            "next_hop_reachable": true
+          }
+        ]
+      }
+    },
+    {
+      "site_id": "FAB-GAMMA",
+      "bgw_node": "GAMMA-BGW",
+      "bgw_vip": "10.255.3.100",
+      "vrf_type5_routes": {
+        "TENANT-OT-WMS": []
+      }
+    }
+  ],
+  "flows": [
+    {
+      "flow_id": "FLOW-ERP-SHARED-ASYM-FW",
+      "tenant": "TENANT-ERP",
+      "src_site": "FAB-ALPHA",
+      "src_vrf": "TENANT-ERP",
+      "src_prefix": "10.10.10.10/32",
+      "dst_site": "FAB-BETA",
+      "dst_vrf": "TENANT-SHARED",
+      "dst_prefix": "10.90.20.20/32",
+      "stateful_required": true
+    },
+    {
+      "flow_id": "FLOW-OTWMS-MISSING-REV-T5",
+      "tenant": "TENANT-OT-WMS",
+      "src_site": "FAB-ALPHA",
+      "src_vrf": "TENANT-OT-WMS",
+      "src_prefix": "10.20.10.10/32",
+      "dst_site": "FAB-GAMMA",
+      "dst_vrf": "TENANT-OT-WMS",
+      "dst_prefix": "10.20.30.30/32",
+      "stateful_required": false
+    },
+    {
+      "flow_id": "FLOW-ERP-INTRA-VRF-SYMMETRIC",
+      "tenant": "TENANT-ERP",
+      "src_site": "FAB-ALPHA",
+      "src_vrf": "TENANT-ERP",
+      "src_prefix": "10.10.10.15/32",
+      "dst_site": "FAB-BETA",
+      "dst_vrf": "TENANT-ERP",
+      "dst_prefix": "10.10.20.25/32",
+      "stateful_required": true
+    },
+    {
+      "flow_id": "FLOW-SHARED-TROMBONE-WARN",
+      "tenant": "TENANT-SHARED",
+      "src_site": "FAB-ALPHA",
+      "src_vrf": "TENANT-ERP",
+      "src_prefix": "10.10.50.10/32",
+      "dst_site": "FAB-BETA",
+      "dst_vrf": "TENANT-SHARED",
+      "dst_prefix": "10.90.20.20/32",
+      "stateful_required": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "snapshot_id": "dc-nexus-intf-telemetry-2026-12",
+  "interfaces": [
+    {
+      "device": "n9k-leaf-01",
+      "interface": "Ethernet1/49",
+      "media_type": "optical",
+      "admin_state": "up",
+      "oper_state": "up",
+      "crc_fcs": 0,
+      "input_errors": 0,
+      "output_discards": 0,
+      "pause_frames": 0,
+      "uncorrected_fec": 0,
+      "corrected_fec": 14,
+      "rx_power_dbm": -3.1
+    },
+    {
+      "device": "n9k-leaf-01",
+      "interface": "Ethernet1/50",
+      "media_type": "optical",
+      "admin_state": "up",
+      "oper_state": "up",
+      "crc_fcs": 184,
+      "input_errors": 192,
+      "output_discards": 0,
+      "pause_frames": 0,
+      "uncorrected_fec": 42,
+      "rx_power_dbm": -16.8
+    },
+    {
+      "device": "n9k-leaf-02",
+      "interface": "Ethernet1/12",
+      "media_type": "optical",
+      "admin_state": "up",
+      "oper_state": "up",
+      "crc_fcs": 0,
+      "input_errors": 0,
+      "output_discards": 1450,
+      "pause_frames": 380,
+      "uncorrected_fec": 0,
+      "rx_power_dbm": -2.4
+    },
+    {
+      "device": "n9k-leaf-02",
+      "interface": "Ethernet1/18",
+      "media_type": "copper",
+      "admin_state": "up",
+      "oper_state": "up",
+      "crc_fcs": 0,
+      "input_errors": 0,
+      "output_discards": 64,
+      "pause_frames": 0,
+      "uncorrected_fec": 0,
+      "rx_power_dbm": null
+    },
+    {
+      "device": "n9k-spine-01",
+      "interface": "Ethernet1/3",
+      "media_type": "optical",
+      "admin_state": "up",
+      "oper_state": "up",
+      "crc_fcs": 27,
+      "input_errors": 27,
+      "output_discards": 520,
+      "pause_frames": 110,
+      "uncorrected_fec": 0,
+      "rx_power_dbm": -12.6
+    }
+  ]
+}

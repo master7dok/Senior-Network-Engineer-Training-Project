@@ -1,0 +1,160 @@
+{
+  "totalCount": "7",
+  "strict_pagination": true,
+  "imdata": [
+    {
+      "fvTenant": {
+        "attributes": {
+          "dn": "uni/tn-TEN-PRODUCTION",
+          "name": "TEN-PRODUCTION",
+          "rn": "tn-TEN-PRODUCTION",
+          "descr": "EuroForge Production ERP & Web Tenant"
+        },
+        "children": [
+          {
+            "fvCtx": {
+              "attributes": {
+                "dn": "uni/tn-TEN-PRODUCTION/ctx-VRF-PROD",
+                "name": "VRF-PROD",
+                "rn": "ctx-VRF-PROD",
+                "pcEnfPref": "enforced"
+              }
+            }
+          },
+          {
+            "fvBD": {
+              "attributes": {
+                "dn": "uni/tn-TEN-PRODUCTION/BD-BD-WEB-101",
+                "name": "BD-WEB-101",
+                "rn": "BD-BD-WEB-101",
+                "unicastRoute": "yes",
+                "arpFlood": "no",
+                "unkMacUcastAct": "proxy"
+              }
+            }
+          },
+          {
+            "fvBD": {
+              "attributes": {
+                "dn": "uni/tn-TEN-PRODUCTION/BD-BD-DB-103",
+                "name": "BD-DB-103",
+                "rn": "BD-BD-DB-103",
+                "unicastRoute": "yes",
+                "arpFlood": "no",
+                "unkMacUcastAct": "proxy"
+              }
+            }
+          },
+          {
+            "fvAp": {
+              "attributes": {
+                "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER",
+                "name": "AP-ERP-3TIER",
+                "rn": "ap-AP-ERP-3TIER"
+              },
+              "children": [
+                {
+                  "fvAEPg": {
+                    "attributes": {
+                      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-WEB",
+                      "name": "EPG-WEB",
+                      "rn": "epg-EPG-WEB"
+                    }
+                  }
+                },
+                {
+                  "fvAEPg": {
+                    "attributes": {
+                      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-DB",
+                      "name": "EPG-DB",
+                      "rn": "epg-EPG-DB"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "vzBrCP": {
+              "attributes": {
+                "dn": "uni/tn-TEN-PRODUCTION/brc-CON-WEB-TO-APP",
+                "name": "CON-WEB-TO-APP",
+                "rn": "brc-CON-WEB-TO-APP",
+                "scope": "context"
+              }
+            }
+          },
+          {
+            "l3extOut": {
+              "attributes": {
+                "dn": "uni/tn-TEN-PRODUCTION/out-L3OUT-WAN-BGP",
+                "name": "L3OUT-WAN-BGP",
+                "rn": "out-L3OUT-WAN-BGP"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fvCtx": {
+        "attributes": {
+          "dn": "uni/tn-TEN-SHARED/ctx-VRF-SHARED",
+          "name": "VRF-SHARED",
+          "rn": "ctx-VRF-SHARED",
+          "pcEnfPref": "enforced"
+        }
+      }
+    },
+    {
+      "fvBD": {
+        "attributes": {
+          "dn": "uni/tn-TEN-SHARED/BD-BD-SHARED-DNS-AD",
+          "name": "BD-SHARED-DNS-AD",
+          "rn": "BD-BD-SHARED-DNS-AD",
+          "unicastRoute": "yes"
+        }
+      }
+    },
+    {
+      "fvAp": {
+        "attributes": {
+          "dn": "uni/tn-TEN-SHARED/ap-AP-CORE-SERVICES",
+          "name": "AP-CORE-SERVICES",
+          "rn": "ap-AP-CORE-SERVICES"
+        }
+      }
+    },
+    {
+      "fvAEPg": {
+        "attributes": {
+          "dn": "uni/tn-TEN-SHARED/ap-AP-CORE-SERVICES/epg-EPG-SHARED-DNS-AD",
+          "name": "EPG-SHARED-DNS-AD",
+          "rn": "epg-EPG-SHARED-DNS-AD"
+        }
+      }
+    },
+    {
+      "vzBrCP": {
+        "attributes": {
+          "dn": "uni/tn-TEN-SHARED/brc-CON-SHARED-DNS-AD",
+          "name": "CON-SHARED-DNS-AD",
+          "rn": "brc-CON-SHARED-DNS-AD",
+          "scope": "global"
+        }
+      }
+    },
+    {
+      "faultInst": {
+        "attributes": {
+          "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-WEB/fault-F0467",
+          "code": "F0467",
+          "severity": "cleared",
+          "lc": "cleared",
+          "cause": "configuration-error",
+          "descr": "Previously resolved EPG domain binding fault"
+        }
+      }
+    }
+  ]
+}

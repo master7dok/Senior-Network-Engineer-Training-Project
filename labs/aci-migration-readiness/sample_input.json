@@ -1,0 +1,70 @@
+{
+  "policy": {
+    "max_evidence_age_minutes": 60,
+    "warn_tcam_utilization_pct": 70,
+    "max_tcam_utilization_pct": 80
+  },
+  "change_scope": {
+    "migration_type": "vmware_vmm",
+    "fabric": "DC-ALPHA-ACI",
+    "change_ticket": "CHG-ACI-2026-0412",
+    "target_nodes": [
+      { "node_id": 111, "model": "N9K-C93180YC-FX3", "apic_version": "6.0(4c)" },
+      { "node_id": 112, "model": "N9K-C93180YC-FX3", "apic_version": "6.0(4c)" },
+      { "node_id": 115, "model": "N9K-C93180YC-FX3", "apic_version": "6.0(4c)" }
+    ]
+  },
+  "evidence": {
+    "vlan_and_vpc_mapping": {
+      "vlan_pool_non_overlapping": true,
+      "vpc_lacp_consistent": true,
+      "stp_tcn_isolation_verified": true,
+      "bridge_domain_flood_mode": "proxy",
+      "evidence_age_minutes": 12
+    },
+    "vmm_integration": {
+      "vcenter_reachable": true,
+      "dvs_uplinks_redundant": true,
+      "dynamic_vlan_pool_free_pct": 42.0,
+      "vmm_resolution_immediacy": "immediate",
+      "evidence_age_minutes": 10
+    },
+    "l3out_and_pbr": {
+      "bgp_ospf_peering_ready": true,
+      "no_default_route_export_trap": true,
+      "pbr_service_graph_ipsla_up": true,
+      "pbr_symmetric_hashing_verified": true,
+      "tcam_projected_utilization_pct": 61.5,
+      "evidence_age_minutes": 15
+    },
+    "maintenance_group": {
+      "gir_or_maint_group_defined": true,
+      "odd_even_leaf_split_verified": true,
+      "apic_quorum_healthy": true,
+      "active_critical_faults": 0,
+      "evidence_age_minutes": 8
+    },
+    "backup_availability": {
+      "apic_config_export_created": true,
+      "remote_snapshot_checksum_verified": true,
+      "crypto_passphrase_escrowed": true,
+      "backup_available": true,
+      "evidence_age_minutes": 15
+    },
+    "rollback_feasibility": {
+      "rollback_feasible": true,
+      "l2_vlan_reversion_window_verified": true,
+      "dvs_portgroup_revert_tested": false,
+      "l3out_route_withdrawal_pre_staged": true,
+      "estimated_rollback_minutes": 55,
+      "max_window_minutes": 45,
+      "evidence_age_minutes": 95
+    }
+  },
+  "operational_window": {
+    "window_approved": true,
+    "noc_bridge_staffed": true,
+    "minor_warnings": 0,
+    "evidence_age_minutes": 5
+  }
+}

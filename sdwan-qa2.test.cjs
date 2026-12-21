@@ -49,18 +49,49 @@ for (const lang of ['en','uk','pl']) {
     assert.equal(new Set(p.topics).size,4)
     for (const id of p.topics) assert.ok(ids.has(id),id)
   }
-  if (locale) for (const t of topics) {
-    const summary = locale.vendors.cisco.topicSummaries[t.id]
-    assert.ok(summary.title && summary.title !== t.title,t.id)
-    assert.ok(summary.designBrief && summary.designBrief !== t.designBrief,t.id)
-    if (lang==='pl') assert.doesNotMatch(JSON.stringify(summary),/[\u0400-\u04ff]/)
+  if (locale) {
+    const ciscoLocale = locale.vendors.cisco
+    const cat = LEARNING_HUB.vendors.find(v => v.id === 'cisco').categories.find(x => x.id === 'sdwan-expert-masterclass')
+    assert.ok(ciscoLocale.categories['sdwan-expert-masterclass']?.name && ciscoLocale.categories['sdwan-expert-masterclass']?.summary, lang + ' category')
+    for (const s of cat.subcategories) {
+      assert.ok(ciscoLocale.subcategories[s.id]?.name && ciscoLocale.subcategories[s.id]?.summary, lang + ' subcategory ' + s.id)
+    }
+    for (const t of topics) {
+      const summary = ciscoLocale.topicSummaries[t.id]
+      assert.ok(summary.title && summary.title !== t.title, t.id)
+      assert.ok(summary.designBrief && summary.designBrief !== t.designBrief, t.id)
+      const tr = ciscoLocale.topics[t.id]
+      assert.ok(tr, lang + ' missing full overlay ' + t.id)
+      assert.equal(tr.title, summary.title, lang + ' title vs summary ' + t.id)
+      assert.equal(tr.designBrief, summary.designBrief, lang + ' designBrief vs summary ' + t.id)
+      assert.ok(!tr.cliConfigs, lang + ' forbidden cliConfigs ' + t.id)
+      assert.ok(tr.overview && tr.overview.trim() !== t.overview.trim(), lang + ' overview ' + t.id)
+      assert.ok(tr.expected && tr.expected.trim() !== t.expected.trim(), lang + ' expected ' + t.id)
+      assert.equal(tr.keyConcepts?.length, t.keyConcepts.length, lang + ' keyConcepts ' + t.id)
+      assert.equal(tr.architectureDetails?.length, t.architectureDetails.length, lang + ' archDetails ' + t.id)
+      assert.equal(tr.cliTitles?.length, t.cliConfigs.length, lang + ' cliTitles ' + t.id)
+      assert.equal(tr.troubleshooting?.length, t.troubleshooting.length, lang + ' tshoot ' + t.id)
+      tr.troubleshooting.forEach((ts, idx) => {
+        assert.equal(ts.causes?.length, t.troubleshooting[idx].causes.length, lang + ' tshoot causes ' + t.id)
+        assert.equal(ts.resolution?.length, t.troubleshooting[idx].resolution.length, lang + ' tshoot res ' + t.id)
+      })
+      assert.equal(tr.labExercise?.objectives?.length, t.labExercise.objectives.length, lang + ' lab obj ' + t.id)
+      assert.equal(tr.labExercise?.steps?.length, t.labExercise.steps.length, lang + ' lab steps ' + t.id)
+      assert.equal(tr.interviewQA?.length, t.interviewQA.length, lang + ' interviewQA ' + t.id)
+      if (t.comparisonTable) {
+        assert.equal(tr.comparisonTable?.headers?.length, t.comparisonTable.headers.length, lang + ' table headers ' + t.id)
+        assert.equal(tr.comparisonTable?.rows?.length, t.comparisonTable.rows.length, lang + ' table rows ' + t.id)
+      }
+      if (lang === 'uk') assert.match(tr.overview, /[\u0400-\u04ff]/, 'uk cyrillic ' + t.id)
+      if (lang === 'pl') assert.doesNotMatch(JSON.stringify({ summary, tr }), /[\u0400-\u04ff]/, 'pl cyrillic ' + t.id)
+    }
   }
 }
 for (const lab of select(LAB_REGISTRY_DATA,'sdwan-topo-',14)) {
   assert.equal(lab.artifacts.length,2)
   for(const file of lab.artifacts) assert.ok(fs.statSync(file).isFile(),file)
 }
-console.log('QA2 registry checks passed. Catalog summaries do not count as complete lessons.')
+console.log('QA2 registry and 125-topic UK/PL overlay checks passed.')
 const track = require('./practical-path.js').SDWAN_8WEEK_TRACK
 assert.equal(track.length,8)
 for (const week of track) {

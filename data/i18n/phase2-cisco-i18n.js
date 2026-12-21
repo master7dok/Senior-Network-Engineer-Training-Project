@@ -3020,6 +3020,8 @@
   // =========================================================================
   reg('uk', 'aci-arp', {
     title: 'ACI • Пошук «мовчазного» кінцевого вузла без заливання (flooding) кожного Bridge Domain',
+    designBrief: 'Передумова: підтвердіть збіг unicast routing у Bridge Domain та статичної інкапсуляції шляху цільового EPG перед пошуком «мовчазних» хостів. Ризик та відкат: глобальне ввімкнення ARP flooding збільшує навантаження BUM; відновіть початкові режими proxy/ARP-suppression і приберіть тестові статичні прив’язки після перевірки.',
+    expected: 'Simulated evidence (Device tested: 0): Перший обмін ініціює виявлення; після відповіді IP та MAC цілі розпізнаються на потрібному шляху leaf. Поведінка flooding та навчання кінцевих точок є окремими спостереженнями.',
     overview: 'ARP flooding та unknown unicast forwarding — це окремі налаштування Bridge Domain. За наявності маршрутизованої підмережі та пригнічення ARP фабрика може згенерувати glean-запит для виявлення невідомої цілі. «Мовчазний» хост із хибним шлюзом або відсутнім контекстом підмережі може залишатися невидимим.',
     keyConcepts: [
       {
@@ -3076,6 +3078,8 @@
 
   reg('pl', 'aci-arp', {
     title: 'ACI • Lokalizowanie cichego punktu końcowego bez zalewania (flooding) każdego Bridge Domain',
+    designBrief: 'Warunek wstępny: potwierdź zgodność unicast routingu w Bridge Domain oraz statycznej enkapsulacji ścieżki docelowego EPG przed diagnostyką cichych hostów. Ryzyko i wycofanie: włączenie globalnego ARP flooding zwiększa obciążenie BUM; przywróć pierwotne ustawienia proxy/ARP-suppression i usuń testowe statyczne powiązania po testach.',
+    expected: 'Simulated evidence (Device tested: 0): Pierwsza komunikacja wyzwala wykrywanie; po odpowiedzi IP i MAC celu rozwiązują się do właściwej ścieżki leaf. Zachowanie zalewania i uczenie punktów końcowych są osobnymi obserwacjami.',
     overview: 'ARP flooding i przekazywanie unknown unicast to odrębne wybory dla Bridge Domain. Przy trasowanej podsieci i tłumieniu ARP fabryka może wygenerować żądanie glean, aby odkryć nieznany cel. Cichy host z błędną bramą lub brakiem kontekstu podsieci może pozostać niewidoczny.',
     keyConcepts: [
       {
@@ -3135,6 +3139,8 @@
   // =========================================================================
   reg('uk', 'aci-contract', {
     title: 'Контракти ACI • Перевірка семантики портів consumer та provider',
+    designBrief: 'Спроєктуйте контракти для трирівневого застосунку зі спільним DNS, явно вказавши consumer/provider, тестові порти та негативний шлях, що забороняє прямий доступ web-до-DB.',
+    expected: 'Simulated evidence (Device tested: 0): Прямий запис TCAM відповідає порту призначення 443, а зворотний перевертає напрямок портів; HTTPS проходить, тоді як тестовий порт 8443 залишається недосяжним.',
     overview: 'Контракт описує взаємодію між групами політик (EPG). Клієнт починає з ефемерного порту джерела та відомого порту призначення на сервері. Перестановка цих полів може заблокувати кожне нове з’єднання попри повне вивчення кінцевих пристроїв і маршрутів.',
     keyConcepts: [
       {
@@ -3193,6 +3199,8 @@
 
   reg('pl', 'aci-contract', {
     title: 'Kontrakty ACI • Potwierdzenie semantyki portów consumer i provider',
+    designBrief: 'Zaprojektuj kontrakty dla trójwarstwowej aplikacji ze wspólnym DNS, wskazując jawnych consumer/provider, porty testowe oraz ścieżkę negatywną blokującą bezpośredni ruch web-do-bazy.',
+    expected: 'Simulated evidence (Device tested: 0): Wpis w przód dopasowuje port docelowy 443, a wpis powrotny odwraca kierunek portów; HTTPS działa, podczas gdy testowy port 8443 pozostaje zablokowany.',
     overview: 'Kontrakt wyraża komunikację między grupami polityk (EPG). Klient zaczyna od efemerycznego portu źródłowego oraz znanego portu docelowego serwera. Odwrócenie tych pól może zablokować każde nowe połączenie pomimo pełnego nauczenia punktów końcowych i tras.',
     keyConcepts: [
       {
@@ -3254,6 +3262,8 @@
   // =========================================================================
   reg('uk', 'aci-l3out', {
     title: 'ACI L3Out • Розмежування імпорту зовнішніх маршрутів та класифікації безпеки',
+    designBrief: 'Передумова: перевіряйте класифікацію підмереж External EPG (`l3extInstP`) окремо від політики імпорту/експорту маршрутів BGP/OSPF. Ризик та відкат: уникайте занадто широкої класифікації 0.0.0.0/0 без чіткого скоупу; відновіть базові списки префіксів і звірте кількість маршрутів на border leaf.',
+    expected: 'Simulated evidence (Device tested: 0): Зовнішній маршрутизатор CE бачить зворотний префікс застосунку, а border leaf має маршрут зовнішнього клієнта; лише клієнти з авторизованого External EPG відкривають сервіс.',
     overview: 'Підмережа зовнішнього EPG (External EPG) класифікує трафік для контрактів. Обмін маршрутами залежить від окремих механізмів керування, зокрема політики протоколу та ввімкненого контролю імпорту чи експорту. Вивчений шлях не класифікує автоматично своє джерело як дозволену зовнішню групу.',
     keyConcepts: [
       {
@@ -3310,6 +3320,8 @@
 
   reg('pl', 'aci-l3out', {
     title: 'ACI L3Out • Oddzielenie importu tras zewnętrznych od klasyfikacji bezpieczeństwa',
+    designBrief: 'Warunek wstępny: weryfikuj klasyfikację podsieci External EPG (`l3extInstP`) oddzielnie od kontroli importu/eksportu tras BGP/OSPF. Ryzyko i wycofanie: unikaj nadmiernie szerokiej klasyfikacji 0.0.0.0/0 bez jawnego zakresu; przywróć bazowe listy prefiksów i porównaj liczbę tras na border leaf.',
+    expected: 'Simulated evidence (Device tested: 0): Zewnętrzny router CE widzi powrotny prefiks aplikacji, a border leaf posiada trasę klienta zewnętrznego; tylko klienci z autoryzowanego External EPG otwierają usługę.',
     overview: 'Podsieć zewnętrznego EPG może klasyfikować ruch na potrzeby kontraktów. Wymiana tras zależy od osobnych mechanizmów kontrolnych, w tym polityki protokołu oraz włączonego egzekwowania importu lub eksportu. Nauczona ścieżka nie klasyfikuje automatycznie swojego źródła jako dozwolonej grupy zewnętrznej.',
     keyConcepts: [
       {
@@ -3369,6 +3381,8 @@
   // =========================================================================
   reg('uk', 'nxos-msite', {
     title: 'Nexus EVPN Multi-Site • Відокремлення стану DCI від ізоляції майданчика',
+    designBrief: 'Передумова: підтримуйте незалежні класи інтерфейсів fabric-tracking і dci-tracking на обох прикордонних шлюзах майданчика, щоб запобігти «чорним дірам» (blackholing) при розділенні. Операційний ризик: сліпе розтягування L2 VNI розширює домени широкомовлення й міграції MAC; обмежуйте L2-розширення лише задокументованими сервісами.',
+    expected: 'Simulated evidence (Device tested: 0): Обидва класи лінків (fabric-tracking та dci-tracking) здорові до тесту; при ізоляції останнього локального фабричного лінка BGW-A Anycast VIP відкликається з DCI, а пересилання захищеного тенанта збігається через BGW-B.',
     overview: 'Прикордонний шлюз (BGW) повинен досягати як своєї локальної фабрики, так і віддаленого майданчика. Якщо локальні лінки відмовляють, а міжмайданчикова зв’язність зберігається, подальше притягування віддаленого трафіку до ізольованого шлюзу може створити «чорну діру» (black hole). Механізм відстеження (tracking) повинен точно описувати фактичні домени відмови.',
     keyConcepts: [
       {
@@ -3425,6 +3439,8 @@
 
   reg('pl', 'nxos-msite', {
     title: 'Nexus EVPN Multi-Site • Oddzielenie kondycji DCI od izolacji lokalizacji',
+    designBrief: 'Warunek wstępny: utrzymuj niezależne klasy interfejsów fabric-tracking i dci-tracking na parze bram granicznych lokalizacji, aby uniknąć czarnych dziur przy izolacji. Ryzyko operacyjne: bezwarunkowe rozciąganie L2 VNI rozszerza domeny rozgłoszeniowe i mobilności MAC; ogranicz rozciąganie L2 do udokumentowanych obciążeń.',
+    expected: 'Simulated evidence (Device tested: 0): Obie klasy łączy (fabric-tracking i dci-tracking) są zdrowe przed testem; po odizolowaniu ostatniego lokalnego łącza fabryki na BGW-A Anycast VIP jest wycofywany z DCI, a ruch chronionego tenanta zbiega przez BGW-B.',
     overview: 'Brama graniczna (BGW) musi osiągać swoją lokalną fabrykę oraz zdalną lokalizację. Jeśli łącza lokalne ulegną awarii przy zachowanej łączności międzylokalizacyjnej, dalsze przyciąganie zdalnego ruchu do odizolowanej bramy może utworzyć czarną dziurę. Śledzenie (tracking) musi opisywać rzeczywiste domeny awarii.',
     keyConcepts: [
       {

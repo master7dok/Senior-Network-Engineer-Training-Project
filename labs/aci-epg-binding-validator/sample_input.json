@@ -1,0 +1,161 @@
+{
+  "fabric": "DC-ALPHA-EUROFORGE",
+  "nodes": [
+    {
+      "node_id": 111,
+      "role": "leaf",
+      "vpc_peer_group": "VPC-PG-111-112",
+      "port_local_vlan": false
+    },
+    {
+      "node_id": 112,
+      "role": "leaf",
+      "vpc_peer_group": "VPC-PG-111-112",
+      "port_local_vlan": false
+    },
+    {
+      "node_id": 113,
+      "role": "leaf",
+      "vpc_peer_group": "VPC-PG-113-114",
+      "port_local_vlan": false
+    },
+    {
+      "node_id": 114,
+      "role": "leaf",
+      "vpc_peer_group": "VPC-PG-113-114",
+      "port_local_vlan": false
+    }
+  ],
+  "vlan_pools": [
+    {
+      "pool_id": "VP-PHYS-STATIC",
+      "allocation_mode": "static",
+      "ranges": ["101-120", "201-210"]
+    },
+    {
+      "pool_id": "VP-VMM-DYN",
+      "allocation_mode": "dynamic",
+      "ranges": ["1100-1199"]
+    }
+  ],
+  "domains": [
+    {
+      "domain_id": "PHYS-DOM-PROD",
+      "domain_type": "phys",
+      "vlan_pool": "VP-PHYS-STATIC",
+      "aeps": ["AEP-PROD-SERVERS"]
+    },
+    {
+      "domain_id": "VMM-DOM-VMWARE",
+      "domain_type": "vmm",
+      "vlan_pool": "VP-VMM-DYN",
+      "aeps": ["AEP-VMWARE-ESX"]
+    }
+  ],
+  "paths": [
+    {
+      "tDn": "topology/pod-1/protpaths-111-112/pathep-[IFS-SRV-VPC-10]",
+      "path_type": "vpc",
+      "nodes": [111, 112],
+      "interface": "Eth1/10",
+      "aep": "AEP-PROD-SERVERS"
+    },
+    {
+      "tDn": "topology/pod-1/paths-113/pathep-[eth1/5]",
+      "path_type": "access",
+      "nodes": [113],
+      "interface": "Eth1/5",
+      "aep": "AEP-PROD-SERVERS"
+    },
+    {
+      "tDn": "topology/pod-1/paths-113/pathep-[eth1/6]",
+      "path_type": "access",
+      "nodes": [113],
+      "interface": "Eth1/6",
+      "aep": "AEP-PROD-SERVERS"
+    },
+    {
+      "tDn": "topology/pod-1/paths-114/pathep-[eth1/12]",
+      "path_type": "access",
+      "nodes": [114],
+      "interface": "Eth1/12",
+      "aep": null
+    },
+    {
+      "tDn": "topology/pod-1/protpaths-111-112/pathep-[IFS-ESX-VPC]",
+      "path_type": "vpc",
+      "nodes": [111, 112],
+      "interface": "Eth1/20-21",
+      "aep": "AEP-VMWARE-ESX"
+    }
+  ],
+  "epg_bindings": [
+    {
+      "binding_id": "BIND-DB-VPC-103",
+      "tenant": "TEN-PRODUCTION",
+      "ap": "AP-ERP-3TIER",
+      "epg": "EPG-DB",
+      "epg_domains": ["PHYS-DOM-PROD"],
+      "tDn": "topology/pod-1/protpaths-111-112/pathep-[IFS-SRV-VPC-10]",
+      "encap": "vlan-103",
+      "mode": "regular",
+      "instrImedcy": "immediate"
+    },
+    {
+      "binding_id": "BIND-WEB-ACC-101",
+      "tenant": "TEN-PRODUCTION",
+      "ap": "AP-ERP-3TIER",
+      "epg": "EPG-WEB",
+      "epg_domains": ["PHYS-DOM-PROD"],
+      "tDn": "topology/pod-1/paths-113/pathep-[eth1/5]",
+      "encap": "vlan-101",
+      "mode": "regular",
+      "instrImedcy": "immediate"
+    },
+    {
+      "binding_id": "BIND-DEV-LEAF113-CONFLICT-101",
+      "tenant": "TEN-DEVELOPMENT",
+      "ap": "AP-DEV-SANDBOX",
+      "epg": "EPG-DEV-APP",
+      "epg_domains": ["PHYS-DOM-PROD"],
+      "tDn": "topology/pod-1/paths-113/pathep-[eth1/6]",
+      "encap": "vlan-101",
+      "mode": "regular",
+      "instrImedcy": "immediate"
+    },
+    {
+      "binding_id": "BIND-ERP-F0467-OUT-OF-POOL",
+      "tenant": "TEN-PRODUCTION",
+      "ap": "AP-ERP-3TIER",
+      "epg": "EPG-ERP-MFG",
+      "epg_domains": ["PHYS-DOM-PROD"],
+      "tDn": "topology/pod-1/protpaths-111-112/pathep-[IFS-SRV-VPC-10]",
+      "encap": "vlan-150",
+      "mode": "regular",
+      "instrImedcy": "immediate",
+      "fault_code": "F0467"
+    },
+    {
+      "binding_id": "BIND-APP-DYN-POOL-F0467",
+      "tenant": "TEN-PRODUCTION",
+      "ap": "AP-ERP-3TIER",
+      "epg": "EPG-APP",
+      "epg_domains": ["VMM-DOM-VMWARE"],
+      "tDn": "topology/pod-1/protpaths-111-112/pathep-[IFS-ESX-VPC]",
+      "encap": "vlan-1105",
+      "mode": "regular",
+      "instrImedcy": "immediate"
+    },
+    {
+      "binding_id": "BIND-LEAF114-MISSING-AEP",
+      "tenant": "TEN-DEVELOPMENT",
+      "ap": "AP-DEV-SANDBOX",
+      "epg": "EPG-DEV-APP",
+      "epg_domains": ["PHYS-DOM-PROD"],
+      "tDn": "topology/pod-1/paths-114/pathep-[eth1/12]",
+      "encap": "vlan-201",
+      "mode": "regular",
+      "instrImedcy": "immediate"
+    }
+  ]
+}

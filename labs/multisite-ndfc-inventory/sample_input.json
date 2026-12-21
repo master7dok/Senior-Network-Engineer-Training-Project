@@ -1,0 +1,186 @@
+{
+  "ndfc_cluster": "ND-CLUSTER-01",
+  "msd_fabric": "MSD-EUROFORGE",
+  "max_sync_age_minutes": 60,
+  "fabrics": [
+    {
+      "fabric_name": "FAB-ALPHA",
+      "msd_member": true,
+      "expected_asn": 65101,
+      "target_nxos_version": "10.3(4a)"
+    },
+    {
+      "fabric_name": "FAB-BETA",
+      "msd_member": true,
+      "expected_asn": 65102,
+      "target_nxos_version": "10.3(4a)"
+    },
+    {
+      "fabric_name": "FAB-GAMMA",
+      "msd_member": true,
+      "expected_asn": 65103,
+      "target_nxos_version": "10.3(4a)"
+    },
+    {
+      "fabric_name": "SEC-PERIMETER",
+      "msd_member": false,
+      "expected_asn": 65190,
+      "target_nxos_version": null
+    }
+  ],
+  "expected_devices": [
+    {
+      "device_id": "ALPHA-BGW-01",
+      "fabric_name": "FAB-ALPHA",
+      "role": "border_gateway",
+      "serial_number": "FDO2501ALPHA1",
+      "mgmt_ip": "172.16.1.11",
+      "expected_asn": 65101,
+      "bgw_vip": "10.255.1.100"
+    },
+    {
+      "device_id": "ALPHA-LEAF-01",
+      "fabric_name": "FAB-ALPHA",
+      "role": "leaf",
+      "serial_number": "FDO2501ALPHA2",
+      "mgmt_ip": "172.16.1.21",
+      "expected_asn": 65101
+    },
+    {
+      "device_id": "BETA-BGW-01",
+      "fabric_name": "FAB-BETA",
+      "role": "border_gateway",
+      "serial_number": "FDO2502BETA1",
+      "mgmt_ip": "172.16.2.11",
+      "expected_asn": 65102,
+      "bgw_vip": "10.255.2.100"
+    },
+    {
+      "device_id": "BETA-LEAF-02",
+      "fabric_name": "FAB-BETA",
+      "role": "leaf",
+      "serial_number": "FDO2502BETA2",
+      "mgmt_ip": "172.16.2.22",
+      "expected_asn": 65102
+    },
+    {
+      "device_id": "GAMMA-BGW-01",
+      "fabric_name": "FAB-GAMMA",
+      "role": "border_gateway",
+      "serial_number": "FDO2503GAMMA1",
+      "mgmt_ip": "172.16.3.11",
+      "expected_asn": 65103,
+      "bgw_vip": "10.255.3.100"
+    },
+    {
+      "device_id": "FW-ALPHA-HA",
+      "fabric_name": "SEC-PERIMETER",
+      "role": "firewall",
+      "serial_number": "FTD9901ALPHA",
+      "mgmt_ip": "172.16.10.11",
+      "expected_asn": 65190
+    },
+    {
+      "device_id": "FW-BETA-HA",
+      "fabric_name": "SEC-PERIMETER",
+      "role": "firewall",
+      "serial_number": "FTD9902BETA",
+      "mgmt_ip": "172.16.10.12",
+      "expected_asn": 65190
+    }
+  ],
+  "ndfc_inventory": [
+    {
+      "device_id": "ALPHA-BGW-01",
+      "fabric_name": "FAB-ALPHA",
+      "msd_member": true,
+      "role": "border_gateway",
+      "serial_number": "FDO2501ALPHA1",
+      "mgmt_ip": "172.16.1.11",
+      "asn": 65101,
+      "bgw_vip": "10.255.1.100",
+      "nxos_version": "10.3(4a)",
+      "reachability": "Reachable",
+      "sync_age_minutes": 10,
+      "discovery_status": "ok"
+    },
+    {
+      "device_id": "ALPHA-LEAF-01",
+      "fabric_name": "FAB-ALPHA",
+      "msd_member": true,
+      "role": "leaf",
+      "serial_number": "FDO2501ALPHA2",
+      "mgmt_ip": "172.16.1.21",
+      "asn": 65101,
+      "nxos_version": "10.3(4a)",
+      "reachability": "Reachable",
+      "sync_age_minutes": 12,
+      "discovery_status": "ok"
+    },
+    {
+      "device_id": "BETA-BGW-01",
+      "fabric_name": "FAB-BETA",
+      "msd_member": true,
+      "role": "border_gateway",
+      "serial_number": "FDO2502BETA1",
+      "mgmt_ip": "172.16.2.11",
+      "asn": 65102,
+      "bgw_vip": "10.255.2.100",
+      "nxos_version": "10.3(3)",
+      "reachability": "Reachable",
+      "sync_age_minutes": 240,
+      "discovery_status": "ok"
+    },
+    {
+      "device_id": "GAMMA-BGW-01",
+      "fabric_name": "FAB-GAMMA",
+      "msd_member": true,
+      "role": "leaf",
+      "serial_number": "FDO2503GAMMA-RMA",
+      "mgmt_ip": "172.16.3.11",
+      "asn": 65103,
+      "bgw_vip": "10.255.3.100",
+      "nxos_version": "10.3(4a)",
+      "reachability": "Reachable",
+      "sync_age_minutes": 15,
+      "discovery_status": "ok"
+    },
+    {
+      "device_id": "FW-ALPHA-HA",
+      "fabric_name": "SEC-PERIMETER",
+      "msd_member": false,
+      "role": "firewall",
+      "serial_number": "FTD9901ALPHA",
+      "mgmt_ip": "172.16.10.11",
+      "asn": 65190,
+      "reachability": "Reachable",
+      "sync_age_minutes": 5,
+      "discovery_status": "ok"
+    },
+    {
+      "device_id": "FW-BETA-HA",
+      "fabric_name": "SEC-PERIMETER",
+      "msd_member": false,
+      "role": "firewall",
+      "serial_number": "FTD9902BETA",
+      "mgmt_ip": "172.16.10.12",
+      "asn": 65190,
+      "reachability": "Unreachable",
+      "sync_age_minutes": 45,
+      "discovery_status": "failed"
+    },
+    {
+      "device_id": "GAMMA-ORPHAN-99",
+      "fabric_name": "FAB-GAMMA",
+      "msd_member": true,
+      "role": "leaf",
+      "serial_number": "FDO9999ORPHAN",
+      "mgmt_ip": "172.16.3.99",
+      "asn": 65103,
+      "nxos_version": "10.3(4a)",
+      "reachability": "Reachable",
+      "sync_age_minutes": 20,
+      "discovery_status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "fabric_name": "DC1-EVPN-PROD",
+  "flow_description": "10.10.10.11 (leaf-01) -> 10.20.20.22 (leaf-02) via L3VNI 50000",
+  "context": {
+    "remote_vtep": "192.0.2.12",
+    "tenant_vrf": "TENANT-PROD",
+    "l2vni": 10020,
+    "l3vni": 50000,
+    "src_ip": "10.10.10.11",
+    "dst_ip": "10.20.20.22"
+  },
+  "layers": {
+    "physicalLink": {
+      "ingress_link_up": true,
+      "egress_link_up": true,
+      "uplinks_up": 4,
+      "uplinks_expected": 4,
+      "mtu_ok": true
+    },
+    "underlayAdjacency": {
+      "state": "full",
+      "igp_neighbors_up": 4,
+      "igp_neighbors_expected": 4
+    },
+    "vtepReachability": {
+      "src_vtep_reachable": true,
+      "dst_vtep_reachable": true,
+      "ecmp_paths": 4
+    },
+    "bgpSession": {
+      "evpn_sessions_established": 2,
+      "evpn_sessions_expected": 2,
+      "l2vpn_evpn_af_active": true
+    },
+    "nvePeer": {
+      "nve_interface_up": true,
+      "remote_nve_peer_state": "up"
+    },
+    "vniState": {
+      "l2vni_up": true,
+      "l3vni_up": true
+    },
+    "vrfState": {
+      "vrf_operational": true,
+      "associate_vrf": false,
+      "rmac_programmed": true
+    },
+    "routeImport": {
+      "evpn_route_received": true,
+      "rt_imported": false
+    },
+    "macLearning": {
+      "src_mac_learned": true,
+      "dst_mac_learned": true
+    },
+    "arpResolution": {
+      "arp_nd_resolved": true,
+      "arp_suppression_synced": true
+    },
+    "fibInstall": {
+      "hardware_fib_installed": false,
+      "adjacency_programmed": false
+    },
+    "returnPath": {
+      "reverse_route_present": true,
+      "reverse_nve_peer_up": true,
+      "symmetric_forwarding": true
+    },
+    "externalFirewall": {
+      "firewall_required": false,
+      "bypass_verified": true
+    }
+  }
+}

@@ -18,6 +18,10 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
     wireless:['Wireless & RF Workbench','Warsztat Wireless & RF','Стенд Wireless та RF'],
     sda:['SD-Access Fabric Workbench','Warsztat SD-Access Fabric','Стенд SD-Access Fabric'],
     sdwan:['Catalyst SD-WAN Workbench (10 Tools)','Warsztat Catalyst SD-WAN (10 narzędzi)','Стенд Catalyst SD-WAN (10 інструментів)'],
+    nexus:['Nexus & Data Center Workbench (8 Tools)','Warsztat Nexus & Data Center (8 narzędzi)','Стенд Nexus & Data Center (8 інструментів)'],
+    evpn:['VXLAN & BGP EVPN Workbench (10 Tools)','Warsztat VXLAN i BGP EVPN (10 narzędzi)','Стенд VXLAN та BGP EVPN (10 інструментів)'],
+    multisite:['EVPN Multi-Site, DCI & NDFC Workbench (10 Tools)','Warsztat EVPN Multi-Site, DCI i NDFC (10 narzędzi)','Стенд EVPN Multi-Site, DCI та NDFC (10 інструментів)'],
+    aci:['Cisco ACI Engineering Workbench (12 Tools)','Warsztat Cisco ACI (12 narzędzi)','Інженерний стенд Cisco ACI (12 інструментів)'],
     'lab-center':['Lab Center 2.0 & Proxmox Readiness','Centrum Laboratoriów 2.0 i Proxmox','Центр лабораторій 2.0 і Proxmox'],
     'practical-path':['Practical Learning Path (12 Weeks)','Ścieżka Praktyczna (12 tygodni)','Практичний маршрут (12 тижнів)'],
     cases:['Incident & design labs','Awarie i projektowanie','Інциденти й проєктування'],
@@ -88,6 +92,10 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
   if(track==='wireless'&&typeof window.renderWirelessTools==='function')return window.renderWirelessTools(work,state,esc,note)
   if(track==='sda'&&typeof window.renderSdaTools==='function')return window.renderSdaTools(work,state,esc,note)
   if(track==='sdwan'&&typeof window.renderSdwanTools==='function')return window.renderSdwanTools(work,state,esc,note)
+  if(track==='nexus'&&typeof window.renderNexusTools==='function')return window.renderNexusTools(work,state,esc,note)
+  if(track==='evpn'&&typeof window.renderEvpnTools==='function')return window.renderEvpnTools(work,state,esc,note)
+  if(track==='multisite'&&typeof window.renderMultisiteTools==='function')return window.renderMultisiteTools(work,state,esc,note)
+  if(track==='aci'&&typeof window.renderAciTools==='function')return window.renderAciTools(work,state,esc,note)
   if(track==='lab-center'&&typeof window.renderLabCenter==='function')return window.renderLabCenter(work,state,esc,note)
   if(track==='practical-path'&&typeof window.renderPracticalPath==='function')return window.renderPracticalPath(work,state,esc,note)
   if(track==='projects'){
@@ -271,7 +279,67 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
       ['labs/sdwan-qos-planner/','SD-WAN QoS, IPsec Overhead & MSS Capacity Planner','plan_qos.py','sample_input.json'],
       ['labs/sdwan-wan-cost-optimizer/','SD-WAN WAN Circuit TCO & ROI Optimizer','optimize_wan_cost.py','sample_input.json'],
       ['labs/sdwan-migration-readiness/','SD-WAN Fail-Safe Migration Readiness Gate Engine','check_readiness.py','sample_input.json'],
-      ['labs/sdwan-config-drift/','SD-WAN Configuration Group Drift Detector','detect_drift.py','sample_input.json']
+      ['labs/sdwan-config-drift/','SD-WAN Configuration Group Drift Detector','detect_drift.py','sample_input.json'],
+      ['labs/nexus-capacity-planner/','Nexus DC Capacity & Oversubscription Planner','plan_dc_capacity.py','sample_input.json','test_capacity_planner.py'],
+      ['labs/nexus-vpc-consistency/','Nexus vPC Type-1/Type-2 Consistency Auditor','audit_vpc_consistency.py','sample_input.json','test_vpc_consistency.py'],
+      ['labs/nexus-vpc-failure-matrix/','Nexus vPC Stateful Failure Matrix Evaluator','evaluate_vpc_failures.py','sample_input.json','test_vpc_failures.py'],
+      ['labs/nexus-lacp-analyzer/','Nexus LACP & Port-Channel Bundle Analyzer','analyze_lacp_bundles.py','sample_input.json','test_lacp_analyzer.py'],
+      ['labs/nexus-vlan-trunk-auditor/','Nexus VLAN, Native & Trunk Consistency Auditor','audit_vlan_trunks.py','sample_input.json','test_vlan_trunks.py'],
+      ['labs/nexus-optical-budget/','Nexus Optical Power Budget & Margin Calculator','calc_optical_budget.py','sample_input.json','test_optical_budget.py'],
+      ['labs/nexus-interface-errors/','Nexus Interface CRC, DOM & Microburst Analyzer','analyze_interface_errors.py','sample_input.json','test_interface_errors.py'],
+      ['labs/nexus-mac-movement/','Nexus MAC Movement & Loop Detector','detect_mac_movement.py','sample_input.json','test_mac_movement.py'],
+      ['labs/nexus-routing-health/','Nexus Underlay RIB/FIB, OSPF/BGP & HSRP Checker','check_routing_health.py','sample_input.json','test_routing_health.py'],
+      ['labs/nexus-hardware-inventory/','Nexus 9000 Chassis, Airflow & TCAM Inventory Auditor','audit_nexus_inventory.py','sample_input.json','test_nexus_inventory.py'],
+      ['labs/nexus-upgrade-readiness/','Nexus NX-OS 64-Bit Upgrade & ISSU Readiness Gate','check_upgrade_readiness.py','sample_input.json','test_upgrade_readiness.py'],
+      ['labs/nexus-config-drift/','Nexus Golden Configuration Drift Detector','detect_nxos_drift.py','sample_input.json','test_nxos_drift.py'],
+      ['labs/evpn-fabric-capacity/','EVPN Spine-Leaf Fabric Capacity & ECMP Planner','plan_evpn_fabric.py','sample_input.json','test_evpn_fabric.py'],
+      ['labs/evpn-underlay-reachability/','EVPN Underlay VTEP, BFD & Jumbo MTU Auditor','audit_underlay_reachability.py','sample_input.json','test_underlay_reachability.py'],
+      ['labs/evpn-vtep-inventory/','EVPN NVE, PIP/VIP & VNI Peer Inventory Auditor','audit_vtep_inventory.py','sample_input.json','test_vtep_inventory.py'],
+      ['labs/evpn-vlan-vni-auditor/','EVPN VLAN-to-L2VNI & Tenant L3VNI Consistency Auditor','audit_vlan_vni.py','sample_input.json','test_vlan_vni.py'],
+      ['labs/evpn-route-interpreter/','EVPN Route Type 1-5 NLRI & FIB Eligibility Interpreter','interpret_evpn_routes.py','sample_input.json','test_evpn_routes.py'],
+      ['labs/evpn-rt-import-matrix/','EVPN RD vs Route Target Tenant Import Simulator','evaluate_rt_import.py','sample_input.json','test_rt_import.py'],
+      ['labs/evpn-tenant-isolation/','EVPN Multi-Tenant VRF, L3VNI & Leak Policy Auditor','audit_tenant_isolation.py','sample_input.json','test_tenant_isolation.py'],
+      ['labs/evpn-mac-mobility/','EVPN MAC/IP Mobility & Duplicate-Freeze Analyzer','analyze_mac_mobility.py','sample_input.json','test_mac_mobility.py'],
+      ['labs/evpn-bum-replication/','EVPN BUM Ingress Replication vs Multicast Analyzer','analyze_bum_replication.py','sample_input.json','test_bum_replication.py'],
+      ['labs/evpn-arp-consistency/','EVPN ARP Suppression, L2RIB & Type-2 Consistency Auditor','audit_arp_consistency.py','sample_input.json','test_arp_consistency.py'],
+      ['labs/evpn-irb-packet-walk/','EVPN Symmetric vs Asymmetric IRB Packet Walk Engine','simulate_irb_walk.py','sample_input.json','test_irb_walk.py'],
+      ['labs/evpn-mtu-calculator/','VXLAN IPv4/IPv6 Encapsulation Overhead & MTU Calculator','calc_vxlan_mtu.py','sample_input.json','test_vxlan_mtu.py'],
+      ['labs/evpn-ecmp-health/','EVPN Spine-Leaf ECMP Symmetry & Brownout Checker','check_evpn_ecmp.py','sample_input.json','test_evpn_ecmp.py'],
+      ['labs/evpn-overlay-health/','EVPN 13-Layer Fail-Closed Overlay Health Assessor','assess_overlay_health.py','sample_input.json','test_overlay_health.py'],
+      ['labs/evpn-migration-readiness/','EVPN Single-Fabric Migration Readiness Gate Engine','check_evpn_migration.py','sample_input.json','test_evpn_migration.py'],
+      ['labs/multisite-dci-capacity/','Multi-Site DCI Capacity & Replication Budget Planner','plan_dci_capacity.py','sample_input.json','test_dci_capacity.py'],
+      ['labs/multisite-replication-window/','Multi-Site BDP & Replication Window Analyzer','calc_replication_window.py','sample_input.json','test_replication_window.py'],
+      ['labs/multisite-path-diversity/','Multi-Site SRLG & Physical Path Diversity Auditor','audit_srlg_diversity.py','sample_input.json','test_srlg_diversity.py'],
+      ['labs/multisite-bgw-health/','EVPN Multi-Site Border Gateway Health Auditor','check_bgw_health.py','sample_input.json','test_bgw_health.py'],
+      ['labs/multisite-fabric-tracking/','BGW Fabric-Tracking & DCI-Tracking Failure Evaluator','evaluate_bgw_tracking.py','sample_input.json','test_bgw_tracking.py'],
+      ['labs/multisite-route-propagation/','Multi-Site EVPN Route Propagation & FIB Tracer','trace_multisite_routes.py','sample_input.json','test_multisite_routes.py'],
+      ['labs/multisite-tenant-extension/','Multi-Site Tenant VRF & Stretched VNI Parity Auditor','audit_tenant_extension.py','sample_input.json','test_tenant_extension.py'],
+      ['labs/multisite-return-path/','Multi-Site Cross-Site & Firewall Return-Path Verifier','verify_return_path.py','sample_input.json','test_return_path.py'],
+      ['labs/multisite-ndfc-inventory/','NDFC / Nexus Dashboard Inventory Reconciler','audit_ndfc_inventory.py','sample_input.json','test_ndfc_inventory.py'],
+      ['labs/multisite-ndfc-drift/','NDFC 5-State Configuration Drift & Compliance Detector','detect_ndfc_drift.py','sample_input.json','test_ndfc_drift.py'],
+      ['labs/multisite-ndfc-task-monitor/','NDFC Async Task, Retry & Partial-Deploy Monitor','monitor_ndfc_tasks.py','sample_input.json','test_ndfc_tasks.py'],
+      ['labs/multisite-maintenance-readiness/','Nexus GIR & Multi-Site Maintenance Readiness Gate','check_gir_readiness.py','sample_input.json','test_gir_readiness.py'],
+      ['labs/multisite-dr-dependencies/','Multi-Site Disaster Recovery Cross-Team Dependency Gate','evaluate_dr_dependencies.py','sample_input.json','test_dr_dependencies.py'],
+      ['labs/multisite-rto-rpo/','Multi-Site Recovery Time (RTO) & Point (RPO) Analyzer','calc_rto_rpo.py','sample_input.json','test_rto_rpo.py'],
+      ['labs/multisite-incident-timeline/','Multi-Site NTP-Skewed Incident Timeline Correlator','correlate_incident_timeline.py','sample_input.json','test_incident_timeline.py'],
+      ['labs/aci-fabric-inventory/','ACI Fabric Inventory, TEP, Infra VLAN & Quorum Validator','audit_fabric_inventory.py','sample_input.json','test_fabric_inventory.py'],
+      ['labs/aci-apic-cluster-health/','ACI APIC Cluster Health & Quorum Validator','check_apic_cluster.py','sample_input.json','test_apic_cluster.py'],
+      ['labs/aci-managed-object-parser/','ACI Managed Object (imdata) Parser & Fault Correlator','parse_aci_mo.py','sample_input.json','test_aci_mo.py'],
+      ['labs/aci-dn-relationship-validator/','ACI DN Hierarchy & tDn Relationship Validator','validate_dn_relations.py','sample_input.json','test_dn_relations.py'],
+      ['labs/aci-vlan-pool-auditor/','ACI Static/Dynamic VLAN Pool & Infra Collision Auditor','audit_vlan_pools.py','sample_input.json','test_vlan_pools.py'],
+      ['labs/aci-access-policy-checker/','ACI Access Policy Chain Dependency Verifier','check_access_policies.py','sample_input.json','test_access_policies.py'],
+      ['labs/aci-epg-binding-validator/','ACI EPG Static Path & Fault F0467 Validator','validate_epg_bindings.py','sample_input.json','test_epg_bindings.py'],
+      ['labs/aci-tenant-dependency-map/','ACI Tenant -> VRF -> BD -> EPG Dependency Mapper','map_tenant_dependencies.py','sample_input.json','test_tenant_dependencies.py'],
+      ['labs/aci-bd-subnet-auditor/','ACI Bridge Domain Flags & Subnet Scope Auditor','audit_bd_subnets.py','sample_input.json','test_bd_subnets.py'],
+      ['labs/aci-contract-matrix/','ACI Consumer/Provider Contract & Scope Decision Matrix','evaluate_contract_matrix.py','sample_input.json','test_contract_matrix.py'],
+      ['labs/aci-filter-validator/','ACI vzFilter/vzEntry Inverted-Port & TCP Rule Validator','validate_filters.py','sample_input.json','test_filters.py'],
+      ['labs/aci-endpoint-reconciliation/','ACI Leaf EPM vs Spine COOP vs APIC Endpoint Reconciler','reconcile_endpoints.py','sample_input.json','test_endpoint_reconciliation.py'],
+      ['labs/aci-mac-movement/','ACI Endpoint Mobility, Rogue EP & Duplicate-IP Detector','detect_ep_mobility.py','sample_input.json','test_ep_mobility.py'],
+      ['labs/aci-l3out-routing/','ACI L3Out BGP/OSPF Peering & Transit-Loop Auditor','audit_l3out_routing.py','sample_input.json','test_l3out_routing.py'],
+      ['labs/aci-external-epg-classifier/','ACI External EPG LPM Classification vs Route-Control Auditor','classify_external_epg.py','sample_input.json','test_external_epg.py'],
+      ['labs/aci-config-drift/','ACI Intended MIT vs APIC Snapshot vs Concrete Drift Detector','detect_aci_drift.py','sample_input.json','test_aci_drift.py'],
+      ['labs/aci-migration-readiness/','ACI Brownfield Migration & Maintenance Group Fail-Closed Gate','check_aci_migration.py','sample_input.json','test_aci_migration.py'],
+      ['labs/aci-fault-timeline/','ACI NTP-Skewed Fault, Event & aaaModLR Timeline Correlator','correlate_aci_faults.py','sample_input.json','test_aci_faults.py']
     ]
     const archTitle=sec.architecture?`${sec.architecture} (${archList.length})`:`Enterprise Architecture Assignments (${archList.length})`
     const migTitle=sec.migrations?`${sec.migrations} (${migList.length})`:`Multi-Wave Migration Projects (${migList.length})`
@@ -285,7 +353,7 @@ window.renderAcademy = function(main,state,esc,keys,reload=()=>location.reload()
       <p>${esc(sec.configReviewsHint||'Identify every hidden production defect in the proposed config before revealing corrections and rollbacks.')}</p>${cfgHtml}</article></section>
       <section id="academy-python-projects"><article><h2>${esc(pyTitle)}</h2>
       <p>${esc(sec.pythonProjectsHint||'Downloadable Python 3.11+ stdlib-only projects with synthetic fixtures and unit tests:')}</p>
-      <p>${pyLabs.map(([dir,lblTxt,py,js])=>`<a class="btn" href="${dir}README.md" download>${esc(lblTxt)} (README)</a> <a class="btn" href="${dir}${py}" download>${esc(py)}</a> <a class="btn" href="${dir}${js}" download>${esc(js)}</a>`).join(' ')}</p></article></section>`
+      <p>${pyLabs.map(([dir,lblTxt,py,js,testPy])=>`<a class="btn" href="${dir}README.md" download>${esc(lblTxt)} (README)</a> <a class="btn" href="${dir}${py}" download>${esc(py)}</a> <a class="btn" href="${dir}${js}" download>${esc(js)}</a>${testPy?` <a class="btn" href="${dir}${testPy}" download>${esc(testPy)}</a>`:''}`).join(' ')}</p></article></section>`
     return
   }
   if(track==='cases'){

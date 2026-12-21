@@ -683,6 +683,7 @@ show ip cef 0.0.0.0 internal
               title: 'SD-Access Control Plane (LISP Pub/Sub), VXLAN Data Plane & Anycast Gateway',
               level: 'Principal',
               studyTime: '3.5 hrs',
+              designBrief: 'Contrast Cisco SD-Access campus LISP Pub/Sub + VXLAN-GPO (carrying 24-bit VNID and 16-bit SGT) against Data Center Nexus VXLAN BGP EVPN: shared UDP 4789 data-plane encapsulation does NOT create control-plane equivalence, requiring Border Translation to standard IP/VRF-Lite or BGP.',
               tags: ['SD-Access', 'Catalyst Center', 'LISP Pub/Sub', 'VXLAN-GPO', 'Anycast Gateway', 'SGT', 'VN'],
               overview: 'Cisco SD-Access transforms the campus into an automated LISP/VXLAN fabric orchestrated by Catalyst Center (formerly DNA Center). Unlike EVPN-VXLAN in the Data Center, SD-Access uses LISP (specifically modern LISP Pub/Sub in Catalyst Center 2.3.7 + IOS-XE 17.12/17.15) for on-demand endpoint lookup and VXLAN-GPO to carry both Virtual Network (VN) and TrustSec Security Group Tag (SGT) metadata end-to-end.',
               keyConcepts: [
@@ -738,6 +739,7 @@ show cts role-based counters
 show access-session interface GigabitEthernet1/0/5 details`
                 }
               ],
+              expected: 'Simulated evidence (Device tested: 0): `show lisp session` shows `Up` TCP/TLS Pub/Sub sessions to CP nodes, `show lisp eid-table` resolves EID->RLOC, and `show cts role-based counters` confirms SGT policy hits over VXLAN-GPO (distinct from MP-BGP EVPN Type-2/5 forwarding).',
               troubleshooting: [
                 {
                   symptom: 'Traffic between wired hosts in different closets drops when packet size > 1450 bytes',
@@ -1292,6 +1294,7 @@ show platform hardware qfp active feature qos interface GigabitEthernet0/0/0
               title: 'Nexus 9000 vPC: Peer-Link, Keepalive, Orphan Ports, Peer-Gateway & Auto-Recovery',
               level: 'Senior',
               studyTime: '3.5 hrs',
+              designBrief: 'Design a resilient Nexus 9000 vPC domain separating independent control planes, out-of-band Peer-Keepalive, Peer-Link loop avoidance, orphan-port protection, and deterministic recovery timers (see also nexus-dc-masterclass vPC Mastery).',
               tags: ['NX-OS 10.4', 'Nexus 9000', 'vPC', 'Peer-Gateway', 'Orphan Ports', 'CFS'],
               overview: 'Unlike StackWise Virtual, Cisco vPC keeps two completely independent NX-OS control planes (two separate STP instances, two routing tables, independent upgrades) while presenting a single logical Port-Channel to downstream devices. Understanding every vPC knob—especially Peer-Gateway, Orphan Ports, and the vPC Loop Avoidance Rule—is critical for Nexus 9000 interviews and production DC operations.',
               keyConcepts: [
@@ -1385,6 +1388,7 @@ show vpc orphan-ports
 show cfs peers`
                 }
               ],
+              expected: 'Simulated evidence (Device tested: 0): `show vpc brief` reports Peer adjacency formed ok and Peer-Keepalive alive over `vrf management`, `show vpc role` distinguishes Operational Primary vs Secondary (non-preemptive), and `show vpc orphan-ports` confirms single-homed ports under `vpc orphan-port suspend`.',
               troubleshooting: [
                 {
                   symptom: 'Traffic from a Load Balancer / NAS drops when reaching the Secondary vPC peer',
@@ -1440,6 +1444,7 @@ show cfs peers`
               title: 'vPC Type-1 vs Type-2 Consistency Checks & Split-Brain Recovery',
               level: 'Senior',
               studyTime: '2 hrs',
+              designBrief: 'Distinguish global, interface, and per-VLAN Type-1 vPC consistency checks from silent Type-2 trunk allowed-VLAN mismatches and design a deterministic split-brain detection and recovery runbook.',
               tags: ['NX-OS 10.4', 'vPC Consistency', 'Type-1', 'Type-2', 'Split-Brain'],
               overview: 'One of the highest-yield troubleshooting topics on Nexus 9000 is understanding vPC Consistency Checks. A Type-1 mismatch immediately suspends vPCs or VLANs, whereas a Type-2 mismatch silently logs a syslog warning while actively blackholing traffic.',
               keyConcepts: [
@@ -1474,6 +1479,7 @@ show vpc consistency-parameters vlans
 show vpc | include Graceful|Consistency`
                 }
               ],
+              expected: 'Simulated evidence (Device tested: 0): `show vpc consistency-parameters global` and `show vpc consistency-parameters interface port-channel 21` show matching Local/Peer values (`success`), whereas any Type-2 `Allowed VLANs` mismatch keeps the vPC UP while logging a syslog warning.',
               comparisonTable: {
                 title: 'vPC Type-1 vs Type-2 Consistency Checks',
                 headers: ['Category', 'Example Parameters', 'Action on Mismatch', 'Operational Risk'],
@@ -1532,6 +1538,7 @@ show vpc | include Graceful|Consistency`
               title: 'VXLAN EVPN Underlay, BUM Replication, Type-2/Type-5 Routes & Anycast Gateway',
               level: 'Principal',
               studyTime: '4 hrs',
+              designBrief: 'Engineer a routed Spine-Leaf VXLAN BGP EVPN fabric on Nexus 9000 (NX-OS 10.4): pair OSPF/eBGP underlay (MTU 9216) and PIM Anycast RP or Type-3 Ingress Replication with MP-BGP EVPN (`retain route-target all` on Spine RRs), Symmetric IRB (L2VNI + L3VNI), and Distributed Anycast Gateway.',
               tags: ['NX-OS 10.4', 'VXLAN', 'BGP EVPN', 'Anycast RP', 'Type-2', 'Type-5', 'Symmetric IRB'],
               overview: 'VXLAN BGP EVPN is the industry-standard Data Center fabric on Nexus 9000. It pairs an IP routed Spine-Leaf Clos underlay with an MP-BGP EVPN control plane and VXLAN Symmetric Integrated Routing and Bridging (IRB) data plane—delivering stretched L2 mobility, optimal L3 east-west routing via Distributed Anycast Gateway, and multi-tenant VRF isolation.',
               keyConcepts: [
@@ -1666,6 +1673,7 @@ show l2route evpn mac-ip all
 show ip arp suppression-cache detail`
                 }
               ],
+              expected: 'Simulated evidence (Device tested: 0): `show nve peers` reports `UP` remote VTEPs, `show bgp l2vpn evpn route-type 2`/`5` confirms imported EVPN host and prefix routes with RMAC, and `show ip arp suppression-cache detail` verifies suppressed ARP entries.',
               troubleshooting: [
                 {
                   symptom: 'BGP EVPN routes appear on Spine RR (`show bgp l2vpn evpn`) but are missing on remote Leaf switches',
@@ -1718,6 +1726,7 @@ show ip arp suppression-cache detail`
               title: 'vPC + VXLAN Anycast VTEP, Fabric Peering & Border Leaf Integration',
               level: 'Principal',
               studyTime: '3 hrs',
+              designBrief: 'Design redundant vPC VXLAN Leaf and Border Leaf pairs on Nexus 9000 using shared secondary Anycast VIP + unique Primary IP (`advertise-pip` and `advertise virtual-rmac`), distinguishing Cisco NX-OS release/platform-dependent vPC Fabric Peering from standards-based EVPN ESI-LAG.',
               tags: ['NX-OS 10.4', 'vPC Anycast VTEP', 'vPC Fabric Peering', 'advertise-pip', 'Border Leaf'],
               overview: 'Dual-homing servers into a VXLAN EVPN fabric on Nexus 9000 uses vPC Anycast VTEP (unlike Juniper/Arista EVPN ESI-LAG). Both vPC peers share a secondary IP on Loopback0 as a virtual VTEP—introducing crucial nuances around `advertise-pip`, orphan port reachability, vPC Fabric Peering, and Border Leaf external routing.',
               keyConcepts: [
@@ -1768,6 +1777,7 @@ show nve interface nve 1 detail
 show bgp l2vpn evpn route-type 5`
                 }
               ],
+              expected: 'Simulated evidence (Device tested: 0): `show nve interface nve 1 detail` shows both Primary IP (PIP) and Secondary IP (Anycast VIP), while `show bgp l2vpn evpn route-type 5` confirms Type-5 external and orphan Type-2 routes use PIP rather than shared VIP.',
               comparisonTable: {
                 title: 'vPC VXLAN Interconnect Options (NX-OS 10.4)',
                 headers: ['Feature', 'Traditional vPC Peer-Link + VXLAN', 'vPC Fabric Peering (Virtual Peer-Link)'],

@@ -1,0 +1,43 @@
+{
+  "fabric_name": "DC-EAST-CLOS-01",
+  "spine_count": 4,
+  "uplink_speed_gbps": 100,
+  "max_oversubscription_ratio": 3.0,
+  "growth_pct": 25.0,
+  "headroom_pct": 15.0,
+  "racks": [
+    {
+      "rack_id": "RACK-A01-COMPUTE",
+      "server_count": 20,
+      "server_nic_speed_gbps": 25,
+      "nics_per_server": 2,
+      "active_nic_model": "active-active",
+      "leaf_redundancy": "dual-leaf",
+      "leaf_uplinks_total": 8,
+      "peak_traffic_gbps": 320,
+      "single_flow_gbps": 20
+    },
+    {
+      "rack_id": "RACK-B02-ELEPHANT",
+      "server_count": 16,
+      "server_nic_speed_gbps": 25,
+      "nics_per_server": 2,
+      "active_nic_model": "active-active",
+      "leaf_redundancy": "dual-leaf",
+      "leaf_uplinks_total": 4,
+      "peak_traffic_gbps": 260,
+      "single_flow_gbps": 85
+    },
+    {
+      "rack_id": "RACK-C03-STORAGE",
+      "server_count": 24,
+      "server_nic_speed_gbps": 50,
+      "nics_per_server": 2,
+      "active_nic_model": "active-active",
+      "leaf_redundancy": "dual-leaf",
+      "leaf_uplinks_total": 4,
+      "peak_traffic_gbps": 350,
+      "single_flow_gbps": 40
+    }
+  ]
+}

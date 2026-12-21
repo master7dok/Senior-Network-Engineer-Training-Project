@@ -1,0 +1,72 @@
+{
+  "fabric_name": "EUROFORGE-DCI-BACKBONE",
+  "require_srlg_disjoint_per_corridor": true,
+  "require_carrier_diversity": false,
+  "min_surviving_total_capacity_gbps": 20.0,
+  "sites": [
+    {
+      "site_id": 100,
+      "site_name": "DC-ALPHA"
+    },
+    {
+      "site_id": 200,
+      "site_name": "DC-BETA"
+    },
+    {
+      "site_id": 300,
+      "site_name": "DR-GAMMA"
+    }
+  ],
+  "links": [
+    {
+      "link_id": "DCI-ALPHA-BETA-01",
+      "site_a": "DC-ALPHA",
+      "site_b": "DC-BETA",
+      "carrier": "DCI-CARRIER-A",
+      "srlgs": ["SRLG-FIBER-NORTH"],
+      "capacity_gbps": 10.0,
+      "bgw_a": "ALPHA-BGW-01",
+      "bgw_b": "BETA-BGW-01"
+    },
+    {
+      "link_id": "DCI-ALPHA-BETA-02",
+      "site_a": "DC-ALPHA",
+      "site_b": "DC-BETA",
+      "carrier": "DCI-CARRIER-B",
+      "srlgs": ["SRLG-FIBER-SOUTH"],
+      "capacity_gbps": 10.0,
+      "bgw_a": "ALPHA-BGW-02",
+      "bgw_b": "BETA-BGW-02"
+    },
+    {
+      "link_id": "DCI-ALPHA-GAMMA-01",
+      "site_a": "DC-ALPHA",
+      "site_b": "DR-GAMMA",
+      "carrier": "DCI-CARRIER-A",
+      "srlgs": ["SRLG-FIBER-NORTH"],
+      "capacity_gbps": 10.0,
+      "bgw_a": "ALPHA-BGW-01",
+      "bgw_b": "GAMMA-BGW-01"
+    },
+    {
+      "link_id": "DCI-ALPHA-GAMMA-02",
+      "site_a": "DC-ALPHA",
+      "site_b": "DR-GAMMA",
+      "carrier": "DCI-CARRIER-B",
+      "srlgs": ["SRLG-FIBER-NORTH", "SRLG-METRO-DUCT-GAMMA"],
+      "capacity_gbps": 10.0,
+      "bgw_a": "ALPHA-BGW-02",
+      "bgw_b": "GAMMA-BGW-02"
+    },
+    {
+      "link_id": "DCI-BETA-GAMMA-01",
+      "site_a": "DC-BETA",
+      "site_b": "DR-GAMMA",
+      "carrier": "DCI-CARRIER-A",
+      "srlgs": ["SRLG-FIBER-NORTH"],
+      "capacity_gbps": 10.0,
+      "bgw_a": "BETA-BGW-01",
+      "bgw_b": "GAMMA-BGW-01"
+    }
+  ]
+}

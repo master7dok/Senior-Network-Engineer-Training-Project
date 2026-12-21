@@ -1,0 +1,69 @@
+{
+  "vpc_pair_name": "DC1-LEAF-PAIR-01",
+  "peer_a": {
+    "hostname": "n9k-leaf-01a",
+    "global": {
+      "domain_id": 10,
+      "stp_mode": "rapid-pvst",
+      "stp_priority": 4096,
+      "lacp_system_priority": 32667,
+      "peer_switch": true,
+      "peer_gateway": true
+    },
+    "vpcs": [
+      {
+        "vpc_id": 10,
+        "port_channel": "Po10",
+        "mtu": 9216,
+        "native_vlan": 1,
+        "port_channel_mode": "active",
+        "allowed_vlans": "10,20,30-32"
+      },
+      {
+        "vpc_id": 20,
+        "port_channel": "Po20",
+        "mtu": 9216,
+        "native_vlan": 999,
+        "port_channel_mode": "active",
+        "allowed_vlans": [100, 101, 102]
+      },
+      {
+        "vpc_id": 30,
+        "port_channel": "Po30",
+        "mtu": 1500,
+        "native_vlan": 1,
+        "port_channel_mode": "active",
+        "allowed_vlans": [200]
+      }
+    ]
+  },
+  "peer_b": {
+    "hostname": "n9k-leaf-01b",
+    "global": {
+      "domain_id": 10,
+      "stp_mode": "rapid-pvst",
+      "stp_priority": 8192,
+      "lacp_system_priority": 32667,
+      "peer_switch": true,
+      "peer_gateway": false
+    },
+    "vpcs": [
+      {
+        "vpc_id": 10,
+        "port_channel": "Po10",
+        "mtu": 1500,
+        "native_vlan": 1,
+        "port_channel_mode": "active",
+        "allowed_vlans": [10, 20, 30, 31, 32]
+      },
+      {
+        "vpc_id": 20,
+        "port_channel": "Po20",
+        "mtu": 9216,
+        "native_vlan": 999,
+        "port_channel_mode": "active",
+        "allowed_vlans": [100, 101]
+      }
+    ]
+  }
+}

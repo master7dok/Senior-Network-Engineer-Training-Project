@@ -1,0 +1,70 @@
+# Cisco ACI Practical Laboratory & Workbench Matrix (`ACI_LAB_MATRIX.md`)
+
+> **Date:** 2026-12-21 · **Runtime:** Python 3.11+ Standard Library Only (`PYTHONDONTWRITEBYTECODE=1`, `0` third-party packages, `0` `__pycache__`) + Offline Node/Browser UMD Workbench (`aci-tools.js`)
+> **Observed Verification Summary:** `18` Python 3.11+ stdlib labs (`159/159` `unittest` cases PASS) + `#/academy/aci` (`12` interactive tools in `aci-tools.js`, `253 passed` in `aci-tools.test.cjs`, including `3` live JS-vs-Python cross-checks).
+> **Evidence Honesty Constraint:** `Device tested: 0`, `Emulator tested: 0`. All Python fixtures (`sample_input.json`), APIC REST `imdata` payloads, `moquery`/`acidiag` outputs, and `#/academy/aci` simulations model synthetic EuroForge ACI reference topologies (`DC-ALPHA` / `DC-BETA` / `DR-GAMMA`, `TEN-PRODUCTION`) and do **not** connect to live APIC controllers, Nexus 9000 ACI switches, or Cisco ACI Simulator VMs.
+
+## 1. Executable Offline Python 3.11+ Stdlib Laboratories (`18` Suites · `159/159` Unit Tests PASS)
+
+All 18 scripts accept `--input <path>` (defaulting to each lab directory's `sample_input.json`) and return deterministic JSON and exit codes.
+
+| # | Lab Path | Main Script | Unit Test File | Observed Pass Count | CLI Flags & Sample Fixture | Key Failure Modes & Checks |
+|---:|---|---|---|---:|---|---|
+| 1 | [`labs/aci-access-policy-checker/`](labs/aci-access-policy-checker/README.md) | `check_access_policies.py` | `test_access_policies.py` | `8/8 PASS` | `--input` (default `sample_input.json`) | Broken `SwitchProfile -> InterfaceProfile -> IPG -> AEP -> Domain -> VLAN Pool -> fvRsDomAtt -> fvRsPathAtt` chain, link-up with missing policy (`false_pass_prevented`), `leaf_access` vs `vpc` IPG mismatch, Infra VLAN `3967` collision, missing evidence (`pass`/`blocked`/`missing_evidence`) |
+| 2 | [`labs/aci-apic-cluster-health/`](labs/aci-apic-cluster-health/README.md) | `check_apic_cluster.py` | `test_apic_cluster.py` | `8/8 PASS` | `--input` (default `sample_input.json`) | `NON_ODD_OR_SMALL_CLUSTER_SIZE`, `MINORITY_PARTITION_READ_ONLY`, `MAJORITY_PARTITION_READ_ONLY`, `CONTRADICTORY_MINORITY_WRITABLE`, `CLUSTER_VIEW_SPLIT_BRAIN`, NTP clock skew (`max_skew_seconds`), TLS certificate expiry (`cert_warn_days`) |
+| 3 | [`labs/aci-bd-subnet-auditor/`](labs/aci-bd-subnet-auditor/README.md) | `audit_bd_subnets.py` | `test_bd_subnets.py` | `10/10 PASS` | `--input` (default `sample_input.json`) | `OVERLAPPING_SUBNET_IN_VRF`, `SHARED_SUBNET_OVERLAP`, `UNICAST_ROUTING_DISABLED_WITH_GATEWAY`, `PROXY_WITHOUT_UNICAST_ROUTING`, `ARP_FLOOD_ON_ROUTED_BD`, `UNBOUNDED_IP_LEARNING`, `CONTRADICTORY_SUBNET_SCOPE`, `SHARED_SERVICE_LEAK_GAP`, `INSUFFICIENT_EVIDENCE` |
+| 4 | [`labs/aci-config-drift/`](labs/aci-config-drift/README.md) | `detect_aci_drift.py` | `test_aci_drift.py` | `10/10 PASS` | `--input` (default `sample_input.json`) | 3-layer reconciliation (`intended_mit` vs `apic_snapshot` vs `leaf_concrete_state` + `faultInst`): `MISSING_FROM_APIC`, `MANUAL_APIC_EDIT`, `UNDEPLOYED_ON_LEAF`, `CONCRETE_OPER_DRIFT`, `FAULT_INST_OVERRIDE`, `UNMANAGED_APIC_OBJECT` |
+| 5 | [`labs/aci-contract-matrix/`](labs/aci-contract-matrix/README.md) | `evaluate_contract_matrix.py` | `test_contract_matrix.py` | `9/9 PASS` | `--input` (default `sample_input.json`) | `POLICY_PERMITTED` vs `POLICY_DENIED` across `vzBrCP`/`vzSubj`/`vzFilter`, VRF `enforced`/`unenforced`, `prefGrp`, contract scope (`application-profile`/`context`/`tenant`/`global`), `UNSUPPORTED_COMBINATION` (e.g. `l3extInstP` to `l3extInstP`), `INSUFFICIENT_EVIDENCE` |
+| 6 | [`labs/aci-dn-relationship-validator/`](labs/aci-dn-relationship-validator/README.md) | `validate_dn_relations.py` | `test_dn_relations.py` | `8/8 PASS` | `--input` (default `sample_input.json`) | `DUPLICATE_DN`, `DN_RN_MISMATCH`, `NESTED_PARENT_DN_MISMATCH`, `RN_CLASS_PREFIX_MISMATCH`, `ORPHAN_MISSING_PARENT_DN`, `MISSING_RELATIONSHIP_TDN`, `DANGLING_TDN_TARGET`, `WRONG_TDN_TARGET_CLASS`, `RELATIONSHIP_STATE_UNFORMED`, `CONTRADICTORY_FORMED_STATE`, `CROSS_NON_COMMON_TENANT_REF` |
+| 7 | [`labs/aci-endpoint-reconciliation/`](labs/aci-endpoint-reconciliation/README.md) | `reconcile_endpoints.py` | `test_endpoint_reconciliation.py` | `10/10 PASS` | `--input` (default `sample_input.json`) | Leaf EPM vs Spine COOP vs APIC `fvCEp`/`fvIp` correlation: `SILENT_HOST`, `MISSING_IP_GLEANING`, `LIMIT_IP_LEARN_TO_SUBNET_DROP`, `COOP_MISSING_ENTRY`, `COOP_EPM_TEP_MISMATCH`, `STALE_COOP_ENTRY`, `STALE_REMOTE_CACHE`, `INSUFFICIENT_EVIDENCE` |
+| 8 | [`labs/aci-epg-binding-validator/`](labs/aci-epg-binding-validator/README.md) | `validate_epg_bindings.py` | `test_epg_bindings.py` | `9/9 PASS` | `--input` (default `sample_input.json`) | `FAULT_F0467` (`F0467`), `SAME_PATH_ENCAP_CONFLICT`, `DUPLICATE_PATH_BINDING`, `SAME_LEAF_ENCAP_CONFLICT`, `MULTIPLE_UNTAGGED_ON_PATH`, `VPC_ASYMMETRIC_BINDING`, spine-path rejection, missing VLAN pool/domain coverage |
+| 9 | [`labs/aci-external-epg-classifier/`](labs/aci-external-epg-classifier/README.md) | `classify_external_epg.py` | `test_external_epg.py` | `9/9 PASS` | `--input` (default `sample_input.json`) | `l3extInstP` LPM classification: `ROUTE_CONTROL_ONLY_SUBNET`, `UNCLASSIFIABLE_EXTEPG`, `SHADOW_OVERLAP_DETECTED`, `AMBIGUOUS_DUPLICATE_PREFIX`, `AMBIGUOUS_LPM_TIE`, `UNCLASSIFIED_DROP`, `DENY_MISSING_CONTRACT`, `ROUTE_CTRL_SHADOW_FALLBACK`, `SHADOW_OVERRIDE_MISMATCH` |
+| 10 | [`labs/aci-fabric-inventory/`](labs/aci-fabric-inventory/README.md) | `audit_fabric_inventory.py` | `test_fabric_inventory.py` | `8/8 PASS` | `--input` (default `sample_input.json`) | `POD_ID_COLLISION`, `TEP_POOL_TOO_SMALL`, `TEP_POOL_OVERLAP`, `INFRA_VLAN_MISMATCH_ACROSS_PODS`, `INFRA_VLAN_WORKLOAD_COLLISION`, `TEP_IP_COLLISION`, `RESERVED_NODE_ID_RANGE`, `SWITCH_TEP_OUTSIDE_POD_POOL`, `POD_MISSING_SPINE_OR_LEAF`, `HEADLESS_READ_ONLY`, `FORWARDING_EVIDENCE_INCOMPLETE` |
+| 11 | [`labs/aci-fault-timeline/`](labs/aci-fault-timeline/README.md) | `correlate_aci_faults.py` | `test_aci_faults.py` | `9/9 PASS` | `--input` (default `sample_input.json`) | NTP clock-skew normalization (`offset_ms`), `MISSING_CLOCK_OFFSETS`, `INCOMPLETE_CLOCK_EVIDENCE`, `FALSE_GREEN`, `ROOT_TRIGGER_CHANGE`, `ROOT_CAUSE_EVENT`, `DATAPLANE_SYMPTOM`, `CASCADING_FAULT`, `UNCORRELATED_PROBLEM` |
+| 12 | [`labs/aci-filter-validator/`](labs/aci-filter-validator/README.md) | `validate_filters.py` | `test_filters.py` | `9/9 PASS` | `--input` (default `sample_input.json`) | `INVERTED_PORT_TRAP`, `STATEFUL_UDP_TRAP`, `OVERLY_BROAD_ENTRY`, `MISSING_REVERSE_RULE`, `UNSTATEFUL_REVERSE_TCP_RISK`, `INSUFFICIENT_EVIDENCE` |
+| 13 | [`labs/aci-l3out-routing/`](labs/aci-l3out-routing/README.md) | `audit_l3out_routing.py` | `test_l3out_routing.py` | `9/9 PASS` | `--input` (default `sample_input.json`) | `MISSING_L3_DOMAIN`, `MISSING_NODE_PROFILE`, `MISSING_INTERFACE_PROFILE`, `ORPHAN_INTERFACE_PROFILE`, `INTERFACE_MTU_MISMATCH`, `PEERING_DOWN`, `BFD_DISABLED`, `SINGLE_BORDER_LEAF`, `BORDER_ADVERTISEMENT_ASYMMETRY`, `IMPORT_ROUTE_CONTROL_EMPTY`, `TRANSIT_ROUTING_RISK`, `ORPHAN_PUBLIC_BD`, `ASYMMETRIC_RETURN_PATH` |
+| 14 | [`labs/aci-mac-movement/`](labs/aci-mac-movement/README.md) | `detect_ep_mobility.py` | `test_ep_mobility.py` | `9/9 PASS` | `--input` (default `sample_input.json`) | EPM chronological event classification: `CLEAN_VMOTION`, `REFRESH_OR_GARP`, `UNEXPECTED_PHYSICAL_MOVE`, `DUPLICATE_IP_FLAP`, `EP_LOOP_DETECTED`, `ROGUE_EP_DETECTED`, `TIMESTAMP_ANOMALY`, `CONTRADICTORY_EVENT` |
+| 15 | [`labs/aci-managed-object-parser/`](labs/aci-managed-object-parser/README.md) | `parse_aci_mo.py` | `test_aci_mo.py` | `8/8 PASS` | `--input` (default `sample_input.json`) | APIC `imdata` recursive MO extraction (`fvTenant`..`l3extOut`), `PAGINATION_TOTALCOUNT_DRIFT`, `PAGINATION_DUPLICATE_PAGE_INDEX`, `PAGINATION_MISSING_PAGE_GAP`, `PAGINATION_DUPLICATE_TOP_LEVEL_DN`, `PAGINATION_INCOMPLETE`, `PAGINATION_COUNT_CONTRADICTION`, `ACTIVE_HIGH_SEVERITY_FAULT`, `UNKNOWN_FAULT_SEVERITY` |
+| 16 | [`labs/aci-migration-readiness/`](labs/aci-migration-readiness/README.md) | `check_aci_migration.py` | `test_aci_migration.py` | `9/9 PASS` | `--input` (default `sample_input.json`) | Fail-closed `GO`/`HOLD`/`NO_GO` gate (`VLAN->ACI`, `vPC->ACI`, `VMM`, `L3Out`, `PBR`, `Maintenance Groups`): `UNSUPPORTED_MODEL`, `MISSING_EVIDENCE`, `STALE_EVIDENCE`, `CONTRADICTORY_EVIDENCE`, `FAILED_GATE`, `HOLD_CONDITION` |
+| 17 | [`labs/aci-tenant-dependency-map/`](labs/aci-tenant-dependency-map/README.md) | `map_tenant_dependencies.py` | `test_tenant_dependencies.py` | `9/9 PASS` | `--input` (default `sample_input.json`) | `MISSING_VRF_LINK` (`fvRsCtx`), `ORPHANED_EPG` (`fvRsBd`), `ORPHANED_BD`, `MISSING_GATEWAY`, `CONTRADICTORY_BD_ROUTING`, `EMPTY_APP_PROFILE`, `UNUSED_VRF`, `INSUFFICIENT_EVIDENCE` |
+| 18 | [`labs/aci-vlan-pool-auditor/`](labs/aci-vlan-pool-auditor/README.md) | `audit_vlan_pools.py` | `test_vlan_pools.py` | `8/8 PASS` | `--input` (default `sample_input.json`) | `VLAN_OUT_OF_RANGE`, `INVERTED_VLAN_RANGE`, `INFRA_VLAN_POOL_COLLISION`, `INFRA_VLAN_ENCAP_COLLISION`, `RESERVED_EDGE_VLAN_INCLUDED`, `BLOCK_POOL_ALLOC_MODE_MIXED`, `INTRA_POOL_OVERLAP`, `CROSS_POOL_SHARED_DOMAIN_OVERLAP`, `CROSS_POOL_DISTINCT_DOMAIN_OVERLAP`, `DOMAIN_MISSING_VLAN_POOL`, `ENCAP_NOT_IN_DOMAIN_POOL`, `ENCAP_ALLOC_MODE_MISMATCH` |
+
+## 2. `#/academy/aci` Interactive Engineering Workbench (`aci-tools.js` & `aci-tools.test.cjs`)
+
+- **Module:** [`aci-tools.js`](aci-tools.js) (100% offline UMD module; zero `fetch()`, zero `eval()`, zero `new Function()`; `en` / `uk` / `pl` localized UI).
+- **Test Suite:** [`aci-tools.test.cjs`](aci-tools.test.cjs) — **Observed run:** `aci-tools.test.cjs: 253 passed` (`0` failed), including `3` live Node-to-Python cross-checks (`14.1`–`14.3`) against `labs/aci-*` scripts with `PYTHONDONTWRITEBYTECODE=1`.
+
+| Tab # | Workbench Tool | Exported Function(s) | Scope, Presets & Capabilities |
+|---:|---|---|---|
+| 1 | **1. Fabric Designer** | `designAciFabric`, `renderAciFabricSvg` | Pod/APIC cluster quorum (`majorityRequired`, `quorumAlive`, `managementPlaneStatus`), Spine/Leaf/Border Leaf capacity, link health, headless forwarding survival, SVG topology rendering |
+| 2 | **2. APIC MIT Explorer** | `exploreApicMit` | `12` core MIT classes (`APIC_MIT_OBJECTS`), `dn`/`rn` containment, parent/child tree, dependency chain, JSON/XML payloads, `moquery` equivalent |
+| 3 | **3. Access Policy Chain** | `validateAccessPolicyChain` | `34` challenge scenarios (`ACI_POLICY_CHALLENGES`); validates VLAN pool -> Domain -> AEP -> IPG -> Interface/Switch Profile -> `fvRsDomAtt` -> `fvRsPathAtt`, catches `F0467` & link-up silent drops; **Cross-checked (`14.1`)** vs `labs/aci-access-policy-checker/check_access_policies.py` |
+| 4 | **4. Tenant / VRF / BD** | `designTenantModel` | Evaluates `fvTenant -> fvCtx -> fvBD -> fvSubnet -> fvAp -> fvAEPg` wiring, `unicastRouting`/`unkMacUcastAct`/`arpFlood`, `private`/`public`/`shared` scopes |
+| 5 | **5. Contract Simulator** | `simulateAciContract` | Evaluates `pcTag`/`sclass`, `fvRsProv`/`fvRsCons`, `vzFilter` port reversal, VRF `enforced`/`unenforced`, `context`/`global` scopes, NGFW boundary warnings; **Cross-checked (`14.2`)** vs `labs/aci-contract-matrix/evaluate_contract_matrix.py` |
+| 6 | **6. Endpoint Learning** | `simulateEndpointLearning` | Models Leaf 101/102 EPM tables, Spine COOP oracle, ARP proxy/gleaning, `limitIpLearnToSubnet`, vMotion/stale cache outcomes, vendor caveats |
+| 7 | **7. Packet Walk** | `walkAciPacket` | `31` interactive hop-by-hop ACI packet walks (`ACI_PACKET_WALKS`) across intra-EPG, inter-BD, inter-VRF, L3Out, PBR, failure cases, Multi-Pod & Multi-Site |
+| 8 | **8. L3Out Simulator** | `simulateL3Out` | `21` L3Out scenarios (`ACI_L3OUT_SCENARIOS`); traces Border Leaf peering, `l3extInstP` LPM classification, `fvRsBDToOut`, import/export route control, asymmetric return-path blockers |
+| 9 | **9. APIC API Workshop** | `runApicApiWorkshop` | `7` REST API stages (`APIC_API_STAGES`: `query-class`, `query-target-filter`, `rsp-subtree`, `pagination`, `preview-diff`, `error-handling`, `rollback-snapshot`), `moquery`/Visore equivalents, rollback notes, Python snippets |
+| 10 | **10. ACI Console** | `runAciConsole` | `21` read-only CLI missions (`ACI_CONSOLE_MISSIONS`) simulating `acidiag fnvread`/`avread`, `moquery`, `show endpoint`, `show zoning-rule`, `show coop`, `show bgp` |
+| 11 | **11. Migration & Change** | `evaluateAciMigrationPlan` | `8` migration types (`ACI_MIGRATION_TYPES`); fail-closed `GO`/`NO_GO` readiness gate checking `configExportP` backup, baseline, CAB, APIC quorum, faults, tested rollback; **Cross-checked (`14.3`)** vs `labs/aci-migration-readiness/check_aci_migration.py` |
+| 12 | **12. Incident Commander** | `interviewClock`, `scoreAciIncidentCommander` | `6` multi-stage ACI incident cases (`ACI_INCIDENT_CASES`) with Challenge/Guided/Learn/Timed Interview modes, evidence deduplication, zero-evidence cap (`<= 35`), and `localStorage.sne_academy_v1.aciHistory` persistence |
+
+## 3. Offline Execution & Hygiene Verification
+
+- **Run all 18 Python `unittest` suites (PowerShell, zero `__pycache__`):**
+  ```powershell
+  $env:PYTHONDONTWRITEBYTECODE='1'
+  Get-ChildItem -Path "labs\aci-*" -Directory | Sort-Object Name | ForEach-Object { python -B -m unittest discover -s $_.FullName -v }
+  ```
+- **Run a single lab CLI against its synthetic fixture (PowerShell):**
+  ```powershell
+  $env:PYTHONDONTWRITEBYTECODE='1'
+  python -B labs/aci-access-policy-checker/check_access_policies.py --input labs/aci-access-policy-checker/sample_input.json
+  ```
+- **Run the `#/academy/aci` Node test suite (includes Python cross-checks `14.1`–`14.3`):**
+  ```powershell
+  node aci-tools.test.cjs
+  ```
+- **Repository Integration & Hygiene Verified on Disk:**
+  - All `18` `labs/aci-*` directories contain the standard 4-file bundle (`README.md`, main `.py`, `sample_input.json`, `test_*.py`) and are integrated into `python-test.cjs`, `data/lab-registry.js`, and `academy.js`.
+  - Workspace `__pycache__` directory count verified after all runs: **`0`**.

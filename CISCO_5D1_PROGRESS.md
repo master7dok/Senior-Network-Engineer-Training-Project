@@ -1,14 +1,16 @@
 # Batch 5D.1 — Cisco Catalyst SD-WAN Expert Masterclass (`CISCO_5D1_PROGRESS.md`)
 
-## 2026-12-20 · Batch 5D.1 QA2 in progress
+## 2026-12-21 · Batch 5D.1 QA2 — 125/125 UK/PL Overlays Completed
 
-Current development branch `feature/batch-5d1-qa` started this checkpoint at `2fb67a1`. Earlier notes below are historical. See [QA2 status and validation](SDWAN_FINAL_QA_REPORT.md).
-Resume with the source matrix and full lesson overlays. The 125 UK and 125 PL catalog summaries in `data/i18n/batch5d1-sdwan-summaries.js` contain titles and design briefs. Reuse these fields when completing each standard overlay. Keep CLI identical, use cliTitles, compare array lengths and verify every translated field. The 40 incidents, eight designs, five migrations, ten panels and fourteen topology packages already exist. Review them in place. Stay on 5D.1.
+Portable continuation atop `feature/batch-5d1-qa` (`2fb67a1`). See [QA2 status and validation](SDWAN_FINAL_QA_REPORT.md) and `_transfer/SESSION_PROGRESS.md`.
+- Completed all 10 subcategory UK/PL full overlay files (`data/i18n/batch5d1-sdwan-*-i18n.js`, `125` topics / `250` full overlays + category + `10` subcategories), reusing exact `title` and `designBrief` from `data/i18n/batch5d1-sdwan-summaries.js`, preserving all `250` canonical `cliConfigs[].code` bodies unchanged, and fixing the 2 EN overclaim findings (`sdwan5d1-arch-design-50site-mfg`, `sdwan5d1-car-design-defense-rubric`).
+- Verified `validate.cjs` (`1353` topics, `gaps: 0`, `missing: 0`), `inventory.cjs` (`1353/1353`), `content-quality-audit.cjs` (`0` confirmed errors, `0` potential inconsistencies, `0` manual reviews), `content-quality-audit.test.cjs` (`25/25`), `sdwan-qa2.test.cjs`, `sdwan-tools.test.cjs` (`146/146`), `python-test.cjs` (`140` PASS entries, `0` `__pycache__`), and `browser-test.cjs` (`40/40` shards `passed`).
+- Remaining host/audit work: line-by-line Cisco release claim audit for the remaining `120` `open` topics in [SDWAN_TECHNICAL_REFERENCE.md](SDWAN_TECHNICAL_REFERENCE.md), optional expansion of shared incident/capstone templates, `fortinet-test.cjs --report`, `export-md.cjs --desktop`, and Git commit/push on `feature/batch-5d1-qa`.
 
 
 > **Checkpoint Date:** 2026-12-20
 > **Base Published Commit (`origin/main`):** `72bf939` (`72bf93992b6b0e15286075c72d01059de126b32e` — Batch 5C.4 QA + Lab Center 2.0 + 12-Week Practical Path).
-> **External Backup Created:** `C:\Users\maste\Learning_Network_Engineer_backups\pre-batch5d1-1228.tar` (`773,620,736` bytes).
+> **External Backup Created:** `pre-batch5d1-1228.tar` (`773,620,736` bytes).
 > **Git State:** `main` is at `7619b78` (initial Batch 5D.1 EN + 15 Python labs). **Batch 5D.1-QA1 critical fixes** are committed and pushed ONLY on branch **`feature/batch-5d1-qa`** (see [SDWAN_5D1_INDEPENDENT_QA.md](SDWAN_5D1_INDEPENDENT_QA.md)). Do NOT merge into `main` until remaining UK/PL & simulator QA tasks finish.
 
 ## Completed & Verified Components

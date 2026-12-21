@@ -841,6 +841,8 @@
   // ===========================================================================
   reg('uk', 'cisco', 'cisco-aci-multipod-l3out', {
     title: 'Cisco ACI Multi-Pod, L3Out BGP/OSPF, Endpoint Learning та запобігання петлям',
+    designBrief: 'Передумова: перевірте досяжність OSPF area 0 у IPN, симетрію RP для PIM BiDir та MTU >=9150 байт до підключення Spine Pod 2; відокремлюйте класифікацію безпеки L3Out (l3extInstP) від експорту маршрутів BGP/OSPF. Ризик та відкат: поверніть помилкові прапорці Export Route Control або MCP Port-Disable в APIC перед зміною лінків IPN.',
+    expected: 'Simulated evidence (Device tested: 0): Суміжність OSPF/PIM BiDir у IPN стабільна між подами, COOP/EVPN синхронізує кінцеві точки без отруєння локальних таблиць зовнішніми IP, а політики L3Out пропускають лише авторизовані префікси.',
     overview: 'Cisco ACI Multi-Pod розтягує єдиний кластер APIC і домен політик на кілька залів ЦОД або метро-майданчиків, з’єднаних через Inter-Pod Network (IPN). Головні інженери повинні володіти вимогами IPN (OSPF, PIM BiDir, MTU >= 9150), обміном маршрутами MP-BGP EVPN між подами, правилами транзиту L3Out BGP/OSPF, механікою COOP/Endpoint Learning та апаратним захистом від петель в ACI.',
     keyConcepts: [
       {
@@ -930,6 +932,8 @@
 
   reg('pl', 'cisco', 'cisco-aci-multipod-l3out', {
     title: 'Cisco ACI Multi-Pod, L3Out BGP/OSPF, Endpoint Learning i zapobieganie pętlom',
+    designBrief: 'Warunek wstępny: zweryfikuj osiągalność OSPF area 0 w sieci IPN, symetrię RP dla PIM BiDir oraz MTU >=9150 bajtów przed podłączeniem Spine Pod 2; oddziel klasyfikację bezpieczeństwa L3Out (l3extInstP) od kontroli eksportu tras BGP/OSPF. Ryzyko i wycofanie: wycofaj błędne flagi Export Route Control lub MCP Port-Disable w APIC przed zmianą łączy IPN.',
+    expected: 'Simulated evidence (Device tested: 0): Sąsiedztwo OSPF/PIM BiDir w IPN jest stabilne między podami, COOP/EVPN synchronizuje punkty końcowe bez zatruwania lokalnych tablic zewnętrznymi adresami IP, a polityki L3Out przepuszczają wyłącznie uprawnione prefiksy.',
     overview: 'Cisco ACI Multi-Pod rozciąga pojedynczy klaster APIC i domenę polityk na wiele hal serwerowni lub lokalizacji metro połączonych siecią Inter-Pod Network (IPN). Główni inżynierowie muszą opanować wymagania IPN (OSPF, PIM BiDir, MTU >= 9150), wymianę tras MP-BGP EVPN między podami, reguły tranzytu L3Out BGP/OSPF, mechanikę COOP/Endpoint Learning oraz sprzętowe zabezpieczenia przed pętlami w ACI.',
     keyConcepts: [
       {

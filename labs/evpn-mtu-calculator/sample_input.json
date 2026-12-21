@@ -1,0 +1,46 @@
+{
+  "scenarios": [
+    {
+      "name": "DC-JUMBO-IPV4-UNTAGGED",
+      "outer_ip_version": 4,
+      "inner_ip_version": 4,
+      "inner_ip_mtu": 1500,
+      "configured_underlay_ip_mtu": 9216,
+      "outer_8021q": false,
+      "inner_8021q": false,
+      "include_fcs": false,
+      "extra_overhead_bytes": 0,
+      "df_bit": true,
+      "pmtud_icmp_allowed": false,
+      "tcp_options_bytes": 0
+    },
+    {
+      "name": "WAN-1500B-IPV4-DF-BLACKHOLE",
+      "outer_ip_version": 4,
+      "inner_ip_version": 4,
+      "inner_ip_mtu": 1500,
+      "configured_underlay_ip_mtu": 1500,
+      "outer_8021q": true,
+      "inner_8021q": true,
+      "include_fcs": true,
+      "extra_overhead_bytes": 0,
+      "df_bit": true,
+      "pmtud_icmp_allowed": false,
+      "tcp_options_bytes": 0
+    },
+    {
+      "name": "IPV6-UNDERLAY-9000B-JUMBO",
+      "outer_ip_version": 6,
+      "inner_ip_version": 6,
+      "inner_ip_mtu": 1500,
+      "configured_underlay_ip_mtu": 9000,
+      "outer_8021q": false,
+      "inner_8021q": false,
+      "include_fcs": true,
+      "extra_overhead_bytes": 0,
+      "df_bit": true,
+      "pmtud_icmp_allowed": true,
+      "tcp_options_bytes": 12
+    }
+  ]
+}

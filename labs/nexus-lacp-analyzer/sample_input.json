@@ -1,0 +1,71 @@
+{
+  "device_name": "n9k-leaf-02a",
+  "port_channels": [
+    {
+      "port_channel": "Po10",
+      "reported_oper_state": "UP",
+      "local_mode": "active",
+      "partner_mode": "active",
+      "min_links": 2,
+      "suspend_individual": true,
+      "hash_algorithm": "src-dst-ip-l4port",
+      "members": [
+        {"interface": "Eth1/1", "flag": "P", "speed_gbps": 25},
+        {"interface": "Eth1/2", "flag": "P", "speed_gbps": 25},
+        {"interface": "Eth1/3", "flag": "P", "speed_gbps": 25},
+        {"interface": "Eth1/4", "flag": "P", "speed_gbps": 25}
+      ],
+      "sample_flows": [
+        {"src_ip": "10.10.1.10", "dst_ip": "10.20.1.50", "proto": "tcp", "src_port": 51001, "dst_port": 443, "mbps": 250},
+        {"src_ip": "10.10.1.10", "dst_ip": "10.20.1.50", "proto": "tcp", "src_port": 51002, "dst_port": 443, "mbps": 250},
+        {"src_ip": "10.10.1.10", "dst_ip": "10.20.1.50", "proto": "tcp", "src_port": 51003, "dst_port": 8443, "mbps": 250},
+        {"src_ip": "10.10.1.10", "dst_ip": "10.20.1.50", "proto": "tcp", "src_port": 51004, "dst_port": 9000, "mbps": 250}
+      ]
+    },
+    {
+      "port_channel": "Po20",
+      "reported_oper_state": "UP",
+      "local_mode": "active",
+      "partner_mode": "passive",
+      "min_links": 2,
+      "suspend_individual": true,
+      "hash_algorithm": "src-dst-ip",
+      "members": [
+        {"interface": "Eth1/5", "flag": "P", "speed_gbps": 25},
+        {"interface": "Eth1/6", "flag": "P", "speed_gbps": 25},
+        {"interface": "Eth1/7", "flag": "P", "speed_gbps": 25},
+        {"interface": "Eth1/8", "flag": "D", "speed_gbps": 25}
+      ],
+      "sample_flows": [
+        {"src_ip": "10.10.2.20", "dst_ip": "10.20.2.80", "proto": "tcp", "src_port": 40001, "dst_port": 5432, "mbps": 400},
+        {"src_ip": "10.10.2.20", "dst_ip": "10.20.2.80", "proto": "tcp", "src_port": 40002, "dst_port": 5432, "mbps": 400}
+      ]
+    },
+    {
+      "port_channel": "Po30",
+      "reported_oper_state": "DOWN",
+      "local_mode": "active",
+      "partner_mode": "active-backup",
+      "min_links": 1,
+      "suspend_individual": false,
+      "hash_algorithm": "src-dst-ip-l4port",
+      "members": [
+        {"interface": "Eth1/9", "flag": "I", "speed_gbps": 25},
+        {"interface": "Eth1/10", "flag": "D", "speed_gbps": 25}
+      ]
+    },
+    {
+      "port_channel": "Po40",
+      "reported_oper_state": "DOWN",
+      "local_mode": "passive",
+      "partner_mode": "passive",
+      "min_links": 2,
+      "suspend_individual": true,
+      "hash_algorithm": "src-dst-ip-l4port",
+      "members": [
+        {"interface": "Eth1/11", "flag": "s", "speed_gbps": 25},
+        {"interface": "Eth1/12", "flag": "s", "speed_gbps": 25}
+      ]
+    }
+  ]
+}

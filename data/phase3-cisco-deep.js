@@ -711,6 +711,8 @@ show device-tracking database
       level: 'Principal',
       studyTime: '3.5 hrs',
       tags: ['Cisco ACI', 'Multi-Pod', 'IPN', 'L3Out', 'COOP', 'Endpoint Learning', 'Loop Prevention'],
+      designBrief: 'Precondition: validate IPN OSPF area 0 reachability, PIM BiDir RP symmetry, and >=9150-byte MTU before connecting Pod 2 Spines; isolate L3Out security classification (l3extInstP) from BGP/OSPF route export controls. Risk & Rollback: revert unintended Export Route Control flags or MCP Port-Disable changes in APIC before withdrawing IPN links.',
+      expected: 'Simulated evidence (Device tested: 0): IPN OSPF/PIM BiDir adjacencies converge across Pods, COOP/EVPN synchronizes inter-pod endpoints cleanly without remote external IP poisoning, and L3Out policies permit only intended prefixes.',
       overview: 'Cisco ACI Multi-Pod stretches a single APIC cluster and policy domain across multiple data center halls or metro sites connected by an Inter-Pod Network (IPN). Principal engineers must master IPN requirements (OSPF, PIM BiDir, MTU >= 9150), MP-BGP EVPN inter-pod route exchange, L3Out BGP/OSPF transit rules, COOP/Endpoint Learning mechanics, and ACI hardware loop-prevention safeguards.',
       keyConcepts: [
         {

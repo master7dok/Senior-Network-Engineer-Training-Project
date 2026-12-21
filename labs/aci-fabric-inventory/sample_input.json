@@ -1,0 +1,150 @@
+{
+  "fabric_name": "EUROFORGE-DC-ALPHA-BETA-ACI",
+  "expected_apic_cluster_size": 3,
+  "pods": [
+    {
+      "pod_id": 1,
+      "pod_name": "DC-ALPHA-POD-1",
+      "tep_pool": "10.0.0.0/16",
+      "infra_vlan": 3967
+    },
+    {
+      "pod_id": 2,
+      "pod_name": "DC-BETA-POD-2",
+      "tep_pool": "10.1.0.0/16",
+      "infra_vlan": 3967
+    }
+  ],
+  "workload_vlan_ranges": [
+    {
+      "pool_name": "VP-PHYS-STATIC",
+      "from_vlan": 101,
+      "to_vlan": 120
+    },
+    {
+      "pool_name": "VP-VMM-DYN",
+      "from_vlan": 1100,
+      "to_vlan": 1199
+    },
+    {
+      "pool_name": "VP-L3OUT-STATIC",
+      "from_vlan": 3901,
+      "to_vlan": 3910
+    }
+  ],
+  "apics": [
+    {
+      "apic_id": 1,
+      "node_name": "APIC-ALPHA-01",
+      "pod_id": 1,
+      "tep_ip": "10.0.0.1",
+      "cluster_state": "in-service"
+    },
+    {
+      "apic_id": 2,
+      "node_name": "APIC-ALPHA-02",
+      "pod_id": 1,
+      "tep_ip": "10.0.0.2",
+      "cluster_state": "in-service"
+    },
+    {
+      "apic_id": 3,
+      "node_name": "APIC-ALPHA-03",
+      "pod_id": 1,
+      "tep_ip": "10.0.0.3",
+      "cluster_state": "in-service"
+    }
+  ],
+  "switches": [
+    {
+      "node_id": 101,
+      "node_name": "ALPHA-SPINE-101",
+      "role": "spine",
+      "pod_id": 1,
+      "model": "N9K-C9332C",
+      "tep_ip": "10.0.16.64",
+      "fabric_state": "active",
+      "forwarding_operational": true
+    },
+    {
+      "node_id": 102,
+      "node_name": "ALPHA-SPINE-102",
+      "role": "spine",
+      "pod_id": 1,
+      "model": "N9K-C9332C",
+      "tep_ip": "10.0.16.65",
+      "fabric_state": "active",
+      "forwarding_operational": true
+    },
+    {
+      "node_id": 111,
+      "node_name": "ALPHA-LEAF-101",
+      "role": "leaf",
+      "pod_id": 1,
+      "model": "N9K-C93180YC-FX3",
+      "tep_ip": "10.0.16.66",
+      "fabric_state": "active",
+      "forwarding_operational": true
+    },
+    {
+      "node_id": 112,
+      "node_name": "ALPHA-LEAF-102",
+      "role": "leaf",
+      "pod_id": 1,
+      "model": "N9K-C93180YC-FX3",
+      "tep_ip": "10.0.16.67",
+      "fabric_state": "active",
+      "forwarding_operational": true
+    },
+    {
+      "node_id": 115,
+      "node_name": "ALPHA-BL-105",
+      "role": "border-leaf",
+      "pod_id": 1,
+      "model": "N9K-C93180YC-FX3",
+      "tep_ip": "10.0.16.68",
+      "fabric_state": "active",
+      "forwarding_operational": true
+    },
+    {
+      "node_id": 201,
+      "node_name": "BETA-SPINE-201",
+      "role": "spine",
+      "pod_id": 2,
+      "model": "N9K-C9332C",
+      "tep_ip": "10.1.16.64",
+      "fabric_state": "active",
+      "forwarding_operational": true
+    },
+    {
+      "node_id": 202,
+      "node_name": "BETA-SPINE-202",
+      "role": "spine",
+      "pod_id": 2,
+      "model": "N9K-C9332C",
+      "tep_ip": "10.1.16.65",
+      "fabric_state": "active",
+      "forwarding_operational": true
+    },
+    {
+      "node_id": 211,
+      "node_name": "BETA-LEAF-201",
+      "role": "leaf",
+      "pod_id": 2,
+      "model": "N9K-C93180YC-FX3",
+      "tep_ip": "10.1.16.66",
+      "fabric_state": "active",
+      "forwarding_operational": true
+    },
+    {
+      "node_id": 212,
+      "node_name": "BETA-LEAF-202",
+      "role": "leaf",
+      "pod_id": 2,
+      "model": "N9K-C93180YC-FX3",
+      "tep_ip": "10.1.16.67",
+      "fabric_state": "active",
+      "forwarding_operational": true
+    }
+  ]
+}

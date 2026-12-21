@@ -13,6 +13,10 @@ const outFile = path.join(repoRoot, 'data', 'lab-registry.js');
 
 function inferVendorAndTech(dirName) {
   if (dirName.startsWith('wifi-')) return { vendor: 'cisco', tech: 'Wireless & RF' };
+  if (dirName.startsWith('nexus-')) return { vendor: 'cisco', tech: 'Nexus & Data Center' };
+  if (dirName.startsWith('multisite-')) return { vendor: 'cisco', tech: 'EVPN Multi-Site, DCI & NDFC' };
+  if (dirName.startsWith('aci-')) return { vendor: 'cisco', tech: 'Cisco ACI' };
+  if (dirName.startsWith('evpn-') && dirName !== 'evpn-vxlan-consistency') return { vendor: 'cisco', tech: 'VXLAN & BGP EVPN' };
   if (dirName.startsWith('sdwan-')) return { vendor: 'cisco', tech: 'Catalyst SD-WAN' };
   if (dirName.startsWith('sda-')) return { vendor: 'cisco', tech: 'SD-Access Fabric' };
   if (dirName.startsWith('catc-')) return { vendor: 'cisco', tech: 'Catalyst Center' };
@@ -41,7 +45,11 @@ function titleFromDir(dirName) {
       poe: 'PoE', stp: 'STP', svl: 'SVL', rssi: 'RSSI', snr: 'SNR', rf: 'RF', ssid: 'SSID',
       api: 'API', swim: 'SWIM', gw: 'GW', isis: 'IS-IS', bfd: 'BFD', fhrp: 'FHRP', qos: 'QoS',
       psn: 'PSN', eap: 'EAP', mab: 'MAB', iosxe: 'IOS XE', mac: 'MAC', cli: 'CLI', c9800: 'C9800',
-      ie3400: 'IE-3400', pcap: 'PCAP', pcaps: 'PCAPs', fw: 'FW', nat: 'NAT'
+      ie3400: 'IE-3400', pcap: 'PCAP', pcaps: 'PCAPs', fw: 'FW', nat: 'NAT',
+      vpc: 'vPC', lacp: 'LACP', vlan: 'VLAN', nxos: 'NX-OS', irb: 'IRB', arp: 'ARP',
+      ecmp: 'ECMP', vtep: 'VTEP', vni: 'VNI', rt: 'RT', bum: 'BUM', mac: 'MAC',
+      multisite: 'Multi-Site', dci: 'DCI', bgw: 'BGW', ndfc: 'NDFC', dr: 'DR',
+      rto: 'RTO', rpo: 'RPO', srlg: 'SRLG', gir: 'GIR'
     }[w] || (w[0].toUpperCase() + w.slice(1))))
     .join(' ');
 }
@@ -63,12 +71,16 @@ const workbenches = [
   ['sim-catc-tools', 'catc-tools.js', 'Catalyst Center API Pagination, Inventory Reconciler, SWIM & Sizing', 'cisco', 'Catalyst Center', 'Senior', 50, '#/academy/catalyst-center', '65 unit tests PASS'],
   ['sim-wireless-tools', 'wireless-tools.js', 'Enterprise Wireless, RF Link Budget, ETSI/FCC Channels, C9800 & Migration', 'cisco', 'Wireless & RF', 'Senior', 60, '#/academy/wireless', '96+ unit tests PASS'],
   ['sim-sda-tools', 'sda-tools.js', 'Cisco SD-Access LISP, VXLAN-GPO MTU, Roles, SGT, Border/Fusion & Migration', 'cisco', 'SD-Access Fabric', 'Senior', 70, '#/academy/sda', '60+ unit tests PASS'],
-  ['sim-sdwan-tools', 'sdwan-tools.js', 'Cisco Catalyst SD-WAN Workbench (10 Tools: OMP, TLOC/BFD, AAR, Policy, QoS, Migration & Challenge)', 'cisco', 'Catalyst SD-WAN', 'Senior', 80, '#/academy/sdwan', '125 unit tests PASS'],
-  ['sim-tshoot-218', 'tshoot-sim.js', '4-Stage Branching Incident Troubleshooting Simulator (218 Scenarios)', 'cross-vendor', 'Troubleshooting', 'Senior', 120, '#/academy/tshoot', 'Browser-tested EN/UK/PL'],
+  ['sim-sdwan-tools', 'sdwan-tools.js', 'Cisco Catalyst SD-WAN Workbench (10 Tools: OMP, TLOC/BFD, AAR, Policy, QoS, Migration & Challenge)', 'cisco', 'Catalyst SD-WAN', 'Senior', 80, '#/academy/sdwan', '146 unit tests PASS'],
+  ['sim-nexus-tools', 'nexus-tools.js', 'Cisco Nexus & Data Center Workbench (8 Tools: Capacity, vPC Failure/Consistency, LACP, Optics, Console, Maintenance & Challenge)', 'cisco', 'Nexus & Data Center', 'Senior', 90, '#/academy/nexus', '128 unit tests PASS'],
+  ['sim-evpn-tools', 'evpn-tools.js', 'Cisco VXLAN & BGP EVPN Workbench (10 Tools: Fabric, Encap, Routes, RD/RT, IRB, BUM/ARP, Mobility, Reachability, Console & Challenge)', 'cisco', 'VXLAN & BGP EVPN', 'Principal', 110, '#/academy/evpn', '188 unit tests PASS'],
+  ['sim-multisite-tools', 'multisite-tools.js', 'Cisco EVPN Multi-Site, DCI & NDFC Workbench (10 Tools: Topology, DCI Capacity, BGW, Packet Walk, Route Propagation, NDFC Intent/API, GIR, DR & Incident Commander)', 'cisco', 'EVPN Multi-Site, DCI & NDFC', 'Principal', 120, '#/academy/multisite', '204 unit tests PASS'],
+  ['sim-aci-tools', 'aci-tools.js', 'Cisco ACI Engineering Workbench (12 Tools: Fabric, MIT Explorer, Access Dependency, Tenant/VRF/BD/EPG, Contracts, EP Learning, Packet Walk, L3Out, APIC API, Console, Migration Gate & Incident Commander)', 'cisco', 'Cisco ACI', 'Principal', 140, '#/academy/aci', '253 unit tests PASS'],
+  ['sim-tshoot-218', 'tshoot-sim.js', '4-Stage Branching Incident Troubleshooting Simulator (423 Scenarios)', 'cross-vendor', 'Troubleshooting', 'Senior', 120, '#/academy/tshoot', 'Browser-tested EN/UK/PL'],
   ['sim-fortinet-study', 'academy.js', 'Fortinet FortiOS 7.6 Interactive Study & Change-Plan Workbench', 'fortinet', 'Firewall & Security', 'Senior', 60, '#/academy/fortinet', 'fortinet-test.cjs PASS'],
   ['sim-evidence-reviews', 'academy.js', 'Cross-Vendor Scored Evidence Challenges', 'cross-vendor', 'Troubleshooting', 'Senior', 45, '#/academy/evidence', 'Browser-tested'],
-  ['sim-practical-path', 'practical-path.js', 'Personalized 12-Week Practical Learning Path (50-Site Senior Track)', 'cross-vendor', 'Career & Labs', 'Senior', 30, '#/academy/practical-path', 'Browser-tested'],
-  ['guide-arch-projects', 'academy.js', '36 Architecture Capstones, 9 Migration Projects & 6 Config Reviews', 'cross-vendor', 'Architecture & Migrations', 'Principal', 600, '#/academy/projects', 'EN/UK/PL verified']
+  ['sim-practical-path', 'practical-path.js', 'Personalized Practical Learning Path (12-Week Core, 8-Week SD-WAN, 8-Week Nexus, 10-Week EVPN, 8-Week Multi-Site & 10-Week ACI)', 'cross-vendor', 'Career & Labs', 'Senior', 30, '#/academy/practical-path', 'Browser-tested'],
+  ['guide-arch-projects', 'academy.js', '84 Architecture Capstones, 40 Migration Projects & 6 Config Reviews', 'cross-vendor', 'Architecture & Migrations', 'Principal', 860, '#/academy/projects', 'EN/UK/PL verified']
 ];
 
 for (const [id, src, title, vendor, technology, difficulty, est, route, ver] of workbenches) {
@@ -175,7 +187,7 @@ for (const dir of labDirs) {
     dockerReq = true;
     winCompat = false;
     setup = 'Requires Linux host or WSL2 with Docker Engine and Containerlab installed.';
-    execPs = `wsl -e bash -lc "cd /mnt/f/Learning_Network_Engineer/labs/${dir} && sudo containerlab deploy -t ${clabFiles[0]}"`;
+    execPs = `wsl -e bash -lc "cd labs/${dir} && sudo containerlab deploy -t ${clabFiles[0]}"`;
     execLinux = `cd labs/${dir} && sudo containerlab deploy -t ${clabFiles[0]}`;
   } else if (shFiles.length > 0 && !pyReq) {
     labType = 'LOCAL_LINUX';
@@ -185,7 +197,7 @@ for (const dir of labDirs) {
     linuxReq = true;
     winCompat = false;
     setup = 'Requires Linux host or WSL2 with iproute2/netns privileges.';
-    execPs = `wsl -e bash -lc "cd /mnt/f/Learning_Network_Engineer/labs/${dir} && bash ${shFiles[0]}"`;
+    execPs = `wsl -e bash -lc "cd labs/${dir} && bash ${shFiles[0]}"`;
     execLinux = `cd labs/${dir} && bash ${shFiles[0]}`;
   } else if (hasConf && !pyReq) {
     labType = 'GUIDED_EXERCISE';
@@ -201,7 +213,7 @@ for (const dir of labDirs) {
     const mainPy = pyFiles[0] || '';
     const sampleJson = jsonFiles[0] || '';
     const testPy = testFiles[0] || '';
-    const psParts = [`Set-Location "f:\\Learning_Network_Engineer\\labs\\${dir}"`, '$env:PYTHONDONTWRITEBYTECODE="1"'];
+    const psParts = [`Set-Location ".\\labs\\${dir}"`, '$env:PYTHONDONTWRITEBYTECODE="1"'];
     const lxParts = [`cd labs/${dir}`];
     if (testPy) {
       psParts.push(`python -B -m unittest ${testPy}`);

@@ -1,0 +1,45 @@
+{
+  "workload_name": "TIER1-PAYMENTS-CORE-DR",
+  "policy": {
+    "fail_on_at_risk": false
+  },
+  "sla_targets": {
+    "rto_target_seconds": 300,
+    "rpo_target_seconds": 60,
+    "warn_utilization_ratio": 0.85
+  },
+  "rto_stages": {
+    "detection": {
+      "poll_interval_seconds": 20,
+      "consecutive_failures": 3,
+      "decision_overhead_seconds": 30
+    },
+    "network_convergence": {
+      "seconds": 18
+    },
+    "storage_resync": {
+      "backlog_mb": 4000,
+      "replication_bandwidth_mbps": 500,
+      "mount_overhead_seconds": 15
+    },
+    "db_recovery": {
+      "seconds": 140
+    },
+    "app_validation": {
+      "seconds": 45
+    },
+    "dns_propagation": {
+      "gslb_probe_seconds": 15,
+      "dns_ttl_seconds": 300,
+      "resolver_cache_buffer_seconds": 10
+    },
+    "parallel_overlap_seconds": 0
+  },
+  "rpo_components": {
+    "replication_mode": "async",
+    "replication_interval_seconds": 60,
+    "replication_lag_seconds": 25,
+    "journal_flush_window_seconds": 5,
+    "fencing_exposure_seconds": 5
+  }
+}

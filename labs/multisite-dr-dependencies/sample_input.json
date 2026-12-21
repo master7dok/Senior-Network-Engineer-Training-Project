@@ -1,0 +1,56 @@
+{
+  "dr_plan_id": "DR-SITE1-TO-SITE2-CORE-ERP",
+  "policy": {
+    "max_evidence_age_minutes": 30
+  },
+  "dependencies": {
+    "network": {
+      "status": "UP",
+      "bgp_evpn_sessions_up": true,
+      "dci_rtt_ms": 8.4,
+      "max_dci_rtt_ms": 20.0,
+      "packet_loss_pct": 0.0,
+      "max_packet_loss_pct": 0.1,
+      "evidence_age_minutes": 3
+    },
+    "stateful_firewall": {
+      "failover_state": "ACTIVE_STANDBY_READY",
+      "session_table_synced": false,
+      "nat_policy_parity": true,
+      "asymmetric_drop_risk": true,
+      "evidence_age_minutes": 4
+    },
+    "storage_replication": {
+      "mode": "async",
+      "replication_state": "RESYNCING",
+      "rpo_lag_seconds": 180,
+      "max_allowed_lag_seconds": 30,
+      "split_brain_detected": false,
+      "dr_volume_writable": true,
+      "evidence_age_minutes": 5
+    },
+    "db_readiness": {
+      "cluster_role": "STANDBY_READY",
+      "redo_apply_lag_seconds": 12,
+      "max_redo_lag_seconds": 30,
+      "quorum_healthy": null,
+      "backup_consistent": true,
+      "evidence_age_minutes": 6
+    },
+    "app_validation": {
+      "canary_probes_passed": true,
+      "synthetic_tx_success_pct": 99.8,
+      "min_tx_success_pct": 99.0,
+      "secret_kms_reachable": true,
+      "evidence_age_minutes": 4
+    },
+    "dns_gslb": {
+      "gslb_pool_status": "HEALTHY",
+      "health_monitors_passing": true,
+      "ttl_seconds": 3600,
+      "max_ttl_seconds": 60,
+      "authoritative_records_synced": true,
+      "evidence_age_minutes": 5
+    }
+  }
+}

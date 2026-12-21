@@ -1,0 +1,81 @@
+{
+  "fabric_name": "DC1-BROWNFIELD-MIGRATION-WAVE1",
+  "policy": {
+    "max_evidence_age_minutes": 60,
+    "min_rollback_window_minutes": 45,
+    "max_pilot_vlans": 5
+  },
+  "gates": {
+    "prechecks": {
+      "passed": true,
+      "critical_alarms": 0,
+      "stp_disputes": 0,
+      "vpc_suspended_ports": 0,
+      "evidence_age_minutes": 10
+    },
+    "checkpoint_backup": {
+      "verified": true,
+      "devices_backed_up": 8,
+      "devices_expected": 8,
+      "checksum_verified": true,
+      "evidence_age_minutes": 15
+    },
+    "underlay_mtu_9216": {
+      "compliant": true,
+      "min_observed_mtu": 9216,
+      "interfaces_checked": 32,
+      "evidence_age_minutes": 12
+    },
+    "retain_route_target_all": {
+      "enabled_on_all_spines": true,
+      "spine_rr_states": {
+        "spine-01": true,
+        "spine-02": false
+      },
+      "evidence_age_minutes": 20
+    },
+    "bum_mode_match": {
+      "consistent": false,
+      "expected_mode": "ingress-replication",
+      "leaf_modes": {
+        "leaf-01a": "ingress-replication",
+        "leaf-01b": "ingress-replication",
+        "leaf-02a": "multicast"
+      },
+      "evidence_age_minutes": 18
+    },
+    "anycast_gw_mac_parity": {
+      "parity_ok": true,
+      "expected_mac": "02:00:00:01:00:01",
+      "leaf_macs": {
+        "leaf-01a": "0200.0001.0001",
+        "leaf-01b": "02:00:00:01:00:01",
+        "leaf-02a": "02:00:00:01:00:01"
+      },
+      "evidence_age_minutes": 14
+    },
+    "advertise_pip_vpc_borders": {
+      "enabled_on_all_vpc_borders": true,
+      "vpc_border_leaves": {
+        "border-01a": true,
+        "border-01b": false
+      },
+      "evidence_age_minutes": 25
+    },
+    "rollback_window": {
+      "approved": true,
+      "change_ticket": "CHG-2026-0412",
+      "window_minutes": 120,
+      "estimated_rollback_minutes": 25,
+      "rollback_tested": true,
+      "evidence_age_minutes": 95
+    },
+    "pilot_wave": {
+      "defined": true,
+      "pilot_vlans": [110, 111],
+      "pilot_leaves": ["leaf-01a", "leaf-01b"],
+      "canary_checks_defined": true,
+      "evidence_age_minutes": 10
+    }
+  }
+}

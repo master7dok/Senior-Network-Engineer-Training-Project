@@ -1,0 +1,76 @@
+{
+  "project_id": "dc-nexus-optical-budget-2026-12",
+  "links": [
+    {
+      "link_id": "spine01-leaf01-100g-lr4",
+      "description": "Healthy 100GBASE-LR4 SMF spine-leaf fabric trunk (2.5 km)",
+      "optic_type": "100GBASE-LR4",
+      "tx_min_dbm": -4.3,
+      "tx_max_dbm": 4.5,
+      "rx_sensitivity_dbm": -10.6,
+      "rx_overload_dbm": 4.5,
+      "distance_km": 2.5,
+      "attenuation_db_per_km": 0.35,
+      "connectors": 4,
+      "splices": 2,
+      "margin_db": 3.0
+    },
+    {
+      "link_id": "dci-short-patch-zr-overload",
+      "description": "Short 50m SMF patch using 10GBASE-ZR without attenuator",
+      "optic_type": "10GBASE-ZR",
+      "tx_min_dbm": 0.0,
+      "tx_max_dbm": 4.0,
+      "rx_sensitivity_dbm": -24.0,
+      "rx_overload_dbm": -7.0,
+      "distance_km": 0.05,
+      "attenuation_db_per_km": 0.25,
+      "connectors": 2,
+      "splices": 0,
+      "margin_db": 3.0
+    },
+    {
+      "link_id": "campus-bldg-c-25g-lr-low-margin",
+      "description": "25GBASE-LR link passing sensitivity but missing 3.0 dB aging margin",
+      "optic_type": "25GBASE-LR",
+      "tx_min_dbm": -7.0,
+      "tx_max_dbm": 2.0,
+      "rx_sensitivity_dbm": -13.3,
+      "rx_overload_dbm": 2.0,
+      "distance_km": 8.0,
+      "attenuation_db_per_km": 0.35,
+      "connectors": 4,
+      "splices": 4,
+      "margin_db": 3.0
+    },
+    {
+      "link_id": "remote-pod-10g-lr-excess-loss",
+      "description": "10GBASE-LR link exceeding sensitivity due to distance and patch loss",
+      "optic_type": "10GBASE-LR",
+      "tx_min_dbm": -8.2,
+      "tx_max_dbm": 0.5,
+      "rx_sensitivity_dbm": -14.4,
+      "rx_overload_dbm": 0.5,
+      "distance_km": 12.0,
+      "attenuation_db_per_km": 0.35,
+      "connectors": 6,
+      "splices": 4,
+      "margin_db": 3.0
+    },
+    {
+      "link_id": "dci-zr-with-12db-attenuator",
+      "description": "Short 10GBASE-ZR corrected with 12 dB inline optical attenuator",
+      "optic_type": "10GBASE-ZR",
+      "tx_min_dbm": 0.0,
+      "tx_max_dbm": 4.0,
+      "rx_sensitivity_dbm": -24.0,
+      "rx_overload_dbm": -7.0,
+      "distance_km": 0.1,
+      "attenuation_db_per_km": 0.25,
+      "connectors": 2,
+      "splices": 0,
+      "inline_attenuator_db": 12.0,
+      "margin_db": 3.0
+    }
+  ]
+}

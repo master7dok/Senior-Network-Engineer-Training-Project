@@ -1,0 +1,109 @@
+{
+  "fabric": "DC-ALPHA-EUROFORGE",
+  "filters": [
+    {
+      "name": "FLT-WEB-TO-APP-8443",
+      "entries": [
+        {
+          "name": "tcp-8443-est",
+          "etherT": "ip",
+          "prot": "tcp",
+          "sFromPort": "unspecified",
+          "sToPort": "unspecified",
+          "dFromPort": 8443,
+          "dToPort": 8443,
+          "tcpRules": ["est"],
+          "stateful": true
+        }
+      ]
+    },
+    {
+      "name": "FLT-INVERTED-HTTPS-TRAP",
+      "entries": [
+        {
+          "name": "bad-sport-443",
+          "etherT": "ip",
+          "prot": "tcp",
+          "sFromPort": 443,
+          "sToPort": 443,
+          "dFromPort": "unspecified",
+          "dToPort": "unspecified",
+          "tcpRules": []
+        }
+      ]
+    },
+    {
+      "name": "FLT-DNS-UDP-EST-TRAP",
+      "entries": [
+        {
+          "name": "bad-udp-est",
+          "etherT": "ip",
+          "prot": "udp",
+          "sFromPort": "unspecified",
+          "sToPort": "unspecified",
+          "dFromPort": 53,
+          "dToPort": 53,
+          "tcpRules": ["est"]
+        }
+      ]
+    },
+    {
+      "name": "FLT-BROAD-ANY-ANY",
+      "entries": [
+        {
+          "name": "allow-all-ip",
+          "etherT": "ip",
+          "prot": "unspecified",
+          "sFromPort": "unspecified",
+          "sToPort": "unspecified",
+          "dFromPort": "unspecified",
+          "dToPort": "unspecified",
+          "tcpRules": []
+        }
+      ]
+    },
+    {
+      "name": "FLT-POSTGRES-5432",
+      "entries": [
+        {
+          "name": "tcp-5432",
+          "etherT": "ip",
+          "prot": "tcp",
+          "sFromPort": "unspecified",
+          "sToPort": "unspecified",
+          "dFromPort": 5432,
+          "dToPort": 5432,
+          "tcpRules": []
+        }
+      ]
+    },
+    {
+      "name": "FLT-MISSING-TELEMETRY",
+      "entries": [
+        {
+          "name": "unknown-entry",
+          "etherT": "ip",
+          "prot": null,
+          "sFromPort": "unspecified",
+          "sToPort": "unspecified",
+          "dFromPort": 389,
+          "dToPort": 389
+        }
+      ]
+    }
+  ],
+  "subject_bindings": [
+    {
+      "subject": "SUBJ-WEB-APP-CLEAN",
+      "apply_both_directions": true,
+      "reverse_filter_ports": true,
+      "filters": ["FLT-WEB-TO-APP-8443"]
+    },
+    {
+      "subject": "SUBJ-APP-DB-UNIDIR-MISSING-REV",
+      "apply_both_directions": false,
+      "consumer_to_provider_filters": ["FLT-POSTGRES-5432"],
+      "provider_to_consumer_filters": []
+    }
+  ]
+}

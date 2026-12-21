@@ -1,0 +1,213 @@
+{
+  "fabric": "DC-ALPHA-EUROFORGE",
+  "leaf_teps": {
+    "ALPHA-LEAF-101": "10.0.0.111",
+    "ALPHA-LEAF-102": "10.0.0.112",
+    "ALPHA-LEAF-103": "10.0.0.113",
+    "ALPHA-LEAF-104": "10.0.0.114"
+  },
+  "endpoints": [
+    {
+      "endpoint_id": "EP-WEB-01-CLEAN",
+      "mac": "00:50:56:88:01:01",
+      "expected_ip": "10.101.1.11",
+      "tenant": "TEN-PRODUCTION",
+      "bd": "BD-WEB-101",
+      "epg": "EPG-WEB",
+      "bd_config": {
+        "unicast_routing": true,
+        "limit_ip_learn_to_subnet": true,
+        "subnets": ["10.101.1.0/24"]
+      },
+      "leaf_epm": {
+        "local_present": true,
+        "local_leaf": "ALPHA-LEAF-103",
+        "local_tep": "10.0.0.113",
+        "learned_ips": ["10.101.1.11"],
+        "drop_reason": null,
+        "remote_xr_caches": [
+          {"leaf": "ALPHA-LEAF-101", "learned_tep": "10.0.0.113", "stale": false}
+        ]
+      },
+      "coop": {
+        "present": true,
+        "coop_tep": "10.0.0.113",
+        "coop_ip": "10.101.1.11",
+        "status": "active"
+      },
+      "apic": {
+        "known": true,
+        "reported_leaf": "ALPHA-LEAF-103",
+        "reported_ip": "10.101.1.11",
+        "expected_active": true
+      }
+    },
+    {
+      "endpoint_id": "EP-DB-02-SILENT-HOST",
+      "mac": "00:50:56:88:03:02",
+      "expected_ip": "10.103.1.22",
+      "tenant": "TEN-PRODUCTION",
+      "bd": "BD-DB-103",
+      "epg": "EPG-DB",
+      "bd_config": {
+        "unicast_routing": true,
+        "limit_ip_learn_to_subnet": true,
+        "subnets": ["10.103.1.0/24"]
+      },
+      "leaf_epm": {
+        "local_present": false,
+        "local_leaf": null,
+        "local_tep": null,
+        "learned_ips": [],
+        "drop_reason": null,
+        "remote_xr_caches": []
+      },
+      "coop": {
+        "present": false,
+        "coop_tep": null,
+        "coop_ip": null,
+        "status": null
+      },
+      "apic": {
+        "known": true,
+        "reported_leaf": "ALPHA-LEAF-101",
+        "reported_ip": "10.103.1.22",
+        "expected_active": true
+      }
+    },
+    {
+      "endpoint_id": "EP-APP-03-STALE-XR-CACHE",
+      "mac": "00:50:56:88:02:03",
+      "expected_ip": "10.102.1.33",
+      "tenant": "TEN-PRODUCTION",
+      "bd": "BD-APP-102",
+      "epg": "EPG-APP",
+      "bd_config": {
+        "unicast_routing": true,
+        "limit_ip_learn_to_subnet": true,
+        "subnets": ["10.102.1.0/24"]
+      },
+      "leaf_epm": {
+        "local_present": true,
+        "local_leaf": "ALPHA-LEAF-102",
+        "local_tep": "10.0.0.112",
+        "learned_ips": ["10.102.1.33"],
+        "drop_reason": null,
+        "remote_xr_caches": [
+          {"leaf": "ALPHA-LEAF-104", "learned_tep": "10.0.0.111", "stale": true}
+        ]
+      },
+      "coop": {
+        "present": true,
+        "coop_tep": "10.0.0.112",
+        "coop_ip": "10.102.1.33",
+        "status": "active"
+      },
+      "apic": {
+        "known": true,
+        "reported_leaf": "ALPHA-LEAF-102",
+        "reported_ip": "10.102.1.33",
+        "expected_active": true
+      }
+    },
+    {
+      "endpoint_id": "EP-ERP-04-MISSING-IP-GLEANING",
+      "mac": "00:50:56:88:04:04",
+      "expected_ip": "10.104.1.44",
+      "tenant": "TEN-PRODUCTION",
+      "bd": "BD-ERP-104",
+      "epg": "EPG-ERP-MFG",
+      "bd_config": {
+        "unicast_routing": true,
+        "limit_ip_learn_to_subnet": true,
+        "subnets": ["10.104.1.0/24"]
+      },
+      "leaf_epm": {
+        "local_present": true,
+        "local_leaf": "ALPHA-LEAF-101",
+        "local_tep": "10.0.0.111",
+        "learned_ips": [],
+        "drop_reason": null,
+        "remote_xr_caches": []
+      },
+      "coop": {
+        "present": true,
+        "coop_tep": "10.0.0.111",
+        "coop_ip": null,
+        "status": "active"
+      },
+      "apic": {
+        "known": true,
+        "reported_leaf": "ALPHA-LEAF-101",
+        "reported_ip": null,
+        "expected_active": true
+      }
+    },
+    {
+      "endpoint_id": "EP-DEV-05-LIMIT-IP-SUBNET-DROP",
+      "mac": "00:50:56:88:05:05",
+      "expected_ip": "192.168.55.10",
+      "tenant": "TEN-DEVELOPMENT",
+      "bd": "BD-DEV-201",
+      "epg": "EPG-DEV-APP",
+      "bd_config": {
+        "unicast_routing": true,
+        "limit_ip_learn_to_subnet": true,
+        "subnets": ["10.201.1.0/24"]
+      },
+      "leaf_epm": {
+        "local_present": true,
+        "local_leaf": "ALPHA-LEAF-104",
+        "local_tep": "10.0.0.114",
+        "learned_ips": [],
+        "drop_reason": "limit-ip-learn-to-subnet",
+        "remote_xr_caches": []
+      },
+      "coop": {
+        "present": true,
+        "coop_tep": "10.0.0.114",
+        "coop_ip": null,
+        "status": "active"
+      },
+      "apic": {
+        "known": true,
+        "reported_leaf": "ALPHA-LEAF-104",
+        "reported_ip": null,
+        "expected_active": true
+      }
+    },
+    {
+      "endpoint_id": "EP-SHARED-06-MISSING-COOP-TELEMETRY",
+      "mac": "00:50:56:88:09:06",
+      "expected_ip": "10.90.0.53",
+      "tenant": "TEN-SHARED",
+      "bd": "BD-SHARED-DNS-AD",
+      "epg": "EPG-SHARED-DNS-AD",
+      "bd_config": {
+        "unicast_routing": true,
+        "limit_ip_learn_to_subnet": true,
+        "subnets": ["10.90.0.0/24"]
+      },
+      "leaf_epm": {
+        "local_present": true,
+        "local_leaf": "ALPHA-LEAF-101",
+        "local_tep": "10.0.0.111",
+        "learned_ips": ["10.90.0.53"],
+        "drop_reason": null,
+        "remote_xr_caches": []
+      },
+      "coop": {
+        "present": null,
+        "coop_tep": null,
+        "coop_ip": null,
+        "status": null
+      },
+      "apic": {
+        "known": true,
+        "reported_leaf": "ALPHA-LEAF-101",
+        "reported_ip": "10.90.0.53",
+        "expected_active": true
+      }
+    }
+  ]
+}

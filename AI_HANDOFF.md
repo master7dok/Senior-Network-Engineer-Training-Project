@@ -1,9 +1,36 @@
 # AI Session Handoff (`AI_HANDOFF.md`)
 
-## 2026-12-20 · Batch 5D.1 QA2 in progress
+## 2026-12-21 · Batch 5D.3 — Cisco ACI Expert Masterclass
 
-Current development branch `feature/batch-5d1-qa` started this checkpoint at `2fb67a1`. Earlier notes below are historical. See [QA2 status and validation](SDWAN_FINAL_QA_REPORT.md).
-Resume with the source matrix and full lesson overlays. The 125 UK and 125 PL catalog summaries in `data/i18n/batch5d1-sdwan-summaries.js` contain titles and design briefs. Reuse these fields when completing each standard overlay. Keep CLI identical, use cliTitles, compare array lengths and verify every translated field. The 40 incidents, eight designs, five migrations, ten panels and fourteen topology packages already exist. Review them in place. Stay on 5D.1.
+Portable continuation atop Batch 5D.2C (no `.git` directory). Original `_transfer/BASELINE_MANIFEST.json` (`847` files, SHA-256 `18d29d63f3e940db09c8ab18c0f3f7c752f174d66986584aa47475cd1023fcfc`), `PRE_BATCH_5D2A_MANIFEST.json` (`857`), `PRE_BATCH_5D2B_MANIFEST.json` (`934`), `PRE_BATCH_5D2C_MANIFEST.json` (`1,027`), and `PRE_BATCH_5D3_MANIFEST.json` (`1,114`) remain untouched.
+- Pre-flight Wave 0 Multi-Site QA review fixed 5 workbench defects (`multisite-tools.test.cjs`: **`204/204 PASS`**) and enriched 4 legacy ACI lessons (`cisco-aci-multipod-l3out`, `aci-arp`, `aci-contract`, `aci-l3out`).
+- Implemented `130` EN/UK/PL ACI topics (`aci5d3-*`, `10` subcategories, `130` comparison tables, `15` Connection Workflows, `25` Contract Exercises, `30` Packet Walks, `10` L3Out Blueprints, `0.236` max Jaccard), `#/academy/aci` 12-tool workbench (`aci-tools.test.cjs`: **`253/253 PASS`** incl. 3 JS-vs-Python cross-checks), `50` sims (`374..423`, total `423`), `12` arch designs (`73..84`, total `84`), `8` migrations (`33..40`, total `40`), `15` interview panels (`123..137`, total `>=137`), `18` Python labs (`labs/aci-*`, `159` observed `unittest` cases PASS, `205` Lab Center entries, `534` download links), `aci-5d3.test.cjs` PASS, optional `aci10` 10-week track, and Chromium `browser-test.cjs` **`42/42 PASS`** (`6m14s`).
+- Preserved open backlog: `120` open + `5` partial SD-WAN rows, `71`/`29` Nexus rows, `24` release-dependent EVPN rows, `22` release-dependent Multi-Site rows, `56` release-dependent ACI rows, `missingInformation: 540`, `informationalWarnings: 1155`, `Device tested: 0`, `Emulator tested: 0`, `fortinet-test.cjs --report` (needs `.git`), `export-md.cjs --desktop`, Batch 5E/Aruba/Palo Alto not started. See [CISCO_5D3_PROGRESS.md](CISCO_5D3_PROGRESS.md).
+
+## 2026-12-21 · Batch 5D.2C — Cisco EVPN Multi-Site, DCI, NDFC & Advanced Operations Masterclass
+
+Portable continuation atop Batch 5D.2B (no `.git` directory). Original `_transfer/BASELINE_MANIFEST.json` (`847` files, SHA-256 `18d29d63f3e940db09c8ab18c0f3f7c752f174d66986584aa47475cd1023fcfc`), `PRE_BATCH_5D2A_MANIFEST.json` (`857`), `PRE_BATCH_5D2B_MANIFEST.json` (`934`), and `PRE_BATCH_5D2C_MANIFEST.json` (`1,027`) remain untouched.
+- Pre-flight Wave 0 EVPN QA review fixed 5 workbench defects (`evpn-tools.test.cjs`: `188/188 PASS`), resolved all `25` Batch 5D.2B audit warnings (`1,183` -> `1,157`), and enriched legacy `nxos-msite`.
+- Implemented `86` EN/UK/PL Multi-Site topics (`ms5d2c-*`, `8` subcategories, `84` comparison tables, `24` numbered packet walks `#01–#24`, `30` numbered DR failure cases `#01–#30`), `#/academy/multisite` 10-tool workbench (`196/196 PASS` incl. 3 JS-vs-Python cross-checks), `40` sims (`334..373`), `10` arch designs (`63..72`), `8` migrations (`25..32`), `12` interview panels (`111..122`), `15` Python labs (`labs/multisite-*`, `121/121` tests, `186` Lab Center entries), `multisite-5d2c.test.cjs`, and optional `multisite8` 8-week track.
+- Preserved open backlog: `120` open + `5` partial SD-WAN rows, `71`/`29` Nexus rows, `24` release-dependent EVPN rows, `22` release-dependent Multi-Site rows, `missingInformation: 544`, `informationalWarnings: 1157`, `Device tested: 0`, `Emulator tested: 0`, `fortinet-test.cjs --report` (needs `.git`), `export-md.cjs --desktop`. Queued next: Batch 5D.3 (Cisco ACI). See [CISCO_5D2C_PROGRESS.md](CISCO_5D2C_PROGRESS.md).
+
+## 2026-12-21 · Batch 5D.2B — Cisco Nexus VXLAN & BGP EVPN Expert Masterclass
+
+Portable continuation atop Batch 5D.2A (no `.git` directory). Original `_transfer/BASELINE_MANIFEST.json` (`847` files, SHA-256 `18d29d63f3e940db09c8ab18c0f3f7c752f174d66986584aa47475cd1023fcfc`), `PRE_BATCH_5D2A_MANIFEST.json` (`857`), and `PRE_BATCH_5D2B_MANIFEST.json` (`934`) remain untouched.
+- Implemented `120` EN/UK/PL EVPN topics (`evpn5d2b-*`, `10` subcategories, `109` tables, `20` annotated packet walks, `25` redundancy failure cases), enriched `3` legacy lessons (`sda-lisp-vxlan-architecture`, `vxlan-evpn-underlay-control-plane`, `vpc-anycast-vtep-border`), `#/academy/evpn` 10-tool workbench (`180/180` PASS incl. 3 JS-vs-Python cross-checks), `40` sims (`294..333`), `10` arch designs (`53..62`), `5` migrations (`20..24`), `12` interview panels (`99..110`), `15` Python labs (`labs/evpn-*`, `122/122` tests, `170` Lab Center entries), and optional `evpn10` 10-week track.
+- Preserved open backlog: `120` SD-WAN rows (`SDWAN_TECHNICAL_REFERENCE.md`), `71`/`29` Nexus rows (`NEXUS_TECHNICAL_REFERENCE.md`), `Device tested: 0` / `Emulator tested: 0`, `fortinet-test.cjs --report` (needs `.git`), `export-md.cjs --desktop`. Queued next: Batch 5D.2C (Multi-Site/DCI/NDFC), Batch 5D.3 (ACI). See [CISCO_5D2B_PROGRESS.md](CISCO_5D2B_PROGRESS.md).
+
+## 2026-12-21 · Batch 5D.2A — Cisco Nexus, NX-OS & Data Center Engineering Expert Masterclass
+
+Portable continuation atop Batch 5D.1 QA2 (no `.git` directory). Original `_transfer/BASELINE_MANIFEST.json` (`847` files, SHA-256 `18d29d63f3e940db09c8ab18c0f3f7c752f174d66986584aa47475cd1023fcfc`) and `_transfer/PRE_BATCH_5D2A_MANIFEST.json` (`857` files) are untouched.
+- Implemented `100` EN/UK/PL Nexus topics across `8` subcategories (`nx5d2a-*`), enriched `2` legacy vPC topics (`vpc-architecture-failure-modes`, `vpc-consistency-checks`), `#/academy/nexus` workbench (`8` tools, `26` vPC failure scenarios), `35` sims (`259..293`), `8` architecture designs, `5` migrations, `10` interview panels (`89..98`), `12` stdlib Python labs (`labs/nexus-*`, `86` tests), optional `nexus8` learning path, and `wireless-tools.test.cjs` Test 14 CRLF fix (`111/111 PASS`).
+- Preserved open queue: `120` SD-WAN rows in `SDWAN_TECHNICAL_REFERENCE.md`, hardware/CML validation, `fortinet-test.cjs --report` (requires `.git`), `export-md.cjs --desktop`, and primary-host Git reconciliation using cumulative `_transfer/`. See [CISCO_5D2A_PROGRESS.md](CISCO_5D2A_PROGRESS.md).
+
+## 2026-12-21 · Batch 5D.1 QA2 — 125/125 UK/PL Overlays Completed
+
+Portable continuation atop `feature/batch-5d1-qa` (`2fb67a1`). Earlier notes below are historical. See [QA2 status and validation](SDWAN_FINAL_QA_REPORT.md) and `_transfer/SESSION_PROGRESS.md`.
+All 10 subcategory UK/PL full overlay files (`data/i18n/batch5d1-sdwan-*-i18n.js`, `125` topics / `250` overlays + category + `10` subcategories) and 2 EN overclaim fixes are complete and verified (`validate.cjs` `gaps: 0`, `content-quality-audit.cjs` `0/0/0`, `sdwan-qa2.test.cjs` PASS, `sdwan-tools.test.cjs` `146/146`, `python-test.cjs` `140` PASS entries, `browser-test.cjs` `40/40` shards passed).
+Remaining on Batch 5D.1: line-by-line Cisco release claim audit for the `120` open rows in `SDWAN_TECHNICAL_REFERENCE.md`, optional deepening of shared sim/project templates, `fortinet-test.cjs --report` (requires `.git`), `export-md.cjs --desktop`, and Git commit/push on `feature/batch-5d1-qa`. Stay on 5D.1.
 
 
 - **Current Git Branch:** `main` (**Batch 5C.4 SD-Access + Phase C Lab Center are strictly LOCAL & UNCOMMITTED** atop published `d269ec2` Batch 5C.3 QA; Batch 5D.1 NOT started)

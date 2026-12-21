@@ -1,0 +1,59 @@
+{
+  "policy": {
+    "max_evidence_age_minutes": 60,
+    "warn_post_drain_utilization_pct": 70,
+    "max_post_drain_utilization_pct": 80
+  },
+  "device_profile": {
+    "hostname": "site1-bgw-02",
+    "model": "N9K-C93180YC-FX3",
+    "role": "border-gateway",
+    "os_version": "10.3(4a)",
+    "gir_supported": true
+  },
+  "evidence": {
+    "backup": {
+      "verified": true,
+      "checkpoint_created": true,
+      "remote_archive_synced": true,
+      "checksum_verified": true,
+      "evidence_age_minutes": 95
+    },
+    "redundancy": {
+      "dual_homed_verified": true,
+      "single_homed_hosts": 0,
+      "redundant_uplinks_available": 2,
+      "evidence_age_minutes": 10
+    },
+    "post_drain_capacity": {
+      "capacity_ok": true,
+      "pre_drain_utilization_pct": 48.0,
+      "peer_current_utilization_pct": 46.5,
+      "projected_post_drain_utilization_pct": 92.0,
+      "evidence_age_minutes": 12
+    },
+    "compatibility_matrix": {
+      "matrix_verified": true,
+      "target_os_version": "10.3(4a)",
+      "gir_compatible": true,
+      "known_critical_bugs": 0,
+      "evidence_age_minutes": 15
+    },
+    "vpc_bgw_peer_health": {
+      "peer_node": "site1-bgw-01",
+      "vpc_domain_status": "up",
+      "peer_link_up": true,
+      "keepalive_up": false,
+      "bgw_evpn_sessions_established": true,
+      "peer_healthy": true,
+      "evidence_age_minutes": 8
+    }
+  },
+  "operational_window": {
+    "change_ticket": "CHG-2026-0991",
+    "window_approved": true,
+    "bgp_graceful_shutdown_configured": true,
+    "minor_warnings": 0,
+    "evidence_age_minutes": 5
+  }
+}

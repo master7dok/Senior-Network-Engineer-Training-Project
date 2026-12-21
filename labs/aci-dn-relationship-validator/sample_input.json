@@ -1,0 +1,164 @@
+{
+  "imdata": [
+    {
+      "physDomP": {
+        "attributes": {
+          "dn": "uni/phys-PHYS-DOM-PROD",
+          "rn": "phys-PHYS-DOM-PROD"
+        }
+      }
+    },
+    {
+      "vmmDomP": {
+        "attributes": {
+          "dn": "uni/vmmp-VMware/dom-VMM-DOM-VMWARE",
+          "rn": "dom-VMM-DOM-VMWARE"
+        }
+      }
+    },
+    {
+      "vmmProvP": {
+        "attributes": {
+          "dn": "uni/vmmp-VMware",
+          "rn": "vmmp-VMware"
+        }
+      }
+    },
+    {
+      "fvTenant": {
+        "attributes": {
+          "dn": "uni/tn-TEN-PRODUCTION",
+          "rn": "tn-TEN-PRODUCTION"
+        },
+        "children": [
+          {
+            "fvCtx": {
+              "attributes": {
+                "dn": "uni/tn-TEN-PRODUCTION/ctx-VRF-PROD",
+                "rn": "ctx-VRF-PROD"
+              }
+            }
+          },
+          {
+            "fvBD": {
+              "attributes": {
+                "dn": "uni/tn-TEN-PRODUCTION/BD-BD-WEB-101",
+                "rn": "BD-BD-WEB-101"
+              },
+              "children": [
+                {
+                  "fvRsCtx": {
+                    "attributes": {
+                      "dn": "uni/tn-TEN-PRODUCTION/BD-BD-WEB-101/rsctx",
+                      "rn": "rsctx",
+                      "tDn": "uni/tn-TEN-PRODUCTION/ctx-VRF-PROD",
+                      "state": "formed"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "vzBrCP": {
+              "attributes": {
+                "dn": "uni/tn-TEN-PRODUCTION/brc-CON-WEB-TO-APP",
+                "rn": "brc-CON-WEB-TO-APP"
+              }
+            }
+          },
+          {
+            "fvAp": {
+              "attributes": {
+                "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER",
+                "rn": "ap-AP-ERP-3TIER"
+              },
+              "children": [
+                {
+                  "fvAEPg": {
+                    "attributes": {
+                      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-WEB",
+                      "rn": "epg-EPG-WEB"
+                    },
+                    "children": [
+                      {
+                        "fvRsBd": {
+                          "attributes": {
+                            "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-WEB/rsbd",
+                            "rn": "rsbd",
+                            "tDn": "uni/tn-TEN-PRODUCTION/BD-BD-WEB-101",
+                            "state": "formed"
+                          }
+                        }
+                      },
+                      {
+                        "fvRsDomAtt": {
+                          "attributes": {
+                            "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-WEB/rsdomAtt-[uni/phys-PHYS-DOM-PROD]",
+                            "rn": "rsdomAtt-[uni/phys-PHYS-DOM-PROD]",
+                            "tDn": "uni/phys-PHYS-DOM-PROD",
+                            "state": "formed"
+                          }
+                        }
+                      },
+                      {
+                        "fvRsCons": {
+                          "attributes": {
+                            "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-WEB/rscons-CON-WEB-TO-APP",
+                            "rn": "rscons-CON-WEB-TO-APP",
+                            "tDn": "uni/tn-TEN-PRODUCTION/brc-CON-WEB-TO-APP",
+                            "state": "formed"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fvAEPg": {
+                    "attributes": {
+                      "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-APP",
+                      "rn": "epg-EPG-APP"
+                    },
+                    "children": [
+                      {
+                        "fvRsBd": {
+                          "attributes": {
+                            "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-APP/rsbd",
+                            "rn": "rsbd",
+                            "tDn": "uni/tn-TEN-PRODUCTION/BD-BD-WEB-101",
+                            "state": "formed"
+                          }
+                        }
+                      },
+                      {
+                        "fvRsDomAtt": {
+                          "attributes": {
+                            "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-APP/rsdomAtt-[uni/vmmp-VMware/dom-VMM-DOM-VMWARE]",
+                            "rn": "rsdomAtt-[uni/vmmp-VMware/dom-VMM-DOM-VMWARE]",
+                            "tDn": "uni/vmmp-VMware/dom-VMM-DOM-VMWARE",
+                            "state": "formed"
+                          }
+                        }
+                      },
+                      {
+                        "fvRsProv": {
+                          "attributes": {
+                            "dn": "uni/tn-TEN-PRODUCTION/ap-AP-ERP-3TIER/epg-EPG-APP/rsprov-CON-WEB-TO-APP",
+                            "rn": "rsprov-CON-WEB-TO-APP",
+                            "tDn": "uni/tn-TEN-PRODUCTION/brc-CON-WEB-TO-APP",
+                            "state": "formed"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

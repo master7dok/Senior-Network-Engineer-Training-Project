@@ -1,0 +1,141 @@
+{
+  "fabric_name": "DC1-EVPN-MOBILITY",
+  "policy": {
+    "dup_move_threshold": 5,
+    "dup_window_seconds": 180
+  },
+  "events": [
+    {
+      "event_id": "vm-01",
+      "vni": 10010,
+      "mac": "02:00:00:10:00:01",
+      "ip": "10.10.10.50",
+      "vtep": "192.0.2.11",
+      "seq": 0,
+      "timestamp": "2026-04-01T10:00:00Z",
+      "sticky": false,
+      "garp": false
+    },
+    {
+      "event_id": "vm-02",
+      "vni": 10010,
+      "mac": "02:00:00:10:00:01",
+      "ip": "10.10.10.50",
+      "vtep": "192.0.2.12",
+      "seq": 1,
+      "timestamp": "2026-04-01T10:01:10Z",
+      "sticky": false,
+      "garp": true
+    },
+    {
+      "event_id": "vm-03-stale",
+      "vni": 10010,
+      "mac": "02:00:00:10:00:01",
+      "ip": "10.10.10.50",
+      "vtep": "192.0.2.11",
+      "seq": 0,
+      "timestamp": "2026-04-01T10:01:20Z",
+      "sticky": false,
+      "garp": false
+    },
+    {
+      "event_id": "sticky-01",
+      "vni": 10010,
+      "mac": "0200.0099.0001",
+      "ip": "10.10.10.254",
+      "vtep": "192.0.2.11",
+      "seq": 0,
+      "timestamp": "2026-04-01T10:02:00Z",
+      "sticky": true,
+      "garp": false
+    },
+    {
+      "event_id": "sticky-02-conflict",
+      "vni": 10010,
+      "mac": "02:00:00:99:00:01",
+      "ip": "10.10.10.254",
+      "vtep": "192.0.2.13",
+      "seq": 1,
+      "timestamp": "2026-04-01T10:02:15Z",
+      "sticky": false,
+      "garp": true
+    },
+    {
+      "event_id": "flap-00",
+      "vni": 10020,
+      "mac": "02:00:00:20:00:77",
+      "ip": "10.20.20.77",
+      "vtep": "192.0.2.11",
+      "seq": 0,
+      "timestamp": "2026-04-01T10:05:00Z",
+      "sticky": false,
+      "garp": false
+    },
+    {
+      "event_id": "flap-01",
+      "vni": 10020,
+      "mac": "02:00:00:20:00:77",
+      "ip": "10.20.20.77",
+      "vtep": "192.0.2.12",
+      "seq": 1,
+      "timestamp": "2026-04-01T10:05:05Z",
+      "sticky": false,
+      "garp": false
+    },
+    {
+      "event_id": "flap-02",
+      "vni": 10020,
+      "mac": "02:00:00:20:00:77",
+      "ip": "10.20.20.77",
+      "vtep": "192.0.2.11",
+      "seq": 2,
+      "timestamp": "2026-04-01T10:05:10Z",
+      "sticky": false,
+      "garp": false
+    },
+    {
+      "event_id": "flap-03",
+      "vni": 10020,
+      "mac": "02:00:00:20:00:77",
+      "ip": "10.20.20.77",
+      "vtep": "192.0.2.12",
+      "seq": 3,
+      "timestamp": "2026-04-01T10:05:15Z",
+      "sticky": false,
+      "garp": false
+    },
+    {
+      "event_id": "flap-04",
+      "vni": 10020,
+      "mac": "02:00:00:20:00:77",
+      "ip": "10.20.20.77",
+      "vtep": "192.0.2.11",
+      "seq": 4,
+      "timestamp": "2026-04-01T10:05:20Z",
+      "sticky": false,
+      "garp": false
+    },
+    {
+      "event_id": "flap-05-freeze",
+      "vni": 10020,
+      "mac": "02:00:00:20:00:77",
+      "ip": "10.20.20.77",
+      "vtep": "192.0.2.12",
+      "seq": 5,
+      "timestamp": "2026-04-01T10:05:25Z",
+      "sticky": false,
+      "garp": false
+    },
+    {
+      "event_id": "ts-missing",
+      "vni": 10030,
+      "mac": "02:00:00:30:00:08",
+      "ip": "10.30.30.8",
+      "vtep": "192.0.2.11",
+      "seq": 0,
+      "timestamp": null,
+      "sticky": false,
+      "garp": false
+    }
+  ]
+}

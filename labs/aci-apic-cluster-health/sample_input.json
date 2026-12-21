@@ -1,0 +1,45 @@
+{
+  "cluster_name": "EUROFORGE-DC-ALPHA-APIC",
+  "cluster_target_size": 3,
+  "reference_time_utc": "2026-06-01T12:00:00Z",
+  "max_skew_seconds": 5.0,
+  "cert_warn_days": 30,
+  "apics": [
+    {
+      "apic_id": 1,
+      "node_name": "APIC-ALPHA-01",
+      "operational_state": "available",
+      "health_state": "fully-fit",
+      "cluster_view": [1, 2, 3],
+      "read_only": false,
+      "ntp_synced": true,
+      "database_sharding_synced": true,
+      "clock_utc": "2026-06-01T12:00:00Z",
+      "apic_cert_not_after_utc": "2027-06-01T12:00:00Z"
+    },
+    {
+      "apic_id": 2,
+      "node_name": "APIC-ALPHA-02",
+      "operational_state": "available",
+      "health_state": "fully-fit",
+      "cluster_view": [1, 2, 3],
+      "read_only": false,
+      "ntp_synced": true,
+      "database_sharding_synced": true,
+      "clock_utc": "2026-06-01T12:00:01Z",
+      "apic_cert_not_after_utc": "2027-06-01T12:00:00Z"
+    },
+    {
+      "apic_id": 3,
+      "node_name": "APIC-ALPHA-03",
+      "operational_state": "available",
+      "health_state": "fully-fit",
+      "cluster_view": [1, 2, 3],
+      "read_only": false,
+      "ntp_synced": true,
+      "database_sharding_synced": true,
+      "clock_utc": "2026-06-01T11:59:59Z",
+      "apic_cert_not_after_utc": "2027-06-01T12:00:00Z"
+    }
+  ]
+}

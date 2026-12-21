@@ -1,0 +1,150 @@
+{
+  "infra_vlan": 3967,
+  "switch_profiles": [
+    {
+      "name": "SWP-LEAF-111-112",
+      "node_ids": [111, 112],
+      "interface_profiles": ["IFP-LEAF-111-112", "IFP-ESX-111-112"]
+    },
+    {
+      "name": "SWP-LEAF-113",
+      "node_ids": [113],
+      "interface_profiles": ["IFP-LEAF-113"]
+    }
+  ],
+  "interface_profiles": [
+    {
+      "name": "IFP-LEAF-111-112",
+      "selectors": [
+        {
+          "name": "IFS-SRV-VPC-10",
+          "ports": ["1/10"],
+          "ipg": "IPG-VPC-SRV-LACP"
+        }
+      ]
+    },
+    {
+      "name": "IFP-ESX-111-112",
+      "selectors": [
+        {
+          "name": "IFS-ESX-VPC",
+          "ports": ["1/20-21"],
+          "ipg": "IPG-VPC-ESX-LACP"
+        }
+      ]
+    },
+    {
+      "name": "IFP-LEAF-113",
+      "selectors": [
+        {
+          "name": "IFS-APP-ACC-05",
+          "ports": ["1/5"],
+          "ipg": "IPG-ACC-SINGLE"
+        }
+      ]
+    }
+  ],
+  "interface_policy_groups": [
+    {
+      "name": "IPG-VPC-SRV-LACP",
+      "type": "vpc",
+      "aep": "AEP-PROD-SERVERS"
+    },
+    {
+      "name": "IPG-VPC-ESX-LACP",
+      "type": "vpc",
+      "aep": "AEP-VMWARE-ESX"
+    },
+    {
+      "name": "IPG-ACC-SINGLE",
+      "type": "leaf_access",
+      "aep": "AEP-PROD-SERVERS"
+    }
+  ],
+  "aeps": [
+    {
+      "name": "AEP-PROD-SERVERS",
+      "domains": ["PHYS-DOM-PROD"]
+    },
+    {
+      "name": "AEP-VMWARE-ESX",
+      "domains": ["VMM-DOM-VMWARE"]
+    }
+  ],
+  "domains": [
+    {
+      "name": "PHYS-DOM-PROD",
+      "type": "phys",
+      "vlan_pool": "VP-PHYS-STATIC"
+    },
+    {
+      "name": "VMM-DOM-VMWARE",
+      "type": "vmm",
+      "vlan_pool": "VP-VMM-DYN"
+    }
+  ],
+  "vlan_pools": [
+    {
+      "name": "VP-PHYS-STATIC",
+      "alloc_mode": "static",
+      "ranges": [
+        {"from_vlan": 101, "to_vlan": 120}
+      ]
+    },
+    {
+      "name": "VP-VMM-DYN",
+      "alloc_mode": "dynamic",
+      "ranges": [
+        {"from_vlan": 1100, "to_vlan": 1199}
+      ]
+    }
+  ],
+  "epgs": [
+    {
+      "name": "EPG-DB",
+      "fvRsDomAtt": ["PHYS-DOM-PROD"],
+      "fvRsPathAtt": [
+        {"node_ids": [111, 112], "port": "1/10", "encap_vlan": 103}
+      ]
+    },
+    {
+      "name": "EPG-WEB",
+      "fvRsDomAtt": ["PHYS-DOM-PROD"],
+      "fvRsPathAtt": [
+        {"node_ids": [113], "port": "1/5", "encap_vlan": 101}
+      ]
+    },
+    {
+      "name": "EPG-APP",
+      "fvRsDomAtt": ["VMM-DOM-VMWARE"],
+      "fvRsPathAtt": []
+    }
+  ],
+  "target_attachments": [
+    {
+      "attachment_id": "ERP-DB-VPC",
+      "epg": "EPG-DB",
+      "node_ids": [111, 112],
+      "port": "Eth1/10",
+      "encap_vlan": 103,
+      "link_state": "up"
+    },
+    {
+      "attachment_id": "WEB-SINGLE-HOST",
+      "epg": "EPG-WEB",
+      "node_ids": [113],
+      "port": "Eth1/5",
+      "encap_vlan": 101,
+      "link_state": "up"
+    },
+    {
+      "attachment_id": "ESX-VMM-VPC",
+      "epg": "EPG-APP",
+      "node_ids": [111, 112],
+      "port": "Eth1/20",
+      "encap_vlan": 1105,
+      "link_state": "up",
+      "requires_path_att": false
+    }
+  ]
+}

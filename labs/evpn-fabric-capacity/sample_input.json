@@ -1,0 +1,15 @@
+{
+  "fabric_name": "DC1-EVPN-CLOS-POD1",
+  "spine_count": 4,
+  "leaf_count": 8,
+  "uplinks_per_leaf_per_spine": 2,
+  "uplink_speed_gbps": 100,
+  "server_ports_per_leaf": 48,
+  "server_port_speed_gbps": 25,
+  "redundancy_mode": "evpn-esi",
+  "growth_pct": 40,
+  "failed_spines": 1,
+  "failed_uplinks_per_leaf": 1,
+  "max_oversubscription_ratio": 2.0,
+  "max_degraded_oversubscription_ratio": 3.0
+}

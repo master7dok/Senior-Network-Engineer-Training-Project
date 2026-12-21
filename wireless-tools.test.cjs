@@ -76,7 +76,7 @@ test('13. UI_STRINGS contains en, uk, pl with matching top-level keys', () => {
   assert.deepEqual(Object.keys(wt.UI_STRINGS.pl).sort(), keysEn);
 });
 test('14. Offline hygiene: zero fetch(), zero Cyrillic in pl, zero hardcoded PASS in renderWirelessTools', () => {
-  const src = fs.readFileSync('./wireless-tools.js', 'utf8');
+  const src = fs.readFileSync('./wireless-tools.js', 'utf8').replace(/\r\n?/g, '\n');
   assert(!/\bfetch\s*\(/.test(src));
   assert(!src.includes('surveyDone: true, poeBudgetVerified: true'));
   const plStart = src.indexOf('\n    pl: {');
@@ -85,6 +85,22 @@ test('14. Offline hygiene: zero fetch(), zero Cyrillic in pl, zero hardcoded PAS
   assert(!/[\u0400-\u04FF]/.test(src.slice(plStart, plEnd)));
   const renderSrc = src.slice(src.indexOf('function renderWirelessTools'));
   assert.equal((renderSrc.match(/<h3>[A-Z]/g) || []).length, 0);
+});
+test('14b. CRLF/LF portability regression: hygiene extractor matches both LF and CRLF inputs and catches Cyrillic in CRLF pl block', () => {
+  const raw = fs.readFileSync('./wireless-tools.js', 'utf8');
+  const asLf = raw.replace(/\r\n?/g, '\n');
+  const asCrlf = asLf.replace(/\n/g, '\r\n');
+  const extractPl = (txt) => {
+    const norm = txt.replace(/\r\n?/g, '\n');
+    const s = norm.indexOf('\n    pl: {');
+    const e = norm.indexOf('\n  };\n\n  function injectWifiStyles');
+    assert(s > 0 && e > s);
+    return norm.slice(s, e);
+  };
+  assert.equal(extractPl(asLf), extractPl(asCrlf));
+  assert(!/[\u0400-\u04FF]/.test(extractPl(asCrlf)));
+  const taintedCrlf = asCrlf.replace('\r\n    pl: {', '\r\n    pl: {\r\n      _leak: "тест",');
+  assert(/[\u0400-\u04FF]/.test(extractPl(taintedCrlf)));
 });
 
 // =========================================================================

@@ -1,0 +1,86 @@
+{
+  "tenant": "TEN-PRODUCTION",
+  "vrf": "VRF-PROD",
+  "l3out": "L3OUT-WAN-BGP",
+  "contracts": [
+    {
+      "name": "CON-WAN-TO-WEB",
+      "scope": "context",
+      "consumers": ["EXTEPG-CORP-WAN"],
+      "providers": ["EPG-WEB"],
+      "filters": ["TCP-443"]
+    },
+    {
+      "name": "CON-PARTNER-TO-ERP",
+      "scope": "context",
+      "consumers": ["EXTEPG-PARTNER-DMZ"],
+      "providers": ["EPG-ERP-MFG"],
+      "filters": ["TCP-8443"]
+    }
+  ],
+  "external_epgs": [
+    {
+      "name": "EXTEPG-CORP-WAN",
+      "pcTag": 16386,
+      "subnets": [
+        { "cidr": "0.0.0.0/0", "scopes": ["import-security"] },
+        { "cidr": "172.16.0.0/12", "scopes": ["import-security", "import-rtctrl"] }
+      ],
+      "consumed_contracts": ["CON-WAN-TO-WEB"],
+      "provided_contracts": []
+    },
+    {
+      "name": "EXTEPG-PARTNER-DMZ",
+      "pcTag": 16387,
+      "subnets": [
+        { "cidr": "172.16.10.0/25", "scopes": ["import-security"] },
+        { "cidr": "172.16.20.0/25", "scopes": ["export-rtctrl"] }
+      ],
+      "consumed_contracts": ["CON-PARTNER-TO-ERP"],
+      "provided_contracts": []
+    },
+    {
+      "name": "EXTEPG-TEMP-UNTRUSTED",
+      "pcTag": 16388,
+      "subnets": [
+        { "cidr": "172.16.30.0/25", "scopes": ["import-security"] }
+      ],
+      "consumed_contracts": [],
+      "provided_contracts": []
+    }
+  ],
+  "test_flows": [
+    {
+      "flow_id": "FLOW-01-WAN-WEB",
+      "src_ip": "172.16.5.20",
+      "dst_ip": "10.101.1.10",
+      "direction": "inbound",
+      "target_epg": "EPG-WEB",
+      "expected_ext_epg": "EXTEPG-CORP-WAN"
+    },
+    {
+      "flow_id": "FLOW-02-SHADOW-OVERRIDE",
+      "src_ip": "172.16.10.50",
+      "dst_ip": "10.101.1.10",
+      "direction": "inbound",
+      "target_epg": "EPG-WEB",
+      "expected_ext_epg": "EXTEPG-CORP-WAN"
+    },
+    {
+      "flow_id": "FLOW-03-RTCTRL-FALLBACK",
+      "src_ip": "172.16.20.15",
+      "dst_ip": "10.104.1.15",
+      "direction": "inbound",
+      "target_epg": "EPG-ERP-MFG",
+      "expected_ext_epg": "EXTEPG-PARTNER-DMZ"
+    },
+    {
+      "flow_id": "FLOW-04-MISSING-CONTRACT",
+      "src_ip": "172.16.30.12",
+      "dst_ip": "10.101.1.10",
+      "direction": "inbound",
+      "target_epg": "EPG-WEB",
+      "expected_ext_epg": "EXTEPG-TEMP-UNTRUSTED"
+    }
+  ]
+}

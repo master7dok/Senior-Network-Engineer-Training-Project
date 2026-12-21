@@ -1,0 +1,154 @@
+{
+  "msd_fabric": "MSD-EUROFORGE",
+  "ndfc_cluster": "ND-CLUSTER-01",
+  "member_sites": [
+    "FAB-ALPHA",
+    "FAB-BETA",
+    "FAB-GAMMA"
+  ],
+  "tenants": [
+    {
+      "tenant": "TENANT-ERP",
+      "vrf_name": "TENANT-ERP",
+      "expected_l3vni": 50100,
+      "intended_sites": ["FAB-ALPHA", "FAB-BETA", "FAB-GAMMA"],
+      "expected_inter_site_rts": ["65100:50100"],
+      "stretched_l2vnis": [
+        {
+          "l2vni": 10110,
+          "vlan_id": 110,
+          "intended_sites": ["FAB-ALPHA", "FAB-BETA"],
+          "expected_anycast_gw_ip": "10.10.11.1/24",
+          "expected_anycast_gw_mac": "2020.0000.00aa",
+          "require_multisite_ir": true
+        }
+      ],
+      "site_deployments": {
+        "FAB-ALPHA": {
+          "vrf_present": true,
+          "l3vni": 50100,
+          "rd": "10.255.1.100:50100",
+          "export_rts": ["65100:50100"],
+          "import_rts": ["65100:50100"],
+          "nve_l3vni_attached": true,
+          "bgw_vrf_deployed": true,
+          "l2vnis": {
+            "10110": {
+              "present": true,
+              "vlan_id": 110,
+              "vrf_name": "TENANT-ERP",
+              "anycast_gw_ip": "10.10.11.1/24",
+              "anycast_gw_mac": "20:20:00:00:00:aa",
+              "multisite_ir_enabled": true,
+              "arp_suppression": true
+            }
+          }
+        },
+        "FAB-BETA": {
+          "vrf_present": true,
+          "l3vni": 50100,
+          "rd": "10.255.2.100:50100",
+          "export_rts": ["65100:50100"],
+          "import_rts": ["65100:50100"],
+          "nve_l3vni_attached": true,
+          "bgw_vrf_deployed": true,
+          "l2vnis": {
+            "10110": {
+              "present": true,
+              "vlan_id": 110,
+              "vrf_name": "TENANT-ERP",
+              "anycast_gw_ip": "10.10.11.1/24",
+              "anycast_gw_mac": "2020.0000.00bb",
+              "multisite_ir_enabled": false,
+              "arp_suppression": true
+            }
+          }
+        },
+        "FAB-GAMMA": {
+          "vrf_present": true,
+          "l3vni": 50100,
+          "rd": "10.255.3.100:50100",
+          "export_rts": ["65100:50100"],
+          "import_rts": ["65100:50100"],
+          "nve_l3vni_attached": true,
+          "bgw_vrf_deployed": true,
+          "l2vnis": {}
+        }
+      }
+    },
+    {
+      "tenant": "TENANT-OT-WMS",
+      "vrf_name": "TENANT-OT-WMS",
+      "expected_l3vni": 50200,
+      "intended_sites": ["FAB-ALPHA", "FAB-BETA"],
+      "expected_inter_site_rts": ["65100:50200"],
+      "stretched_l2vnis": [],
+      "site_deployments": {
+        "FAB-ALPHA": {
+          "vrf_present": true,
+          "l3vni": 50200,
+          "rd": "10.255.1.100:50200",
+          "export_rts": ["65100:50200"],
+          "import_rts": ["65100:50200"],
+          "nve_l3vni_attached": true,
+          "bgw_vrf_deployed": true
+        },
+        "FAB-BETA": {
+          "vrf_present": true,
+          "l3vni": 50200,
+          "rd": "10.255.2.100:50200",
+          "export_rts": ["65100:50200"],
+          "import_rts": ["65100:50200"],
+          "nve_l3vni_attached": false,
+          "bgw_vrf_deployed": true
+        },
+        "FAB-GAMMA": {
+          "vrf_present": true,
+          "l3vni": 50200,
+          "rd": "10.255.3.100:50200",
+          "export_rts": ["65100:50200"],
+          "import_rts": ["65100:50200"],
+          "nve_l3vni_attached": true,
+          "bgw_vrf_deployed": true
+        }
+      }
+    },
+    {
+      "tenant": "TENANT-SHARED",
+      "vrf_name": "TENANT-SHARED",
+      "expected_l3vni": 50900,
+      "intended_sites": ["FAB-ALPHA", "FAB-BETA", "FAB-GAMMA"],
+      "expected_inter_site_rts": ["65100:50900"],
+      "stretched_l2vnis": [],
+      "site_deployments": {
+        "FAB-ALPHA": {
+          "vrf_present": true,
+          "l3vni": 50900,
+          "rd": "10.255.1.100:50900",
+          "export_rts": ["65100:50900"],
+          "import_rts": ["65100:50900"],
+          "nve_l3vni_attached": true,
+          "bgw_vrf_deployed": true
+        },
+        "FAB-BETA": {
+          "vrf_present": true,
+          "l3vni": 50900,
+          "rd": "10.255.2.100:50900",
+          "export_rts": ["65100:50900"],
+          "import_rts": ["65100:50900"],
+          "nve_l3vni_attached": true,
+          "bgw_vrf_deployed": true
+        },
+        "FAB-GAMMA": {
+          "vrf_present": true,
+          "l3vni": 50900,
+          "rd": "10.255.3.100:50900",
+          "export_rts": ["65100:50900"],
+          "import_rts": ["65100:50900"],
+          "nve_l3vni_attached": true,
+          "bgw_vrf_deployed": true
+        }
+      }
+    }
+  ]
+}

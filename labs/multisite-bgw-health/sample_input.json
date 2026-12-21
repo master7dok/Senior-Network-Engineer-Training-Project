@@ -1,0 +1,127 @@
+{
+  "fabric_name": "EUROFORGE-EVPN-MULTISITE",
+  "bgws": [
+    {
+      "bgw_name": "ALPHA-BGW-01",
+      "site_name": "DC-ALPHA",
+      "site_id": 100,
+      "multisite_loopback_ip": "10.100.255.100",
+      "pip_ip": "10.100.255.1",
+      "nve_multisite_interface_up": true,
+      "fabric_evpn_peers_up": 2,
+      "fabric_evpn_peers_expected": 2,
+      "dci_tracking_links_up": 1,
+      "dci_tracking_links_total": 2,
+      "fabric_tracking_links_up": 2,
+      "fabric_tracking_links_total": 2,
+      "delay_restore_timer_sec": 300,
+      "bum_replication_mode": "ingress-replication",
+      "extended_l2vnis": [20010, 20020],
+      "extended_l3vnis": [50000],
+      "dci_evpn_sessions": [
+        {
+          "peer_bgw": "BETA-BGW-01",
+          "peer_site_id": 200,
+          "state": "Established",
+          "prefixes_received": 142,
+          "prefixes_advertised": 168
+        },
+        {
+          "peer_bgw": "GAMMA-BGW-01",
+          "peer_site_id": 300,
+          "state": "Active",
+          "prefixes_received": 0,
+          "prefixes_advertised": 0
+        }
+      ]
+    },
+    {
+      "bgw_name": "ALPHA-BGW-02",
+      "site_name": "DC-ALPHA",
+      "site_id": 100,
+      "multisite_loopback_ip": "10.100.255.100",
+      "pip_ip": "10.100.255.2",
+      "nve_multisite_interface_up": true,
+      "fabric_evpn_peers_up": 2,
+      "fabric_evpn_peers_expected": 2,
+      "dci_tracking_links_up": 2,
+      "dci_tracking_links_total": 2,
+      "fabric_tracking_links_up": 2,
+      "fabric_tracking_links_total": 2,
+      "delay_restore_timer_sec": 300,
+      "bum_replication_mode": "ingress-replication",
+      "extended_l2vnis": [20010, 20020],
+      "extended_l3vnis": [50000],
+      "dci_evpn_sessions": [
+        {
+          "peer_bgw": "BETA-BGW-02",
+          "peer_site_id": 200,
+          "state": "Established",
+          "prefixes_received": 142,
+          "prefixes_advertised": 168
+        },
+        {
+          "peer_bgw": "GAMMA-BGW-02",
+          "peer_site_id": 300,
+          "state": "Established",
+          "prefixes_received": 84,
+          "prefixes_advertised": 168
+        }
+      ]
+    },
+    {
+      "bgw_name": "BETA-BGW-01",
+      "site_name": "DC-BETA",
+      "site_id": 200,
+      "multisite_loopback_ip": "10.200.255.200",
+      "pip_ip": "10.200.255.1",
+      "nve_multisite_interface_up": true,
+      "fabric_evpn_peers_up": 2,
+      "fabric_evpn_peers_expected": 2,
+      "dci_tracking_links_up": 2,
+      "dci_tracking_links_total": 2,
+      "fabric_tracking_links_up": 2,
+      "fabric_tracking_links_total": 2,
+      "delay_restore_timer_sec": 300,
+      "bum_replication_mode": "ingress-replication",
+      "extended_l2vnis": [20010, 20020],
+      "extended_l3vnis": [50000],
+      "dci_evpn_sessions": [
+        {
+          "peer_bgw": "ALPHA-BGW-01",
+          "peer_site_id": 100,
+          "state": "Established",
+          "prefixes_received": 168,
+          "prefixes_advertised": 142
+        }
+      ]
+    },
+    {
+      "bgw_name": "GAMMA-BGW-01",
+      "site_name": "DR-GAMMA",
+      "site_id": 300,
+      "multisite_loopback_ip": "10.30.255.30",
+      "pip_ip": "10.30.255.1",
+      "nve_multisite_interface_up": true,
+      "fabric_evpn_peers_up": 2,
+      "fabric_evpn_peers_expected": 2,
+      "dci_tracking_links_up": 1,
+      "dci_tracking_links_total": 2,
+      "fabric_tracking_links_up": 2,
+      "fabric_tracking_links_total": 2,
+      "delay_restore_timer_sec": 300,
+      "bum_replication_mode": "ingress-replication",
+      "extended_l2vnis": [20010, 20020],
+      "extended_l3vnis": [50000],
+      "dci_evpn_sessions": [
+        {
+          "peer_bgw": "ALPHA-BGW-01",
+          "peer_site_id": 100,
+          "state": "Active",
+          "prefixes_received": 0,
+          "prefixes_advertised": 0
+        }
+      ]
+    }
+  ]
+}

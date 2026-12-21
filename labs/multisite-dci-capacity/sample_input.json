@@ -1,0 +1,31 @@
+{
+  "scenario_name": "EUROFORGE-ALPHA-GAMMA-DR-SYNC",
+  "source_site": "DC-ALPHA (Site 100)",
+  "target_site": "DR-GAMMA (Site 300)",
+  "dci_links": [
+    {
+      "link_id": "DCI-ALPHA-GAMMA-01",
+      "carrier": "DCI-CARRIER-A",
+      "srlg": "SRLG-FIBER-NORTH",
+      "capacity_gbps": 10.0
+    },
+    {
+      "link_id": "DCI-ALPHA-GAMMA-02",
+      "carrier": "DCI-CARRIER-B",
+      "srlg": "SRLG-FIBER-SOUTH",
+      "capacity_gbps": 10.0
+    }
+  ],
+  "dataset_size": 18,
+  "dataset_unit": "TiB",
+  "backup_window_hours": 4.0,
+  "protocol_overhead_pct": 8.0,
+  "encryption_overhead_pct": 12.0,
+  "headroom_pct": 10.0,
+  "competing_prod_traffic_gbps": 2.5,
+  "failed_srlgs": [
+    "SRLG-FIBER-NORTH"
+  ],
+  "failed_link_ids": [],
+  "require_failure_state_feasibility": false
+}

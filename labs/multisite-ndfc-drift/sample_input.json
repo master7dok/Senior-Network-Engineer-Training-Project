@@ -1,0 +1,177 @@
+{
+  "ndfc_cluster": "ND-CLUSTER-01",
+  "msd_fabric": "MSD-EUROFORGE",
+  "max_inventory_age_minutes": 60,
+  "items": [
+    {
+      "item_id": "DRIFT-ERP-ALPHA-CLEAN",
+      "fabric": "FAB-ALPHA",
+      "device": "ALPHA-BGW-01",
+      "tenant": "TENANT-ERP",
+      "scope": "L3VNI-50100",
+      "intended": {
+        "present": true,
+        "hash": "sha256:erp-50100-v4"
+      },
+      "generated": {
+        "present": true,
+        "hash": "sha256:erp-50100-v4",
+        "pending_lines": 0
+      },
+      "deployed": {
+        "compliance": "In-Sync",
+        "hash": "sha256:erp-50100-v4",
+        "last_deploy_ok": true
+      },
+      "running": {
+        "captured": true,
+        "hash": "sha256:erp-50100-v4",
+        "inventory_age_minutes": 8,
+        "stale": false
+      },
+      "operational": {
+        "bgp_evpn_up": true,
+        "nve_peer_up": true,
+        "vni_oper_up": true,
+        "fib_programmed": true,
+        "dataplane_verified": true
+      }
+    },
+    {
+      "item_id": "DRIFT-ERP-BETA-STALE-IN-SYNC",
+      "fabric": "FAB-BETA",
+      "device": "BETA-BGW-01",
+      "tenant": "TENANT-ERP",
+      "scope": "STRETCHED-L2VNI-10110",
+      "intended": {
+        "present": true,
+        "hash": "sha256:erp-10110-v2"
+      },
+      "generated": {
+        "present": true,
+        "hash": "sha256:erp-10110-v2",
+        "pending_lines": 0
+      },
+      "deployed": {
+        "compliance": "In-Sync",
+        "hash": "sha256:erp-10110-v2",
+        "last_deploy_ok": true
+      },
+      "running": {
+        "captured": true,
+        "hash": "sha256:erp-10110-v2",
+        "inventory_age_minutes": 720,
+        "stale": true
+      },
+      "operational": {
+        "bgp_evpn_up": true,
+        "nve_peer_up": true,
+        "vni_oper_up": true,
+        "fib_programmed": null,
+        "dataplane_verified": null
+      }
+    },
+    {
+      "item_id": "DRIFT-OTWMS-GAMMA-MISSING-DP-IN-SYNC",
+      "fabric": "FAB-GAMMA",
+      "device": "GAMMA-BGW-01",
+      "tenant": "TENANT-OT-WMS",
+      "scope": "L3VNI-50200",
+      "intended": {
+        "present": true,
+        "hash": "sha256:otwms-50200-v1"
+      },
+      "generated": {
+        "present": true,
+        "hash": "sha256:otwms-50200-v1",
+        "pending_lines": 0
+      },
+      "deployed": {
+        "compliance": "In-Sync",
+        "hash": "sha256:otwms-50200-v1",
+        "last_deploy_ok": true
+      },
+      "running": {
+        "captured": true,
+        "hash": "sha256:otwms-50200-v1",
+        "inventory_age_minutes": 15,
+        "stale": false
+      },
+      "operational": {
+        "bgp_evpn_up": true,
+        "nve_peer_up": null,
+        "vni_oper_up": null,
+        "fib_programmed": null,
+        "dataplane_verified": null
+      }
+    },
+    {
+      "item_id": "DRIFT-SHARED-BETA-DATAPLANE-DOWN-IN-SYNC",
+      "fabric": "FAB-BETA",
+      "device": "BETA-BGW-01",
+      "tenant": "TENANT-SHARED",
+      "scope": "L3VNI-50900",
+      "intended": {
+        "present": true,
+        "hash": "sha256:shared-50900-v3"
+      },
+      "generated": {
+        "present": true,
+        "hash": "sha256:shared-50900-v3",
+        "pending_lines": 0
+      },
+      "deployed": {
+        "compliance": "In-Sync",
+        "hash": "sha256:shared-50900-v3",
+        "last_deploy_ok": true
+      },
+      "running": {
+        "captured": true,
+        "hash": "sha256:shared-50900-v3",
+        "inventory_age_minutes": 5,
+        "stale": false
+      },
+      "operational": {
+        "bgp_evpn_up": true,
+        "nve_peer_up": false,
+        "vni_oper_up": false,
+        "fib_programmed": false,
+        "dataplane_verified": false
+      }
+    },
+    {
+      "item_id": "DRIFT-ERP-GAMMA-OUT-OF-SYNC",
+      "fabric": "FAB-GAMMA",
+      "device": "GAMMA-LEAF-01",
+      "tenant": "TENANT-ERP",
+      "scope": "L3VNI-50100",
+      "intended": {
+        "present": true,
+        "hash": "sha256:erp-50100-v5"
+      },
+      "generated": {
+        "present": true,
+        "hash": "sha256:erp-50100-v5",
+        "pending_lines": 0
+      },
+      "deployed": {
+        "compliance": "Out-Of-Sync",
+        "hash": "sha256:erp-50100-v4",
+        "last_deploy_ok": true
+      },
+      "running": {
+        "captured": true,
+        "hash": "sha256:erp-50100-v4",
+        "inventory_age_minutes": 10,
+        "stale": false
+      },
+      "operational": {
+        "bgp_evpn_up": true,
+        "nve_peer_up": true,
+        "vni_oper_up": true,
+        "fib_programmed": true,
+        "dataplane_verified": true
+      }
+    }
+  ]
+}

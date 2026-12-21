@@ -1,0 +1,91 @@
+{
+  "audit_id": "dc-nexus-trunk-audit-2026-12",
+  "switches": [
+    {
+      "name": "n9k-spine-01",
+      "local_vlans": "1,10,20,30,999",
+      "suspended_vlans": [50],
+      "interfaces": [
+        {
+          "name": "Ethernet1/49",
+          "role": "uplink",
+          "native_vlan": 999,
+          "allowed_vlans": "10,20,30,999",
+          "stp_port_type": "network",
+          "mtu": 9216
+        },
+        {
+          "name": "Ethernet1/50",
+          "role": "uplink",
+          "native_vlan": 999,
+          "allowed_vlans": "10,20,30,40,999",
+          "stp_port_type": "network",
+          "mtu": 9216
+        }
+      ]
+    },
+    {
+      "name": "n9k-leaf-01",
+      "local_vlans": [1, 10, 20, 30, 999],
+      "interfaces": [
+        {
+          "name": "Ethernet1/49",
+          "role": "uplink",
+          "native_vlan": 999,
+          "allowed_vlans": "10,20,30,999",
+          "stp_port_type": "network",
+          "mtu": 9216
+        },
+        {
+          "name": "Ethernet1/10",
+          "role": "hypervisor",
+          "native_vlan": 999,
+          "allowed_vlans": "10,20",
+          "stp_port_type": "edge",
+          "mtu": 9216
+        }
+      ]
+    },
+    {
+      "name": "n9k-leaf-02",
+      "local_vlans": [1, 10, 20, 999],
+      "suspended_vlans": [60],
+      "interfaces": [
+        {
+          "name": "Ethernet1/49",
+          "role": "uplink",
+          "native_vlan": 1,
+          "allowed_vlans": "10,20,999",
+          "stp_port_type": "normal",
+          "mtu": 1500
+        },
+        {
+          "name": "Ethernet1/12",
+          "role": "server",
+          "native_vlan": 999,
+          "allowed_vlans": "10,20,60,99",
+          "stp_port_type": "network",
+          "mtu": 9216
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "link_id": "spine01-to-leaf01",
+      "role": "uplink",
+      "a_switch": "n9k-spine-01",
+      "a_interface": "Ethernet1/49",
+      "b_switch": "n9k-leaf-01",
+      "b_interface": "Ethernet1/49"
+    },
+    {
+      "link_id": "spine01-to-leaf02",
+      "role": "uplink",
+      "a_switch": "n9k-spine-01",
+      "a_interface": "Ethernet1/50",
+      "b_switch": "n9k-leaf-02",
+      "b_interface": "Ethernet1/49"
+    }
+  ]
+}

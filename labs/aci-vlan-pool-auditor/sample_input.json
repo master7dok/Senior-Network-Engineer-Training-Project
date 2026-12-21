@@ -1,0 +1,56 @@
+{
+  "infra_vlan": 3967,
+  "disallow_cross_domain_overlap": true,
+  "vlan_pools": [
+    {
+      "pool_name": "VP-PHYS-STATIC",
+      "alloc_mode": "static",
+      "domains": ["PHYS-DOM-PROD"],
+      "ranges": [
+        {"from_vlan": 101, "to_vlan": 120}
+      ]
+    },
+    {
+      "pool_name": "VP-VMM-DYN",
+      "alloc_mode": "dynamic",
+      "domains": ["VMM-DOM-VMWARE"],
+      "ranges": [
+        {"from_vlan": 1100, "to_vlan": 1199}
+      ]
+    },
+    {
+      "pool_name": "VP-L3OUT-STATIC",
+      "alloc_mode": "static",
+      "domains": ["L3DOM-WAN-BGP"],
+      "ranges": [
+        {"from_vlan": 3901, "to_vlan": 3910}
+      ]
+    }
+  ],
+  "epg_encaps": [
+    {
+      "epg": "EPG-WEB",
+      "domain": "PHYS-DOM-PROD",
+      "vlan": 101,
+      "binding_mode": "static"
+    },
+    {
+      "epg": "EPG-DB",
+      "domain": "PHYS-DOM-PROD",
+      "vlan": 103,
+      "binding_mode": "static"
+    },
+    {
+      "epg": "EPG-APP",
+      "domain": "VMM-DOM-VMWARE",
+      "vlan": 1105,
+      "binding_mode": "dynamic"
+    },
+    {
+      "epg": "L3OUT-WAN-BGP-SVI",
+      "domain": "L3DOM-WAN-BGP",
+      "vlan": 3901,
+      "binding_mode": "static"
+    }
+  ]
+}

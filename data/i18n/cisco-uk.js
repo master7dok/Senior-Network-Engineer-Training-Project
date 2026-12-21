@@ -458,6 +458,8 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'sda-lisp-vxlan-architecture': {
       title: 'Площина керування SD-Access (LISP Pub/Sub), площина даних VXLAN та Anycast Gateway',
+      designBrief: 'Порівняйте кампусну архітектуру Cisco SD-Access LISP Pub/Sub + VXLAN-GPO (24-бітний VNID та 16-бітний SGT) із фабрикою Data Center Nexus VXLAN BGP EVPN: спільна інкапсуляція UDP 4789 НЕ означає еквівалентність площини керування і вимагає трансляції Border у стандартний IP/VRF-Lite або BGP.',
+      expected: 'Simulated evidence (Device tested: 0): `show lisp session` показує активні сесії `Up` TCP/TLS Pub/Sub до вузлів CP, `show lisp eid-table` знаходить EID->RLOC, а `show cts role-based counters` підтверджує спрацьовування SGT у VXLAN-GPO (на відміну від маршрутів MP-BGP EVPN Type-2/5).',
       overview: 'Cisco SD-Access перетворює кампус на автоматизовану фабрику LISP/VXLAN під керуванням Catalyst Center (раніше DNA Center). На відміну від EVPN-VXLAN у ЦОД, SD-Access використовує LISP (зокрема сучасний LISP Pub/Sub у Catalyst Center 2.3.7 + IOS-XE 17.12/17.15) для динамічного пошуку кінцевих пристроїв та VXLAN-GPO для наскрізної передачі метаданих Virtual Network (VN) і TrustSec Security Group Tag (SGT).',
       keyConcepts: [
         {
@@ -534,6 +536,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'vpc-architecture-failure-modes': {
       title: 'Nexus 9000 vPC: Peer-Link, Keepalive, Orphan Ports, Peer-Gateway та Auto-Recovery',
+      designBrief: 'Спроєктуйте відмовостійкий домен Nexus 9000 vPC із розділенням незалежних площин керування, позасмуговим Peer-Keepalive, захистом від петель на Peer-Link, захистом orphan-портів і детермінованими таймерами відновлення (див. також модуль vPC Mastery у nexus-dc-masterclass).',
       overview: 'На відміну від StackWise Virtual, Cisco vPC зберігає дві повністю незалежні площини керування NX-OS (два окремі екземпляри STP, дві таблиці маршрутизації, незалежні оновлення), але представляє нижчим пристроям єдиний логічний Port-Channel. Розуміння кожного параметра vPC — особливо Peer-Gateway, Orphan Ports та правила vPC Loop Avoidance — критично важливе для співбесід на Nexus 9000 та експлуатації ЦОД.',
       keyConcepts: [
         {
@@ -569,6 +572,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
         'Промислова конфігурація домену vPC на Nexus 9000',
         'Команди перевірки стану та здоров’я vPC'
       ],
+      expected: 'Simulated evidence (Device tested: 0): `show vpc brief` показує сформоване сусідство Peer та живий Peer-Keepalive у `vrf management`, `show vpc role` чітко розрізняє Operational Primary і Secondary (без преемптивності), а `show vpc orphan-ports` підтверджує захист односторонніх портів через `vpc orphan-port suspend`.',
       troubleshooting: [
         {
           symptom: 'Трафік від Load Balancer / NAS дропається при потраплянні на Secondary вузол vPC',
@@ -615,6 +619,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'vpc-consistency-checks': {
       title: 'Перевірки узгодженості vPC Type-1 проти Type-2 та відновлення після Split-Brain',
+      designBrief: 'Розрізняйте глобальні, інтерфейсні та по-VLAN перевірки узгодженості Type-1 vPC і приховані розбіжності Type-2 у списку дозволених VLAN на транку та розробіть детермінований план відновлення після split-brain.',
       overview: 'Одна з найважливіших тем траблшутингу на Nexus 9000 — перевірки узгодженості vPC Consistency Checks. Невідповідність Type-1 миттєво призупиняє vPC або VLAN, тоді як невідповідність Type-2 лише тихо пише попередження в syslog, активно втрачаючи трафік.',
       keyConcepts: [
         {
@@ -639,6 +644,7 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
       cliTitles: [
         'Інспекція параметрів узгодженості vPC Type-1 та Type-2'
       ],
+      expected: 'Simulated evidence (Device tested: 0): `show vpc consistency-parameters global` та `show vpc consistency-parameters interface port-channel 21` показують збіг значень Local і Peer (`success`), тоді як розбіжність Type-2 `Allowed VLANs` залишає vPC у стані UP із записом попередження в syslog.',
       comparisonTable: {
         title: 'Перевірки узгодженості vPC Type-1 та Type-2',
         headers: ['Категорія', 'Приклади параметрів', 'Дія при розбіжності', 'Операційний ризик'],
@@ -681,6 +687,8 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'vxlan-evpn-underlay-control-plane': {
       title: 'Андерлей VXLAN EVPN, реплікація BUM, маршрути Type-2/Type-5 та Anycast Gateway',
+      designBrief: 'Спроєктуйте маршрутизовану фабрику Spine-Leaf VXLAN BGP EVPN на Nexus 9000 (NX-OS 10.4): поєднайте андерлей OSPF/eBGP (MTU 9216) і PIM Anycast RP або Type-3 Ingress Replication із MP-BGP EVPN (`retain route-target all` на Spine RR), Symmetric IRB (L2VNI + L3VNI) та Distributed Anycast Gateway.',
+      expected: 'Simulated evidence (Device tested: 0): `show nve peers` показує стан `UP` віддалених VTEP, `show bgp l2vpn evpn route-type 2`/`5` підтверджує імпортовані хост- і префікс-маршрути з RMAC, а `show ip arp suppression-cache detail` верифікує кеш ARP Suppression.',
       overview: 'VXLAN BGP EVPN — галузевий стандарт фабрики ЦОД на Nexus 9000. Він поєднує маршрутизований IP андерлей Spine-Leaf Clos із площиною керування MP-BGP EVPN і площиною даних VXLAN Symmetric Integrated Routing and Bridging (IRB) — забезпечуючи мобільність L2, оптимальну маршрутизацію схід-захід через Distributed Anycast Gateway та мультитенантну ізоляцію VRF.',
       keyConcepts: [
         {
@@ -761,6 +769,8 @@ window.LEARNING_I18N.uk.vendors['cisco'] = {
     },
     'vpc-anycast-vtep-border': {
       title: 'vPC + VXLAN Anycast VTEP, Fabric Peering та інтеграція Border Leaf',
+      designBrief: 'Спроєктуйте відмовостійкі пари vPC VXLAN Leaf та Border Leaf на Nexus 9000 зі спільним вторинним Anycast VIP та унікальним Primary IP (`advertise-pip` і `advertise virtual-rmac`), розмежовуючи залежний від релізу та платформи NX-OS vPC Fabric Peering і стандартний EVPN ESI-LAG.',
+      expected: 'Simulated evidence (Device tested: 0): `show nve interface nve 1 detail` показує як Primary IP (PIP), так і Secondary IP (Anycast VIP), а `show bgp l2vpn evpn route-type 5` підтверджує, що зовнішні маршрути Type-5 та orphan Type-2 використовують PIP, а не спільний VIP.',
       overview: 'Подвійне підключення серверів у фабрику VXLAN EVPN на Nexus 9000 реалізується через vPC Anycast VTEP (на відміну від EVPN ESI-LAG у Juniper/Arista). Обидва вузли vPC поділяють вторинний IP на Loopback0 як віртуальний VTEP — що вимагає точного розуміння `advertise-pip`, зв’язності orphan-портів, vPC Fabric Peering та зовнішньої маршрутизації Border Leaf.',
       keyConcepts: [
         {

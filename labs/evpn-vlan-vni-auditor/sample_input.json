@@ -1,0 +1,29 @@
+{
+  "fabric_name": "DC1-EVPN-VLAN-VNI",
+  "leaves": [
+    {
+      "hostname": "n9k-leaf-01",
+      "l2_mappings": [
+        {"vlan_id": 10, "l2vni": 10010, "vrf": "PROD", "name": "WEB_TIER"},
+        {"vlan_id": 20, "l2vni": 10020, "vrf": "PROD", "name": "APP_TIER"},
+        {"vlan_id": 3968, "l2vni": 13968, "vrf": "PROD", "name": "RESERVED_INTERNAL"}
+      ],
+      "l3_vnis": [
+        {"vrf": "PROD", "l3vni": 50001, "vlan_id": 3001},
+        {"vrf": "DEV", "l3vni": 50002, "vlan_id": 3002}
+      ]
+    },
+    {
+      "hostname": "n9k-leaf-02",
+      "l2_mappings": [
+        {"vlan_id": 10, "l2vni": 10010, "vrf": "PROD", "name": "WEB_TIER"},
+        {"vlan_id": 20, "l2vni": 10099, "vrf": "PROD", "name": "APP_TIER_DRIFT"},
+        {"vlan_id": 30, "l2vni": 10010, "vrf": "PROD", "name": "DB_COLLISION"}
+      ],
+      "l3_vnis": [
+        {"vrf": "PROD", "l3vni": 50001, "vlan_id": 3001},
+        {"vrf": "QA", "l3vni": 50002, "vlan_id": 3003}
+      ]
+    }
+  ]
+}

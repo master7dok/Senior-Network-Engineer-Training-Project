@@ -1,0 +1,54 @@
+{
+  "vpc_pair_name": "DC1-CORE-VPC-01",
+  "scenarios": [
+    {
+      "scenario_id": "SC1-KEEPALIVE-THEN-PEERLINK",
+      "failure_order": "KEEPALIVE_THEN_PEERLINK",
+      "peerlink_up": false,
+      "keepalive_up": false,
+      "orphan_ports_present": true,
+      "orphan_port_suspend": false,
+      "auto_recovery": true,
+      "auto_recovery_reload_delay_sec": 240,
+      "delay_restore_sec": 30
+    },
+    {
+      "scenario_id": "SC2-PEERLINK-THEN-KEEPALIVE-AUTORECOV",
+      "failure_order": "PEERLINK_THEN_KEEPALIVE",
+      "peerlink_up": false,
+      "keepalive_up": false,
+      "orphan_ports_present": true,
+      "orphan_port_suspend": true,
+      "auto_recovery": true,
+      "auto_recovery_reload_delay_sec": 240,
+      "delay_restore_sec": 30
+    },
+    {
+      "scenario_id": "SC3-PEERLINK-DOWN-ORPHAN-UNPROTECTED",
+      "failure_order": "PEERLINK_DOWN_ONLY",
+      "peerlink_up": false,
+      "keepalive_up": true,
+      "orphan_ports_present": true,
+      "orphan_port_suspend": false,
+      "auto_recovery": true,
+      "delay_restore_sec": 30
+    },
+    {
+      "scenario_id": "SC4-SECONDARY-RELOAD-SAFE",
+      "failure_order": "PEER_RELOAD",
+      "reloaded_peer": "secondary",
+      "orphan_ports_present": true,
+      "orphan_port_suspend": true,
+      "auto_recovery": true,
+      "delay_restore_sec": 45
+    },
+    {
+      "scenario_id": "SC5-PRIMARY-RELOAD-NO-DELAY-RESTORE",
+      "failure_order": "PEER_RELOAD",
+      "reloaded_peer": "primary",
+      "orphan_ports_present": false,
+      "auto_recovery": true,
+      "delay_restore_sec": 0
+    }
+  ]
+}

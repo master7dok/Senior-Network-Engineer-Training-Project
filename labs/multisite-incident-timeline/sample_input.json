@@ -1,0 +1,95 @@
+{
+  "incident_id": "INC-2026-1221-DCI-BROWNOUT",
+  "fabric_name": "MS-EVPN-PROD",
+  "policy": {
+    "max_ntp_skew_warning_ms": 500,
+    "correlation_window_seconds": 60,
+    "require_complete_clock_offsets": true
+  },
+  "clock_offsets": {
+    "ndfc-controller": {
+      "offset_ms": 0,
+      "ntp_synced": true
+    },
+    "gnmi-collector": {
+      "offset_ms": 150,
+      "ntp_synced": true
+    },
+    "site1-bgw-01": {
+      "offset_ms": 18500,
+      "ntp_synced": false
+    },
+    "site2-bgw-01": {
+      "offset_ms": -12400,
+      "ntp_synced": false
+    }
+  },
+  "events": [
+    {
+      "event_id": "EVT-01",
+      "source_type": "telemetry",
+      "device": "site2-bgw-01",
+      "timestamp": "2026-12-21T10:00:00.000Z",
+      "severity": "CRITICAL",
+      "category": "OPTICAL_RX_LOW",
+      "plane": "physical",
+      "state_transition": "UP->DOWN",
+      "message": "Ethernet1/49 DCI Rx power -29.8 dBm below -22.0 dBm LOS threshold"
+    },
+    {
+      "event_id": "EVT-02",
+      "source_type": "syslog",
+      "device": "site1-bgw-01",
+      "timestamp": "2026-12-21T10:00:34.000Z",
+      "severity": "ERROR",
+      "category": "BFD_SESSION_DOWN",
+      "plane": "underlay-dci",
+      "state_transition": "UP->DOWN",
+      "message": "BFD session to site2-bgw-01 torn down (echo timeout)"
+    },
+    {
+      "event_id": "EVT-03",
+      "source_type": "bgp",
+      "device": "site1-bgw-01",
+      "timestamp": "2026-12-21T10:00:36.200Z",
+      "severity": "CRITICAL",
+      "category": "BGP_EVPN_NEIGHBOR_DOWN",
+      "plane": "overlay-evpn",
+      "state_transition": "UP->DOWN",
+      "message": "BGP L2VPN EVPN peer 10.255.2.11 Down (BFD notification)"
+    },
+    {
+      "event_id": "EVT-04",
+      "source_type": "controller",
+      "device": "ndfc-controller",
+      "timestamp": "2026-12-21T10:00:22.000Z",
+      "severity": "INFO",
+      "category": "CONTROLLER_HEALTH_OK",
+      "plane": "mgmt-plane",
+      "state_transition": "OK",
+      "message": "OOB management reachability and NDFC DB heartbeat healthy"
+    },
+    {
+      "event_id": "EVT-05",
+      "source_type": "bgp",
+      "device": "site2-bgw-01",
+      "timestamp": "2026-12-21T10:00:12.000Z",
+      "severity": "INFO",
+      "category": "BGP_LOOPBACK_IBGP_UP",
+      "plane": "control-plane",
+      "state_transition": "HEALTHY",
+      "message": "Intra-site iBGP session to site2-spine-01 remains Established"
+    },
+    {
+      "event_id": "EVT-06",
+      "source_type": "telemetry",
+      "device": "gnmi-collector",
+      "timestamp": "2026-12-21T10:00:25.150Z",
+      "severity": "CRITICAL",
+      "category": "DCI_PACKET_LOSS_100PCT",
+      "plane": "data-plane",
+      "state_transition": "UP->DOWN",
+      "message": "Synthetic VXLAN EVPN probe across DCI dropped 100%"
+    }
+  ]
+}

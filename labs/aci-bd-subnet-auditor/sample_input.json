@@ -1,0 +1,92 @@
+{
+  "fabric": "DC-ALPHA-EUROFORGE",
+  "bridge_domains": [
+    {
+      "tenant": "TEN-PRODUCTION",
+      "name": "BD-WEB-101",
+      "vrf": "VRF-PROD",
+      "unicastRouting": true,
+      "unkMacUcastAct": "proxy",
+      "arpFlood": false,
+      "limitIpLearnToSubnet": true,
+      "associated_l3outs": ["L3OUT-WAN-BGP"],
+      "subnets": [
+        {
+          "ip": "10.101.1.1/24",
+          "scope": ["public"]
+        }
+      ]
+    },
+    {
+      "tenant": "TEN-PRODUCTION",
+      "name": "BD-APP-102",
+      "vrf": "VRF-PROD",
+      "unicastRouting": false,
+      "unkMacUcastAct": "proxy",
+      "arpFlood": false,
+      "limitIpLearnToSubnet": true,
+      "associated_l3outs": [],
+      "subnets": [
+        {
+          "ip": "10.102.1.1/24",
+          "scope": ["private"]
+        }
+      ]
+    },
+    {
+      "tenant": "TEN-PRODUCTION",
+      "name": "BD-DB-103",
+      "vrf": "VRF-PROD",
+      "unicastRouting": true,
+      "unkMacUcastAct": "proxy",
+      "arpFlood": false,
+      "limitIpLearnToSubnet": false,
+      "associated_l3outs": [],
+      "subnets": [
+        {
+          "ip": "10.102.1.129/25",
+          "scope": ["private"]
+        }
+      ]
+    },
+    {
+      "tenant": "TEN-SHARED",
+      "name": "BD-SHARED-DNS-AD",
+      "vrf": "VRF-SHARED",
+      "unicastRouting": true,
+      "unkMacUcastAct": "proxy",
+      "arpFlood": false,
+      "limitIpLearnToSubnet": true,
+      "associated_l3outs": ["L3OUT-WAN-BGP"],
+      "subnets": [
+        {
+          "ip": "10.90.0.1/24",
+          "scope": ["public"]
+        }
+      ]
+    },
+    {
+      "tenant": "TEN-DEVELOPMENT",
+      "name": "BD-DEV-201",
+      "vrf": "VRF-DEV",
+      "unicastRouting": null,
+      "unkMacUcastAct": "proxy",
+      "arpFlood": false,
+      "limitIpLearnToSubnet": true,
+      "associated_l3outs": [],
+      "subnets": [
+        {
+          "ip": "10.201.1.1/24",
+          "scope": ["private"]
+        }
+      ]
+    }
+  ],
+  "shared_service_expectations": [
+    {
+      "consumer_vrf": "VRF-DEV",
+      "provider_bd": "TEN-SHARED/BD-SHARED-DNS-AD",
+      "provider_cidr": "10.90.0.0/24"
+    }
+  ]
+}

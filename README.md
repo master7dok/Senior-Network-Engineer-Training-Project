@@ -1,5 +1,13 @@
 # Senior Network Engineer Hub (2026–2027) — Technical & Operational Documentation
 
+**2026-12-21 · Batch 5D.3 — Cisco Application Centric Infrastructure (ACI) Expert Masterclass.** Open `#/academy/aci` for the 12-tool offline Cisco ACI Engineering Workbench (EuroForge Pod/APIC quorum designer + SVG, MIT object browser, Access Policy dependency validator, Tenant/VRF/BD/EPG modeler, 34-challenge Contract simulator, Endpoint Learning & COOP simulator, 31-preset Packet Walk + Challenge Mode, 21-scenario L3Out simulator, offline APIC REST/moquery workshop, 21-mission ACI CLI Console, fail-closed Migration & Lifecycle Gate, and 6-case timed Incident Commander), `#/academy/tshoot` for scenarios `374–423`, `#/academy/projects` for `12` ACI architecture assignments (`73–84`) and `8` migrations (`33–40`), `#/academy/interviews` for panels `123–137`, `#/academy/practical-path` (`aci10`) for the optional 10-week ACI learning track, and `#/academy/lab-center` (`205` entries) for `18` offline Python 3.11+ labs (`labs/aci-*`, `159` observed `unittest` cases PASS). Includes Wave 0 Multi-Site QA fixes (`multisite-tools.test.cjs`: `204/204` PASS) while preserving all Batch 5D.1 SD-WAN, Batch 5D.2A Nexus, Batch 5D.2B EVPN, and Batch 5D.2C Multi-Site deliverables + open backlog (`Device tested: 0`, `Emulator tested: 0`). See [ACI 5D.3 Progress](CISCO_5D3_PROGRESS.md), [Multi-Site 5D.2C Progress](CISCO_5D2C_PROGRESS.md), [EVPN 5D.2B Progress](CISCO_5D2B_PROGRESS.md), [Nexus 5D.2A Progress](CISCO_5D2A_PROGRESS.md), and [SD-WAN QA2 Status](SDWAN_FINAL_QA_REPORT.md).
+
+**2026-12-21 · Batch 5D.2C — Cisco EVPN Multi-Site, DCI, Nexus Dashboard / NDFC & Advanced Operations Expert Masterclass.** Open `#/academy/multisite` for the 10-tool offline Multi-Site Engineering Workbench (EuroForge SRLG topology designer, DCI capacity & BDP/RPO calculator, 32-scenario stateful BGW failure simulator, 8-preset Inter-Site Packet Walk + Challenge Mode, Multi-Site route propagation & RD/RT simulator, 5-state NDFC Intent & Drift engine, synthetic NDFC REST workflow explorer, GIR readiness gate, stateful DR/failback engine, and 6-case timed Incident Commander), `#/academy/tshoot` for scenarios `334–373`, `#/academy/projects` for `10` Multi-Site architecture assignments (`63–72`) and `8` migrations (`25–32`), `#/academy/interviews` for panels `111–122`, `#/academy/practical-path` (`multisite8`) for the optional 8-week Multi-Site learning track, and `#/academy/lab-center` (`186` entries) for `15` offline Python 3.11+ labs (`labs/multisite-*`, `121` unit tests). Includes Wave 0 EVPN QA fixes (`evpn-tools.test.cjs`: `188/188` PASS, `-25` audit warnings) while preserving Batch 5D.1 SD-WAN overlays & open backlog, Batch 5D.2A Nexus, and Batch 5D.2B VXLAN/EVPN. See [Multi-Site 5D.2C Progress](CISCO_5D2C_PROGRESS.md), [EVPN 5D.2B Progress](CISCO_5D2B_PROGRESS.md), [Nexus 5D.2A Progress](CISCO_5D2A_PROGRESS.md), and [SD-WAN QA2 Status](SDWAN_FINAL_QA_REPORT.md).
+
+**2026-12-21 · Batch 5D.2B — Cisco Nexus VXLAN & BGP EVPN Expert Masterclass.** Open `#/academy/evpn` for the 10-tool offline VXLAN & BGP EVPN Engineering Workbench (interactive Spine-Leaf SVG designer, VXLAN encap explorer, Type 1–5 Route Interpreter, RD/RT simulator, Symmetric vs Asymmetric IRB walks, BUM/ARP suppression, MAC mobility, 13-layer reachability, 15-mission 8-device console, and timed challenge), `#/academy/tshoot` for scenarios `294–333`, `#/academy/projects` for `10` EVPN architecture assignments (`53–62`) and `5` migrations (`20–24`), `#/academy/interviews` for panels `99–110`, `#/academy/practical-path` (`evpn10`) for the optional 10-week EVPN learning track, and `#/academy/lab-center` (`170` entries) for `15` offline Python 3.11+ labs (`labs/evpn-*`, `122` unit tests). Preserves Batch 5D.1 SD-WAN overlays & open backlog and Batch 5D.2A Nexus masterclass. See [EVPN 5D.2B Progress](CISCO_5D2B_PROGRESS.md), [Nexus 5D.2A Progress](CISCO_5D2A_PROGRESS.md), and [SD-WAN QA2 Status](SDWAN_FINAL_QA_REPORT.md).
+
+**2026-12-21 · Batch 5D.2A — Cisco Nexus, NX-OS & Data Center Engineering Expert Masterclass.** Open `#/academy/nexus` for the 8-tool offline Nexus Engineering Workbench (incl. 26-scenario stateful vPC Failure Simulator), `#/academy/tshoot` for scenarios `259–293`, `#/academy/projects` for `8` Nexus architecture designs (`45–52`) and `5` migrations (`15–19`), `#/academy/interviews` for panels `89–98`, `#/academy/practical-path` (`nexus8`) for the optional 8-week Nexus learning track, and `#/academy/lab-center` for `12` offline Python 3.11+ labs (`labs/nexus-*`, `86` unit tests). Batch 5D.1 SD-WAN overlays (`125/125` UK/PL) and unresolved SD-WAN backlog are preserved. See [Nexus 5D.2A Progress](CISCO_5D2A_PROGRESS.md) and [SD-WAN QA2 Status](SDWAN_FINAL_QA_REPORT.md).
+
 **2026-12-20 · SD-WAN QA2 preview.** Open `#/academy/tshoot` for scenarios 219–258, `#/academy/projects` for eight designs and five migrations, or `#/academy/lab-center` for sdwan-topo-01 through 14. These topology packages are documentation only. UK and PL lesson bodies remain pending. See [QA2 status and validation](SDWAN_FINAL_QA_REPORT.md).
 
 
@@ -40,13 +48,13 @@ See [INVENTORY.md](INVENTORY.md) for before-and-after counts, translation gaps a
 | 7 | `arista` | `ARISTA` | Arista Networks (EOS Sysdb, MLAG/VARP, EVPN-VXLAN/BGP Unnumbered, CloudVision, eAPI/AVD) | `data/arista.js` | 5 | 7 | 10 |
 | 8 | `extreme` | `EXTREME` | Extreme Networks (Universal HW, Switch Engine/EXOS, Fabric Engine/VOSS SPB, ExtremeCloud IQ) | `data/extreme.js` | 4 | 5 | 6 |
 
-### Current Expanded Registry Totals (Batch 5C.3 Published at `d269ec2` · Batch 5C.4 SD-Access & Phase C Lab Center Local Uncommitted)
+### Current Expanded Registry Totals (Batch 5D.1 + 5D.2A + 5D.2B + 5D.2C + 5D.3 Cumulative Portable Workspace)
 
-- **12 Vendor / Domain Modules** (`8` vendor/core domains + `cloud`, `services`, `automation`, `cloud-native`): **154 categories**, **293 subcategories**, **1,228 deep-dive topics** (`core-engineering`: 70, `cisco`: 508, `aruba`: 54, `palo-alto`: 83, `fortinet`: 113, `juniper`: 65, `arista`: 60, `extreme`: 45, `cloud`: 45, `services`: 108, `automation`: 42, `cloud-native`: 35), **2,512 command, procedure and fixture blocks**, **3,609 topic interview Q&As**, **1,228 exercises**, **1,981 troubleshooting playbooks**, and **784 design briefs**.
-- **Interactive Workbenches & Simulators**: **218** 4-stage branching **Troubleshooting-First Simulator** scenarios in EN/UK/PL (`#/academy/tshoot`), **7** offline Cisco Calculators & STP Drill Hub (`#/academy/cisco`), **8** offline Routing Simulators (`#/academy/routing`), **NAC Policy Simulator & 802.1X Flow Trainer** (`#/academy/nac`), **6-Tab Catalyst Center Workbench** (`#/academy/catalyst-center`, `66/66` tests), **7-Tool Enterprise Wireless & RF Workbench** (`#/academy/wireless`, `110/110` tests), **8-Tool Cisco SD-Access Fabric Workbench incl. Border/Fusion Route Analyzer** (`#/academy/sda`, `64/64` tests), **Lab Center 2.0 (`111` individual entries, `13` capability filters)** (`#/academy/lab-center`, `32/32` tests), **12-Week Personalized Practical Path** (`#/academy/practical-path`), **36** Architecture Assignments, **9** Migration Projects & **6** Flawed Config Reviews (`#/academy/projects`), **78** timed interview panels, and **93** lab packages under `labs/` (`88` `unittest` suites / `522` unit tests in `python-test.cjs` + `249` download links).
-- **12-Week Study Roadmap (`data/roadmap.js`)**: **86** mapped study items across 4 phases and 12 weeks (including all 5 Principal Cisco ENCOR topics in Weeks 2–4), with 100% EN/UK/PL parity.
-- **Academy Practice Extensions**: **100** role-deck prompts (`ROLE_DECK`), **30** PAN-OS practice days (`PAN_PATH`), **12** weekly assignments (`WEEKS`), **78** five-round timed interview panels (`INTERVIEW_PANELS`), and **40** scored diagnostic quiz questions (`DIAGNOSTICS`).
-- **Governance, Audit, QA & Lab Platform Docs**: See `AGENTS.md`, `AI_HANDOFF.md`, `HANDOVER.md`, `BATCH_5C2_QA_REPORT.md`, `BATCH_5C3_QA_REPORT.md`, `CISCO_5C3_PROGRESS.md`, `CISCO_5C4_PROGRESS.md`, `LAB_CENTER.md`, `PROXMOX_INTEGRATION_ROADMAP.md`, `LAB_EXECUTION_MATRIX.md`, `FUTURE_LAB_API_CONTRACT.md`, `CONTENT_QUALITY_REPORT.md`, `TECHNICAL_CORRECTIONS.md`, `LAB_VALIDATION.md`, and `CISCO_EXPERT_BACKLOG.md`.
+- **12 Vendor / Domain Modules** (`8` vendor/core domains + `cloud`, `services`, `automation`, `cloud-native`): **159 categories**, **339 subcategories**, **1,789 deep-dive topics** (`cisco`: **1,069** incl. Batch 5D.1 `125` SD-WAN, Batch 5D.2A `100` Nexus/NX-OS, Batch 5D.2B `120` VXLAN/BGP EVPN, Batch 5D.2C `86` EVPN Multi-Site/DCI/NDFC/GIR, and Batch 5D.3 `130` Cisco ACI EN/UK/PL topics), **3,637** command, procedure and fixture blocks, **5,853** topic interview Q&As, **1,789** exercises, and **3,103** troubleshooting playbooks. **1,789/1,789** full EN/UK/PL topic overlays (`0` `gaps`).
+- **Interactive Workbenches & Simulators**: **423** 4-stage branching **Troubleshooting-First Simulator** scenarios in EN/UK/PL (`#/academy/tshoot`), **12-Tool Cisco ACI Engineering Workbench** (`#/academy/aci`, `253/253` tests), **10-Tool EVPN Multi-Site, DCI, NDFC & DR Workbench** (`#/academy/multisite`, `204/204` tests), **10-Tool VXLAN & BGP EVPN Workbench** (`#/academy/evpn`, `188/188` tests), **8-Tool Cisco Nexus & DC Engineering Workbench** incl. 26-scenario stateful vPC Failure Simulator (`#/academy/nexus`, `128/128` tests), **7** offline Cisco Calculators & STP Drill Hub (`#/academy/cisco`), **8** offline Routing Simulators (`#/academy/routing`), **NAC Policy Simulator & 802.1X Flow Trainer** (`#/academy/nac`), **6-Tab Catalyst Center Workbench** (`#/academy/catalyst-center`, `66/66` tests), **7-Tool Enterprise Wireless & RF Workbench** (`#/academy/wireless`, `111/111` tests), **8-Tool Cisco SD-Access Fabric Workbench** (`#/academy/sda`, `64/64` tests), **SD-WAN Workbench** (`#/academy/sdwan`, `146/146` tests), **Lab Center (`205` entries)** (`#/academy/lab-center`, `33/33` tests), **12-Week Core** + **8-Week SD-WAN** + **8-Week Nexus (`nexus8`)** + **10-Week EVPN (`evpn10`)** + **8-Week Multi-Site (`multisite8`)** + **10-Week ACI (`aci10`)** (`#/academy/practical-path`), **84** Architecture Assignments, **40** Migration Projects & **6** Flawed Config Reviews (`#/academy/projects`), **>=137** timed interview panels, and **163** Python `unittest` suites (`1,111` unit tests) under `labs/` + `37` fixtures in `python-test.cjs` + **534** downloadable files.
+- **12-Week Study Roadmap (`data/roadmap.js`)**: **86** mapped study items across 4 phases and 12 weeks, with 100% EN/UK/PL parity.
+- **Academy Practice Extensions**: **100** role-deck prompts (`ROLE_DECK`), **30** PAN-OS practice days (`PAN_PATH`), **12** weekly assignments (`WEEKS`), **>=137** timed interview panels (`INTERVIEW_PANELS`), and **40** scored diagnostic quiz questions (`DIAGNOSTICS`).
+- **Governance, Audit, QA & Lab Platform Docs**: See `AGENTS.md`, `AI_HANDOFF.md`, `HANDOVER.md`, `CISCO_5D1_PROGRESS.md`, `SDWAN_FINAL_QA_REPORT.md`, `CISCO_5D2A_PROGRESS.md`, `NEXUS_SOURCE_MATRIX.md`, `NEXUS_TECHNICAL_REFERENCE.md`, `NEXUS_VPC_FAILURE_MATRIX.md`, `NEXUS_LAB_MATRIX.md`, `NEXUS_SIMULATOR_QA_REPORT.md`, `NEXUS_INTERVIEW_GUIDE.md`, `CISCO_5D2B_PROGRESS.md`, `EVPN_SOURCE_MATRIX.md`, `EVPN_TECHNICAL_REFERENCE.md`, `EVPN_PACKET_WALK_GUIDE.md`, `EVPN_FAILURE_MATRIX.md`, `EVPN_LAB_MATRIX.md`, `EVPN_SIMULATOR_QA_REPORT.md`, `EVPN_INTERVIEW_GUIDE.md`, `CISCO_5D2C_PROGRESS.md`, `MULTISITE_REFERENCE_ENVIRONMENT.md`, `MULTISITE_SOURCE_MATRIX.md`, `MULTISITE_TECHNICAL_REFERENCE.md`, `MULTISITE_PACKET_WALK_GUIDE.md`, `MULTISITE_FAILURE_MATRIX.md`, `MULTISITE_LAB_MATRIX.md`, `MULTISITE_SIMULATOR_QA_REPORT.md`, `MULTISITE_INTERVIEW_GUIDE.md`, `CISCO_5D3_PROGRESS.md`, `ACI_REFERENCE_ENVIRONMENT.md`, `ACI_SOURCE_MATRIX.md`, `ACI_TECHNICAL_REFERENCE.md`, `ACI_ACCESS_POLICY_DEPENDENCIES.md`, `ACI_CONTRACT_DECISION_MATRIX.md`, `ACI_PACKET_WALK_GUIDE.md`, `ACI_L3OUT_TROUBLESHOOTING.md`, `ACI_LAB_MATRIX.md`, `ACI_SIMULATOR_QA_REPORT.md`, `ACI_INTERVIEW_GUIDE.md`, `LAB_CENTER.md`, `LAB_VALIDATION.md`, and `CISCO_EXPERT_BACKLOG.md`.
 
 ---
 
@@ -66,7 +74,7 @@ See [INVENTORY.md](INVENTORY.md) for before-and-after counts, translation gaps a
 ## 3. Project Directory & File Hierarchy
 
 ```text
-f:\Learning_Network_Engineer\
+.\
 ├── index.html                  # Application shell, Cyber-NOC favicons + ordered <script defer> imports
 ├── favicon.svg                 # Offline vector Cyber-NOC hexagon network favicon (dark/light aware)
 ├── favicon.ico                 # Offline 32x32 RGBA ICO fallback icon across all SPA routes
@@ -123,9 +131,9 @@ This project is a **100% static client-side web application**. It has **no backe
 
 No server process is started and no network ports are opened.
 
-- **Start / Open:** Double-click `f:\Learning_Network_Engineer\index.html` or open it directly in Chrome/Edge:
+- **Start / Open:** Double-click `index.html` or open it directly in Chrome/Edge:
   ```text
-  file:///f:/Learning_Network_Engineer/index.html
+  file:///path/to/repository/index.html
   ```
 - **IP / Port:** None (local filesystem `file://`).
 - **Stop:** Simply close the browser tab/window.
@@ -134,12 +142,12 @@ No server process is started and no network ports are opened.
 
 ### Mode B: Local Static HTTP Server (Optional — For Local Testing or LAN Sharing)
 
-If you want to serve the portal over HTTP (e.g., for Playwright/browser testing, consistent origin `localStorage` across machines, or sharing on your local subnet), use any static HTTP server from `f:\Learning_Network_Engineer`:
+If you want to serve the portal over HTTP (e.g., for Playwright/browser testing, consistent origin `localStorage` across machines, or sharing on your local subnet), use any static HTTP server from `.`:
 
 #### 1. Python 3 (Loopback Only — Most Secure)
 - **Start:**
   ```powershell
-  cd f:\Learning_Network_Engineer
+  # Run from the repository root
   python -m http.server 8080 --bind 127.0.0.1
   ```
 - **Access URL / IP / Port:** `http://127.0.0.1:8080/` (IPv4 loopback `127.0.0.1`, port `8080`).
@@ -148,7 +156,7 @@ If you want to serve the portal over HTTP (e.g., for Playwright/browser testing,
 #### 2. Node.js Static Server (Loopback Only)
 - **Start (no extra packages needed):**
   ```powershell
-  node -e "const h=require('http'),f=require('fs'),p=require('path'),r='f:/Learning_Network_Engineer',m={'.html':'text/html;charset=utf-8','.css':'text/css','.js':'application/javascript;charset=utf-8'};h.createServer((q,s)=>{const u=(q.url||'/').split('?')[0],fp=p.join(r,u==='/'?'index.html':u);if(!fp.startsWith(p.resolve(r))||!f.existsSync(fp)){s.writeHead(404);return s.end('Not found');}s.writeHead(200,{'Content-Type':m[p.extname(fp)]||'application/octet-stream'});f.createReadStream(fp).pipe(s);}).listen(8080,'127.0.0.1',()=>console.log('Serving on http://127.0.0.1:8080/'))"
+  node -e "const h=require('http'),f=require('fs'),p=require('path'),r=process.cwd(),m={'.html':'text/html;charset=utf-8','.css':'text/css','.js':'application/javascript;charset=utf-8'};h.createServer((q,s)=>{const u=(q.url||'/').split('?')[0],fp=p.join(r,u==='/'?'index.html':u);if(!fp.startsWith(p.resolve(r))||!f.existsSync(fp)){s.writeHead(404);return s.end('Not found');}s.writeHead(200,{'Content-Type':m[p.extname(fp)]||'application/octet-stream'});f.createReadStream(fp).pipe(s);}).listen(8080,'127.0.0.1',()=>console.log('Serving on http://127.0.0.1:8080/'))"
   ```
 - **Access URL / IP / Port:** `http://127.0.0.1:8080/`
 - **Stop:** Press `Ctrl + C` in the terminal window.
@@ -156,7 +164,7 @@ If you want to serve the portal over HTTP (e.g., for Playwright/browser testing,
 #### 3. Expose on LAN (Optional — Accessible from Other Devices on Your Network)
 - **Start:**
   ```powershell
-  cd f:\Learning_Network_Engineer
+  # Run from the repository root
   python -m http.server 8080 --bind 0.0.0.0
   ```
 - **Access URL:** `http://<YOUR-LAN-IP>:8080/` (find `<YOUR-LAN-IP>` via `ipconfig`).
@@ -421,7 +429,7 @@ The following older check covers only the original modules. It excludes the sepa
 ```powershell
 node -e "
 const fs = require('fs'), vm = require('vm'), path = require('path');
-const root = 'f:/Learning_Network_Engineer';
+const root = process.cwd();
 const scripts = [
   'data/roadmap.js', 'data/core.js', 'data/cisco.js', 'data/aruba.js',
   'data/paloalto.js', 'data/fortinet.js', 'data/juniper.js', 'data/arista.js', 'data/extreme.js',

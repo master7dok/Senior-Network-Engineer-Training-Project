@@ -1,0 +1,66 @@
+{
+  "fabric_name": "DC1-EVPN-FABRIC",
+  "mode": "both",
+  "tenant_vrf": "TENANT-PROD",
+  "l3vni": 50000,
+  "source": {
+    "leaf": "leaf-01",
+    "interface": "Eth1/10",
+    "vlan": 10,
+    "l2vni": 10010,
+    "ip": "10.10.10.11",
+    "mac": "02:00:00:10:00:11"
+  },
+  "destination": {
+    "leaf": "leaf-02",
+    "interface": "Eth1/20",
+    "vlan": 20,
+    "l2vni": 10020,
+    "ip": "10.20.20.22",
+    "mac": "02:00:00:20:00:22"
+  },
+  "leaves": [
+    {
+      "hostname": "leaf-01",
+      "vtep_ip": "192.0.2.11",
+      "nve_up": true,
+      "rmac": "02:00:00:00:01:01",
+      "l2vnis": {
+        "10010": {
+          "vlan": 10,
+          "vrf": "TENANT-PROD",
+          "anycast_gw_mac": "02:00:00:01:00:01",
+          "svi_up": true
+        }
+      },
+      "l3vnis": {
+        "50000": {
+          "vrf": "TENANT-PROD",
+          "associate_vrf": true,
+          "vrf_route_installed": true
+        }
+      }
+    },
+    {
+      "hostname": "leaf-02",
+      "vtep_ip": "192.0.2.12",
+      "nve_up": true,
+      "rmac": "02:00:00:00:02:02",
+      "l2vnis": {
+        "10020": {
+          "vlan": 20,
+          "vrf": "TENANT-PROD",
+          "anycast_gw_mac": "02:00:00:01:00:01",
+          "svi_up": true
+        }
+      },
+      "l3vnis": {
+        "50000": {
+          "vrf": "TENANT-PROD",
+          "associate_vrf": true,
+          "vrf_route_installed": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "fabric_name": "DC1-MULTI-TENANT-FABRIC",
+  "vrfs": [
+    {
+      "vrf_name": "VRF-SHARED-SVC",
+      "tenant": "SHARED-INFRA",
+      "is_shared_service": true,
+      "rd": "192.0.2.1:900",
+      "l3vni": 50900,
+      "export_rts": ["65000:900"],
+      "import_rts": ["65000:900", "65000:101"]
+    },
+    {
+      "vrf_name": "VRF-FINANCE",
+      "tenant": "FINANCE",
+      "rd": "192.0.2.11:101",
+      "l3vni": 50101,
+      "export_rts": ["65000:101"],
+      "import_rts": ["65000:101", "65000:900"]
+    },
+    {
+      "vrf_name": "VRF-HR",
+      "tenant": "HR",
+      "rd": "192.0.2.11:101",
+      "l3vni": 50102,
+      "export_rts": ["65000:102"],
+      "import_rts": ["65000:102", "65000:101"]
+    },
+    {
+      "vrf_name": "VRF-DEVOPS",
+      "tenant": "DEVOPS",
+      "rd": "192.0.2.12:103",
+      "l3vni": 50102,
+      "export_rts": ["65000:103"],
+      "import_rts": ["65000:103"]
+    }
+  ],
+  "shared_service_policies": [
+    {
+      "policy_id": "POL-FIN-SHARED-DNS",
+      "provider_vrf": "VRF-SHARED-SVC",
+      "consumer_vrf": "VRF-FINANCE",
+      "rt": "65000:900",
+      "return_rt": "65000:101"
+    }
+  ]
+}
